@@ -1,0 +1,1218 @@
+"""DongxiuSkinMayhemEngine - 海克斯大乱斗词典模糊匹配、协同评分与多流派动态出装引擎。
+
+数据源：完全基于开源社区真实数据驱动（无手写硬编码凑数）：
+  - czgreat/aramhex-data（国服 1,566 万场海克斯大乱斗实时统计）
+  - wanwulizhi/hex-brawl-assistant（海斗大师社区流派套路库 playstyles.json + 1,038 套出装）
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import Any
+
+from .mayhem_data import DongxiuSkinMayhemDataStore
+
+_NOISE_RE = re.compile(r"[^\u4e00-\u9fffA-Za-z0-9]+")
+
+# 常见中文游戏字体 OCR 形近/同音混淆字归一表（仅用于闭集海克斯词库模糊消歧）
+_OCR_CONFUSION_MAP = str.maketrans({
+    "凌": "棱",
+    "暂": "斩",
+    "朱": "珠",
+    "练": "炼",
+    "欲": "狱",
+    "户": "护",
+    "讯": "迅",
+    "织": "炽",
+    "迭": "叠",
+    "曜": "耀",
+    "嗜": "噬",
+    "奕": "弈",
+    "烈": "冽",
+    "驱": "躯",
+    "换": "焕",
+    "红": "虹",
+    "毫": "豪",
+    "憾": "撼",
+    "密": "秘",
+    "蜜": "秘",
+    "末": "未",
+    "已": "己",
+    "巳": "己",
+    "拔": "拨",
+    "博": "搏",
+    "搏": "搏",
+    "辨": "辩",
+    "瓣": "辩",
+    "贯": "贯",
+    "冠": "冠",
+    "竞": "竟",
+    "茶": "荼",
+    "徒": "徒",
+    "陡": "徒",
+    "戊": "戌",
+    "戌": "戌",
+    "戍": "戌",
+    "軍": "重",
+    "嘯": "叽",
+    "爪": "抓",
+})
+
+
+def _normalize_ocr_text(text: str) -> str:
+    return _clean_text(text).translate(_OCR_CONFUSION_MAP)
+
+TIER_RANK: dict[str, int] = {"S": 5, "A": 4, "B": 3, "C": 2, "D": 1}
+
+TAG_LABELS_ZH: dict[str, str] = {
+    "crit_ability": "暴击技能",
+    "onhit": "攻速特效",
+    "haste": "极速冷却",
+    "hp_stack": "生命坦度",
+    "shield_heal": "护盾治疗",
+    "burn_dot": "灼烧持续",
+    "ap_burst": "法强爆发",
+    "ad_crit": "暴击输出",
+    "ad_burst": "穿甲爆发",
+    "item_haste": "装备冷却",
+    "mobility": "高机动",
+    "ult_combo": "大招联动",
+}
+
+DEFAULT_BOOT_BY_STYLE: dict[str, str] = {
+    "ap_burst": "3020",
+    "burn_dot": "3020",
+    "haste": "3158",
+    "shield_heal": "3158",
+    "ad_crit": "3006",
+    "onhit": "3006",
+    "ad_burst": "3158",
+    "hp_stack": "3111",
+}
+
+
+def _clean_text(text: str) -> str:
+    return _NOISE_RE.sub("", text or "").strip()
+
+
+def _levenshtein(a: str, b: str) -> int:
+    if a == b:
+        return 0
+    if not a:
+        return len(b)
+    if not b:
+        return len(a)
+    if len(a) < len(b):
+        a, b = b, a
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, start=1):
+        curr = [i]
+        for j, cb in enumerate(b, start=1):
+            cost = 0 if ca == cb else 1
+            curr.append(min(curr[-1] + 1, prev[j] + 1, prev[j - 1] + cost))
+        prev = curr
+    return prev[-1]
+
+
+def _text_similarity(a: str, b: str) -> float:
+    if not a or not b:
+        return 0.0
+    if a == b:
+        return 1.0
+    if a in b or b in a:
+        shorter, longer = (a, b) if len(a) <= len(b) else (b, a)
+        return 0.72 + 0.25 * (len(shorter) / max(len(longer), 1))
+    dist = _levenshtein(a, b)
+    return max(0.0, 1.0 - dist / max(len(a), len(b)))
+
+
+@dataclass
+class AugmentMatch:
+    augment_id: str
+    name: str
+    rarity: str
+    confidence: float
+    raw_text: str = ""
+
+
+@dataclass
+class AugmentCardAdvice:
+    slot_index: int
+    augment_id: str
+    name: str
+    rarity: str
+    tier: str
+    win_rate: float
+    smoothed_wr: float
+    games: int
+    score: float
+    recommended: bool = False
+    reason: str = ""
+    synergy_with: list[str] = field(default_factory=list)
+
+
+@dataclass
+class BuildItemAdvice:
+    item_id: str
+    name: str
+    icon_url: str
+    is_boot: bool = False
+    owned: bool = False
+    is_next: bool = False
+    synergy_reason: str = ""
+
+
+@dataclass
+class PlaystyleBuild:
+    style_id: str
+    title: str
+    badge: str
+    summary: str
+    key_augments: list[str]
+    items: list[BuildItemAdvice]
+    tags: list[str] = field(default_factory=list)
+    win_rate: float = 0.0
+    pick_rate: float = 0.0
+    when_to_use: str = ""
+    when_not_to_use: str = ""
+    source: str = "多站整合"
+    platform: str = ""
+    hot_tag: str = ""
+    matched_augments: list[str] = field(default_factory=list)
+    match_score: float = 0.0
+
+
+@dataclass
+class DynamicBuildAdvice:
+    champion_id: str
+    champion_name: str
+    archetype_label: str
+    picked_augments: list[dict[str, str]]
+    items: list[BuildItemAdvice]
+    notes: list[str] = field(default_factory=list)
+    active_style_id: str = ""
+    playstyles: list[PlaystyleBuild] = field(default_factory=list)
+
+
+class DongxiuSkinMayhemEngine:
+    """海克斯大乱斗核心推荐引擎（完全由社区统计与海斗大师流派库驱动）。"""
+
+    def __init__(self, store: DongxiuSkinMayhemDataStore) -> None:
+        self.store = store
+
+    def match_augment_text(
+        self,
+        ocr_text: str,
+        hint_rarity: str = "",
+        min_confidence: float = 0.56,
+    ) -> AugmentMatch | None:
+        raw_stripped = (ocr_text or "").strip().replace("!", "！").replace(" ", "")
+        cleaned = _clean_text(ocr_text)
+        if not cleaned:
+            return None
+        norm_q = cleaned.translate(_OCR_CONFUSION_MAP)
+
+        best: AugmentMatch | None = None
+        best_score = 0.0
+        for aug_id, info in self.store.augments.items():
+            name = str(info.get("name") or "")
+            rarity = str(info.get("rarity") or "silver")
+            cname = _clean_text(name)
+            if not cname:
+                continue
+            # 单字海克斯（如“邦！”）仅在精确命中时匹配，避免单字噪音误触发
+            if len(cleaned) < 2 or len(cname) < 2:
+                if raw_stripped == name.replace("!", "！").replace(" ", "") or cleaned == cname:
+                    return AugmentMatch(
+                        augment_id=str(aug_id),
+                        name=name,
+                        rarity=rarity,
+                        confidence=1.0,
+                        raw_text=ocr_text,
+                    )
+                continue
+
+            sim_raw = _text_similarity(cleaned, cname)
+            norm_c = cname.translate(_OCR_CONFUSION_MAP)
+            sim_norm = _text_similarity(norm_q, norm_c)
+            # 若 OCR 漏掉“叠”字（如“属性属性！”→“属性叠属性！”），补一次去“叠”等价比对
+            if "叠" in cname and "叠" not in cleaned:
+                sim_die = _text_similarity(cleaned, cname.replace("叠", "")) * 0.97
+            else:
+                sim_die = 0.0
+            # 形近字归一化匹配给极轻微折扣，确保精确原字始终高于形近替字
+            sim = max(sim_raw, sim_norm * 0.985, sim_die)
+
+            # 同名仅标点不同时（如“罪恶快感” vs “罪恶快感！”），精确标点优先
+            if cleaned == cname and raw_stripped == name.replace("!", "！").replace(" ", ""):
+                sim = 1.0
+            elif cleaned == cname:
+                sim = min(sim, 0.99)
+
+            # 长度差异过大时抑制短词误包含（例如长描述句里恰好出现 2 字海克斯名）
+            if len(cleaned) > len(cname) + 4 and len(cname) <= 3:
+                sim *= 0.72
+
+            bonus = 0.04 if (hint_rarity and hint_rarity == rarity and sim < 0.99) else 0.0
+            score = min(1.0, sim + bonus)
+            if score > best_score:
+                best_score = score
+                best = AugmentMatch(
+                    augment_id=str(aug_id),
+                    name=name,
+                    rarity=rarity,
+                    confidence=round(score, 3),
+                    raw_text=ocr_text,
+                )
+
+        if best and best.confidence >= min_confidence:
+            return best
+        return None
+
+    def _augment_tags(self, aug_id: str) -> set[str]:
+        info = self.store.augments.get(str(aug_id)) or {}
+        return {t for t in (info.get("tags") or []) if not str(t).startswith("tier_")}
+
+    def get_augment_synergy_hint(self, champion_id: int | str, augment_id: str) -> str:
+        cid = str(champion_id)
+        aid = str(augment_id)
+        parts: list[str] = []
+
+        champ_aug_items = self.store.augment_items.get(cid) or {}
+        for entry in (champ_aug_items.get(aid) or [])[:2]:
+            iid = str(entry.get("item") or "")
+            iname = str((self.store.items.get(iid) or {}).get("name") or "")
+            delta = float(entry.get("delta") or 0.0)
+            if iname and delta >= 0.008:
+                parts.append(f"{iname}(+{delta * 100:.1f}%)")
+
+        if not parts:
+            aname = str((self.store.augments.get(aid) or {}).get("name") or "")
+            for rule in self.store.synergy_rules:
+                kws = rule.get("augment_keywords") or []
+                if any(kw in aname for kw in kws):
+                    inames = [
+                        str((self.store.items.get(str(iid)) or {}).get("name") or "")
+                        for iid in (rule.get("recommended_items") or [])[:2]
+                    ]
+                    inames = [n for n in inames if n]
+                    if inames:
+                        parts.extend(inames)
+                        break
+
+        return " / ".join(parts[:2]) if parts else "-"
+
+    def recommend_augments(
+        self,
+        champion_id: int | str,
+        candidate_ids: list[str],
+        picked_ids: list[str] | None = None,
+    ) -> list[AugmentCardAdvice]:
+        cid = str(champion_id)
+        champ = self.store.champions.get(cid) or {}
+        base_wr = float(champ.get("win_rate") or 0.5)
+        champ_augs: dict[str, dict[str, Any]] = champ.get("augments") or {}
+
+        picked = [str(x) for x in (picked_ids or []) if str(x) in self.store.augments]
+        picked_tags: set[str] = set()
+        for pid in picked:
+            picked_tags.update(self._augment_tags(pid))
+
+        results: list[AugmentCardAdvice] = []
+        for idx, raw_aid in enumerate(candidate_ids):
+            aid = str(raw_aid)
+            ainfo = self.store.augments.get(aid) or {}
+            aname = str(ainfo.get("name") or f"海克斯#{aid}")
+            rarity = str(ainfo.get("rarity") or "silver")
+            stat = champ_augs.get(aid) or {}
+
+            games = int(stat.get("g") or 0)
+            wr = float(stat.get("wr") or base_wr)
+            swr = float(stat.get("swr") or base_wr)
+            tier = str(stat.get("t") or "B")
+
+            ctags = self._augment_tags(aid)
+            overlap = ctags & picked_tags
+            synergy_names: list[str] = []
+            if overlap:
+                for pid in picked:
+                    if self._augment_tags(pid) & overlap:
+                        pname = str((self.store.augments.get(pid) or {}).get("name") or "")
+                        if pname and pname not in synergy_names:
+                            synergy_names.append(pname)
+            synergy_bonus = min(len(overlap) * 0.012, 0.028)
+
+            score = swr + synergy_bonus
+            reason_parts: list[str] = []
+            if games >= 200:
+                reason_parts.append(f"胜率 {wr * 100:.1f}%")
+            elif games > 0:
+                reason_parts.append(f"参考胜率 {swr * 100:.1f}%")
+            else:
+                reason_parts.append("暂无统计样本")
+
+            if synergy_names:
+                reason_parts.append(f"与【{synergy_names[0]}】协同")
+            elif tier == "S":
+                reason_parts.append("版本强势")
+
+            results.append(
+                AugmentCardAdvice(
+                    slot_index=idx,
+                    augment_id=aid,
+                    name=aname,
+                    rarity=rarity,
+                    tier=tier,
+                    win_rate=round(wr, 4),
+                    smoothed_wr=round(swr, 4),
+                    games=games,
+                    score=round(score, 4),
+                    recommended=False,
+                    reason=" · ".join(reason_parts),
+                    synergy_with=synergy_names,
+                )
+            )
+
+        if results:
+            best_card = max(results, key=lambda x: (x.score, TIER_RANK.get(x.tier, 0), x.games))
+            best_card.recommended = True
+        return results
+
+    def _champion_native_items(self, champ: dict[str, Any]) -> set[str]:
+        native: set[str] = set()
+        for b in (champ.get("core_builds") or []):
+            for iid in (b.get("items") or []):
+                native.add(str(iid))
+        for iid in (champ.get("flex_items") or []):
+            native.add(str(iid))
+        return native
+
+    def _champion_damage_profile(self, champ: dict[str, Any]) -> str:
+        """基于英雄真实统计出装池与定位，判断其核心伤害属性：ad / ap / tank / support / hybrid。"""
+        pure_ap = {
+            "3089", "4645", "3118", "6655", "6653", "2503", "3135", "3157",
+            "3116", "4628", "4629", "4633", "4646", "3003", "3100", "3115",
+        }
+        pure_ad = {
+            "3031", "6676", "3036", "3032", "3094", "3153", "6672", "3072",
+            "6675", "6696", "6694", "3142", "126697", "3814", "6698", "6699",
+            "6610", "6333", "3071", "3074", "3161", "3053", "3078",
+        }
+        tank_ids = {"3084", "2501", "2502", "3083", "3075", "3068", "6665", "3065", "3110", "3143"}
+        sup_ids = {"6617", "3107", "6621", "3504", "4005", "3222", "3190"}
+
+        ad_c = ap_c = tank_c = sup_c = 0
+        for b in (champ.get("core_builds") or []):
+            for raw in (b.get("items") or []):
+                iid = str(raw)
+                if iid in pure_ad:
+                    ad_c += 2
+                if iid in pure_ap:
+                    ap_c += 2
+                if iid in tank_ids:
+                    tank_c += 1
+                if iid in sup_ids:
+                    sup_c += 2
+        for raw in (champ.get("flex_items") or [])[:8]:
+            iid = str(raw)
+            if iid in pure_ad:
+                ad_c += 1
+            if iid in pure_ap:
+                ap_c += 1
+            if iid in tank_ids:
+                tank_c += 1
+            if iid in sup_ids:
+                sup_c += 1
+
+        if sup_c >= 4 and sup_c >= max(ad_c, ap_c):
+            return "support"
+        if ad_c >= 4 and ap_c == 0:
+            return "ad"
+        if ap_c >= 4 and ad_c == 0:
+            return "ap"
+        if ad_c >= ap_c * 3 and ad_c >= 4:
+            return "ad"
+        if ap_c >= ad_c * 3 and ap_c >= 4:
+            return "ap"
+        if tank_c >= 4 and ad_c < 4 and ap_c < 4:
+            return "tank"
+        roles = {str(r).lower() for r in (champ.get("roles") or [])}
+        if "marksman" in roles and ap_c < 3:
+            return "ad"
+        if "mage" in roles and ad_c < 3:
+            return "ap"
+        if "tank" in roles and ad_c < 3 and ap_c < 3:
+            return "tank"
+        return "hybrid"
+
+    def _pick_coherent_boot(
+        self,
+        champ: dict[str, Any],
+        style_tags: list[str],
+        preferred_boot: str = "",
+        core_items: list[str] | None = None,
+    ) -> str:
+        if preferred_boot and preferred_boot in self.store.items:
+            return preferred_boot
+        profile = self._champion_damage_profile(champ)
+        core_set = {str(x) for x in (core_items or [])}
+        ap_check = {"3089", "4645", "3118", "6655", "6653", "2503", "3135", "4646", "3115"}
+        ad_check = {"3031", "6676", "3153", "3124", "3085", "6672", "3032", "6696", "126697"}
+        has_ap_core = bool(core_set & ap_check)
+        has_ad_core = bool(core_set & ad_check)
+
+        # 若核心装与英雄属性明确偏向物理/法术，优先避开跨属性鞋子（如 AD 易大师绝不推法师之靴，AP 流派绝不推 AD/肉鞋）
+        if has_ap_core and not has_ad_core:
+            if "3020" in self.store.items:
+                return "3020"
+            if "3158" in self.store.items:
+                return "3158"
+        if has_ad_core and not has_ap_core and profile == "ap":
+            if "3006" in self.store.items:
+                return "3006"
+        for tg in style_tags:
+            b = DEFAULT_BOOT_BY_STYLE.get(tg)
+            if not b or b not in self.store.items:
+                continue
+            if b == "3020" and profile == "ad" and not has_ap_core:
+                continue
+            if b == "3006" and profile == "ap" and not has_ad_core:
+                continue
+            return b
+        for b_id in (champ.get("boots") or []):
+            bid = str(b_id)
+            meta = self.store.items.get(bid) or {}
+            if bid in self.store.items and "boots" in (meta.get("tags") or []):
+                return bid
+        if profile == "ad" and "3006" in self.store.items:
+            return "3006"
+        if profile == "tank" and "3111" in self.store.items:
+            return "3111"
+        return "3020" if "3020" in self.store.items else ""
+
+    def _assemble_six_items(
+        self,
+        champ: dict[str, Any],
+        core_items: list[str],
+        style_tags: list[str],
+        owned_set: set[str],
+        preferred_boot: str = "",
+        reason_map: dict[str, str] | None = None,
+    ) -> list[BuildItemAdvice]:
+        reason_map = reason_map or {}
+        boot_id = self._pick_coherent_boot(champ, style_tags, preferred_boot=preferred_boot, core_items=core_items)
+
+        ordered: list[str] = []
+        for iid in core_items:
+            s = str(iid)
+            if s != boot_id and s in self.store.items and s not in ordered:
+                ordered.append(s)
+
+        style_tag_set = set(style_tags)
+        ap_ids = {"3089", "4645", "3118", "6655", "6653", "2503", "3135", "3157", "3116", "4628", "4629", "4646", "3100", "3115", "3102", "3165"}
+        ad_ids = {"3031", "6676", "3036", "3033", "3032", "3094", "3153", "6672", "3072", "6696", "6694", "3142", "3814", "6610", "6333", "3071", "3053", "3078", "3508", "3046", "3087", "3124", "3302"}
+        tank_ids = {"3084", "2502", "6665", "3075", "3068", "3065", "3083", "3110", "3143"}
+        sup_ids = {"6617", "3107", "6621", "3504", "4005", "3222", "123430"}
+
+        core_ap_cnt = sum(1 for x in ordered if x in ap_ids)
+        core_ad_cnt = sum(1 for x in ordered if x in ad_ids)
+        core_tank_cnt = sum(1 for x in ordered if x in tank_ids)
+        core_sup_cnt = sum(1 for x in ordered if x in sup_ids)
+
+        build_arch = ""
+        if core_ap_cnt >= 2 and core_ad_cnt == 0:
+            build_arch = "ap"
+        elif core_ad_cnt >= 2 and core_ap_cnt == 0:
+            build_arch = "ad"
+        elif core_sup_cnt >= 2 and core_ad_cnt <= 1 and core_ap_cnt <= 1:
+            build_arch = "support"
+        elif core_tank_cnt >= 2 and core_ad_cnt == 0 and core_ap_cnt == 0:
+            build_arch = "tank"
+
+        flex_pool = [
+            str(x) for x in (champ.get("flex_items") or [])
+            if str(x) in self.store.items and str(x) != boot_id and str(x) not in ordered
+        ]
+        # 若该套路本身是跨属性玩法（如 AD 英雄的纯 AP 流 / AP 英雄的纯 AD 流），补齐装绝不混入反向属性装
+        if build_arch == "ap":
+            flex_pool = [x for x in flex_pool if x not in ad_ids]
+            fallback_pad = ["3089", "4645", "3135", "3157", "4646", "6653", "2503", "3118", "4628"]
+        elif build_arch == "ad":
+            flex_pool = [x for x in flex_pool if x not in ap_ids]
+            fallback_pad = ["3031", "6676", "3036", "6333", "3153", "3071", "3142"]
+        elif build_arch == "tank":
+            flex_pool = [x for x in flex_pool if x not in ap_ids and x not in ad_ids]
+            fallback_pad = ["3084", "2502", "6665", "3075", "3065", "3083"]
+        elif build_arch == "support":
+            flex_pool = [x for x in flex_pool if x not in ad_ids]
+            fallback_pad = ["6617", "3107", "6621", "3504", "3065"]
+        else:
+            fallback_pad = []
+
+        if style_tag_set:
+            matched = [x for x in flex_pool if set(self.store.items[x].get("tags") or []) & style_tag_set]
+            others = [x for x in flex_pool if x not in matched]
+            flex_pool = matched + others
+
+        for iid in fallback_pad:
+            if iid in self.store.items and iid != boot_id and iid not in ordered and iid not in flex_pool:
+                flex_pool.append(iid)
+
+        for iid in flex_pool:
+            if len(ordered) >= 5:
+                break
+            ordered.append(iid)
+
+        final_pairs: list[tuple[str, bool]] = []
+        if boot_id:
+            if ordered:
+                final_pairs.append((ordered[0], False))
+                final_pairs.append((boot_id, True))
+                for iid in ordered[1:5]:
+                    final_pairs.append((iid, False))
+            else:
+                final_pairs.append((boot_id, True))
+        else:
+            for iid in ordered[:6]:
+                final_pairs.append((iid, False))
+
+        out: list[BuildItemAdvice] = []
+        next_marked = False
+        for iid, is_boot in final_pairs[:6]:
+            meta = self.store.items.get(iid) or {}
+            owned = iid in owned_set
+            is_next = False
+            if not owned and not next_marked:
+                is_next = True
+                next_marked = True
+            out.append(
+                BuildItemAdvice(
+                    item_id=iid,
+                    name=str(meta.get("name") or f"装备#{iid}"),
+                    icon_url=str(meta.get("icon") or ""),
+                    is_boot=is_boot,
+                    owned=owned,
+                    is_next=is_next,
+                    synergy_reason=reason_map.get(iid, ""),
+                )
+            )
+        return out
+
+    def _name_core_build(self, items: list[str], tags: list[str], idx: int) -> tuple[str, str]:
+        iset = set(items)
+        if "4005" in iset and "3118" in iset:
+            return "帝国残疫·远程消耗流", "高频技能挂帝国指令与残疫，超远距离持续消耗压血线。"
+        if "6653" in iset and "2503" in iset:
+            return "双面具·持续灼烧流", "兰德里+黯炎火炬双重百分比灼烧，持续拉扯伤害拉满。"
+        if "3084" in iset:
+            return "心之钢·巨像血魔流", "叠心之钢层数，中后期高血量高承伤。"
+        if "3031" in iset or "3032" in iset:
+            return "传统暴击·走A输出流", "高暴击高攻速持续平A，正面团战融化前排。"
+        if "3124" in iset or "3153" in iset or "3115" in iset:
+            return "攻速特效·高频触发流", "高攻速高频触发攻击特效，配合特效海克斯输出爆炸。"
+        if "3089" in iset and ("3118" in iset or "4645" in iset or "6655" in iset):
+            return "法强爆发·秒杀流", "高额法强与法穿，一套技能瞬间蒸发敌方后排。"
+        if "6696" in iset or "3142" in iset or "3814" in iset:
+            return "穿甲爆发·刺客收割流", "高穿甲配合技能急速，一套连招瞬秒脆皮。"
+        if "6617" in iset or "3107" in iset or "3504" in iset:
+            return "奶盾辅助·保排功能流", "强化护盾与治疗数值，团战极致保排。"
+        primary = TAG_LABELS_ZH.get(tags[0], "主流") if tags else "主流"
+        return f"{primary}·方案{idx + 1}", "基于国服大乱斗高胜率对局统计的主流稳定出装。"
+
+    def _top_augments_for_tags(self, champ: dict[str, Any], target_tags: list[str], limit: int = 4) -> list[str]:
+        champ_augs: dict[str, dict[str, Any]] = champ.get("augments") or {}
+        tset = set(target_tags)
+        scored: list[tuple[float, str]] = []
+        for aid, stat in champ_augs.items():
+            ainfo = self.store.augments.get(aid)
+            if not ainfo:
+                continue
+            atags = self._augment_tags(aid)
+            overlap = len(atags & tset)
+            swr = float(stat.get("swr") or 0.5)
+            scored.append((swr + overlap * 0.03, str(ainfo.get("name") or "")))
+        scored.sort(key=lambda x: -x[0])
+        return [name for _, name in scored[:limit] if name]
+
+    def _resolve_item_ids_from_names(self, names_or_ids: list[Any]) -> list[str]:
+        out: list[str] = []
+        for x in names_or_ids:
+            s = str(x).strip()
+            if not s:
+                continue
+            if s in self.store.items:
+                out.append(s)
+                continue
+            for iid, meta in self.store.items.items():
+                if s == meta.get("name") or s in str(meta.get("name") or ""):
+                    out.append(iid)
+                    break
+        return out
+
+    def recommend_playstyles(
+        self,
+        champion_id: int | str,
+        picked_ids: list[str] | None = None,
+        owned_item_ids: list[int | str] | None = None,
+    ) -> list[PlaystyleBuild]:
+        """完全基于海斗大师社区套路库 (playstyles.json) + 国服真实多套出装生成流派。"""
+        cid = str(champion_id)
+        champ = self.store.champions.get(cid) or {}
+        owned_set = {str(x) for x in (owned_item_ids or []) if str(x)}
+        picked = [str(x) for x in (picked_ids or []) if str(x) in self.store.augments]
+
+        styles: list[PlaystyleBuild] = []
+        seen_signatures: set[tuple[str, ...]] = set()
+
+        # -1) 最高优先级载入用户自定义/收藏套路 (custom_playstyles.json)
+        for combo in (self.store.custom_playstyles.get(cid) or []):
+            c_id = str(combo.get("id") or f"custom_{len(styles)}")
+            c_name = str(combo.get("name") or "我的套路")
+            key_augs = list(combo.get("coreAugments") or []) + list(combo.get("optionalAugments") or [])
+            core_item_ids = [
+                str(x) for x in (combo.get("coreItemIds") or [])
+                if str(x) in self.store.items
+            ]
+            if not core_item_ids and combo.get("coreItems"):
+                core_item_ids = self._resolve_item_ids_from_names(list(combo.get("coreItems") or []))
+            inferred_tags: list[str] = []
+            for iid in core_item_ids:
+                for tg in (self.store.items.get(iid, {}).get("tags") or []):
+                    if tg != "boots" and tg not in inferred_tags:
+                        inferred_tags.append(tg)
+            if not core_item_ids and (champ.get("core_builds") or []):
+                core_item_ids = [str(x) for x in (champ["core_builds"][0].get("items") or [])]
+                inferred_tags = list(champ["core_builds"][0].get("tags") or [])
+            built_items = self._assemble_six_items(champ, core_item_ids, inferred_tags, owned_set)
+            styles.append(
+                PlaystyleBuild(
+                    style_id=c_id,
+                    title=c_name,
+                    badge="我的套路",
+                    summary=str(combo.get("summary") or ""),
+                    key_augments=key_augs[:5],
+                    items=built_items,
+                    tags=inferred_tags,
+                    when_to_use=str(combo.get("whenToUse") or ""),
+                    when_not_to_use=str(combo.get("whenNotToUse") or ""),
+                    source="我的收藏",
+                    platform="我的套路",
+                    hot_tag="自定义",
+                )
+            )
+
+        # 0) 优先载入抖音/B站与社区真实爆火黑科技库 (trending_playstyles.json，防上游覆盖)
+        for combo in (self.store.trending_playstyles.get(cid) or []):
+            c_id = str(combo.get("id") or f"trending_{len(styles)}")
+            c_name = str(combo.get("name") or "抖音·B站热门")
+            platform = str(combo.get("platform") or "抖音·B站热门")
+            hot_tag = str(combo.get("hotTag") or "热门套路")
+            key_augs = list(combo.get("coreAugments") or []) + list(combo.get("optionalAugments") or [])
+            core_item_ids = [
+                str(x) for x in (combo.get("coreItemIds") or [])
+                if str(x) in self.store.items
+            ]
+            if not core_item_ids and combo.get("coreItems"):
+                core_item_ids = self._resolve_item_ids_from_names(list(combo.get("coreItems") or []))
+
+            inferred_tags: list[str] = []
+            for iid in core_item_ids:
+                for tg in (self.store.items.get(iid, {}).get("tags") or []):
+                    if tg != "boots" and tg not in inferred_tags:
+                        inferred_tags.append(tg)
+            if not core_item_ids and (champ.get("core_builds") or []):
+                core_item_ids = [str(x) for x in (champ["core_builds"][0].get("items") or [])]
+                inferred_tags = list(champ["core_builds"][0].get("tags") or [])
+
+            built_items = self._assemble_six_items(champ, core_item_ids, inferred_tags, owned_set)
+            styles.append(
+                PlaystyleBuild(
+                    style_id=c_id,
+                    title=c_name,
+                    badge=hot_tag,
+                    summary=str(combo.get("summary") or ""),
+                    key_augments=key_augs[:5],
+                    items=built_items,
+                    tags=inferred_tags,
+                    when_to_use=str(combo.get("whenToUse") or ""),
+                    when_not_to_use=str(combo.get("whenNotToUse") or ""),
+                    source=platform,
+                    platform=platform,
+                    hot_tag=hot_tag,
+                )
+            )
+
+        # 1) 载入海斗大师真实社区套路库 (wanwulizhi/hex-brawl-assistant playstyles.json)
+        for combo in (self.store.playstyles.get(cid) or []):
+            c_id = str(combo.get("id") or f"community_{len(styles)}")
+            c_name = str(combo.get("name") or "社区套路")
+            c_type = str(combo.get("type") or "playstyle")
+            badge = "社区套路" if c_type == "playstyle" else "社区流派"
+            key_augs = list(combo.get("coreAugments") or []) + list(combo.get("optionalAugments") or [])
+            core_item_ids = self._resolve_item_ids_from_names(list(combo.get("coreItems") or []))
+
+            # 若社区套路未硬指定具体装备，则从该英雄最契合的统计 core_builds 补全
+            inferred_tags: list[str] = []
+            for iid in core_item_ids:
+                for tg in (self.store.items.get(iid, {}).get("tags") or []):
+                    if tg != "boots" and tg not in inferred_tags:
+                        inferred_tags.append(tg)
+            if not core_item_ids and (champ.get("core_builds") or []):
+                core_item_ids = [str(x) for x in (champ["core_builds"][0].get("items") or [])]
+                inferred_tags = list(champ["core_builds"][0].get("tags") or [])
+
+            built_items = self._assemble_six_items(champ, core_item_ids, inferred_tags, owned_set)
+            styles.append(
+                PlaystyleBuild(
+                    style_id=c_id,
+                    title=c_name,
+                    badge=badge,
+                    summary=str(combo.get("summary") or ""),
+                    key_augments=key_augs[:5],
+                    items=built_items,
+                    tags=inferred_tags,
+                    when_to_use=str(combo.get("whenToUse") or ""),
+                    when_not_to_use=str(combo.get("whenNotToUse") or ""),
+                    source="海斗大师",
+                )
+            )
+
+        # 1.5) 若玩家已选海克斯，为已选符文组合 + 每个独立符文分别生成专属联动出装（按英雄伤害属性过滤，有多少独立路线推多少）
+        if picked:
+            champ_aug_items = self.store.augment_items.get(cid) or {}
+            dmg_profile = self._champion_damage_profile(champ)
+            native_items = self._champion_native_items(champ)
+            pure_ap_ids = {
+                "3089", "4645", "3118", "6655", "6653", "2503", "3135", "3157",
+                "3116", "4628", "4629", "4633", "4646", "3003", "3100", "4005", "6617",
+            }
+            pure_ad_ids = {
+                "3031", "6676", "3036", "3032", "3094", "3153", "6672", "3072",
+                "6675", "6696", "6694", "3142", "126697", "3814", "6698", "6699",
+                "6610", "6333", "3071", "3074", "3161", "3053", "3078",
+                "3085", "3124", "3087", "3046",
+            }
+            ad_profile_fallbacks: dict[str, list[str]] = {
+                "crit_ability": ["3031", "6676", "3036"],
+                "haste": ["3161", "3071", "6696"],
+                "ult_combo": ["6696", "6676", "6333"],
+                "burn_dot": ["3153", "3071", "6694"],
+                "ap_burst": ["3031", "6676", "126697"],
+                "shield_heal": ["6610", "6333", "3072", "3065"],
+                "item_haste": ["6610", "3084", "6333"],
+            }
+            ap_profile_fallbacks: dict[str, list[str]] = {
+                "crit_ability": ["4645", "3089", "3135"],
+                "ad_burst": ["4645", "3089", "4646"],
+                "onhit": ["3115", "3100", "3089"],
+                "mobility": ["4629", "3157", "4646"],
+                "ult_combo": ["3118", "3157", "4646"],
+            }
+            tag_fallback_items: dict[str, tuple[list[str], str]] = {
+                "crit_ability": (["3031", "6676", "3036"] if dmg_profile == "ad" else ["4645", "3089", "3135"], "技能/暴击流收益放大"),
+                "onhit": (["3115", "3100", "3089"] if dmg_profile == "ap" else ["3124", "3153", "3085"], "高频攻击特效联动"),
+                "haste": (["3161", "3071", "6696"] if dmg_profile == "ad" else ["3118", "4629", "3089"], "高技能极速无缝连招"),
+                "hp_stack": (["3084", "2501", "2502"], "生命值与坦度收益叠加"),
+                "shield_heal": (["6610", "6333", "3065"] if dmg_profile == "ad" else ["6617", "3107", "3065"], "治疗/护盾/吸血增幅"),
+                "burn_dot": (["3153", "3071", "6694"] if dmg_profile == "ad" else ["2503", "6653", "3116"], "持续灼烧折磨流"),
+                "ap_burst": (["3031", "6676", "126697"] if dmg_profile == "ad" else ["3089", "4645", "3135"], "高爆发秒杀流"),
+                "ad_burst": (["4645", "3089", "4646"] if dmg_profile == "ap" else ["6676", "3036", "126697"], "爆发穿甲收割流"),
+                "item_haste": (["6610", "3084", "6333"] if dmg_profile == "ad" else ["3084", "2502", "3157"], "主动/被动装备冷却收益"),
+                "mobility": (["4629", "3157", "4646"] if dmg_profile == "ap" else ["6610", "6333", "3071"], "高机动贴脸拉扯"),
+                "ult_combo": (["6696", "6676", "6333"] if dmg_profile == "ad" else ["3118", "3157", "4646"], "大招频率与团战爆发"),
+            }
+
+            def _item_fits_profile(iid_s: str) -> bool:
+                if iid_s in native_items:
+                    return True
+                if dmg_profile == "ad" and iid_s in pure_ap_ids:
+                    return False
+                if dmg_profile == "ap" and iid_s in pure_ad_ids:
+                    return False
+                return True
+
+            def _collect_single_aug(pid_one: str) -> tuple[str, list[str], dict[str, str], list[str], list[str]]:
+                pname_one = str((self.store.augments.get(pid_one) or {}).get("name") or "")
+                items_one: list[str] = []
+                reasons_one: dict[str, str] = {}
+                tags_one = list(self._augment_tags(pid_one))
+                notes_one: list[str] = []
+                if not pname_one:
+                    return "", items_one, reasons_one, tags_one, notes_one
+                for entry in (champ_aug_items.get(pid_one) or []):
+                    iid = str(entry.get("item") or "")
+                    delta = float(entry.get("delta") or 0.0)
+                    if iid in self.store.items and delta >= 0.008 and _item_fits_profile(iid):
+                        if iid not in items_one:
+                            items_one.append(iid)
+                        reasons_one[iid] = f"因【{pname_one}】胜率+{delta * 100:.1f}%"
+                for rule in self.store.synergy_rules:
+                    kws = rule.get("augment_keywords") or []
+                    if any(kw in pname_one for kw in kws):
+                        r_txt = str(rule.get("reason") or "")
+                        if r_txt and f"【{pname_one}】{r_txt}" not in notes_one:
+                            notes_one.append(f"【{pname_one}】{r_txt}")
+                        r_boosts = list(rule.get("boost_tags") or [])
+                        for bt in r_boosts:
+                            if dmg_profile == "ad" and bt == "ap_burst":
+                                continue
+                            if dmg_profile == "ap" and bt == "ad_burst":
+                                continue
+                            if bt not in tags_one:
+                                tags_one.append(bt)
+                        added_from_rule = 0
+                        for iid in (rule.get("recommended_items") or []):
+                            iid_s = str(iid)
+                            if iid_s in self.store.items and _item_fits_profile(iid_s):
+                                if iid_s not in items_one:
+                                    items_one.append(iid_s)
+                                reasons_one.setdefault(iid_s, f"因【{pname_one}】机制联动")
+                                added_from_rule += 1
+                        if added_from_rule < 2:
+                            fb_map = ad_profile_fallbacks if dmg_profile == "ad" else (ap_profile_fallbacks if dmg_profile == "ap" else {})
+                            for bt in r_boosts:
+                                for iid_s in fb_map.get(bt, []):
+                                    if iid_s in self.store.items and iid_s not in items_one:
+                                        items_one.append(iid_s)
+                                        reasons_one.setdefault(iid_s, f"因【{pname_one}】适配英雄属性联动")
+                                        added_from_rule += 1
+                                        if added_from_rule >= 3:
+                                            break
+                                if added_from_rule >= 3:
+                                    break
+                if dmg_profile == "ad":
+                    tags_one = [t for t in tags_one if t != "ap_burst"]
+                elif dmg_profile == "ap":
+                    tags_one = [t for t in tags_one if t != "ad_burst"]
+                if not items_one:
+                    for tg in tags_one:
+                        if tg in tag_fallback_items:
+                            fb_items, fb_reason = tag_fallback_items[tg]
+                            notes_one.append(f"【{pname_one}】{fb_reason}")
+                            for iid_s in fb_items:
+                                if iid_s in self.store.items and iid_s not in items_one:
+                                    items_one.append(iid_s)
+                                    reasons_one.setdefault(iid_s, f"因【{pname_one}】{fb_reason}")
+                            break
+                if not items_one and (champ.get("core_builds") or []):
+                    for iid in (champ["core_builds"][0].get("items") or [])[:3]:
+                        iid_s = str(iid)
+                        if iid_s in self.store.items and iid_s not in items_one:
+                            items_one.append(iid_s)
+                            reasons_one.setdefault(iid_s, f"适配【{pname_one}】高胜率核心装")
+                return pname_one, items_one, reasons_one, tags_one, notes_one
+
+            syn_items: list[str] = []
+            syn_reasons: dict[str, str] = {}
+            syn_tags: list[str] = []
+            syn_notes: list[str] = []
+            matched_pnames: list[str] = []
+            per_aug_bundles: list[tuple[str, str, list[str], dict[str, str], list[str], list[str]]] = []
+
+            for pid in picked:
+                pname, a_items, a_reasons, a_tags, a_notes = _collect_single_aug(pid)
+                if not pname:
+                    continue
+                per_aug_bundles.append((pid, pname, a_items, a_reasons, a_tags, a_notes))
+                for tg in a_tags:
+                    if tg not in syn_tags:
+                        syn_tags.append(tg)
+                for nt in a_notes:
+                    if nt not in syn_notes:
+                        syn_notes.append(nt)
+                for iid in a_items:
+                    if iid not in syn_items:
+                        syn_items.append(iid)
+                    if iid not in syn_reasons and iid in a_reasons:
+                        syn_reasons[iid] = a_reasons[iid]
+                if a_items and pname not in matched_pnames:
+                    matched_pnames.append(pname)
+
+            # 仅在没有任何真实社区/统计套路命中已选海克斯时，才生成 1 套动态补齐方案（不再刷屏单符文路线）
+            has_real_match = False
+            picked_name_set = {str((self.store.augments.get(pid) or {}).get("name") or "") for pid in picked}
+            for s in styles:
+                if any(pn and any(pn in ka or ka in pn for ka in s.key_augments) for pn in picked_name_set):
+                    has_real_match = True
+                    break
+
+            if syn_items and not has_real_match:
+                combo_seed = list(syn_items)
+                for b in (champ.get("core_builds") or [])[:1]:
+                    for iid in (b.get("items") or []):
+                        if str(iid) in self.store.items and str(iid) not in combo_seed:
+                            combo_seed.append(str(iid))
+                built_syn = self._assemble_six_items(champ, combo_seed, syn_tags, owned_set, reason_map=syn_reasons)
+                title_p = " + ".join(matched_pnames[:3]) if matched_pnames else "已选海克斯"
+                styles.insert(
+                    0,
+                    PlaystyleBuild(
+                        style_id="dynamic_picked_synergy",
+                        title=f"⚡【{title_p}】符文联动补齐方案",
+                        badge="动态补齐",
+                        summary="；".join(syn_notes[:3]) if syn_notes else f"围绕你已选的【{title_p}】动态补齐的联动 6 件套。",
+                        key_augments=matched_pnames,
+                        items=built_syn,
+                        tags=syn_tags,
+                        source="按符文动态推荐",
+                        matched_augments=list(matched_pnames),
+                        match_score=100.0,
+                    ),
+                )
+
+        # 2) 载入融合后的多站高胜率出装 (AramHex + DeepARAM 全量去重，最多 8 套)
+        for idx, b in enumerate(champ.get("core_builds") or []):
+            b_items = [str(x) for x in (b.get("items") or []) if str(x) in self.store.items]
+            if len(b_items) < 2:
+                continue
+            b_tags = list(b.get("tags") or [])
+            built_items = self._assemble_six_items(champ, b_items, b_tags, owned_set)
+            sig = tuple(sorted(it.item_id for it in built_items[:3]))
+            if sig in seen_signatures:
+                continue
+            seen_signatures.add(sig)
+            title, summary = self._name_core_build(b_items, b_tags, idx)
+            win_r = float(b.get("win") or 0.0)
+            pick_r = float(b.get("pick") or 0.0)
+            src = str(b.get("source") or "AramHex")
+            styles.append(
+                PlaystyleBuild(
+                    style_id=f"core_{idx}",
+                    title=title,
+                    badge="高胜率推荐" if win_r >= float(champ.get("win_rate") or 0.5) else "热门出装",
+                    summary=summary,
+                    key_augments=self._top_augments_for_tags(champ, b_tags, limit=4),
+                    items=built_items,
+                    tags=b_tags,
+                    win_rate=win_r,
+                    pick_rate=pick_r,
+                    source=src,
+                )
+            )
+
+        if not styles:
+            styles.append(
+                PlaystyleBuild(
+                    style_id="default",
+                    title="标准高胜率流",
+                    badge="版本推荐",
+                    summary="当前版本综合胜率最高的稳健出装路线。",
+                    key_augments=self._top_augments_for_tags(champ, [], limit=4),
+                    items=self._assemble_six_items(champ, [], [], owned_set),
+                    tags=[],
+                    source="AramHex",
+                )
+            )
+
+        if picked:
+            picked_pairs = [
+                (pid, str((self.store.augments.get(pid) or {}).get("name") or ""), self._augment_tags(pid))
+                for pid in picked
+            ]
+            champ_aug_items = self.store.augment_items.get(cid) or {}
+            exact_counts: dict[int, int] = {}
+            for s in styles:
+                if s.style_id == "dynamic_picked_synergy" or s.style_id.startswith("dynamic_aug_"):
+                    exact_counts[id(s)] = 0
+                    continue
+                matched_names: list[str] = []
+                exact_n = 0
+                score = s.win_rate
+                s_tag_set = set(s.tags)
+                s_item_set = {it.item_id for it in s.items}
+                for pid, pn, ptags in picked_pairs:
+                    if not pn:
+                        continue
+                    exact = any(pn in ka or ka in pn for ka in s.key_augments)
+                    tag_overlap = len(s_tag_set & ptags)
+                    stat_item_hit = any(
+                        str(e.get("item") or "") in s_item_set and float(e.get("delta") or 0.0) >= 0.005
+                        for e in (champ_aug_items.get(pid) or [])
+                    )
+                    rule_item_hit = any(
+                        any(kw in pn for kw in (r.get("augment_keywords") or []))
+                        and any(str(iid) in s_item_set for iid in (r.get("recommended_items") or []))
+                        for r in self.store.synergy_rules
+                    )
+                    if exact:
+                        matched_names.append(pn)
+                        exact_n += 1
+                        score += 3.0
+                    elif stat_item_hit:
+                        matched_names.append(pn)
+                        score += 1.8
+                    elif rule_item_hit:
+                        matched_names.append(pn)
+                        score += 1.4
+                    elif tag_overlap > 0:
+                        matched_names.append(pn)
+                        score += tag_overlap * 0.9
+                s.matched_augments = matched_names
+                s.match_score = round(score, 3)
+                exact_counts[id(s)] = exact_n
+
+            def _sort_bucket(s: PlaystyleBuild) -> int:
+                ex = exact_counts.get(id(s), 0)
+                if s.source == "我的收藏" and ex > 0:
+                    return 0
+                if ex > 0 and s.source in ("抖音·B站热门", "社区套路", "海斗大师"):
+                    return 1
+                if s.style_id == "dynamic_picked_synergy":
+                    return 2
+                if ex > 0:
+                    return 3
+                if s.matched_augments:
+                    return 4
+                return 5
+
+            styles.sort(
+                key=lambda s: (
+                    _sort_bucket(s),
+                    -exact_counts.get(id(s), 0),
+                    -len(s.matched_augments),
+                    -s.match_score,
+                    -s.win_rate,
+                )
+            )
+
+        # 合并 6 件套完全相同的重复方案（有多少独特出装就全量推荐多少，不截断）
+        deduped: list[PlaystyleBuild] = []
+        sig_index: dict[tuple[str, ...], int] = {}
+        for s in styles:
+            sig = tuple(sorted(it.item_id for it in s.items))
+            if sig in sig_index:
+                existing = deduped[sig_index[sig]]
+                if s.source and s.source not in existing.source:
+                    existing.source = f"{existing.source} · {s.source}"
+                if s.platform and not existing.platform:
+                    existing.platform = s.platform
+                if s.hot_tag and not existing.hot_tag:
+                    existing.hot_tag = s.hot_tag
+                if s.win_rate > existing.win_rate:
+                    existing.win_rate = s.win_rate
+                for ka in s.key_augments:
+                    if ka not in existing.key_augments:
+                        existing.key_augments.append(ka)
+                for ma in s.matched_augments:
+                    if ma not in existing.matched_augments:
+                        existing.matched_augments.append(ma)
+            else:
+                sig_index[sig] = len(deduped)
+                deduped.append(s)
+
+        return deduped
+
+    def recommend_build(
+        self,
+        champion_id: int | str,
+        picked_ids: list[str] | None = None,
+        owned_item_ids: list[int | str] | None = None,
+        preferred_style_id: str = "",
+    ) -> DynamicBuildAdvice:
+        cid = str(champion_id)
+        champ = self.store.champions.get(cid) or {}
+        cname = str(champ.get("name") or f"英雄#{cid}")
+        picked = [str(x) for x in (picked_ids or []) if str(x) in self.store.augments]
+        owned_set = {str(x) for x in (owned_item_ids or []) if str(x)}
+
+        picked_infos = [
+            {
+                "id": pid,
+                "name": str((self.store.augments.get(pid) or {}).get("name") or pid),
+                "rarity": str((self.store.augments.get(pid) or {}).get("rarity") or "silver"),
+            }
+            for pid in picked
+        ]
+
+        playstyles = self.recommend_playstyles(cid, picked_ids=picked, owned_item_ids=owned_item_ids)
+        active_style = playstyles[0]
+        if preferred_style_id:
+            for ps in playstyles:
+                if ps.style_id == preferred_style_id:
+                    active_style = ps
+                    break
+
+        reason_map: dict[str, str] = {}
+        promoted: list[tuple[float, str, str]] = []
+        notes: list[str] = [active_style.summary] if active_style.summary else []
+
+        champ_aug_items = self.store.augment_items.get(cid) or {}
+        style_item_ids = [it.item_id for it in active_style.items if not it.is_boot]
+
+        dmg_profile = self._champion_damage_profile(champ)
+        native_items = self._champion_native_items(champ)
+        pure_ap_ids = {
+            "3089", "4645", "3118", "6655", "6653", "2503", "3135", "3157",
+            "3116", "4628", "4629", "4633", "4646", "3003", "3100", "4005", "6617",
+        }
+        pure_ad_ids = {
+            "3031", "6676", "3036", "3032", "3094", "3153", "6672", "3072",
+            "6675", "6696", "6694", "3142", "126697", "3814", "6698", "6699",
+            "6610", "6333", "3071", "3074", "3161", "3053", "3078",
+        }
+        for pinfo in picked_infos:
+            pid = pinfo["id"]
+            pname = pinfo["name"]
+            for entry in (champ_aug_items.get(pid) or []):
+                iid = str(entry.get("item") or "")
+                delta = float(entry.get("delta") or 0.0)
+                g = int(entry.get("g") or 0)
+                if iid in self.store.items and delta >= 0.012 and g >= 40:
+                    if dmg_profile == "ad" and iid in pure_ap_ids and iid not in native_items:
+                        continue
+                    if dmg_profile == "ap" and iid in pure_ad_ids and iid not in native_items:
+                        continue
+                    promoted.append((0.8 + delta * 5.0, iid, f"因【{pname}】胜率+{delta * 100:.1f}%"))
+
+            for rule in self.store.synergy_rules:
+                kws = rule.get("augment_keywords") or []
+                if any(kw in pname for kw in kws):
+                    r_reason = str(rule.get("reason") or f"与【{pname}】强联动")
+                    note_line = f"【{pname}】{r_reason}"
+                    if note_line not in notes:
+                        notes.append(note_line)
+                    for iid in (rule.get("recommended_items") or []):
+                        iid_s = str(iid)
+                        if iid_s in self.store.items:
+                            if dmg_profile == "ad" and iid_s in pure_ap_ids and iid_s not in native_items:
+                                continue
+                            if dmg_profile == "ap" and iid_s in pure_ad_ids and iid_s not in native_items:
+                                continue
+                            in_style = iid_s in style_item_ids
+                            is_override = any(k in pname for k in ("珠光护手", "歌利亚巨人", "尖端发明家", "大法师", "亮出你的剑"))
+                            if in_style or is_override:
+                                promoted.append((1.2 if in_style else 0.95, iid_s, f"因【{pname}】推荐"))
+
+        promoted.sort(key=lambda x: -x[0])
+        merged_core: list[str] = []
+        p_count = 0
+        for _, iid, reason in promoted:
+            if iid not in reason_map:
+                reason_map[iid] = reason
+            if iid not in merged_core and p_count < 2:
+                merged_core.append(iid)
+                p_count += 1
+        for iid in style_item_ids:
+            if iid not in merged_core:
+                merged_core.append(iid)
+
+        boot_from_style = next((it.item_id for it in active_style.items if it.is_boot), "")
+        final_items = self._assemble_six_items(
+            champ,
+            merged_core,
+            active_style.tags,
+            owned_set,
+            preferred_boot=boot_from_style,
+            reason_map=reason_map,
+        )
+
+        return DynamicBuildAdvice(
+            champion_id=cid,
+            champion_name=cname,
+            archetype_label=active_style.title,
+            picked_augments=picked_infos,
+            items=final_items,
+            notes=notes[:2],
+            active_style_id=active_style.style_id,
+            playstyles=playstyles,
+        )

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "patch": "16.24",
+  "seq": 27,
+  "snapshot_at": "2026-12-13T11:00:00+08:00",
+  "generated_at": "2026-12-15T09:32:11Z",
+  "source_attribution": "统计数据来源于 github.com/czgreat/aramhex-data (CC BY-NC 4.0)",
+  "counts": {
+    "champions": 173,
+    "augments": 238,
+    "items": 197,
+    "augment_item_champions": 172
+  },
+  "files": {
+    "augments.json": {
+      "sha256": "4c7dde755ed9f876afa67db38cabe8264d84c1c8a353da976e9e884ade0f6a3e",
+      "size": 20859
+    },
+    "items.json": {
+      "sha256": "05aace3301fb6b88e669a1a39de69975909331de00b1560374695b1d6519a1dd",
+      "size": 32980
+    },
+    "champions.json": {
+      "sha256": "fee458634dce6eb4ff0e86c70dfddb79ec189788fcbddd3c202a4551b6dc2075",
+      "size": 2186877
+    },
+    "augment_items.json": {
+      "sha256": "7474ecbdfdf4f6f4b8dc77457cc6bf61bd1c8d5162a3745286e7bd74e53da1ae",
+      "size": 18660
+    },
+    "playstyles.json": {
+      "sha256": "a894c840ac8d16c9df82926e457c542dd039e42bef6a2f5b9ac379c3f976e9f5",
+      "size": 9062
+    },
+    "synergy_rules.json": {
+      "sha256": "6d44cdd10ed48f6bf2e162efaefe4c26d0e620078bc46ea52cbc1214300f4e3b",
+      "size": 3691
+    }
+  },
+  "live_patch": "26.24",
+  "live_sig": "26.24:298:415:200",
+  "live_sync_at": "2026-12-15T13:02:38Z",
+  "augments_count": 311,
+  "trending_count": 529,
+  "cn_patch": "16.24",
+  "cn_sync_at": "2026-12-15T13:02:38Z",
+  "bili_sync_at": "2026-12-15T13:02:38Z"
+}

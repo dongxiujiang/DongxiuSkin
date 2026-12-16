@@ -1,0 +1,26 @@
+{
+  "font_scale": 1.0,
+  "lang": "zh-CN",
+  "theme": "light",
+  "api_base": "https://TARGET_AUTH_HOST/api/v1",
+  "version_index_url": "https://TARGET_UPDATE_HOST/version.json",
+  "skin_library": "skins",
+  "game_dir": "C:/WeGameApps/英雄联盟（含经典模式）",
+  "tools_dir": "bin",
+  "loader_dir": "pengu",
+  "bridge_port": 50000,
+  "game_patch": "16.23",
+  "injector_elevate": true,
+  "license_path": "data/dongxiuskin_license.dat",
+  "log_path": "data/dongxiuskin-run.log",
+  "mayhem_enabled": true,
+  "mayhem_hotkeys": {
+    "scan_picked": "f6",
+    "next_style": "f7",
+    "scan_cards": "f10",
+    "toggle_overlay": "f11"
+  },
+  "extra": {
+    "default_skin_id": 9007
+  }
+}

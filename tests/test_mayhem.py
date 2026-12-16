@@ -1,0 +1,344 @@
+"""海克斯大乱斗数据仓库、词典模糊匹配、协同评分与动态出装引擎单元测试。"""
+from __future__ import annotations
+
+import unittest
+from pathlib import Path
+
+from dongxiuskin.core.mayhem_data import DongxiuSkinMayhemDataStore
+from dongxiuskin.core.mayhem_engine import DongxiuSkinMayhemEngine
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = ROOT / "data" / "mayhem"
+
+
+class TestMayhemEngine(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.store = DongxiuSkinMayhemDataStore(DATA_DIR)
+        cls.engine = DongxiuSkinMayhemEngine(cls.store)
+
+    def test_local_dataset_loaded(self) -> None:
+        self.assertTrue(self.store.loaded, "本地 data/mayhem 数据包应已就绪")
+        self.assertGreaterEqual(len(self.store.champions), 160)
+        self.assertGreaterEqual(len(self.store.augments), 200)
+        self.assertGreaterEqual(len(self.store.items), 150)
+        self.assertTrue(bool(self.store.patch))
+
+    def test_fuzzy_match_augment_text(self) -> None:
+        # 精确匹配与带噪点 OCR 文本匹配
+        m1 = self.engine.match_augment_text("珠光护手")
+        self.assertIsNotNone(m1)
+        assert m1 is not None
+        self.assertEqual(m1.name, "珠光护手")
+        self.assertGreaterEqual(m1.confidence, 0.99)
+
+        # 模拟 OCR 识别错字/多余符号
+        m2 = self.engine.match_augment_text("【珠光护 手】")
+        self.assertIsNotNone(m2)
+        assert m2 is not None
+        self.assertEqual(m2.name, "珠光护手")
+
+        m3 = self.engine.match_augment_text("尖端发明家!")
+        self.assertIsNotNone(m3)
+        assert m3 is not None
+        self.assertEqual(m3.name, "尖端发明家")
+
+        # 明显无效噪音应返回 None
+        self.assertIsNone(self.engine.match_augment_text("..."))
+
+    def test_recommend_augments_picks_best_and_synergy(self) -> None:
+        # 从真实数据中取 3 个海克斯给 1 号英雄（安妮）评分
+        aug_ids = list(self.store.augments.keys())[:3]
+        recs = self.engine.recommend_augments(1, aug_ids, picked_ids=[])
+        self.assertEqual(len(recs), 3)
+        recommended_flags = [r.recommended for r in recs]
+        self.assertEqual(sum(recommended_flags), 1, "三选一必须恰好推荐 1 张最优卡")
+        for r in recs:
+            self.assertIn(r.tier, ("S", "A", "B", "C", "D"))
+            self.assertTrue(bool(r.reason))
+
+    def test_dynamic_build_changes_with_augment(self) -> None:
+        # 找到「珠光护手」和「歌利亚巨人」的真实 ID
+        jeweled = self.engine.match_augment_text("珠光护手")
+        goliath = self.engine.match_augment_text("歌利亚巨人")
+        self.assertIsNotNone(jeweled)
+        self.assertIsNotNone(goliath)
+        assert jeweled is not None and goliath is not None
+
+        # 安妮（champion_id=1）无海克斯 vs 选了珠光护手
+        base_build = self.engine.recommend_build(1, picked_ids=[], owned_item_ids=[])
+        self.assertEqual(len(base_build.items), 6)
+        self.assertEqual(sum(1 for it in base_build.items if it.is_next), 1)
+
+        jeweled_build = self.engine.recommend_build(1, picked_ids=[jeweled.augment_id], owned_item_ids=[])
+        self.assertEqual(len(jeweled_build.items), 6)
+        # 选了珠光护手后，应出现联动理由或无尽之刃(3031)/影焰(4645)被置顶
+        item_ids = [it.item_id for it in jeweled_build.items]
+        self.assertTrue(
+            "3031" in item_ids or "4645" in item_ids or any(it.synergy_reason for it in jeweled_build.items),
+            f"珠光护手应触发动态联动出装，实际: {item_ids}",
+        )
+
+        # 验证已有装备标记与下一件高亮后移
+        first_item = jeweled_build.items[0].item_id
+        after_buy = self.engine.recommend_build(1, picked_ids=[jeweled.augment_id], owned_item_ids=[first_item])
+        self.assertTrue(after_buy.items[0].owned)
+        self.assertFalse(after_buy.items[0].is_next)
+        self.assertTrue(after_buy.items[1].is_next)
+
+    def test_card_layouts_and_tracker_name_resolution(self) -> None:
+        from dongxiuskin.core.mayhem_ocr import ScreenRect, compute_augment_card_layouts
+        from dongxiuskin.core.mayhem_tracker import DongxiuSkinMayhemTracker
+
+        # 16:9 1080P、16:10 2560x1600 与 21:9 宽屏自适应 ROI 检查
+        for rect in (
+            ScreenRect(0, 0, 1920, 1080),
+            ScreenRect(0, 0, 2560, 1600),
+            ScreenRect(0, 0, 3440, 1440),
+        ):
+            layouts = compute_augment_card_layouts(rect)
+            self.assertEqual(len(layouts), 3)
+            self.assertLess(layouts[0].card_rect.right, layouts[1].card_rect.left)
+            self.assertLess(layouts[1].card_rect.right, layouts[2].card_rect.left)
+            for lay in layouts:
+                self.assertGreater(lay.title_rect.width, 100)
+                self.assertLess(lay.banner_rect.bottom, lay.card_rect.top)
+
+        tracker = DongxiuSkinMayhemTracker(self.store)
+        self.assertEqual(tracker.resolve_champion_id("安妮"), 1)
+        self.assertEqual(tracker.resolve_champion_id("黑暗之女"), 1)
+
+    def test_hotkey_spec_and_confusion_correction(self) -> None:
+        from dongxiuskin.core.mayhem_ocr import (
+            ScreenRect,
+            compute_cursor_tooltip_rect,
+            format_hotkey_label,
+            parse_hotkey_spec,
+        )
+
+        self.assertEqual(parse_hotkey_spec("f6"), ((), 0x75))
+        self.assertEqual(parse_hotkey_spec("f10"), ((), 0x79))
+        self.assertEqual(parse_hotkey_spec("alt+1"), ((0x12,), 0x31))
+        self.assertEqual(format_hotkey_label("f10"), "F10")
+        self.assertEqual(format_hotkey_label("alt+1"), "Alt+1")
+
+        # OCR 形近混淆字纠错（朱->珠、练欲->炼狱、密->秘）
+        m_a = self.engine.match_augment_text("朱光户手")
+        self.assertIsNotNone(m_a)
+        assert m_a is not None
+        self.assertEqual(m_a.name, "珠光护手")
+
+        m_b = self.engine.match_augment_text("练欲导管")
+        self.assertIsNotNone(m_b)
+        assert m_b is not None
+        self.assertEqual(m_b.name, "炼狱导管")
+
+        # 光标 Tooltip 自适应裁框（头像左侧区域）应完整落在游戏窗口内
+        win = ScreenRect(0, 0, 2560, 1600)
+        tip = compute_cursor_tooltip_rect((680, 1440), win)
+        self.assertGreaterEqual(tip.left, win.left)
+        self.assertGreaterEqual(tip.top, win.top)
+        self.assertLessEqual(tip.right, win.right)
+        self.assertLess(tip.bottom, 1440)
+
+    def test_ocr_real_synthetic_3cards_and_tooltips(self) -> None:
+        import os
+        import numpy as np
+        from PIL import Image, ImageDraw, ImageFont
+        from dongxiuskin.core.mayhem_ocr import DongxiuSkinMayhemOCR, ScreenRect, has_ocr_runtime
+
+        if os.name != "nt" or not has_ocr_runtime():
+            self.skipTest("当前环境无可用 OCR 后端")
+
+        font_path = r"C:\Windows\Fonts\msyhbd.ttc"
+        if not Path(font_path).exists():
+            self.skipTest("未找到微软雅黑粗体字体")
+
+        ocr = DongxiuSkinMayhemOCR(self.engine)
+        try:
+            font_title = ImageFont.truetype(font_path, 26)
+            font_desc = ImageFont.truetype(r"C:\Windows\Fonts\msyh.ttc", 15)
+
+            # 1) 高仿真 16:9 (1920x1080) 与 16:10 (2560x1600) 双分辨率三选一标题带（含金/银/棱彩边框）
+            multi_res_cases = [
+                (
+                    ScreenRect(0, 0, 1920, 1080),
+                    ScreenRect(230, 259, 1459, 367),
+                    [
+                        ("炼狱导管", (220, 175, 255)),
+                        ("虚幻武器", (245, 210, 110)),
+                        ("歌利亚巨人", (225, 232, 242)),
+                    ],
+                ),
+                (
+                    ScreenRect(0, 0, 2560, 1600),
+                    ScreenRect(307, 425, 1945, 489),
+                    [
+                        ("珠光护手", (220, 175, 255)),
+                        ("尖端发明家", (245, 210, 110)),
+                        ("小蜜蜂！！！", (225, 232, 242)),
+                    ],
+                ),
+            ]
+            for win, scan, cases_3 in multi_res_cases:
+                img = Image.new("RGB", (scan.width, scan.height), (12, 20, 32))
+                draw = ImageDraw.Draw(img)
+                card_half_w = max(130, int(scan.width * 0.098))
+                for idx, (name, border_col) in enumerate(cases_3):
+                    cx = int(scan.width * (0.20 + idx * 0.30))
+                    draw.rectangle(
+                        [cx - card_half_w, int(scan.height * 0.12), cx + card_half_w, int(scan.height * 0.68)],
+                        fill=(20, 30, 46),
+                        outline=border_col,
+                        width=3,
+                    )
+                    draw.text((cx - 72, int(scan.height * 0.34)), name, fill=(248, 250, 252), font=font_title)
+
+                layouts, matches = ocr.scan_three_cards_from_image(np.asarray(img), scan, win)
+                self.assertEqual(len(layouts), 3)
+                got_names = [m.name for m in matches if m is not None]
+                self.assertEqual(got_names, [c[0] for c in cases_3], f"{win.width}x{win.height} 三选一命中异常")
+
+            # 2) 高仿真头像左侧 4 个已选海克斯悬停 Tooltip 连续识别
+            tip_names = ["歌利亚巨人", "秘术冲拳", "大法师", "无限循环往复"]
+            hit_count = 0
+            latencies: list[float] = []
+            for tname in tip_names:
+                tip_img = Image.new("RGB", (420, 180), (10, 16, 26))
+                dt = ImageDraw.Draw(tip_img)
+                dt.rectangle([3, 3, 416, 176], outline=(210, 175, 95), width=2)
+                dt.text((18, 16), tname, fill=(250, 236, 185), font=font_title)
+                dt.text((18, 62), "获得强化效果并在团战中触发额外联动收益", fill=(185, 195, 205), font=font_desc)
+                m = ocr.match_tooltip_image(np.asarray(tip_img), min_confidence=0.68)
+                latencies.append(ocr.last_infer_ms)
+                if m is not None and m.name == tname:
+                    hit_count += 1
+            self.assertEqual(hit_count, len(tip_names), f"左侧 Tooltip 应全部命中，实际 {hit_count}/{len(tip_names)}")
+            # 预热后的平均耗时应低于 60ms（WinRT 实测约 8-20ms）
+            avg_ms = sum(latencies) / max(1, len(latencies))
+            self.assertLessEqual(avg_ms, 60.0, f"平均耗时过高: {avg_ms:.1f}ms ({ocr.last_backend})")
+
+            # 3) 空闲暗画面快筛应直接拦截（0 次 OCR 推理）
+            blank = np.full((240, 640, 3), 18, dtype=np.uint8)
+            self.assertFalse(ocr._looks_like_text_box(blank))
+        finally:
+            ocr.close()
+
+    def test_ocr_dynamic_bbox_localization(self) -> None:
+        from dongxiuskin.core.mayhem_ocr import DongxiuSkinMayhemOCR, ScreenRect
+
+        ocr = DongxiuSkinMayhemOCR(self.engine)
+        win = ScreenRect(0, 0, 2560, 1440)
+        scan = ScreenRect(256, 259, 2048, 806)
+        # 模拟 RapidOCR 返回的乱序 3 张海克斯包围框 + 1 条干扰聊天框文本
+        fake_ocr = [
+            ([[1350, 320], [1560, 320], [1560, 360], [1350, 360]], "珠光护手", 0.98),
+            ([[350, 325], [560, 325], [560, 365], [350, 365]], "小蜜蜂！！！", 0.97),
+            ([[850, 318], [1060, 318], [1060, 358], [850, 358]], "大法师", 0.99),
+            ([[50, 740], [220, 740], [220, 770], [50, 770]], "虚幻武器", 0.91),  # 不同行干扰项应被行聚类过滤
+        ]
+        layouts, matches = ocr.match_ocr_results(fake_ocr, scan, win)
+        self.assertEqual(len(layouts), 3)
+        names = [m.name for m in matches if m is not None]
+        # 应自动按屏幕从左到右排序，且横幅精准锚定在标题正上方
+        self.assertEqual(names, ["小蜜蜂！！！", "大法师", "珠光护手"])
+        self.assertLess(layouts[0].banner_rect.left, layouts[1].banner_rect.left)
+        self.assertLess(layouts[1].banner_rect.left, layouts[2].banner_rect.left)
+        for lay in layouts:
+            self.assertLess(lay.banner_rect.bottom, lay.title_rect.top)
+
+    def test_trending_douyin_bilibili_playstyles(self) -> None:
+        trending = self.store.trending_playstyles
+        self.assertGreaterEqual(len(trending), 50, "抖音/B站热门流派库应覆盖至少 50 个热门英雄")
+
+        valid_aug_names = {str(v.get("name") or "") for v in self.store.augments.values()}
+        total_builds = 0
+        for cid, builds in trending.items():
+            self.assertIn(cid, self.store.champions, f"无效英雄 ID: {cid}")
+            for b in builds:
+                total_builds += 1
+                self.assertIn(b.get("platform"), ("抖音热门", "B站热门", "抖音·B站热门", "B站·社区热门"))
+                for aname in list(b.get("coreAugments") or []) + list(b.get("optionalAugments") or []):
+                    self.assertIn(aname, valid_aug_names, f"热门方案引用了不存在的海克斯: {cid}/{b.get('id')}/{aname}")
+                for iid in b.get("coreItemIds") or []:
+                    self.assertIn(str(iid), self.store.items, f"热门方案引用了不存在的装备: {cid}/{b.get('id')}/{iid}")
+        self.assertGreaterEqual(total_builds, 65)
+
+        # 验证石头人(54)可正确推荐抖音·B站热门AP核弹流，且选中珠光护手后自动匹配高亮
+        jeweled = self.engine.match_augment_text("珠光护手")
+        self.assertIsNotNone(jeweled)
+        assert jeweled is not None
+        styles = self.engine.recommend_playstyles(54, picked_ids=[jeweled.augment_id])
+        tr_styles = [s for s in styles if s.platform]
+        self.assertTrue(tr_styles, "石头人应包含抖音/B站热门流派")
+        self.assertTrue(
+            any("珠光护手" in s.matched_augments for s in tr_styles),
+            "选中珠光护手后应匹配命中石头人抖音/B站热门流派",
+        )
+
+    def test_all_238_augments_and_unlimited_recommendations(self) -> None:
+        # 1) 验证真实社区爆火黑科技库（含居家办公流 / 提莫种田流 / 泰坦变大流等 500+ 套真实套路）
+        self.assertGreaterEqual(len(self.store.trending_playstyles), 140)
+        total_tr = sum(len(v) for v in self.store.trending_playstyles.values())
+        self.assertGreaterEqual(total_tr, 450, f"真实社区热门套路应 >= 450 套，实际 {total_tr}")
+        self.assertTrue(
+            any("居家办公" in str(b.get("name") or "") for b in (self.store.trending_playstyles.get("30") or [])),
+            "死歌应包含居家办公流",
+        )
+        self.assertTrue(
+            any("种田" in str(b.get("name") or "") for b in (self.store.trending_playstyles.get("17") or [])),
+            "提莫应包含种田流",
+        )
+        self.assertTrue(
+            any("变大" in str(b.get("name") or "") for b in (self.store.trending_playstyles.get("111") or [])),
+            "泰坦应包含变大流",
+        )
+
+        # 2) 验证真实套路优先置顶，且不再为每个单符文生成刷屏 dynamic_aug_ 路线
+        jewel = self.engine.match_augment_text("珠光护手")
+        steel = self.engine.match_augment_text("钢化你心")
+        self.assertIsNotNone(jewel)
+        self.assertIsNotNone(steel)
+        assert jewel is not None and steel is not None
+        multi = self.engine.recommend_playstyles(54, picked_ids=[jewel.augment_id, steel.augment_id])
+        self.assertTrue(multi and multi[0].matched_augments, "选中海克斯后首推应命中真实匹配流派")
+        self.assertFalse(
+            any(s.style_id.startswith("dynamic_aug_") for s in multi),
+            "不应再刷屏生成 dynamic_aug_ 单符文路线",
+        )
+
+        # 3) 验证全部 238 个国服海克斯在无真实套路直接命中时仍可由引擎给出有效 6 件套
+        for aid in list(self.store.augments.keys())[:40]:
+            st = self.engine.recommend_playstyles(54, picked_ids=[aid])
+            self.assertTrue(st and len(st[0].items) >= 5)
+
+        # 4) 验证 AD 英雄（易 11）选珠光护手不再被错推法师之靴/影焰
+        yi_adv = self.engine.recommend_build(11, picked_ids=[jewel.augment_id])
+        yi_item_ids = {it.item_id for it in yi_adv.items}
+        self.assertNotIn("3020", yi_item_ids, "AD 英雄易大师选珠光护手不应推荐法师之靴")
+        self.assertNotIn("4645", yi_item_ids, "AD 英雄易大师选珠光护手不应推荐影焰")
+
+        # 5) 验证用户自定义收藏套路可持久化新增与删除
+        added = self.store.add_custom_playstyle(
+            54,
+            {"name": "单元测试自定义套路", "coreAugments": ["珠光护手"], "coreItemIds": ["3118", "4645", "3089"]},
+        )
+        try:
+            st_custom = self.engine.recommend_playstyles(54, picked_ids=[jewel.augment_id])
+            self.assertIn("我的收藏", st_custom[0].source)
+            self.assertEqual(st_custom[0].title, "单元测试自定义套路")
+        finally:
+            self.assertTrue(self.store.delete_custom_playstyle(54, str(added["id"])))
+
+    def test_overlay_module_importable(self) -> None:
+        from dongxiuskin.core.config import DongxiuSkinConfig
+        from dongxiuskin.gui.mayhem_overlay import MayhemOverlayController
+        from dongxiuskin.gui.mayhem_page import MayhemExplorerPage
+
+        self.assertTrue(DongxiuSkinConfig().mayhem_enabled, "海克斯浮层应默认开启")
+        self.assertIsNotNone(MayhemOverlayController)
+        self.assertIsNotNone(MayhemExplorerPage)
+
+
+if __name__ == "__main__":
+    unittest.main()

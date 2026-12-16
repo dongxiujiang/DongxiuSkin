@@ -1,0 +1,35 @@
+# 运行期缓存与日志（切勿提交）
+data/overlay-engine/
+data/overlay/
+data/*.log
+data/*.dat
+*.log
+*.tmp
+*.bak
+
+# 皮肤资源库与打包产物（通过 GitHub Releases 分发，不提交到 Git 历史）
+skins/
+dist/
+build/
+backup/
+runtime/
+
+# Pengu 本机运行态文件
+pengu/config.ini
+pengu/datastore
+pengu/datastore/
+pengu/*.log
+
+# Python / IDE / 系统临时文件
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
