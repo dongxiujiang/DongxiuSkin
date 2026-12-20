@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 
-def atomic_write_bytes(path: str | os.PathLike, data: bytes, *, retries: int = 5) -> Path:
+def atomic_write_bytes(path: str | os.PathLike, data: bytes, *, retries: int = 8) -> Path:
     """原子写入二进制文件（同目录临时文件 + flush/fsync + os.replace）。"""
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)

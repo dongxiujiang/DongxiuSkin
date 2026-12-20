@@ -109,9 +109,8 @@ def _fetch_json(url: str, timeout: float = 15.0) -> Any:
 
 
 def _atomic_write_json(path: Path, data: Any) -> None:
-    tmp = path.parent / f".{path.name}.tmp"
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    tmp.replace(path)
+    from .fsutil import atomic_write_json
+    atomic_write_json(path, data, ensure_ascii=False, indent=2)
 
 
 def _infer_champ_profile(champ: dict[str, Any]) -> str:

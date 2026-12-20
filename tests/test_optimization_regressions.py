@@ -147,6 +147,36 @@ class TestDongxiuSkinOptimizations(unittest.TestCase):
             self.assertFalse(sw.dongxiuskin_read()["autoAcceptMatch"])
             self.assertTrue(sw.dongxiuskin_read()["benchNoCooldown"])
 
+    def test_concurrent_atomic_write_and_logger_rotation_stress(self) -> None:
+        import concurrent.futures
+        import json
+        from dongxiuskin.core.fsutil import atomic_write_json
+        from dongxiuskin.core.logger import DongxiuSkinLogger
+
+        with tempfile.TemporaryDirectory(prefix="dxs_stress_") as td:
+            target = Path(td) / "shared.json"
+
+            def _writer(wid: int) -> None:
+                for step in range(10):
+                    atomic_write_json(target, {"worker": wid, "step": step})
+
+            with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+                futs = [ex.submit(_writer, i) for i in range(6)]
+                for f in futs:
+                    f.result()
+            final_obj = json.loads(target.read_text(encoding="utf-8"))
+            self.assertIn("worker", final_obj)
+            self.assertIn("step", final_obj)
+            # 无残留 .tmp 临时文件
+            self.assertEqual(list(Path(td).glob("*.tmp")), [])
+
+            logger = DongxiuSkinLogger(Path(td) / "stress.log", max_bytes=300, backup_count=2)
+            with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+                futs = [ex.submit(lambda i=i: [logger.info(f"t{i}-{j}-payload") for j in range(15)]) for i in range(4)]
+                for f in futs:
+                    f.result()
+            self.assertTrue((Path(td) / "stress.log").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
