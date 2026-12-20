@@ -569,8 +569,12 @@ class DynamicBuildBarOverlay(QWidget):
 
         # 更新技能加点 + 情境替换 + 锁定赌套路开关
         if advice.skill_order or advice.situational_items or advice.locked_style_id:
-            self.lbl_skill_order.setText(f"加点:{advice.skill_order}" if advice.skill_order else "加点:常规")
-            self.lbl_skill_order.setToolTip(advice.skill_tip or advice.skill_order)
+            if advice.skill_order:
+                self.lbl_skill_order.setText(f"加点:{advice.skill_order}")
+                self.lbl_skill_order.setToolTip(advice.skill_tip or advice.skill_order)
+                self.lbl_skill_order.show()
+            else:
+                self.lbl_skill_order.hide()
             if advice.situational_items:
                 sit_txt = "备:" + "/".join(x.name[:2] for x in advice.situational_items[:3])
                 sit_tip = "情境替换装：\n" + "\n".join(

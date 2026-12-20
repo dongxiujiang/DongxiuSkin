@@ -454,20 +454,13 @@ def sync_bilibili_playstyles(
 
         item_text = title if ("▶" in desc or "BV1" in desc) else full_text
         explicit_items = _extract_items(item_text, items_map)
-        if len(explicit_items) >= 3:
-            core_items = explicit_items[:5]
+        # 严格防造假：只有原文显式提及至少 2 件真实装备时才写入核心装备，绝不再用模板瞎猜 5 件出装
+        if len(explicit_items) >= 2:
+            core_items = explicit_items[:6]
+            when_use = f"抽到【{' / '.join(augs[:2])}】即可成型（装备提取自原帖）"
         else:
-            fallback_items = pick_coherent_items(champs_map[cid], augs, item_text, valid_item_ids)
-            merged: list[str] = []
-            seen_inames: set[str] = set()
-            for iid in explicit_items + fallback_items:
-                iname = str((items_map.get(iid) or {}).get("name") or iid)
-                if iid not in merged and iname not in seen_inames:
-                    merged.append(iid)
-                    seen_inames.add(iname)
-                if len(merged) >= 5:
-                    break
-            core_items = merged
+            core_items = []
+            when_use = f"抽到【{' / '.join(augs[:2])}】可玩，原帖未写明完整出装，请点原视频核对实机出装"
 
         meta_prefix = f"B站 UP主「{author}」({stat_txt})" if author else f"B站热门({stat_txt})"
         desc_snip = desc[:90].strip() if desc and desc != "-" and desc != author else ""
@@ -486,7 +479,7 @@ def sync_bilibili_playstyles(
             "optionalAugments": [],
             "coreItemIds": core_items,
             "skillOrder": skill_order,
-            "whenToUse": f"抽到【{' / '.join(augs[:2])}】即可直接成型",
+            "whenToUse": when_use,
             "whenNotToUse": "",
             "sourceUrl": src_url,
         })

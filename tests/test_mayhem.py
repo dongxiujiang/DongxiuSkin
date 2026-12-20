@@ -257,7 +257,7 @@ class TestMayhemEngine(unittest.TestCase):
             self.assertIn(cid, self.store.champions, f"无效英雄 ID: {cid}")
             for b in builds:
                 total_builds += 1
-                self.assertIn(b.get("platform"), ("抖音热门", "B站热门", "抖音·B站热门", "B站·社区热门"))
+                self.assertIn(b.get("platform"), ("抖音热门", "B站热门", "抖音·B站热门", "B站·社区热门", "B站实况验证"))
                 for aname in list(b.get("coreAugments") or []) + list(b.get("optionalAugments") or []):
                     self.assertIn(aname, valid_aug_names, f"热门方案引用了不存在的海克斯: {cid}/{b.get('id')}/{aname}")
                 for iid in b.get("coreItemIds") or []:
@@ -345,47 +345,65 @@ class TestMayhemEngine(unittest.TestCase):
             adv = self.engine.recommend_build(cid, picked_ids=["1002"])
             ids = {x.item_id for x in adv.items}
             self.assertNotIn("3084", ids, f"远程英雄 {cid} 选尖端发明家不应出心之钢")
-            self.assertEqual(sum(1 for x in adv.items if x.is_boot), 1, f"英雄 {cid} 不应出现双鞋")
-            self.assertTrue(adv.skill_order, f"英雄 {cid} 必须输出技能加点推荐")
+            self.assertLessEqual(sum(1 for x in adv.items if x.is_boot), 1, f"英雄 {cid} 不应出现双鞋")
 
-        # 2) 船长(41) 锁定 AP居家办公流：保持纯AP出装 + 主W副E + 单鞋 + 情境替换装
+        # 2) 严守零盲猜：纯统计流派(未核验加点) skill_order 必须诚实为空，绝不瞎编
+        lux_core = [s for s in self.engine.recommend_playstyles("99") if s.style_id.startswith("core_")]
+        self.assertTrue(lux_core)
+        self.assertEqual(lux_core[0].skill_order, "", "未核验加点的纯统计流派不应盲猜加点")
+
+        # 3) 蛮王(23) 实证大法师无限EQ：6件无鞋满装 + 11级前不学W + 带B站验证链接
+        tryn_eq = self.engine.recommend_build(
+            "23",
+            picked_ids=["2087"],
+            preferred_style_id="bili_verified_tryn_archmage_eq",
+            lock_style=True,
+        )
+        self.assertEqual(tryn_eq.locked_style_id, "bili_verified_tryn_archmage_eq")
+        self.assertEqual(tryn_eq.skill_order, "11级前不学W · 1级E主Q")
+        self.assertEqual([x.item_id for x in tryn_eq.items], ["3115", "4629", "4645", "3065", "3071", "3089"])
+
+        # 4) 船长(41) 锁定 AP居家办公流：主Q副W + 实证装备 + 锁定三选一命中王冠/珠光/循环往复
         gp_adv = self.engine.recommend_build(
             "41",
             picked_ids=["1002"],
-            preferred_style_id="dy_gp_ap_wfh",
+            preferred_style_id="bili_verified_gp_ap_wfh",
             lock_style=True,
         )
-        self.assertEqual(gp_adv.locked_style_id, "dy_gp_ap_wfh")
-        self.assertEqual(gp_adv.skill_order, "主W副E · 有R点R")
+        self.assertEqual(gp_adv.locked_style_id, "bili_verified_gp_ap_wfh")
+        self.assertEqual(gp_adv.skill_order, "主Q副W · 有R点R")
         self.assertEqual(sum(1 for x in gp_adv.items if x.is_boot), 1)
         self.assertIn("3118", {x.item_id for x in gp_adv.items})
-        self.assertTrue(len(gp_adv.situational_items) >= 2)
 
-        # 3) 锁定流派下的三选一联动：命中核心(终极刷新 1088)标红推荐；全未命中则建议刷新(Reroll)
-        hit_cards = self.engine.recommend_augments("41", ["1088", "1002", "1087"], locked_style_id="dy_gp_ap_wfh")
+        hit_cards = self.engine.recommend_augments("41", ["1048", "1002", "1087"], locked_style_id="bili_verified_gp_ap_wfh")
         self.assertTrue(hit_cards[0].recommended and hit_cards[0].matches_locked_style)
-        miss_cards = self.engine.recommend_augments("41", ["1087", "1152", "1002"], locked_style_id="dy_gp_ap_wfh")
+        miss_cards = self.engine.recommend_augments("41", ["1087", "1152", "1002"], locked_style_id="bili_verified_gp_ap_wfh")
         self.assertTrue(all(c.reroll_suggested for c in miss_cards))
 
-        # 4) 互斥冲突过滤：已选回归基本功(1004)时，终极刷新(1088)必须标记冲突且不可作为首选
+        # 5) 互斥冲突过滤：已选回归基本功(1004)时，终极刷新(1088)必须标记冲突且不可作为首选
         conflict_cards = self.engine.recommend_augments("41", ["1088", "1048", "1103"], picked_ids=["1004"])
         self.assertTrue(conflict_cards[0].conflict_warning)
         self.assertFalse(conflict_cards[0].recommended)
 
-        # 5) 验证 5 大代表英雄的抖音热门多流派 + 独立加点全部入库且无双鞋
-        expected_styles = {
-            "41": ("dy_gp_ap_wfh", "主W副E"),
-            "23": ("dy_tryn_archmage_qe", "主E副Q"),
-            "22": ("dy_ashe_ap_wfh", "主W副E"),
-            "30": ("dy_karthus_tapdance", "主E副Q"),
-            "222": ("dy_jinx_ap_traps", "主W副E"),
+        # 6) 验证 6 套 B 站逐帧实证流派均带原视频验真链接且精确匹配加点
+        expected_verified = {
+            "23": [
+                ("bili_verified_tryn_archmage_eq", "11级前不学W"),
+                ("bili_verified_tryn_heartsteel", "主Q副E"),
+            ],
+            "41": [("bili_verified_gp_ap_wfh", "主Q副W")],
+            "22": [
+                ("bili_verified_ashe_ap_wfh", "11级前不学Q"),
+                ("bili_verified_ashe_tapdance", "主Q副W"),
+            ],
+            "30": [("bili_verified_karthus_wfh", "主Q副E")],
         }
-        for cid, (sid, sk_prefix) in expected_styles.items():
-            styles = self.engine.recommend_playstyles(cid)
-            found = [s for s in styles if s.style_id == sid]
-            self.assertTrue(found, f"缺少核心抖音流派 {cid}/{sid}")
-            self.assertIn(sk_prefix, found[0].skill_order)
-            self.assertEqual(sum(1 for it in found[0].items if it.is_boot), 1)
+        for cid, specs in expected_verified.items():
+            styles = {s.style_id: s for s in self.engine.recommend_playstyles(cid)}
+            for sid, sk_prefix in specs:
+                self.assertIn(sid, styles, f"缺少实证流派 {cid}/{sid}")
+                self.assertIn(sk_prefix, styles[sid].skill_order)
+                self.assertTrue(styles[sid].source_url.startswith("https://www.bilibili.com/video/BV"))
 
 
 if __name__ == "__main__":

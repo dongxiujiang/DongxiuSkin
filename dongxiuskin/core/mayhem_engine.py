@@ -186,6 +186,7 @@ class PlaystyleBuild:
     skill_order: str = ""
     skill_tip: str = ""
     situational_items: list[BuildItemAdvice] = field(default_factory=list)
+    source_url: str = ""
 
 
 @dataclass
@@ -384,34 +385,6 @@ class DongxiuSkinMayhemEngine:
             return [str(x) for x in (arch_map.get("default") or []) if str(x) in self.store.items]
         return [str(x) for x in (rule.get("recommended_items") or []) if str(x) in self.store.items]
 
-    def _infer_skill_order(
-        self,
-        champ: dict[str, Any],
-        title: str,
-        item_ids: list[str],
-        tags: list[str],
-    ) -> tuple[str, str]:
-        """为未显式标注加点的流派推断合理技能加点与一句话要点。"""
-        low_title = (title or "").lower()
-        arch = self._classify_archetype(champ, item_ids=item_ids, tags=tags)
-        if "回归基本功" in title:
-            return "主Q副E · 不依赖R", "回归基本功禁用大招，优先拉满高频基础输出与位移技能"
-        if "夹子" in title:
-            return "主W副E · 有R点R", "主W远程消耗清线，副E压缩夹子CD铺满封路阵"
-        if "居家办公" in title or "无限大招" in title or "泉水" in title:
-            return "主消耗技 · 有R必点", "把大招等级与冷却拉到极致，安全距离全图轰炸"
-        if "大法师" in title and ("qe" in low_title or "无限e" in low_title):
-            return "主E副Q · 有R点R", "围绕大法师无限刷新E技能核心循环，副Q拉满续航"
-        if arch == "support":
-            return "主护盾/治疗 · 有R点R", "优先点满核心保排技能，团战最大化护盾与回复"
-        if arch == "tank":
-            return "主控/主坦技 · 有R点R", "优先点满开团控制或减伤技能，稳定叠血量吃伤害"
-        if arch == "ap":
-            return "主输出技 · 有R点R", "优先点满核心法强消耗/清线技能，副点控制或位移"
-        if arch in ("ad_crit", "ad_onhit"):
-            return "主普攻强化/清线技 · 有R点R", "优先点满核心攻速/射程/清线技能，副点位移保命"
-        return "主Q副E · 有R点R", "优先点满核心输出与清线技能，副点位移/拉扯技能"
-
     def _build_situational_items(
         self,
         archetype: str,
@@ -441,6 +414,14 @@ class DongxiuSkinMayhemEngine:
             "3084": "叠血拉满",
             "4629": "拉扯移速",
             "3222": "解控保排",
+            "2517": "极限急速",
+            "3100": "爆发替代",
+            "3158": "前期CD鞋",
+            "6675": "半肉暴击",
+            "3031": "暴击爆发",
+            "3748": "血量转AD",
+            "6676": "残血斩杀",
+            "6696": "刷新大招",
         }
         defaults_by_arch: dict[str, list[str]] = {
             "ap": ["3157", "3135", "3165"],
@@ -752,12 +733,17 @@ class DongxiuSkinMayhemEngine:
         reason_map: dict[str, str] | None = None,
     ) -> list[BuildItemAdvice]:
         reason_map = reason_map or {}
-        if not preferred_boot:
+        explicit_no_boot_six = (
+            not preferred_boot
+            and len(core_items) >= 6
+            and not any(self._is_boot_item(str(x)) for x in core_items[:6])
+        )
+        if not preferred_boot and not explicit_no_boot_six:
             for iid in core_items:
                 if self._is_boot_item(str(iid)) and str(iid) in self.store.items:
                     preferred_boot = str(iid)
                     break
-        boot_id = self._pick_coherent_boot(champ, style_tags, preferred_boot=preferred_boot, core_items=core_items)
+        boot_id = "" if explicit_no_boot_six else self._pick_coherent_boot(champ, style_tags, preferred_boot=preferred_boot, core_items=core_items)
 
         ordered: list[str] = []
         for iid in core_items:
@@ -928,15 +914,10 @@ class DongxiuSkinMayhemEngine:
         ) -> PlaystyleBuild:
             item_ids = [it.item_id for it in style_obj.items if not it.is_boot]
             arch = self._classify_archetype(champ, item_ids=item_ids, tags=style_obj.tags)
-            explicit_order = str((raw_combo or {}).get("skillOrder") or "").strip()
-            explicit_tip = str((raw_combo or {}).get("skillTip") or "").strip()
-            if explicit_order:
-                style_obj.skill_order = explicit_order
-                style_obj.skill_tip = explicit_tip or self._infer_skill_order(champ, style_obj.title, item_ids, style_obj.tags)[1]
-            else:
-                inferred_order, inferred_tip = self._infer_skill_order(champ, style_obj.title, item_ids, style_obj.tags)
-                style_obj.skill_order = inferred_order
-                style_obj.skill_tip = explicit_tip or inferred_tip
+            # 严守零造假：仅在数据中明确写入了已核验/用户录入的 skillOrder 时展示加点，绝不按规则盲猜
+            style_obj.skill_order = str((raw_combo or {}).get("skillOrder") or "").strip()
+            style_obj.skill_tip = str((raw_combo or {}).get("skillTip") or "").strip()
+            style_obj.source_url = str((raw_combo or {}).get("sourceUrl") or "").strip()
             explicit_sit = [str(x) for x in ((raw_combo or {}).get("situationalItemIds") or [])]
             style_obj.situational_items = self._build_situational_items(
                 arch,

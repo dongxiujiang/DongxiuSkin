@@ -9,8 +9,8 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Callable
 
-from PySide6.QtCore import Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QFont, QPixmap
+from PySide6.QtCore import Qt, QTimer, QUrl, Signal
+from PySide6.QtGui import QColor, QDesktopServices, QFont, QPixmap
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QCheckBox,
@@ -1224,6 +1224,18 @@ class MayhemExplorerPage(QWidget):
                     "padding: 1px 7px; border-radius: 5px; font-size: 10px; font-weight: 700;"
                 )
                 ch2.addWidget(lbl_sk)
+
+            if ps.source_url:
+                btn_src = QPushButton("📎 原视频验真", card)
+                btn_src.setCursor(Qt.CursorShape.PointingHandCursor)
+                btn_src.setToolTip(f"点击在浏览器打开原始验证链接：\n{ps.source_url}")
+                btn_src.setStyleSheet(
+                    "QPushButton { color: #2563eb; background: rgba(37,99,235,16); border: 1px solid rgba(37,99,235,80); "
+                    "border-radius: 5px; padding: 1px 7px; font-size: 10px; font-weight: 700; }"
+                    "QPushButton:hover { background: rgba(37,99,235,34); }"
+                )
+                btn_src.clicked.connect(lambda _=False, u=ps.source_url: QDesktopServices.openUrl(QUrl(u)))
+                ch2.addWidget(btn_src)
 
             if ps.matched_augments:
                 lbl_m = QLabel("✓ 匹配 " + "+".join(ps.matched_augments[:2]), card)
