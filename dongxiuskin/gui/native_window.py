@@ -116,7 +116,7 @@ class DongxiuSkinNativeWindow(QMainWindow):
 
         self.setWindowTitle("dongxiuskin · 英雄联盟换肤助手")
         self.resize(1140, 740)
-        self.setMinimumSize(940, 620)
+        self.setMinimumSize(1080, 680)
 
         self._server_lcu_port: int = 0
         self._last_running_ui_state: bool | None = None
@@ -148,7 +148,7 @@ class DongxiuSkinNativeWindow(QMainWindow):
         self._append_log("ok", f"dongxiuskin 已就绪 · 已加载 {len(self.app.library.skins):,} 款皮肤")
         self._refresh_dashboard()
         self._run_diagnostics()
-        self._scan_clean_targets()
+        self._clean_scanned = False
         self._refresh_mayhem_status()
         if self.app.config.mayhem_enabled:
             self.mayhem_ctrl.start()
@@ -286,6 +286,9 @@ class DongxiuSkinNativeWindow(QMainWindow):
         )
         self.stack.setCurrentIndex(idx)
         self.lbl_top_title.setText(titles[idx])
+        if idx == 4 and not getattr(self, "_clean_scanned", False):
+            self._clean_scanned = True
+            self._scan_clean_targets()
         for i, b in enumerate(self._nav_btns):
             b.setProperty("active", "true" if i == idx else "false")
             b.style().unpolish(b)
@@ -676,13 +679,11 @@ class DongxiuSkinNativeWindow(QMainWindow):
     def _build_maintenance_page(self) -> QWidget:
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         page = QWidget()
         lay = QVBoxLayout(page)
         lay.setContentsMargins(20, 16, 20, 20)
         lay.setSpacing(14)
-
-        top = QHBoxLayout()
-        top.setSpacing(14)
 
         diag_card = QFrame(page)
         diag_card.setObjectName("Card")
@@ -704,8 +705,7 @@ class DongxiuSkinNativeWindow(QMainWindow):
         self.diag_box_lay = QVBoxLayout()
         self.diag_box_lay.setSpacing(7)
         d_lay.addLayout(self.diag_box_lay)
-        d_lay.addStretch(1)
-        top.addWidget(diag_card, 1)
+        lay.addWidget(diag_card)
 
         clean_card = QFrame(page)
         clean_card.setObjectName("Card")
@@ -724,9 +724,8 @@ class DongxiuSkinNativeWindow(QMainWindow):
         self.clean_box_lay = QVBoxLayout()
         self.clean_box_lay.setSpacing(7)
         cl_lay.addLayout(self.clean_box_lay)
-        cl_lay.addStretch(1)
         cf = QHBoxLayout()
-        self.lbl_clean_sum = QLabel("正在扫描...", clean_card)
+        self.lbl_clean_sum = QLabel("打开本页后自动扫描...", clean_card)
         self.lbl_clean_sum.setObjectName("MutedLabel")
         btn_scan = QPushButton("重新扫描", clean_card)
         btn_scan.clicked.connect(self._scan_clean_targets)
@@ -737,8 +736,7 @@ class DongxiuSkinNativeWindow(QMainWindow):
         cf.addWidget(btn_scan)
         cf.addWidget(btn_clean)
         cl_lay.addLayout(cf)
-        top.addWidget(clean_card, 1)
-        lay.addLayout(top)
+        lay.addWidget(clean_card)
 
         cfg_card = QFrame(page)
         cfg_card.setObjectName("Card")
@@ -1377,6 +1375,7 @@ class DongxiuSkinNativeWindow(QMainWindow):
         for name, level, detail in self._diag_rows:
             row = QFrame()
             row.setObjectName("SubCard")
+            row.setMinimumHeight(52)
             rl = QHBoxLayout(row)
             rl.setContentsMargins(10, 8, 10, 8)
             col = QVBoxLayout()
@@ -1415,6 +1414,7 @@ class DongxiuSkinNativeWindow(QMainWindow):
         for p, mb in self._clean_targets[:6]:
             row = QFrame()
             row.setObjectName("SubCard")
+            row.setMinimumHeight(38)
             rl = QHBoxLayout(row)
             rl.setContentsMargins(10, 7, 10, 7)
             lbl = QLabel(format_clean_target_label(p, ROOT), row)

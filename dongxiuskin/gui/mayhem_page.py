@@ -901,8 +901,8 @@ class MayhemExplorerPage(QWidget):
                 )
             else:
                 btn.setStyleSheet(
-                    "QPushButton { background: rgba(148,163,184,22); color: #334155; "
-                    "border: 1px solid rgba(148,163,184,65); border-radius: 6px; "
+                    "QPushButton { background: rgba(148,163,184,26); "
+                    "border: 1px solid rgba(148,163,184,75); border-radius: 6px; "
                     "padding: 3px 10px; font-size: 11px; font-weight: 600; }"
                 )
 
