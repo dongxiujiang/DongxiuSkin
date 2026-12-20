@@ -63,6 +63,10 @@ def run_pipeline(
 
         print(f"\n[{idx}/{len(champion_ids)}] 正在检索 {cname}({cid}) B站海克斯教学视频...", flush=True)
         videos = extractor.search_hero_teaching_videos(cid, limit=max(per_hero * 2, 3))
+        if not videos:
+            print(f"  [WARN] 未检索到候选视频（可能触发B站限流或暂无教学），暂不写入缓存以便下次续跑重试", flush=True)
+            time.sleep(max(rate_limit_sec, 3.0))
+            continue
         hero_entries: list[dict] = []
         picked_count = 0
 

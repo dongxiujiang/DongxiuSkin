@@ -420,43 +420,46 @@ class DongxiuSkinMayhemVideoExtractor:
             "quiet": True,
             "no_warnings": True,
             "noplaylist": True,
-            "socket_timeout": 15,
-            "retries": 2,
+            "socket_timeout": 30,
+            "retries": 3,
             "outtmpl": str(work_dir / "media.%(ext)s"),
         }
         if ffmpeg_exe:
             common_opts["ffmpeg_location"] = str(Path(ffmpeg_exe).parent)
 
-        # 1) 优先探测信息与字幕（快路径）
-        try:
-            sub_opts = {
-                **common_opts,
-                "skip_download": True,
-                "writesubtitles": True,
-                "writeautomaticsub": True,
-                "subtitleslangs": ["zh-Hans", "zh-CN", "zh", "ai-zh"],
-            }
-            with yt_dlp.YoutubeDL(sub_opts) as ydl:
-                info = ydl.extract_info(url, download=True) or {}
-            meta = {
-                "title": str(info.get("title") or ""),
-                "description": str(info.get("description") or ""),
-                "uploader": str(info.get("uploader") or ""),
-                "view_count": int(info.get("view_count") or 0),
-                "duration": int(info.get("duration") or 0),
-                "id": str(info.get("id") or ""),
-            }
-            for f in work_dir.glob("media*"):
-                if f.suffix.lower() in (".vtt", ".srt", ".ass", ".json"):
-                    sub_text = _parse_subtitle_file(f)
-                    if len(sub_text) >= 60:
-                        return meta, sub_text, None
-        except Exception:
-            pass
+        is_bili = "bilibili.com" in url.lower() or "b23.tv" in url.lower()
 
-        # 2) 无可用字幕 -> 下载最小体积纯音频流（几 MB）用于本地 ASR
+        # 1) 非 B 站链接先探测现成字幕（未登录 B 站实测无公开字幕，跳过双次请求可将超时率减半）
+        if not is_bili:
+            try:
+                sub_opts = {
+                    **common_opts,
+                    "skip_download": True,
+                    "writesubtitles": True,
+                    "writeautomaticsub": True,
+                    "subtitleslangs": ["zh-Hans", "zh-CN", "zh", "ai-zh"],
+                }
+                with yt_dlp.YoutubeDL(sub_opts) as ydl:
+                    info = ydl.extract_info(url, download=True) or {}
+                meta = {
+                    "title": str(info.get("title") or ""),
+                    "description": str(info.get("description") or ""),
+                    "uploader": str(info.get("uploader") or ""),
+                    "view_count": int(info.get("view_count") or 0),
+                    "duration": int(info.get("duration") or 0),
+                    "id": str(info.get("id") or ""),
+                }
+                for f in work_dir.glob("media*"):
+                    if f.suffix.lower() in (".vtt", ".srt", ".ass", ".json"):
+                        sub_text = _parse_subtitle_file(f)
+                        if len(sub_text) >= 60:
+                            return meta, sub_text, None
+            except Exception:
+                pass
+
+        # 2) 下载最小体积纯音频流（单次请求，顺带获取字幕若存在）
         if on_progress:
-            on_progress("未检出平台字幕，正在下载纯音频用于本地转写...")
+            on_progress("正在下载纯音频用于本地转写...")
 
         audio_opts = {
             **common_opts,
@@ -1021,12 +1024,19 @@ class DongxiuSkinMayhemVideoExtractor:
         exclude_re = re.compile(r"(云顶|金铲铲|铲子|羁绊|手游|吃鸡|三星四费|三星五费|小程序|盘点|全英雄|全位置)")
         teach_re = re.compile(r"(教学|攻略|焚诀|出装|路线|原理|套路|黑科技|玩法|大法师|居家办公|无限|踢踏舞|心之钢|珠光)")
 
-        for kw in queries:
+        import time as _time
+
+        for q_idx, kw in enumerate(queries):
+            if q_idx > 0:
+                _time.sleep(1.2)
             url = "https://api.bilibili.com/x/web-interface/search/type?search_type=video&page=1&page_size=10&keyword=" + urllib.parse.quote(kw)
             try:
                 req = urllib.request.Request(url, headers=headers)
-                with urllib.request.urlopen(req, timeout=8, context=ctx) as resp:
+                with urllib.request.urlopen(req, timeout=12, context=ctx) as resp:
                     data = json.loads(resp.read().decode("utf-8", "replace"))
+                if int(data.get("code") or 0) != 0:
+                    _time.sleep(2.5)
+                    continue
                 for it in ((data.get("data") or {}).get("result") or []):
                     bvid = str(it.get("bvid") or "").strip()
                     if not bvid or bvid in seen_bv:
