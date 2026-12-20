@@ -102,7 +102,8 @@ class DongxiuSkinPengu:
         # 同时写 loader 自身目录的 config.ini，兼容两种加载方式。
         for target in (self.client_dir / "config.ini", self.plugins_config):
             try:
-                target.write_text(text, encoding="utf-16")
+                from .fsutil import atomic_write_text
+                atomic_write_text(target, text, encoding="utf-16")
             except OSError:
                 pass
 

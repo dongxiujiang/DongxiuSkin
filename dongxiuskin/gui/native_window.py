@@ -36,6 +36,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.app import DongxiuSkinApp
+from ..core.diagnostics import collect_diagnostics, format_clean_target_label, format_diagnostics_text
 from ..core.i18n import dongxiuskin_zh_champion_label
 from ..core.ifeo import _debugger_value, dongxiuskin_ifeo_install, dongxiuskin_ifeo_remove, dongxiuskin_ifeo_status
 from ..core.mayhem_data import DongxiuSkinMayhemDataStore
@@ -1371,25 +1372,7 @@ class DongxiuSkinNativeWindow(QMainWindow):
                 w.deleteLater()
 
     def _run_diagnostics(self) -> None:
-        is_admin = self.app.overlay.dongxiuskin_is_admin
-        st = self.app.pengu.dongxiuskin_status()
-        ifeo_set, ifeo_current, _ = self._ifeo_state()
-        bin_ok = (self.app.config.bin_dir / "mod-tools.exe").exists() and (self.app.config.bin_dir / "ltk_compat.exe").exists()
-        game_ok = (self.app.config.game_path / "Game" / "DATA").exists() or self.app.config.game_path.exists()
-        ifeo_level = "ok" if (ifeo_set and ifeo_current) else "warn"
-        ifeo_desc = (
-            "已开启（指向当前内置插件）"
-            if (ifeo_set and ifeo_current)
-            else ("检测到旧目录路径，请回首页点「① 首次开启换肤插件」刷新" if ifeo_set else "未开启，请回首页点「① 首次开启换肤插件」")
-        )
-        self._diag_rows = [
-            ("管理员权限", "ok" if is_admin() else "warn", "已获取" if is_admin() else "建议用管理员身份打开"),
-            ("内置插件加载器 (pengu/)", "ok" if st.get("loader_installed") else "err", "已就绪" if st.get("loader_installed") else f"缺失 {self.app.pengu.core_dll}"),
-            ("内置换肤工具链 (bin/)", "ok" if bin_ok else "err", "mod-tools / ltk_compat 完整" if bin_ok else f"缺失工具，请检查 {self.app.config.bin_dir}"),
-            ("换肤插件激活状态 (IFEO)", ifeo_level, ifeo_desc),
-            ("游戏安装目录", "ok" if game_ok else "err", str(self.app.config.game_path) if game_ok else "路径不存在，请在下方「游戏与路径设置」修改"),
-            ("本地皮肤库资料 (skins/)", "ok" if self.app.library.skins else "err", f"共 {len(self.app.library.skins):,} 款可用"),
-        ]
+        self._diag_rows = [item.as_tuple() for item in collect_diagnostics(self.app, self._ifeo_state())]
         self._clear_layout(self.diag_box_lay)
         for name, level, detail in self._diag_rows:
             row = QFrame()
@@ -1411,8 +1394,7 @@ class DongxiuSkinNativeWindow(QMainWindow):
             self.diag_box_lay.addWidget(row)
 
     def _copy_diagnostics(self) -> None:
-        txt = "\n".join(f"[{lv.upper()}] {n}: {d}" for n, lv, d in self._diag_rows)
-        QApplication.clipboard().setText(txt)
+        QApplication.clipboard().setText(format_diagnostics_text(self._diag_rows))
         self.toast.show_message("体检结果已复制", "ok")
 
     def _scan_clean_targets(self) -> None:
@@ -1429,21 +1411,22 @@ class DongxiuSkinNativeWindow(QMainWindow):
             self.clean_box_lay.addWidget(row)
             self.lbl_clean_sum.setText("无需清理 · 核心文件完好")
             return
-        total = 0.0
+        total = sum(mb for _, mb in self._clean_targets)
         for p, mb in self._clean_targets[:6]:
-            total += mb
             row = QFrame()
             row.setObjectName("SubCard")
             rl = QHBoxLayout(row)
             rl.setContentsMargins(10, 7, 10, 7)
-            lbl = QLabel(str(p.relative_to(ROOT)), row)
+            lbl = QLabel(format_clean_target_label(p, ROOT), row)
             lbl.setStyleSheet("font-family: Consolas, monospace; font-size: 12px;")
             sz = QLabel(f"{mb:.1f} MB", row)
             sz.setObjectName("WarnBadge")
             rl.addWidget(lbl, 1)
             rl.addWidget(sz)
             self.clean_box_lay.addWidget(row)
-        self.lbl_clean_sum.setText(f"共 {len(self._clean_targets)} 项临时缓存 · 可释放 {total:.1f} MB")
+        extra = len(self._clean_targets) - 6
+        suffix = f"（其余 {extra} 项未展开）" if extra > 0 else ""
+        self.lbl_clean_sum.setText(f"共 {len(self._clean_targets)} 项临时缓存 · 可释放 {total:.1f} MB{suffix}")
 
     def _apply_clean_targets(self) -> None:
         if not self._clean_targets:

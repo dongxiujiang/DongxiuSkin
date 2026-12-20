@@ -116,6 +116,37 @@ class TestDongxiuSkinOptimizations(unittest.TestCase):
             finally:
                 win.close()
 
+    def test_diagnostics_module_and_sona_switch_atomic_backup(self) -> None:
+        from dongxiuskin.core.diagnostics import (
+            collect_diagnostics,
+            format_clean_target_label,
+            format_diagnostics_text,
+        )
+        from dongxiuskin.core.sona_switch import DongxiuSkinSonaSwitch
+
+        with tempfile.TemporaryDirectory(prefix="dxs_diag_") as td:
+            root = Path(td)
+            outside = Path("C:/Windows/Temp/fake_cache")
+            self.assertEqual(format_clean_target_label(outside, root), str(outside))
+            inside = root / "data" / "tmp.log"
+            self.assertEqual(format_clean_target_label(inside, root), str(Path("data") / "tmp.log"))
+
+            cfg = DongxiuSkinConfig(skin_library=str(root / "skins"), game_dir=str(root), log_path=str(root / "run.log"))
+            app = DongxiuSkinApp(config=cfg)
+            items = collect_diagnostics(app, (True, True, "ok"))
+            self.assertEqual(len(items), 6)
+            txt = format_diagnostics_text([i.as_tuple() for i in items])
+            self.assertIn("管理员权限", txt)
+
+            idx_js = root / "index.js"
+            idx_js.write_text("const Rs={autoAcceptMatch:!0,benchNoCooldown:!0};", encoding="utf-8")
+            sw = DongxiuSkinSonaSwitch(idx_js)
+            ok, _ = sw.dongxiuskin_set("autoAcceptMatch", False)
+            self.assertTrue(ok)
+            self.assertTrue(sw.backup.exists())
+            self.assertFalse(sw.dongxiuskin_read()["autoAcceptMatch"])
+            self.assertTrue(sw.dongxiuskin_read()["benchNoCooldown"])
+
 
 if __name__ == "__main__":
     unittest.main()

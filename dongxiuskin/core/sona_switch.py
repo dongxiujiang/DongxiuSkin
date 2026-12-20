@@ -17,6 +17,7 @@ import re
 from pathlib import Path
 
 from .config import DONGXIUSKIN_APP_DIR
+from .fsutil import atomic_write_text
 
 DEFAULT_SONA_INDEX = DONGXIUSKIN_APP_DIR / "pengu" / "plugins" / "sona" / "index.js"
 SWITCH_DEFAULTS = {"autoAcceptMatch": True, "benchNoCooldown": True}
@@ -29,8 +30,7 @@ class DongxiuSkinSonaSwitch:
 
     def dongxiuskin_ensure_backup(self) -> None:
         if self.index.exists() and not self.backup.exists():
-            self.index.replace(self.backup)
-            shutil_copy(self.backup, self.index)
+            shutil_copy(self.index, self.backup)
 
     def dongxiuskin_read(self) -> dict[str, bool]:
         result = dict(SWITCH_DEFAULTS)
@@ -56,7 +56,7 @@ class DongxiuSkinSonaSwitch:
                                   rf"\g<1>{token}", text, count=1)
         if count == 0:
             return False, f"switch not found: {key}"
-        self.index.write_text(new_text, encoding="utf-8")
+        atomic_write_text(self.index, new_text, encoding="utf-8")
         return True, f"{key}={'on' if enabled else 'off'}"
 
     def dongxiuskin_apply_defaults(self) -> dict[str, tuple[bool, str]]:

@@ -160,16 +160,15 @@ class DongxiuSkinOverlay:
             "Description": pack.meta.description,
             "Version": pack.meta.version,
         }
-        (target / "META").mkdir(exist_ok=True)
-        (target / "META" / "info.json").write_text(
-            json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8"
-        )
+        from .fsutil import atomic_write_json, atomic_write_text
+        atomic_write_json(target / "META" / "info.json", meta, ensure_ascii=False, indent=2)
         # ikun 原版 mod 标记：v3|.fantome|<原始大小>|<hash>
         # 有效 mod 都有此标记，缺失会让 mkoverlay 走降级路径（WAD 小 2.8MB）
         raw_size = pack.path.stat().st_size if hasattr(pack, "path") else 0
         import time as _time
         marker = target / ".lunex-extract-v2"
-        marker.write_text(
+        atomic_write_text(
+            marker,
             f"v3|.fantome|{raw_size}|{int(_time.time() * 1_000_000_000)}",
             encoding="ascii",
         )
@@ -314,8 +313,9 @@ class DongxiuSkinOverlay:
                     self._hardlink_or_copy(cw, dst)
                     wads_rel.append(rel.as_posix())
                     total += dst.stat().st_size
+                from .fsutil import atomic_write_text
                 marker = out_dir / ".lunex-overlay"
-                marker.write_text(f"v2|cslol|{total}|{int(time.time() * 1_000_000_000)}|off|0|0", encoding="ascii")
+                atomic_write_text(marker, f"v2|cslol|{total}|{int(time.time() * 1_000_000_000)}|off|0|0", encoding="ascii")
                 self.logger.emit("overlay_cache_hit", key=cache_key, wads=len(wads_rel), names=",".join(wads_rel))
                 return DongxiuSkinOverlayResult(
                     True, "build", "overlay 缓存秒级命中",
@@ -522,8 +522,9 @@ class DongxiuSkinOverlay:
         elif self.mod_tools.exists():
             # mod-tools runoverlay 把 <configfile> 作为 cslol profile；
             # 其内容就是 overlay 目录路径（cslol_set_config -> prefix path）。
+            from .fsutil import atomic_write_text
             cfg = self.work_dir / "overlay-config.ini"
-            cfg.write_text(overlay_arg + "\r\n", encoding="utf-8")
+            atomic_write_text(cfg, overlay_arg + "\r\n", encoding="utf-8")
             cfg_arg = self._ascii_path(cfg, "work_link")
             cmd = [str(self.mod_tools), "runoverlay", overlay_arg, cfg_arg,
                    f"--game:{game_arg}", "--opts:none"]
