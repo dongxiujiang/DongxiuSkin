@@ -682,6 +682,7 @@ class DongxiuSkinNativeWindow(QMainWindow):
         scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         page = QWidget()
         lay = QVBoxLayout(page)
+        lay.setSizeConstraint(QVBoxLayout.SizeConstraint.SetMinimumSize)
         lay.setContentsMargins(20, 16, 20, 20)
         lay.setSpacing(14)
 
