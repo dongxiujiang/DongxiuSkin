@@ -410,6 +410,11 @@ class MayhemExplorerPage(QWidget):
         self.btn_install_ocr.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_install_ocr.clicked.connect(self._on_install_ocr)
 
+        self.btn_platform_auth = QPushButton("🔑 B站/抖音登录", bar)
+        self.btn_platform_auth.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_platform_auth.setToolTip("一键手机扫码登录 B站 / 抖音（解锁无 412 限流、官方字幕与抖音视频抓取）")
+        self.btn_platform_auth.clicked.connect(self._open_platform_auth_dialog)
+
         self.btn_update = QPushButton("手动更新数据", bar)
         self.btn_update.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_update.clicked.connect(self._on_check_update)
@@ -426,10 +431,12 @@ class MayhemExplorerPage(QWidget):
         b_lay.addWidget(lbl_sw)
         b_lay.addWidget(self.lbl_ver, 1)
         b_lay.addWidget(self.btn_install_ocr)
+        b_lay.addWidget(self.btn_platform_auth)
         b_lay.addWidget(self.btn_update)
         b_lay.addWidget(self.btn_preview)
         b_lay.addWidget(self.btn_sync_champ)
         root.addWidget(bar)
+        self._refresh_platform_auth_btn()
 
         # ---- 2. 主视图栈：0 = 英雄选择网格，1 = 英雄整合详情（出装+海克斯）----
         self.inner_stack = QStackedWidget(self)
@@ -940,6 +947,40 @@ class MayhemExplorerPage(QWidget):
         if self.store.delete_custom_playstyle(self._selected_champ_id, style_id):
             self._render_current_champion()
 
+    def _refresh_platform_auth_btn(self) -> None:
+        from ..core.mayhem_auth import get_auth_status
+
+        st = get_auth_status(self.store.data_dir)
+        b_ok = bool(st.get("bilibili_logged_in"))
+        d_ok = bool(st.get("douyin_logged_in"))
+        if b_ok and d_ok:
+            self.btn_platform_auth.setText("🔑 B站✓ · 抖音✓")
+            self.btn_platform_auth.setStyleSheet(
+                "QPushButton { background: rgba(16,185,129,20); color: #047857; border: 1px solid rgba(16,185,129,110); "
+                "border-radius: 6px; padding: 4px 10px; font-weight: 700; }"
+            )
+        elif b_ok or d_ok:
+            b_s = "B站✓" if b_ok else "B站未登"
+            d_s = "抖音✓" if d_ok else "抖音未登"
+            self.btn_platform_auth.setText(f"🔑 {b_s} · {d_s}")
+            self.btn_platform_auth.setStyleSheet(
+                "QPushButton { background: rgba(14,165,233,18); color: #0369a1; border: 1px solid rgba(14,165,233,110); "
+                "border-radius: 6px; padding: 4px 10px; font-weight: 700; }"
+            )
+        else:
+            self.btn_platform_auth.setText("🔑 B站/抖音登录")
+            self.btn_platform_auth.setStyleSheet(
+                "QPushButton { background: rgba(124,58,237,16); color: #6d28d9; border: 1px solid rgba(124,58,237,100); "
+                "border-radius: 6px; padding: 4px 10px; font-weight: 700; }"
+            )
+
+    def _open_platform_auth_dialog(self) -> None:
+        from .mayhem_auth_dialog import MayhemAuthManagerDialog
+
+        dlg = MayhemAuthManagerDialog(self.store.data_dir, parent=self)
+        dlg.exec()
+        self._refresh_platform_auth_btn()
+
     def _open_video_extract_dialog(self) -> None:
         cid = self._selected_champ_id
         if not cid or cid not in self.store.champions:
@@ -947,7 +988,9 @@ class MayhemExplorerPage(QWidget):
         from .mayhem_video_dialog import MayhemVideoExtractDialog
 
         dlg = MayhemVideoExtractDialog(self.store, self.engine, cid, parent=self)
-        if dlg.exec() == QDialog.DialogCode.Accepted:
+        res = dlg.exec()
+        self._refresh_platform_auth_btn()
+        if res == QDialog.DialogCode.Accepted:
             self._render_current_champion()
 
     def _open_add_custom_playstyle_dialog(self) -> None:
