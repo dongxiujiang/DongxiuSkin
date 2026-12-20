@@ -1222,7 +1222,11 @@ class DongxiuSkinMayhemVideoExtractor:
         }
         seen_bv: set[str] = set()
         candidates: list[dict[str, Any]] = []
-        exclude_re = re.compile(r"(云顶|金铲铲|铲子|羁绊|手游|吃鸡|三星四费|三星五费|小程序|盘点|全英雄|全位置)")
+        exclude_re = re.compile(
+            r"(云顶|金铲铲|铲子|羁绊|手游|吃鸡|三星四费|三星五费|小程序|盘点|全英雄|全位置|"
+            r"一图流|全方位攻略|英雄池|陷阱|合集|十大|五个|排行|梯度|通用出装|公式出装|避坑|蓝本|"
+            r"更新公告|大更新|线下解说|决赛|热补丁|别再出|各个位置)"
+        )
         teach_re = re.compile(r"(教学|攻略|焚诀|焚决|出装|路线|原理|套路|黑科技|玩法|大法师|居家办公|无限|踢踏舞|心之钢|珠光)")
 
         import time as _time
@@ -1360,7 +1364,10 @@ class DongxiuSkinMayhemVideoExtractor:
             except Exception:
                 return []
 
-        exclude_re = re.compile(r"(云顶|金铲铲|铲子|羁绊|手游|吃鸡|三星四费|三星五费|小程序|合集|盘点|全英雄|全位置|更新公告|热补丁)")
+        exclude_re = re.compile(
+            r"(云顶|金铲铲|铲子|羁绊|手游|吃鸡|三星四费|三星五费|小程序|合集|盘点|全英雄|全位置|"
+            r"更新公告|大更新|热补丁|一图流|全方位攻略|英雄池|陷阱|十大|五个|排行|梯度|通用出装|公式出装|避坑|蓝本|线下解说|决赛)"
+        )
         out: list[dict[str, Any]] = []
         for e in raw_entries[:max_videos]:
             vid = str(e.get("id") or "").strip()
@@ -1448,9 +1455,29 @@ def build_creator_playstyle_entries(
     seen_urls: set[str] = set()
     seen_creator_keys: set[tuple[str, str, bool, bool]] = set()
 
+    _overview_ban_re = re.compile(
+        r"(一图流|全方位攻略|英雄池|陷阱|盘点|合集|十大|五个|排行|梯度|全英雄|全位置|"
+        r"通用出装|公式出装|避坑|蓝本|版本答案|别再出|各个位置|怎么出装|更新公告|大更新|线下解说|决赛)"
+    )
+    _aug_style_hint_re = re.compile(
+        r"(大法师|居家办公|心之钢|钢门|虚幻武器|牙仙子|珠光|踢踏舞|双刀|回归基本功|死亡之环|炼狱|小蜜蜂|"
+        r"冲拳|坦克引擎|蛋白粉|装甲|命运|终极刷新|循环|亮剑|歌利亚|尤里卡|王冠|无限|法爆|AP|穿甲|核爆|核弹|"
+        r"电刀|爆音|奶枪|种田|变大|双烧|暴击|叠角龙|雪球|易损|残暴|连拨|魔转物|物转法|红蓝|全能)",
+        re.I,
+    )
+
     for r in valid:
         surl = str(r.source_url or "").strip()
         if surl and surl in seen_urls:
+            continue
+        title_s = str(r.title or "")
+        if _overview_ban_re.search(title_s):
+            continue
+        # 必须围绕明确海克斯符文/流派展开，过滤纯泛泛讲解或无关整活切片
+        has_aug_focus = any(a[:2] in title_s for a in (r.core_augments or []) if len(a) >= 2) or bool(
+            _aug_style_hint_re.search(title_s)
+        )
+        if not has_aug_focus:
             continue
         author = str(r.author or "").strip() or ("抖音主播" if "douyin.com" in surl else "B站UP主")
         prereqs = _extract_prerequisite_tags(r.core_augments, r.title, r.transcript_text)
