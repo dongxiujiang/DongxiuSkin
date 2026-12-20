@@ -257,7 +257,10 @@ class TestMayhemEngine(unittest.TestCase):
             self.assertIn(cid, self.store.champions, f"无效英雄 ID: {cid}")
             for b in builds:
                 total_builds += 1
-                self.assertIn(b.get("platform"), ("抖音热门", "B站热门", "抖音·B站热门", "B站·社区热门", "B站实况验证"))
+                self.assertIn(
+                    b.get("platform"),
+                    ("抖音热门", "B站热门", "抖音·B站热门", "B站·社区热门", "B站实况验证", "B站头部实证", "抖音头部实证", "B站·抖音同步头部实证", "多主播共识验证"),
+                )
                 for aname in list(b.get("coreAugments") or []) + list(b.get("optionalAugments") or []):
                     self.assertIn(aname, valid_aug_names, f"热门方案引用了不存在的海克斯: {cid}/{b.get('id')}/{aname}")
                 for iid in b.get("coreItemIds") or []:

@@ -105,6 +105,38 @@
   ],
   "5": [
     {
+      "id": "bili_ext_BV1PVWR6xEfc",
+      "name": "嗡嗡怪兽AP赵信：5.0攻速无限回血！站撸防御塔…",
+      "platform": "B站头部实证",
+      "hotTag": "33.6万播",
+      "summary": "[本地ASR转写] 可乐乱斗(33.6万播)：嗡嗡怪兽AP赵信：5.0攻速无限回血！站撸防御塔…",
+      "coreAugments": [
+        "双刀流",
+        "嗡嗡怪兽"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3065",
+        "3153"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【嗡嗡怪兽 / 双刀流】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1PVWR6xEfc",
+      "transcriptSource": "asr",
+      "evidenceQuotes": [
+        "这把主播果断拿下将他们放导,第四个HX双刀刘,这把可以说是HX4天虎,同时对面还有T末,还是有个小机制要跟大家讲一下的,即使造型比T末质忙,打出的普攻依旧能体加被动的成熟,因为被动不仅是会击算攻击的效,同时只要你打出普攻"
+      ],
+      "creatorCount": 1,
+      "creators": [
+        "可乐乱斗"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1PVWR6xEfc"
+      ]
+    },
+    {
       "id": "am_677b4c09-3a74-4161-b794-7ea95c180542",
       "name": "恶心不死流赵信",
       "platform": "B站·社区热门",
@@ -289,6 +321,43 @@
     }
   ],
   "8": [
+    {
+      "id": "bili_ext_BV1bJmfznECA",
+      "name": "死亡之环吸血鬼：5倍伤害bug！全能吸血冲突到底有…",
+      "platform": "B站头部实证",
+      "hotTag": "5.2万播",
+      "summary": "[本地ASR转写] 可乐乱斗(5.2万播)：死亡之环吸血鬼：5倍伤害bug！全能吸血冲突到底有…",
+      "coreAugments": [
+        "回归基本功",
+        "死亡之环"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3089",
+        "4645",
+        "3065",
+        "4629"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【死亡之环 / 回归基本功】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1bJmfznECA",
+      "transcriptSource": "asr",
+      "evidenceQuotes": [
+        "拿到死亡之帽后,如何出装才能做到EQ秒认",
+        "最后我们的装备为,影验,法转账,帽子,疯保慌勇,振奋,清界,最后我们来看实战效果如何",
+        "线版本该海克斯依旧存在两个离谱Bug,开具海克斯死亡之环",
+        "导致死亡之环的伤害变低,而这个Bug在上版本中已经被修复"
+      ],
+      "creatorCount": 1,
+      "creators": [
+        "可乐乱斗"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1bJmfznECA"
+      ]
+    },
     {
       "id": "bili_vlad_eureka_w",
       "name": "尤里卡无限W血池流",
@@ -1196,6 +1265,44 @@
   ],
   "15": [
     {
+      "id": "bili_ext_BV1dekhzBE6v",
+      "name": "大法师轮子妈：全屏都是飞轮！无限技能+多重射击轮子…",
+      "platform": "B站头部实证",
+      "hotTag": "58.9万播",
+      "summary": "[本地ASR转写] 可乐乱斗(58.9万播)：大法师轮子妈：全屏都是飞轮！无限技能+多重射击轮子…",
+      "coreAugments": [
+        "多重射击",
+        "大法师",
+        "循环往复",
+        "无限循环往复"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "126697",
+        "3161",
+        "3100"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【大法师 / 循环往复 / 多重射击】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1dekhzBE6v",
+      "transcriptSource": "asr",
+      "evidenceQuotes": [
+        "那么输出手段只能靠Q技能,Q技能用70%的物理加成,和60%的法数加成,一次装备就不能常规处装,装备选择,狂妄、磨切、屋腰、纳石、青龙刀、石光涨,其中青龙刀可以提供12%的技能伤害",
+        "大大提升了持续作战能力和生存能力,Q技能又法数加成,那么无腰和纳石的法强也不会浪费",
+        "无限非轮、无限法盾、效果看比移动版女强、大法师,释放一个技能会反缓练一个随机技能的CD,数额相当于30元技能的冷却",
+        "例如无限循环往复,面包乃闹、循环往复"
+      ],
+      "creatorCount": 1,
+      "creators": [
+        "可乐乱斗"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1dekhzBE6v"
+      ]
+    },
+    {
       "id": "am_175",
       "name": "老练狙神·希维尔黑科技",
       "platform": "抖音·B站热门",
@@ -1780,6 +1887,44 @@
       "whenToUse": "抽到【踢踏舞】或锁定赌移速游龙寒冰",
       "whenNotToUse": "对面高爆发刺客多时可将最后一件换不朽盾弓",
       "sourceUrl": "https://www.bilibili.com/video/BV1CbC3B5E2r"
+    },
+    {
+      "id": "bili_ext_BV1xkUTzqEAC",
+      "name": "作弊：我能回城！·艾希视频套路",
+      "platform": "B站头部实证",
+      "hotTag": "1634播",
+      "summary": "[本地ASR转写] 无敌北勺(1634播)：作弊：我能回城！·艾希视频套路",
+      "coreAugments": [
+        "作弊：我能回城！",
+        "大法师",
+        "秘术冲拳",
+        "缩小引擎"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "4005",
+        "3153",
+        "126697"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【作弊：我能回城！ / 大法师 / 缩小引擎】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1xkUTzqEAC",
+      "transcriptSource": "asr",
+      "evidenceQuotes": [
+        "初装推荐帝国指令、惨意、世界专注、退生、按言火剧、女神之类、连动数师的情况下,初装推荐帝国指令、惨意、无妖之祸、纳士之雅、世界专注、女神之类",
+        "初装推荐、守护者之认、还要杀手、破败王者之认、纳士之雅、海克斯助理钢币、烈魔人努荐",
+        "海斗居家办公千千万、独六寒冰射手战一半本期视频就给大家分享无种寒冰居家办公的海克斯搭配玩法让你居家办公路上快人一步",
+        "第一种大法师无线护刷大招流必被海克斯大法师连动海克斯推荐纯粹主义者数师游离卡、无线循环往复、缩小引擎"
+      ],
+      "creatorCount": 1,
+      "creators": [
+        "无敌北勺"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1xkUTzqEAC"
+      ]
     }
   ],
   "23": [
@@ -2364,6 +2509,77 @@
       "whenToUse": "锁定赌居家办公大招死歌，或抽到【超凡邪恶 / 尤里卡 / 终极刷新 / 虚幻武器】",
       "whenNotToUse": "兵线进门牙塔时记得出门守线避免被强推",
       "sourceUrl": "https://www.bilibili.com/video/BV1b1e86XEyJ"
+    },
+    {
+      "id": "bili_ext_BV11SUez2E28",
+      "name": "大法师·卡尔萨斯视频套路",
+      "platform": "B站头部实证",
+      "hotTag": "3.0万播",
+      "summary": "[本地ASR转写] 无敌北勺(3.0万播)：大法师·卡尔萨斯视频套路",
+      "coreAugments": [
+        "作弊：我能回城！",
+        "大法师",
+        "纯粹主义者 - 术师"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "4646",
+        "3165"
+      ],
+      "skillOrder": "主Q · 有R点R",
+      "skillTip": "还有加点方面不要再主Q了",
+      "whenToUse": "抽到【大法师 / 作弊：我能回城！ / 纯粹主义者 - 术师】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV11SUez2E28",
+      "transcriptSource": "asr",
+      "evidenceQuotes": [
+        "还有加点方面不要再主Q了",
+        "最后一件装备根据对决和海克斯调整,自报卡车就补风暴狂有,年人就补兵战,回复多就补鬼书",
+        "但是死哥的胜率只有45.4%,胜率帮排行倒数第八,一个居家办公的诱惑困住了所有独狗",
+        "但是死哥的大法师早就被移出卡吃了"
+      ],
+      "creatorCount": 1,
+      "creators": [
+        "无敌北勺"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV11SUez2E28"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1cDxQ6nEY7",
+      "name": "蓝色屏障·卡尔萨斯视频套路",
+      "platform": "B站头部实证",
+      "hotTag": "17.3万播",
+      "summary": "[本地ASR转写] 可乐乱斗(17.3万播)：蓝色屏障·卡尔萨斯视频套路",
+      "coreAugments": [
+        "命运之武器",
+        "回归基本功",
+        "蓝色屏障"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6653",
+        "2522",
+        "4645"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【蓝色屏障 / 回归基本功 / 命运之武器】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1cDxQ6nEY7",
+      "transcriptSource": "asr",
+      "evidenceQuotes": [
+        "最后,成装为时光帐,大天使,面具,火剧,实现器,影验",
+        "最后,海克斯推荐,小处学院,回归基本功,命运之武器,一流,数数果之合,超翻邪恶,游星其务,海洋楼盆"
+      ],
+      "creatorCount": 1,
+      "creators": [
+        "可乐乱斗"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1cDxQ6nEY7"
+      ]
     }
   ],
   "31": [
@@ -2584,6 +2800,40 @@
     }
   ],
   "34": [
+    {
+      "id": "bili_ext_BV1YKmozHEa9",
+      "name": "大法师·艾尼维亚视频套路",
+      "platform": "B站头部实证",
+      "hotTag": "1453播",
+      "summary": "[本地ASR转写] 无敌北勺(1453播)：大法师·艾尼维亚视频套路",
+      "coreAugments": [
+        "地形专家",
+        "大法师"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "4005",
+        "3110"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【大法师 / 地形专家】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1YKmozHEa9",
+      "transcriptSource": "asr",
+      "evidenceQuotes": [
+        "出装推荐,时光之证,大天使之证,帝国指令,领冬智灵,新界驱池,冰霜之心,如果有数师的情况下,也可将新界驱池和冰霜之心,换成无妖之祸与纳士之雅,因为所需技能急速叫少",
+        "无线长城冰鳥绝对是海斗最折磨的玩法,大法师韩冰也就只能承证五个人,但是无线长城冰鳥可以折磨九个人,一对冰强往那一放,不光对手干灯眼安,就连对游也不能性命",
+        "一句游戏下来,自己脸上笑息息,对有和对手MMP,而想要完全无线长城也是非常简单,那就是大法师QW护刷"
+      ],
+      "creatorCount": 1,
+      "creators": [
+        "无敌北勺"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1YKmozHEa9"
+      ]
+    },
     {
       "id": "am_1040",
       "name": "精怪魔法大招控制流",
@@ -7406,6 +7656,40 @@
   ],
   "202": [
     {
+      "id": "bili_ext_BV1Aj4E6bEuX",
+      "name": "弹跳蜜蜂戏命师：「丢子克星」平A超远距离多次弹射…",
+      "platform": "B站头部实证",
+      "hotTag": "19.0万播",
+      "summary": "[本地ASR转写] 可乐乱斗(19.0万播)：弹跳蜜蜂戏命师：「丢子克星」平A超远距离多次弹射…",
+      "coreAugments": [
+        "命运之武器",
+        "弹跳蜜蜂"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6676",
+        "3031"
+      ],
+      "skillOrder": "主Q · 有R点R",
+      "skillTip": "那么加点推荐主q服役,要注意的是最好对单个小兵频A去弹射英雄,因为弹射的伤害是根据原伤害判定",
+      "whenToUse": "抽到【弹跳蜜蜂 / 命运之武器】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Aj4E6bEuX",
+      "transcriptSource": "asr",
+      "evidenceQuotes": [
+        "那么加点推荐主q服役,要注意的是最好对单个小兵频A去弹射英雄,因为弹射的伤害是根据原伤害判定",
+        "这样以来不仅可以打出更高的伤害,还能做到更远的弹射,最后装备推荐,器栏刀,收集者,剧杀,无尽,三轮刃,无穷机可,其中三轮刃的10%的最大声明伤害和器栏刀的伤害都可以被弹跳蜜风锁传导",
+        "最后其他一个是推荐,割的压距能,中级九头蛇,小丑水院,大万,命运之武器,古充暴起"
+      ],
+      "creatorCount": 1,
+      "creators": [
+        "可乐乱斗"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Aj4E6bEuX"
+      ]
+    },
+    {
       "id": "bili_jhin_tap_fast",
       "name": "踢踏舞极速拉扯四发流",
       "platform": "B站热门",
@@ -8730,6 +9014,47 @@
   ],
   "412": [
     {
+      "id": "bili_ext_BV1nEmUz3Ecb",
+      "name": "装甲冲击·锤石视频套路",
+      "platform": "多主播共识验证",
+      "hotTag": "🏆 2位主播共识",
+      "summary": "经【可乐乱斗 / 无敌北勺】交叉对比验证（共识核心装备 0 件）：海斗的锤石不再是陀螺，两套秒人玩法伤害爆炸，灵魂越多伤害越高",
+      "coreAugments": [
+        "装甲冲击",
+        "命运之武器"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3075",
+        "126697",
+        "6676",
+        "3031",
+        "4645",
+        "3110"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【装甲冲击 / 命运之武器】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1nEmUz3Ecb",
+      "transcriptSource": "asr",
+      "evidenceQuotes": [
+        "吸灵魂数量加2%攻击力的伤害也就是6.8倍灵魂数量加2.1倍攻击力的伤害而且海斗里垂石的收集灵魂得到加强一具游戏轻松就能收集200个灵魂灵魂可以提供互甲和法强而小密封又吃法强加成所以伤害变得逐渐离谱初装推荐狂妄收集者斯塔",
+        "爱卡下的线洛初装推荐经极之甲冰霜之心前变者甲修蓝盾之赵兵卖护手多迷尼克领主的质疑具体初装根据对局调整",
+        "第二装装甲冲击垂石装甲冲击是垂石胜率最高的海克斯原因还是垂石的灵魂被动灵魂可以提供互甲和法强装甲冲击的伤害又受益于互甲加成收集的灵魂越多互甲就越高伤害也就越高",
+        "经典的左脚踩右脚连斗海克斯推荐兼不可破、孤雄者大使主旧超兼定封采命运之武器"
+      ],
+      "creatorCount": 2,
+      "creators": [
+        "可乐乱斗",
+        "无敌北勺"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV18yyazBEao",
+        "https://www.bilibili.com/video/BV1nEmUz3Ecb"
+      ]
+    },
+    {
       "id": "am_993",
       "name": "锤石轻松500护甲",
       "platform": "抖音·B站热门",
@@ -9095,6 +9420,50 @@
     }
   ],
   "517": [
+    {
+      "id": "bili_ext_BV1c6UGz5ECt",
+      "name": "回归基本功·塞拉斯视频套路",
+      "platform": "多主播共识验证",
+      "hotTag": "🏆 2位主播共识",
+      "summary": "经【可乐乱斗 / 无敌北勺】交叉对比验证（共识核心装备 1 件）：海斗4.0塞拉斯三套玩法解析，99%的人都玩错了！玩法思路、海克斯搭配、装备选择一次性讲完，看完就会！",
+      "coreAugments": [
+        "回归基本功",
+        "牙仙子",
+        "神射法师",
+        "钢化你心"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3089",
+        "4645",
+        "3031",
+        "3083",
+        "4646",
+        "3086"
+      ],
+      "skillOrder": "主W · 有R点R",
+      "skillTip": "AD报级刘前期需要靠技能数值过度,技能加点主W-6速异",
+      "whenToUse": "抽到【回归基本功 / 钢化你心 / 高压锅】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1c6UGz5ECt",
+      "transcriptSource": "asr",
+      "evidenceQuotes": [
+        "AD报级刘前期需要靠技能数值过度,技能加点主W-6速异",
+        "装备选择,心致钢、无中恨意、狂徒、劣细制造者、领东之怒、假修",
+        "玩法核心就两次拉扯,装备选择、污腰、饮宴、帽子、法川、风暴朋友、精深",
+        "海克斯推荐回归基本功全平身法、无线循环往后、牙仙子、低音轰明",
+        "第二套玩法,万血坦克刘,塞拉斯开局金色池子很容易刷钢化你心和高压锅这种海克斯"
+      ],
+      "creatorCount": 2,
+      "creators": [
+        "可乐乱斗",
+        "无敌北勺"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV13GCuzMEAJ",
+        "https://www.bilibili.com/video/BV1c6UGz5ECt"
+      ]
+    },
     {
       "id": "bili_sylas_ult",
       "name": "终极刷新偷大永动机",
