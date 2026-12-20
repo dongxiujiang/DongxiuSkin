@@ -60,8 +60,8 @@ def fetch_douyin_video_info(url_or_id: str, timeout: float = 12.0) -> dict[str, 
         return {}
     share_url = f"https://www.iesdouyin.com/share/video/{vid}/"
     req = urllib.request.Request(share_url, headers={"User-Agent": _MOBILE_UA})
-    ctx = ssl.create_default_context()
-    with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+    direct_opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    with direct_opener.open(req, timeout=timeout) as resp:
         html = resp.read().decode("utf-8", "replace")
     m = re.search(r"window\._ROUTER_DATA\s*=\s*(\{.*?\})</script>", html)
     if not m:
@@ -105,8 +105,8 @@ def download_douyin_media(media_url: str, dest_path: Path, timeout: float = 35.0
             "Referer": "https://www.iesdouyin.com/",
         },
     )
-    ctx = ssl.create_default_context()
-    with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+    direct_opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    with direct_opener.open(req, timeout=timeout) as resp:
         raw = resp.read()
     if len(raw) < 4096:
         return False
@@ -293,25 +293,46 @@ def _run_webengine_batch_probe(user_urls: list[str], cookie_path: Path, limit: i
     """
 
     results: dict[str, list[dict[str, Any]]] = {}
+    scroll_rounds = 0 if limit <= 18 else min(8, (limit // 12) + 1)
+    per_url_timeout_ms = 9500 + scroll_rounds * 1600
     for user_url in user_urls:
         box: list[Any] = [None]
+        scroll_state = {"done_scrolls": 0, "last_cnt": 0, "stale": 0}
         loop = QEventLoop()
         poll_timer = QTimer()
-        poll_timer.setInterval(650)
+        poll_timer.setInterval(750)
 
-        def _check_dom(b=box, pt=poll_timer, lp=loop) -> None:
+        def _check_dom(b=box, pt=poll_timer, lp=loop, st=scroll_state) -> None:
             def _on_js(res: Any) -> None:
                 if res and res != "[]":
                     b[0] = res
-                    pt.stop()
-                    if lp.isRunning():
-                        lp.quit()
+                    try:
+                        cur_cnt = len(json.loads(res))
+                    except Exception:
+                        cur_cnt = 0
+                    if cur_cnt >= limit or st["done_scrolls"] >= scroll_rounds:
+                        pt.stop()
+                        if lp.isRunning():
+                            lp.quit()
+                        return
+                    if cur_cnt == st["last_cnt"]:
+                        st["stale"] += 1
+                    else:
+                        st["stale"] = 0
+                        st["last_cnt"] = cur_cnt
+                    if st["stale"] >= 2:
+                        pt.stop()
+                        if lp.isRunning():
+                            lp.quit()
+                        return
+                    st["done_scrolls"] += 1
+                    page.runJavaScript("window.scrollBy(0, 2400);")
             page.runJavaScript(js, _on_js)
 
         poll_timer.timeout.connect(_check_dom)
         on_fin = lambda _ok, pt=poll_timer: pt.start()
         page.loadFinished.connect(on_fin)
-        QTimer.singleShot(9500, lambda pt=poll_timer, lp=loop: (pt.stop(), lp.quit() if lp.isRunning() else None))
+        QTimer.singleShot(per_url_timeout_ms, lambda pt=poll_timer, lp=loop: (pt.stop(), lp.quit() if lp.isRunning() else None))
         page.load(QUrl(user_url))
         loop.exec()
         poll_timer.stop()
