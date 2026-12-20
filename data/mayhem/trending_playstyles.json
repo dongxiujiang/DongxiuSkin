@@ -98,7 +98,6 @@
       ],
       "optionalAugments": [],
       "coreItemIds": [
-        "6610",
         "3042",
         "4645",
         "3089"
@@ -222,6 +221,97 @@
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1kQHP6zEvx"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1xASSBMEFS",
+      "name": "虚空裂隙·卡莎视频套路",
+      "platform": "B站实证",
+      "hotTag": "📺 化学催化剂i · 20.2万粉",
+      "summary": "[平台字幕] 化学催化剂i(11.8万播)：虚空裂隙·卡莎视频套路",
+      "coreAugments": [
+        "虚空裂隙",
+        "炼狱导管",
+        "魄罗爆破手",
+        "有始有终"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "4633",
+        "6676",
+        "4645",
+        "3102",
+        "4646",
+        "3152"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【虚空裂隙 / 炼狱导管 / 魄罗爆破手】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1xASSBMEFS",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "为什么得从适合虚空裂隙的法师聊起",
+        "凑不出一个近战玩火男莫甘娜出收集者",
+        "魄罗爆破手削弱",
+        "比有始有终弱很多"
+      ],
+      "creator": "化学催化剂i",
+      "creators": [
+        "化学催化剂i"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 201725,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1xASSBMEFS"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1ga1az6ELj",
+      "name": "AP卡莎最完美的出装公式！【海克斯大乱斗】小蓝狐邪…",
+      "platform": "B站实证",
+      "hotTag": "📺 Hylon · 3.3万粉",
+      "summary": "[平台字幕] Hylon(4.3万播)：AP卡莎最完美的出装公式！【海克斯大乱斗】小蓝狐邪…",
+      "coreAugments": [
+        "小蜜蜂！！！",
+        "虚幻武器"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3087",
+        "3115",
+        "3089",
+        "8010",
+        "2510",
+        "3006"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【小蜜蜂！！！ / 虚幻武器】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1ga1az6ELj",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "第二件做电刀",
+        "第一件选择纳什之牙的情况下",
+        "如果是前期拿到虚幻小蜜蜂D件",
+        "如果前期没有虚幻小蜜蜂"
+      ],
+      "creator": "Hylon",
+      "creators": [
+        "Hylon"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 33244,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🗡️ 虚幻武器"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1ga1az6ELj"
       ]
     },
     {
@@ -377,8 +467,7 @@
         "6676",
         "3084",
         "3083",
-        "6333",
-        "4629"
+        "6333"
       ],
       "skillOrder": "",
       "skillTip": "",
@@ -744,7 +833,6 @@
         "6653",
         "3508",
         "3004",
-        "3161",
         "3089",
         "4645"
       ],
@@ -818,6 +906,54 @@
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1qEWA6cEAv"
+      ]
+    }
+  ],
+  "92": [
+    {
+      "id": "bili_ext_BV1Anj36jEXm",
+      "name": "推荐六个海斗虚空冲刺玩法，剑姬，亚索，凯隐，贝蕾亚…",
+      "platform": "B站实证",
+      "hotTag": "📺 驻韩研究员 · 29.3万粉",
+      "summary": "[平台字幕] 驻韩研究员(6.7万播)：推荐六个海斗虚空冲刺玩法，剑姬，亚索，凯隐，贝蕾亚…",
+      "coreAugments": [
+        "秘术冲拳",
+        "虚空冲刺",
+        "全凭身法",
+        "无限循环往复"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3074",
+        "6333",
+        "3031",
+        "126697",
+        "6676",
+        "6672"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【秘术冲拳 / 虚空冲刺 / 全凭身法】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Anj36jEXm",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "出装上推荐一次做三项贪欲死舞三件套",
+        "后续装备在无尽穿甲弓",
+        "海斗3.0新增了一个叫虚空冲刺的海克斯",
+        "虚空冲刺绝对是现版本被很多人低估的海克斯"
+      ],
+      "creator": "驻韩研究员",
+      "creators": [
+        "驻韩研究员"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 292525,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Anj36jEXm"
       ]
     }
   ],
@@ -1083,6 +1219,44 @@
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1T2hX66EPA"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1qQW2zqEA2",
+      "name": "剑圣!!魔转物+踢踏舞+大招免控!!这把你来玩",
+      "platform": "B站实证",
+      "hotTag": "📺 安逸天晴 · 6.2万粉",
+      "summary": "[本地ASR转写] 安逸天晴(3.3万播)：剑圣!!魔转物+踢踏舞+大招免控!!这把你来玩",
+      "coreAugments": [
+        "踢踏舞",
+        "终极不可阻挡"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6676",
+        "3031"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【踢踏舞 / 终极不可阻挡】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1qQW2zqEA2",
+      "transcriptSource": "asr",
+      "evidenceQuotes": [
+        "全体起立,海克斯大乱斗中的无级剑胜强度堪称抄魔、初装选择、收集者、无尽之力、训认、四王之舞、公宿鞋、打职业的戴上极跑、搭配海克斯强化、无尽之认升级、无法转物力、踢踏舞、终极不可阻挡、大成之时、开启大招高原税统、直接天神下"
+      ],
+      "creator": "安逸天晴",
+      "creators": [
+        "安逸天晴"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 62111,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "💃 踢踏舞"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1qQW2zqEA2"
       ]
     }
   ],
@@ -1800,6 +1974,48 @@
       ]
     }
   ],
+  "82": [
+    {
+      "id": "bili_ext_BV1c51wBDEPz",
+      "name": "稳如城墙!!无限刷技能",
+      "platform": "B站实证",
+      "hotTag": "📺 安逸天晴 · 6.2万粉",
+      "summary": "[本地ASR转写] 安逸天晴(12.9万播)：稳如城墙!!无限刷技能",
+      "coreAugments": [
+        "炼狱导管",
+        "魔鬼之舞",
+        "尖端发明家"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3157",
+        "2502",
+        "6653"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【炼狱导管 / 魔鬼之舞 / 尖端发明家】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1c51wBDEPz",
+      "transcriptSource": "asr",
+      "evidenceQuotes": [
+        "最后拿到监顿发明家全面增幅、装备选择、中亚、冰掌、无终恨意、大面具、六条剑的也可以带上新之钢、成型后、轻松游龙、冰掌检肃连人、追着对面、平铸街普攻、移动精神、细耍对手",
+        "像主包着吧,开局拿到中亚升级、实现移动精神、接着拿到龙彩、练狱膏管、快速刷新技能、背三手、魔鬼之舞、双击师傅闻到手"
+      ],
+      "creator": "安逸天晴",
+      "creators": [
+        "安逸天晴"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 62111,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1c51wBDEPz"
+      ]
+    }
+  ],
   "12": [
     {
       "id": "bili_ext_BV1w2Ei6pEWG",
@@ -1933,6 +2149,46 @@
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1SLPTzFEBu"
+      ]
+    }
+  ],
+  "27": [
+    {
+      "id": "bili_ext_BV1gUCEByEo8",
+      "name": "玩一把开心一天",
+      "platform": "B站实证",
+      "hotTag": "📺 安逸天晴 · 6.2万粉",
+      "summary": "[本地ASR转写] 安逸天晴(3.9万播)：玩一把开心一天",
+      "coreAugments": [
+        "冰寒"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6653",
+        "3116",
+        "3083",
+        "3075"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【冰寒】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1gUCEByEo8",
+      "transcriptSource": "asr",
+      "evidenceQuotes": [
+        "冲进去逛一圈不是忘了开秋就是被几火火秒杀但今时不同网日主包这把海克斯拿到冰海、坎克印琴、西谢西西、装备选择时光杖、大面具、冰杖、狂徒、反甲冲进敌方后排轻松游龙就算对面天湖、巨沙、亮剑、百分之十五处决的收集者、龙菜描准尽照"
+      ],
+      "creator": "安逸天晴",
+      "creators": [
+        "安逸天晴"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 62111,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1gUCEByEo8"
       ]
     }
   ],
@@ -2734,6 +2990,52 @@
       ]
     }
   ],
+  "897": [
+    {
+      "id": "bili_ext_BV1VHaX6DEMM",
+      "name": "寒一个W打出7300真伤！64563层心之钢奎桑提…",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(3.0万播)：寒一个W打出7300真伤！64563层心之钢奎桑提…",
+      "coreAugments": [
+        "尖端发明家",
+        "大力",
+        "红包",
+        "全凭身法"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3084",
+        "2501",
+        "3111",
+        "3083"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【尖端发明家 / 大力 / 红包】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1VHaX6DEMM",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "64563层心之钢奎桑提，真就钢一下就死",
+        "我后面可以出霸王血铠",
+        "塔给了这个来个尖端吧",
+        "坦克也可以大力先锋茶"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1VHaX6DEMM"
+      ]
+    }
+  ],
   "60": [
     {
       "id": "bili_ext_BV17PrZBcEDa",
@@ -2892,6 +3194,55 @@
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV16Lse64ExJ"
+      ]
+    }
+  ],
+  "805": [
+    {
+      "id": "bili_ext_BV1PyKU6FEWN",
+      "name": "我已经找到了海斗洛克的正确答案，牙仙子+飞升仪式",
+      "platform": "B站实证",
+      "hotTag": "📺 驻韩研究员 · 29.3万粉",
+      "summary": "[平台字幕] 驻韩研究员(5.3万播)：我已经找到了海斗洛克的正确答案，牙仙子+飞升仪式",
+      "coreAugments": [
+        "牙仙子",
+        "飞升仪式",
+        "回归基本功",
+        "珠光护手"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3100",
+        "4645",
+        "3089",
+        "3020",
+        "3135",
+        "3157"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【牙仙子 / 飞升仪式 / 回归基本功】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1PyKU6FEWN",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "出装推荐巫妖影焰帽子",
+        "吸血鞋或者法穿鞋",
+        "目前洛克胜率最高的海克斯组合就是飞升仪式",
+        "加牙仙子"
+      ],
+      "creator": "驻韩研究员",
+      "creators": [
+        "驻韩研究员"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 292525,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🚫 回归基本功(禁R)"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1PyKU6FEWN"
       ]
     }
   ]

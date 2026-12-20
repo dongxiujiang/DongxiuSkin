@@ -1211,8 +1211,8 @@ class DongxiuSkinMayhemVideoExtractor:
         # 查找国服常用简称（如 泰达米尔 -> 蛮王，普朗克 -> 船长）
         nick = next((k for k, v in _CN_CHAMP_NICKNAMES.items() if v == cname and not k.isascii()), cname)
         queries = [
-            f"海克斯大乱斗 {nick} 出装 教学",
-            f"海克斯大乱斗 {nick}",
+            f"海克斯大乱斗 {nick} 套路 黑科技",
+            f"海克斯大乱斗 {nick} 符文 流派",
         ]
         bili_cookie_hdr = build_cookie_header_for_domain(self.store.data_dir, "bilibili.com")
         headers = {
@@ -1433,6 +1433,39 @@ def _extract_prerequisite_tags(core_augments: list[str], title: str = "", transc
     return tags
 
 
+_HYBRID_CHAMP_IDS: set[str] = {
+    "145", "10", "24", "81", "55", "17", "4", "110", "42", "35", "29",
+    "102", "77", "106", "23", "41", "22", "84", "67", "96", "5", "48", "131",
+}
+_PURE_AP_ITEMS: set[str] = {"3089", "4645", "3118", "6655", "6653", "2503", "3135", "3157", "4628", "4629", "3116", "3100", "3020", "3165", "4646"}
+_PURE_AD_ITEMS: set[str] = {"3031", "6676", "3036", "3032", "3094", "3046", "3006", "6333", "3142", "6696", "6694", "3814", "6698", "6699", "6610", "3074", "3071", "3161", "3053", "3078", "6675", "6673"}
+
+
+def _clean_cross_contaminated_items(
+    item_ids: list[str],
+    champion_id: str,
+    core_augments: list[str],
+    title: str,
+) -> list[str]:
+    """AP/AD 装备防串味自检：非双修/法转物/物转法/大法师/虚幻武器场景下，剔除孤立串味单件。"""
+    if len(item_ids) < 2:
+        return item_ids
+    text = f"{title} {' '.join(core_augments or [])}"
+    allow_hybrid = (
+        str(champion_id) in _HYBRID_CHAMP_IDS
+        or any(k in text for k in ("魔法转物理", "物理转法术", "魔转物", "物转法", "大法师", "虚幻武器", "双修", "混伤", "AP", "ap", "法爆"))
+    )
+    if allow_hybrid:
+        return item_ids
+    ap_hits = [i for i in item_ids if i in _PURE_AP_ITEMS]
+    ad_hits = [i for i in item_ids if i in _PURE_AD_ITEMS]
+    if len(ad_hits) >= 2 and len(ap_hits) == 1:
+        return [i for i in item_ids if i not in _PURE_AP_ITEMS]
+    if len(ap_hits) >= 2 and len(ad_hits) == 1:
+        return [i for i in item_ids if i not in _PURE_AD_ITEMS]
+    return item_ids
+
+
 def build_creator_playstyle_entries(
     extractions: list[VideoExtractionResult],
 ) -> list[dict[str, Any]]:
@@ -1495,6 +1528,15 @@ def build_creator_playstyle_entries(
         is_dy = ("douyin.com" in surl) or ("抖音" in str(r.platform or ""))
         plat_label = "抖音实证" if is_dy else "B站实证"
         entry = r.to_playstyle_entry()
+        clean_iids = _clean_cross_contaminated_items(
+            list(entry.get("coreItemIds") or []),
+            str(r.champion_id or ""),
+            list(r.core_augments or []),
+            title_s,
+        )
+        entry["coreItemIds"] = clean_iids
+        if len(clean_iids) < 2 and not entry.get("skillOrder"):
+            continue
         entry["platform"] = plat_label
         entry["creator"] = author
         entry["creators"] = [author]
