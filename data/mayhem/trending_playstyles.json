@@ -1913,6 +1913,25 @@
       ],
       "whenToUse": "抽到【无限循环往复】即可直接成型",
       "whenNotToUse": ""
+    },
+    {
+      "id": "bili_BV1g9CazBEZ6",
+      "name": "大法师·艾希B站套路",
+      "platform": "B站热门",
+      "hotTag": "B站热播",
+      "summary": "B站 UP主「无敌北勺」(15.8万播放)：大法师·艾希B站套路",
+      "coreAugments": [
+        "大法师"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3118",
+        "4005",
+        "4628"
+      ],
+      "whenToUse": "抽到【大法师】即可直接成型",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1g9CazBEZ6"
     }
   ],
   "23": [
@@ -2073,6 +2092,25 @@
       ],
       "whenToUse": "连招开启反击风暴（E）后跳斩（Q）进场，手动关闭E晕住敌人并开启大招接重击（W）倾泻伤害，随后利用中娅沙漏拖技能CD。",
       "whenNotToUse": ""
+    },
+    {
+      "id": "bili_BV1FRU8zZEgH",
+      "name": "虚幻武器·贾克斯B站套路",
+      "platform": "B站热门",
+      "hotTag": "B站黑科技",
+      "summary": "B站 UP主「下木友人帐」(1522播放)：虚幻武器·贾克斯B站套路",
+      "coreAugments": [
+        "虚幻武器"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "2510",
+        "3146",
+        "6333"
+      ],
+      "whenToUse": "抽到【虚幻武器】即可直接成型",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1FRU8zZEgH"
     }
   ],
   "25": [
@@ -2610,6 +2648,28 @@
       ],
       "whenToUse": "抽到【尤里卡】即可直接成型",
       "whenNotToUse": ""
+    },
+    {
+      "id": "bili_BV1bvmdzCEVi",
+      "name": "姿态玩海斗4.0：越死越兴奋！无限循环+最大雪球+…",
+      "platform": "B站热门",
+      "hotTag": "B站黑科技",
+      "summary": "B站 UP主「紫皮大蒜的皮克司」(3784播放)：姿态玩海斗4.0：越死越兴奋！无限循环+最大雪球+… | 姿态玩海斗4.0：越死越兴奋！无限循环+最大雪球+有始有终+小蜜蜂+没法力死歌26杀，法强高达1131，全程拿命打输出，越死越快乐，伤害遥遥领先！",
+      "coreAugments": [
+        "小蜜蜂！！！",
+        "有始有终"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3118",
+        "3089",
+        "4645",
+        "3135",
+        "3157"
+      ],
+      "whenToUse": "抽到【小蜜蜂！！！ / 有始有终】即可直接成型",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1bvmdzCEVi"
     }
   ],
   "31": [
@@ -3438,6 +3498,25 @@
       ],
       "whenToUse": "抽到【易损】即可直接成型",
       "whenNotToUse": ""
+    },
+    {
+      "id": "bili_BV1ZjyAzPEWm",
+      "name": "弹跳蜜蜂·库奇B站套路",
+      "platform": "B站热门",
+      "hotTag": "B站热播",
+      "summary": "B站 UP主「草冢」(9.6万播放)：弹跳蜜蜂·库奇B站套路 | 海斗专属报告（视频下方橱窗）： 把你最近约 1000 局对局（全部模式）中的海斗对局数据，做成一份专属报告：隐藏分走势、本命英雄、拿过的海克斯、遇到过多少 AP 寒冰和 AP 巨魔",
+      "coreAugments": [
+        "弹跳蜜蜂"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6676",
+        "3033",
+        "3031"
+      ],
+      "whenToUse": "抽到【弹跳蜜蜂】即可直接成型",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1ZjyAzPEWm"
     }
   ],
   "43": [
@@ -3662,6 +3741,25 @@
       ],
       "whenToUse": "抽到【老练狙神】即可直接成型",
       "whenNotToUse": ""
+    },
+    {
+      "id": "bili_BV1xYUvz7Eub",
+      "name": "地形专家·特朗德尔B站套路",
+      "platform": "B站热门",
+      "hotTag": "B站黑科技",
+      "summary": "B站 UP主「无敌北勺」(1996播放)：地形专家·特朗德尔B站套路",
+      "coreAugments": [
+        "地形专家"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3078",
+        "3153",
+        "6333"
+      ],
+      "whenToUse": "抽到【地形专家】即可直接成型",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1xYUvz7Eub"
     }
   ],
   "50": [
@@ -3961,6 +4059,25 @@
       ],
       "whenToUse": "抽到【虚幻武器】即可直接成型",
       "whenNotToUse": ""
+    },
+    {
+      "id": "bili_BV12naZ6dE7Z",
+      "name": "《无限天雷机器人！让对手全部渡雷劫！符文大乱斗就要…",
+      "platform": "B站热门",
+      "hotTag": "B站热播",
+      "summary": "B站 UP主「冬眠坊主Official」(5.0万播放)：《无限天雷机器人！让对手全部渡雷劫！符文大乱斗就要…",
+      "coreAugments": [
+        "虚幻武器"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3084",
+        "3119",
+        "3083"
+      ],
+      "whenToUse": "抽到【虚幻武器】即可直接成型",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV12naZ6dE7Z"
     }
   ],
   "54": [
@@ -4822,6 +4939,28 @@
       ],
       "whenToUse": "队友能让你补炮车叠Q，中期接管团战",
       "whenNotToUse": "对面强风筝控制链让你完全摸不到人"
+    },
+    {
+      "id": "bili_BV1smU8zYEie",
+      "name": "【乱斗教授】坦克引擎+科学怪人+钢化你心天糊狗头1…",
+      "platform": "B站热门",
+      "hotTag": "B站黑科技",
+      "summary": "B站 UP主「乱斗爽局」(1537播放)：【乱斗教授】坦克引擎+科学怪人+钢化你心天糊狗头1… | 源:乱斗教授 持续更新海斗爽局",
+      "coreAugments": [
+        "钢化你心",
+        "坦克引擎"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3084",
+        "2502",
+        "6665",
+        "3075",
+        "3068"
+      ],
+      "whenToUse": "抽到【钢化你心 / 坦克引擎】即可直接成型",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1smU8zYEie"
     }
   ],
   "76": [
@@ -5332,6 +5471,47 @@
       ],
       "whenToUse": "后期Q技能无冷却，十秒一个全屏大招，压制力极强。",
       "whenNotToUse": ""
+    },
+    {
+      "id": "bili_BV1K6mdzgE5p",
+      "name": "亮出你的剑·伊泽瑞尔B站套路",
+      "platform": "B站热门",
+      "hotTag": "B站黑科技",
+      "summary": "B站 UP主「草冢」(2.8万播放)：亮出你的剑·伊泽瑞尔B站套路 | 海斗助手：https://aramhex.com 助手开源仓库（GitHub）：https://github.com/czgreat/aramhex 峡谷里 AP EZ 到处都是，",
+      "coreAugments": [
+        "亮出你的剑",
+        "魔法转物理",
+        "终极九头蛇"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "226668",
+        "3078",
+        "3004",
+        "2517"
+      ],
+      "whenToUse": "抽到【亮出你的剑 / 魔法转物理】即可直接成型",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1K6mdzgE5p"
+    },
+    {
+      "id": "bili_BV1D8UtzKE3c",
+      "name": "【乱斗摆渡人-青珂·海斗4.0】单曲 Q+缩小引擎…",
+      "platform": "B站热门",
+      "hotTag": "B站黑科技",
+      "summary": "B站 UP主「剑斩春风R」(1573播放)：【乱斗摆渡人-青珂·海斗4.0】单曲 Q+缩小引擎… | 海克斯：狙神飞星 / 暗影疾奔 / 亮出你的剑 / 缩小引擎",
+      "coreAugments": [
+        "缩小引擎"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3078",
+        "3004",
+        "2517"
+      ],
+      "whenToUse": "抽到【缩小引擎】即可直接成型",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1D8UtzKE3c"
     }
   ],
   "82": [
@@ -6636,6 +6816,25 @@
       ],
       "whenToUse": "抽到【鼓声暴起 低音轰鸣】即可直接成型",
       "whenNotToUse": ""
+    },
+    {
+      "id": "bili_BV1vZmQz3EYV",
+      "name": "急急小子·赫卡里姆B站套路",
+      "platform": "B站热门",
+      "hotTag": "B站黑科技",
+      "summary": "B站 UP主「影哨槑世玺」(3461播放)：急急小子·赫卡里姆B站套路",
+      "coreAugments": [
+        "急急小子"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "2517",
+        "6333",
+        "3004"
+      ],
+      "whenToUse": "抽到【急急小子】即可直接成型",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1vZmQz3EYV"
     }
   ],
   "122": [
@@ -8692,6 +8891,25 @@
       ],
       "whenToUse": "抽到【扇巴掌】即可直接成型",
       "whenNotToUse": ""
+    },
+    {
+      "id": "bili_BV1t8UvzJEBb",
+      "name": "130层扇巴掌剑魔！护盾无限刷，这一剑你顶得住吗",
+      "platform": "B站热门",
+      "hotTag": "B站黑科技",
+      "summary": "B站 UP主「大乱斗录像厅」(2097播放)：130层扇巴掌剑魔！护盾无限刷，这一剑你顶得住吗 | 乱斗教授",
+      "coreAugments": [
+        "扇巴掌"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "126697",
+        "2517",
+        "6333"
+      ],
+      "whenToUse": "抽到【扇巴掌】即可直接成型",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1t8UvzJEBb"
     }
   ],
   "267": [
@@ -10140,6 +10358,26 @@
       ],
       "whenToUse": "抽到【珠光护手】即可直接成型",
       "whenNotToUse": ""
+    },
+    {
+      "id": "bili_BV18XmRzGErD",
+      "name": "【乱斗教授】珠光护手+大力大招流天糊腕豪一个大招全…",
+      "platform": "B站热门",
+      "hotTag": "B站黑科技",
+      "summary": "B站 UP主「乱斗爽局」(3500播放)：【乱斗教授】珠光护手+大力大招流天糊腕豪一个大招全… | 源:乱斗教授 持续更新海斗爽局",
+      "coreAugments": [
+        "珠光护手",
+        "大力"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3084",
+        "2501",
+        "3083"
+      ],
+      "whenToUse": "抽到【珠光护手 / 大力】即可直接成型",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV18XmRzGErD"
     }
   ],
   "876": [
@@ -10666,6 +10904,25 @@
       ],
       "whenToUse": "抽到【亮出你的剑】即可直接成型",
       "whenNotToUse": ""
+    },
+    {
+      "id": "bili_BV1EYU4zLEEK",
+      "name": "零CD机关枪小火龙！25层Q触发三次秘术冲拳，一口…",
+      "platform": "B站热门",
+      "hotTag": "B站黑科技",
+      "summary": "B站 UP主「大乱斗录像厅」(8309播放)：零CD机关枪小火龙！25层Q触发三次秘术冲拳，一口… | 某不知名网友小傅",
+      "coreAugments": [
+        "秘术冲拳"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3508",
+        "3031",
+        "3036"
+      ],
+      "whenToUse": "抽到【秘术冲拳】即可直接成型",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1EYU4zLEEK"
     }
   ],
   "902": [

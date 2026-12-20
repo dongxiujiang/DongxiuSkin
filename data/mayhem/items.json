@@ -1927,100 +1927,36 @@
       "ap_burst"
     ]
   },
-  "2520": {
-    "id": "2520",
-    "name": "破垒者",
-    "icon": "https://game.gtimg.cn/images/lol/act/img/item/2520.png",
-    "category": "complete_equipment",
-    "total": 3000,
-    "tags": []
-  },
-  "2141": {
-    "id": "2141",
-    "name": "帽子饮品",
-    "icon": "https://game.gtimg.cn/images/lol/act/img/item/2141.png",
-    "category": "complete_equipment",
-    "total": 3000,
-    "tags": []
-  },
-  "1055": {
-    "id": "1055",
-    "name": "多兰之刃",
-    "icon": "https://game.gtimg.cn/images/lol/act/img/item/1055.png",
-    "category": "complete_equipment",
-    "total": 3000,
-    "tags": []
-  },
-  "1056": {
-    "id": "1056",
-    "name": "多兰之戒",
-    "icon": "https://game.gtimg.cn/images/lol/act/img/item/1056.png",
-    "category": "complete_equipment",
-    "total": 3000,
-    "tags": []
-  },
-  "1054": {
-    "id": "1054",
-    "name": "多兰之盾",
-    "icon": "https://game.gtimg.cn/images/lol/act/img/item/1054.png",
-    "category": "complete_equipment",
-    "total": 3000,
-    "tags": []
-  },
-  "3363": {
-    "id": "3363",
-    "name": "远见改造",
-    "icon": "https://game.gtimg.cn/images/lol/act/img/item/3363.png",
-    "category": "complete_equipment",
-    "total": 3000,
-    "tags": []
-  },
-  "6701": {
-    "id": "6701",
-    "name": "禁忌时机",
-    "icon": "https://game.gtimg.cn/images/lol/act/img/item/6701.png",
-    "category": "complete_equipment",
-    "total": 3000,
-    "tags": []
-  },
-  "3330": {
-    "id": "3330",
-    "name": "草间人",
-    "icon": "https://game.gtimg.cn/images/lol/act/img/item/3330.png",
-    "category": "complete_equipment",
-    "total": 3000,
-    "tags": []
-  },
-  "6032": {
-    "id": "6032",
-    "name": "属性加成",
-    "icon": "https://game.gtimg.cn/images/lol/act/img/item/6032.png",
-    "category": "complete_equipment",
-    "total": 3000,
-    "tags": []
-  },
-  "3097": {
-    "id": "3097",
-    "name": "岚切",
-    "icon": "https://game.gtimg.cn/images/lol/act/img/item/3097.png",
-    "category": "complete_equipment",
-    "total": 3000,
-    "tags": []
-  },
-  "3002": {
-    "id": "3002",
-    "name": "引路者",
-    "icon": "https://game.gtimg.cn/images/lol/act/img/item/3002.png",
-    "category": "complete_equipment",
-    "total": 3000,
-    "tags": []
-  },
   "1040": {
     "id": "1040",
     "name": "黑曜石锋刃",
     "icon": "https://game.gtimg.cn/images/lol/act/img/item/1040.png",
     "category": "component",
     "total": 350,
+    "tags": []
+  },
+  "1054": {
+    "id": "1054",
+    "name": "多兰之盾",
+    "icon": "https://game.gtimg.cn/images/lol/act/img/item/1054.png",
+    "category": "component",
+    "total": 450,
+    "tags": []
+  },
+  "1055": {
+    "id": "1055",
+    "name": "多兰之刃",
+    "icon": "https://game.gtimg.cn/images/lol/act/img/item/1055.png",
+    "category": "component",
+    "total": 450,
+    "tags": []
+  },
+  "1056": {
+    "id": "1056",
+    "name": "多兰之戒",
+    "icon": "https://game.gtimg.cn/images/lol/act/img/item/1056.png",
+    "category": "component",
+    "total": 400,
     "tags": []
   },
   "1082": {
@@ -2167,6 +2103,14 @@
     "total": 75,
     "tags": []
   },
+  "2141": {
+    "id": "2141",
+    "name": "帽子饮品",
+    "icon": "https://game.gtimg.cn/images/lol/act/img/item/2141.png",
+    "category": "component",
+    "total": 300,
+    "tags": []
+  },
   "2142": {
     "id": "2142",
     "name": "威能饮品",
@@ -2223,6 +2167,14 @@
     "total": 1000,
     "tags": []
   },
+  "2520": {
+    "id": "2520",
+    "name": "破垒者",
+    "icon": "https://game.gtimg.cn/images/lol/act/img/item/2520.png",
+    "category": "component",
+    "total": 663,
+    "tags": []
+  },
   "3005": {
     "id": "3005",
     "name": "鬼蟹",
@@ -2245,6 +2197,14 @@
     "icon": "https://game.gtimg.cn/images/lol/act/img/item/3041.png",
     "category": "component",
     "total": 1150,
+    "tags": []
+  },
+  "3097": {
+    "id": "3097",
+    "name": "岚切",
+    "icon": "https://game.gtimg.cn/images/lol/act/img/item/3097.png",
+    "category": "component",
+    "total": 700,
     "tags": []
   },
   "3105": {
@@ -2327,10 +2287,26 @@
     "total": 0,
     "tags": []
   },
+  "3330": {
+    "id": "3330",
+    "name": "草间人",
+    "icon": "https://game.gtimg.cn/images/lol/act/img/item/3330.png",
+    "category": "component",
+    "total": 0,
+    "tags": []
+  },
   "3340": {
     "id": "3340",
     "name": "侦察守卫",
     "icon": "https://game.gtimg.cn/images/lol/act/img/item/3340.png",
+    "category": "component",
+    "total": 0,
+    "tags": []
+  },
+  "3363": {
+    "id": "3363",
+    "name": "远见改造",
+    "icon": "https://game.gtimg.cn/images/lol/act/img/item/3363.png",
     "category": "component",
     "total": 0,
     "tags": []
@@ -2541,6 +2517,14 @@
     "icon": "https://game.gtimg.cn/images/lol/act/img/item/5006.png",
     "category": "component",
     "total": 0,
+    "tags": []
+  },
+  "6032": {
+    "id": "6032",
+    "name": "属性加成",
+    "icon": "https://game.gtimg.cn/images/lol/act/img/item/6032.png",
+    "category": "component",
+    "total": 750,
     "tags": []
   },
   "6697": {
@@ -6053,6 +6037,22 @@
     "icon": "https://game.gtimg.cn/images/lol/act/img/item/773521.png",
     "category": "component",
     "total": 35,
+    "tags": []
+  },
+  "6701": {
+    "id": "6701",
+    "name": "禁忌时机",
+    "icon": "https://game.gtimg.cn/images/lol/act/img/item/6701.png",
+    "category": "complete_equipment",
+    "total": 3000,
+    "tags": []
+  },
+  "3002": {
+    "id": "3002",
+    "name": "引路者",
+    "icon": "https://game.gtimg.cn/images/lol/act/img/item/3002.png",
+    "category": "complete_equipment",
+    "total": 3000,
     "tags": []
   }
 }

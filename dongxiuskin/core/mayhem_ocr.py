@@ -316,12 +316,12 @@ def compute_augment_card_layouts(win: ScreenRect) -> list[AugmentCardLayout]:
     """根据游戏客户区计算 3 张海克斯卡片的自适应 ROI（兼容 16:9、16:10 与 21:9）。"""
     ui_x, ui_y, ui_w, ui_h = _compute_ui_safe_box(win)
 
-    centers_x = (0.285, 0.500, 0.715)
-    card_w = int(ui_w * 0.205)
-    title_w = int(ui_w * 0.210)
+    centers_x = (0.308, 0.500, 0.692)
+    card_w = int(ui_w * 0.168)
+    title_w = int(ui_w * 0.180)
 
-    card_top = ui_y + int(ui_h * 0.240)
-    card_h = int(ui_h * 0.440)  # 截至 ~0.680，避开底部刷新/重随按钮
+    card_top = ui_y + int(ui_h * 0.197)
+    card_h = int(ui_h * 0.467)  # 精准贴合三选一卡片外金框（避开上方提示与底部重随按钮）
 
     # 覆盖卡片中上部标题区（y: 0.27 ~ 0.56），兼容不同 HUD 缩放
     title_top = ui_y + int(ui_h * 0.270)
@@ -345,15 +345,15 @@ def compute_augment_card_layouts(win: ScreenRect) -> list[AugmentCardLayout]:
 
 
 def compute_cursor_tooltip_rect(cursor_pos: tuple[int, int], win: ScreenRect) -> ScreenRect:
-    """以当前光标为锚点，计算头像左侧海克斯 Tooltip 标题自适应截取框。"""
+    """以当前光标为锚点，计算头像左侧海克斯 Tooltip 标题自适应截取框（覆盖长描述高弹窗）。"""
     mx, my = cursor_pos
     _, _, ui_w, ui_h = _compute_ui_safe_box(win)
-    # 头像左侧悬停时，Tooltip 固定弹在光标正上方偏右；框体约 22% 宽 x 20% 高
-    box_w = max(240, int(ui_w * 0.22))
-    box_h = max(130, int(ui_h * 0.20))
+    # 头像左侧悬停时，长描述/任务类海克斯 Tooltip 高度可达 360~450px，框体取 28% 宽 x 44% 高确保绝不截断顶部标题
+    box_w = max(300, int(ui_w * 0.28))
+    box_h = max(240, int(ui_h * 0.44))
 
     left = mx - int(box_w * 0.14)
-    top = my - box_h - max(10, int(ui_h * 0.014))
+    top = my - box_h - max(6, int(ui_h * 0.010))
 
     # 自动钳制在游戏窗口内（兼容极端边缘位置）
     if top < win.top + 4:
@@ -361,6 +361,32 @@ def compute_cursor_tooltip_rect(cursor_pos: tuple[int, int], win: ScreenRect) ->
     left = max(win.left + 4, min(left, win.right - box_w - 4))
     top = max(win.top + 4, min(top, win.bottom - box_h - 4))
     return ScreenRect(left, top, min(box_w, win.width - 8), min(box_h, win.height - 8))
+
+
+def compute_picked_augment_slot_centers(win: ScreenRect) -> list[tuple[int, int]]:
+    """计算头像左侧 3×2 已选海克斯图标槽位中心坐标（实机 1080p 校准，自适应不同分辨率）。"""
+    ui_x, ui_y, ui_w, ui_h = _compute_ui_safe_box(win)
+    cols = (0.286, 0.308, 0.330)
+    rows = (0.930, 0.972)
+    return [
+        (ui_x + int(ui_w * cx), ui_y + int(ui_h * cy))
+        for cy in rows
+        for cx in cols
+    ]
+
+
+def set_cursor_pos(x: int, y: int) -> bool:
+    """移动 Windows 鼠标指针并发送轻微移动事件，触发游戏内悬停 Tooltip。"""
+    if os.name != "nt":
+        return False
+    try:
+        user32 = ctypes.windll.user32
+        ok = bool(user32.SetCursorPos(int(x), int(y)))
+        # 触发轻量相对移动事件，确保 DirectX/LoL 立即响应悬停
+        user32.mouse_event(0x0001, 0, 0, 0, 0)
+        return ok
+    except Exception:
+        return False
 
 
 def _grab_region_rgb(rect: ScreenRect) -> np.ndarray | None:
@@ -394,7 +420,8 @@ def _guess_rarity_from_rgb(rgb: np.ndarray) -> str:
     r, g, b = sample[:, :, 0], sample[:, :, 1], sample[:, :, 2]
     max_c = np.maximum(np.maximum(r, g), b)
     min_c = np.minimum(np.minimum(r, g), b)
-    sat = np.where(max_c > 1e-3, (max_c - min_c) / max_c, 0.0)
+    sat = np.zeros_like(max_c, dtype=np.float32)
+    np.divide(max_c - min_c, max_c, out=sat, where=max_c > 1e-3)
     mean_sat = float(np.mean(sat))
     mean_r = float(np.mean(r))
     mean_g = float(np.mean(g))
@@ -716,9 +743,9 @@ class DongxiuSkinMayhemOCR:
         cx = (tx1 + tx2) // 2
 
         _, _, ui_w, ui_h = _compute_ui_safe_box(win)
-        card_w = max(tx2 - tx1 + 44, int(ui_w * 0.195))
-        card_top = max(win.top + 8, ty1 - int(ui_h * 0.19))
-        card_bottom = min(win.bottom - 8, ty2 + int(ui_h * 0.20))
+        card_w = max(tx2 - tx1 + 36, int(ui_w * 0.168))
+        card_top = max(win.top + 8, ty1 - int(ui_h * 0.243))
+        card_bottom = min(win.bottom - 8, ty2 + int(ui_h * 0.196))
         card_h = max(120, card_bottom - card_top)
 
         banner_h = max(44, int(ui_h * 0.052))
@@ -926,26 +953,26 @@ class DongxiuSkinMayhemOCR:
             return [], [None, None, None]
         return self.scan_three_cards_from_image(crop, scan_rect, win, force=force)
 
-    def match_tooltip_image(
+    def _match_tooltip_ocr_lines(
         self,
+        res: list[Any],
         crop: np.ndarray,
-        min_confidence: float = 0.68,
+        min_confidence: float,
     ) -> AugmentMatch | None:
-        """从头像左侧悬停弹出的 Tooltip 小图中识别顶部海克斯标题。"""
-        if crop is None or not self._looks_like_text_box(crop):
-            return None
-        res = self._run_ocr(crop)
+        """从 Tooltip OCR 结果中遍历全部候选行匹配海克斯标题（避免上方战场/聊天文字挤占前 3 行导致漏识）。"""
         if not res:
             return None
-
-        # 按纵坐标从上到下排序，Tooltip 第一/二行即为海克斯名称
+        _SKIP_LABELS = {
+            "棱彩强化", "黄金强化", "白银强化", "棱彩", "黄金", "白银",
+            "海克斯强化", "强化", "冷却时间", "已拥有",
+        }
         ordered: list[tuple[float, str, Any]] = []
         for item in res:
             if not isinstance(item, (list, tuple)) or len(item) < 2:
                 continue
             box, txt = item[0], str(item[1] or "").strip()
             compact = "".join(txt.split())
-            if not (2 <= len(compact) <= 16):
+            if not (1 <= len(compact) <= 24):
                 continue
             try:
                 y_top = min(float(pt[1]) for pt in box)
@@ -955,9 +982,8 @@ class DongxiuSkinMayhemOCR:
 
         ordered.sort(key=lambda x: x[0])
         best_match: AugmentMatch | None = None
-        # 优先检查顶部前 3 行（跳过可能的小标签如“棱彩强化”/“黄金强化”）
-        for _y, text, box in ordered[:3]:
-            if text in ("棱彩强化", "黄金强化", "白银强化", "棱彩", "黄金", "白银", "海克斯强化"):
+        for _y, text, box in ordered[:14]:
+            if text in _SKIP_LABELS:
                 continue
             hint_rarity = ""
             try:
@@ -969,12 +995,43 @@ class DongxiuSkinMayhemOCR:
                     hint_rarity = _guess_rarity_from_rgb(crop[y1:y2, x1:x2])
             except Exception:
                 pass
-            m = self.engine.match_augment_text(text, hint_rarity=hint_rarity, min_confidence=min_confidence)
-            if m is not None and (best_match is None or m.confidence > best_match.confidence):
-                best_match = m
-                if m.confidence >= 0.88:
-                    break
+            # 同时尝试原文本与剥离常见前缀/后缀后的文本
+            candidates = [text]
+            for prefix in ("棱彩强化", "黄金强化", "白银强化", "海克斯强化", "棱彩", "黄金", "白银"):
+                if text.startswith(prefix) and len(text) > len(prefix) + 1:
+                    candidates.append(text[len(prefix):].lstrip(":：·- "))
+                elif text.endswith(prefix) and len(text) > len(prefix) + 1:
+                    candidates.append(text[:-len(prefix)].rstrip(":：·- "))
+            for cand in candidates:
+                m = self.engine.match_augment_text(cand, hint_rarity=hint_rarity, min_confidence=min_confidence)
+                if m is not None and (best_match is None or m.confidence > best_match.confidence):
+                    best_match = m
+                    if m.confidence >= 0.90:
+                        return best_match
         return best_match
+
+    def match_tooltip_image(
+        self,
+        crop: np.ndarray,
+        min_confidence: float = 0.62,
+    ) -> AugmentMatch | None:
+        """从头像左侧悬停弹出的 Tooltip 小图中识别海克斯标题（首轮未命中时自动 2× 放大补扫小字体）。"""
+        if crop is None or not self._looks_like_text_box(crop):
+            return None
+        res = self._run_ocr(crop)
+        m = self._match_tooltip_ocr_lines(res or [], crop, min_confidence=min_confidence)
+        if m is not None:
+            return m
+        # 2× 放大补扫：显著提升 WinRT 对 1080p 小号中文标题（2~4 字）的召回率
+        try:
+            import cv2  # type: ignore[import-not-found]
+            if crop.shape[1] < 960 and crop.shape[0] < 960:
+                up = cv2.resize(crop, (crop.shape[1] * 2, crop.shape[0] * 2), interpolation=cv2.INTER_CUBIC)
+                res2 = self._run_ocr(up)
+                return self._match_tooltip_ocr_lines(res2 or [], up, min_confidence=min_confidence)
+        except Exception:
+            pass
+        return None
 
     def scan_tooltip_at_cursor(
         self,
@@ -994,3 +1051,74 @@ class DongxiuSkinMayhemOCR:
         if crop is None:
             return None
         return self.match_tooltip_image(crop, min_confidence=min_confidence)
+
+    def scan_all_picked_augments_auto(
+        self,
+        win_rect: ScreenRect | None = None,
+        min_confidence: float = 0.66,
+    ) -> list[AugmentMatch]:
+        """一键自动扫过头像左侧 3×2 已选海克斯槽位（跳过空槽），全部识别后瞬间归位鼠标。"""
+        win = win_rect or get_lol_game_window_rect()
+        if win is None:
+            return []
+        slots = compute_picked_augment_slot_centers(win)
+        if not slots:
+            return []
+
+        # 先截一次 3×2 槽位区域，只对有图标像素的非空槽位触发悬停
+        ui_x, ui_y, ui_w, ui_h = _compute_ui_safe_box(win)
+        tray_rect = ScreenRect(
+            left=max(win.left, ui_x + int(ui_w * 0.270)),
+            top=max(win.top, ui_y + int(ui_h * 0.905)),
+            width=max(20, int(ui_w * 0.078)),
+            height=max(20, int(ui_h * 0.090)),
+        )
+        tray_rgb = _grab_region_rgb(tray_rect)
+        active_slots: list[tuple[int, int]] = []
+        if tray_rgb is not None and tray_rgb.size > 0:
+            th, tw = tray_rgb.shape[:2]
+            patch_r = max(6, int(min(ui_w, ui_h) * 0.008))
+            for sx, sy in slots:
+                rx = sx - tray_rect.left
+                ry = sy - tray_rect.top
+                x1, x2 = max(0, rx - patch_r), min(tw, rx + patch_r)
+                y1, y2 = max(0, ry - patch_r), min(th, ry + patch_r)
+                if x2 > x1 + 2 and y2 > y1 + 2:
+                    patch = tray_rgb[y1:y2, x1:x2].astype(np.float32)
+                    luma = 0.299 * patch[:, :, 0] + 0.587 * patch[:, :, 1] + 0.114 * patch[:, :, 2]
+                    if float(np.max(luma)) >= 85.0 and float(np.std(luma)) >= 12.0:
+                        active_slots.append((sx, sy))
+        if not active_slots:
+            # 兜底：若 HUD 缩放偏移导致亮度预检未命中，扫描前 4 个常见槽位
+            active_slots = slots[:4]
+
+        orig_pos = get_cursor_pos()
+        found: list[AugmentMatch] = []
+        seen_ids: set[str] = set()
+        try:
+            for idx, (sx, sy) in enumerate(active_slots):
+                if not set_cursor_pos(sx, sy):
+                    # 游戏以管理员/反作弊权限运行时 Windows UIPI 会拦截 SetCursorPos，立即退出并交由实时划扫接管
+                    if idx == 0:
+                        return []
+                    continue
+                if idx == 0:
+                    cur_after = get_cursor_pos()
+                    if cur_after is None or abs(cur_after[0] - sx) > 18 or abs(cur_after[1] - sy) > 18:
+                        return []
+                time.sleep(0.16)
+                m = self.scan_tooltip_at_cursor(
+                    cursor_pos=(sx, sy), win_rect=win, min_confidence=min_confidence
+                )
+                if m is None:
+                    time.sleep(0.09)
+                    m = self.scan_tooltip_at_cursor(
+                        cursor_pos=(sx, sy), win_rect=win, min_confidence=min_confidence
+                    )
+                if m is not None and m.augment_id not in seen_ids:
+                    seen_ids.add(m.augment_id)
+                    found.append(m)
+        finally:
+            if orig_pos is not None:
+                set_cursor_pos(orig_pos[0], orig_pos[1])
+        return found

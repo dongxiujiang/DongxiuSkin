@@ -14,8 +14,8 @@ import time
 from pathlib import Path
 from typing import Any
 
-from PySide6.QtCore import QObject, QPoint, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QFont, QPainter, QPen, QPixmap
+from PySide6.QtCore import QObject, QPoint, QRectF, Qt, QTimer, Signal
+from PySide6.QtGui import QColor, QFont, QGuiApplication, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
@@ -85,7 +85,37 @@ def _set_win32_click_through(widget: QWidget, enabled: bool) -> None:
 
 
 class _SingleCardBanner(QWidget):
-    """单张海克斯卡片正上方的透明置顶评级横幅（始终鼠标穿透）。"""
+    """单张海克斯卡片四周的透明镂空发光边框（红=首选、金=推荐、白=一般，始终鼠标穿透）。"""
+
+    _PALETTES: dict[str, dict[str, Any]] = {
+        "red": {
+            "glow": QColor(239, 68, 68, 125),
+            "core": QColor(255, 59, 48, 248),
+            "corner": QColor(254, 202, 202, 250),
+            "pill_bg": QColor(220, 38, 38, 232),
+            "pill_fg": QColor(255, 255, 255),
+            "width": 4.0,
+            "tag": "★ 首选",
+        },
+        "gold": {
+            "glow": QColor(251, 191, 36, 115),
+            "core": QColor(251, 191, 36, 242),
+            "corner": QColor(254, 240, 138, 245),
+            "pill_bg": QColor(245, 158, 11, 228),
+            "pill_fg": QColor(15, 23, 42),
+            "width": 3.5,
+            "tag": "推荐",
+        },
+        "white": {
+            "glow": QColor(248, 250, 252, 75),
+            "core": QColor(248, 250, 252, 225),
+            "corner": QColor(255, 255, 255, 235),
+            "pill_bg": QColor(241, 245, 249, 215),
+            "pill_fg": QColor(15, 23, 42),
+            "width": 2.5,
+            "tag": "一般",
+        },
+    }
 
     def __init__(self) -> None:
         super().__init__(None)
@@ -98,59 +128,86 @@ class _SingleCardBanner(QWidget):
         )
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating, True)
+        self._level: str = "white"
+        self._badge_text: str = ""
 
-        self._card = QFrame(self)
-        self._card.setObjectName("AugBanner")
-        lay = QVBoxLayout(self)
-        lay.setContentsMargins(0, 0, 0, 0)
-        lay.addWidget(self._card)
+    def show_advice(self, rect: ScreenRect, adv: AugmentCardAdvice, level: str = "") -> None:
+        if level in self._PALETTES:
+            self._level = level
+        elif adv.recommended:
+            self._level = "red"
+        elif adv.tier in ("S", "A", "B"):
+            self._level = "gold"
+        else:
+            self._level = "white"
 
-        inner = QHBoxLayout(self._card)
-        inner.setContentsMargins(10, 6, 10, 6)
-        inner.setSpacing(8)
+        pal = self._PALETTES[self._level]
+        self._badge_text = f"{pal['tag']} · {adv.tier}"
 
-        self.lbl_tier = QLabel("S", self._card)
-        self.lbl_tier.setFixedSize(28, 28)
-        self.lbl_tier.setAlignment(Qt.AlignmentFlag.AlignCenter)
-
-        txt_col = QVBoxLayout()
-        txt_col.setSpacing(1)
-        self.lbl_title = QLabel("", self._card)
-        self.lbl_reason = QLabel("", self._card)
-        txt_col.addWidget(self.lbl_title)
-        txt_col.addWidget(self.lbl_reason)
-
-        inner.addWidget(self.lbl_tier)
-        inner.addLayout(txt_col, 1)
-
-    def show_advice(self, rect: ScreenRect, adv: AugmentCardAdvice) -> None:
-        tcolor = TIER_COLORS.get(adv.tier, "#94a3b8")
-        border = "#fbbf24" if adv.recommended else tcolor
-        bg = "rgba(15, 23, 42, 228)" if adv.recommended else "rgba(15, 23, 42, 204)"
-        self._card.setStyleSheet(
-            f"#AugBanner {{ background: {bg}; border: 2px solid {border}; border-radius: 10px; }}"
-        )
-        self.lbl_tier.setText(adv.tier)
-        self.lbl_tier.setStyleSheet(
-            f"background: {tcolor}; color: #0f172a; font-weight: 800; font-size: 14px; border-radius: 6px;"
-        )
-        star = "★ 推荐  " if adv.recommended else ""
-        self.lbl_title.setText(f"{star}{adv.name}")
-        self.lbl_title.setStyleSheet(
-            f"color: {'#fde68a' if adv.recommended else '#f8fafc'}; font-weight: 700; font-size: 12px;"
-        )
-        self.lbl_reason.setText(adv.reason)
-        self.lbl_reason.setStyleSheet("color: #cbd5e1; font-size: 11px;")
-
-        # 物理像素 -> Qt 逻辑像素换算（修复 Windows 125%/150%/200% DPI 缩放下横幅画偏）
+        # 物理像素 -> Qt 逻辑像素，四周外扩 8px 留给外发光与顶部角标
         dpr = max(1.0, float(self.devicePixelRatioF()))
-        lx = int(round(rect.left / dpr))
-        ly = int(round(rect.top / dpr))
-        lw = max(190, int(round(rect.width / dpr)))
-        lh = max(48, int(round(rect.height / dpr)))
+        pad = 8
+        lx = int(round(rect.left / dpr)) - pad
+        ly = int(round(rect.top / dpr)) - pad
+        lw = max(160, int(round(rect.width / dpr))) + pad * 2
+        lh = max(180, int(round(rect.height / dpr))) + pad * 2
         self.setGeometry(lx, ly, lw, lh)
+        self.update()
         self.show()
         _set_win32_click_through(self, True)
+
+    def paintEvent(self, event) -> None:
+        pal = self._PALETTES.get(self._level, self._PALETTES["white"])
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+
+        pad = 8.0
+        frame = QRectF(pad, pad, max(10.0, self.width() - pad * 2), max(10.0, self.height() - pad * 2))
+        radius = 12.0
+
+        # 1) 外层柔和光晕（完全镂空，不填充内部）
+        glow_pen = QPen(pal["glow"], pal["width"] + 5.0)
+        glow_pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
+        p.setPen(glow_pen)
+        p.setBrush(Qt.BrushStyle.NoBrush)
+        p.drawRoundedRect(frame, radius, radius)
+
+        # 2) 主发光边框（红 / 金 / 白）
+        core_pen = QPen(pal["core"], pal["width"])
+        core_pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
+        p.setPen(core_pen)
+        p.drawRoundedRect(frame, radius, radius)
+
+        # 3) 四角高光折线（增强游戏内视觉辨识度）
+        c_pen = QPen(pal["corner"], 2.2)
+        c_pen.setCapStyle(Qt.PenCapStyle.RoundCap)
+        p.setPen(c_pen)
+        clen = 18.0
+        l, t, r, b = frame.left(), frame.top(), frame.right(), frame.bottom()
+        p.drawLine(QPoint(int(l + 6), int(t)), QPoint(int(l + 6 + clen), int(t)))
+        p.drawLine(QPoint(int(l), int(t + 6)), QPoint(int(l), int(t + 6 + clen)))
+        p.drawLine(QPoint(int(r - 6 - clen), int(t)), QPoint(int(r - 6), int(t)))
+        p.drawLine(QPoint(int(r), int(t + 6)), QPoint(int(r), int(t + 6 + clen)))
+        p.drawLine(QPoint(int(l + 6), int(b)), QPoint(int(l + 6 + clen), int(b)))
+        p.drawLine(QPoint(int(l), int(b - 6 - clen)), QPoint(int(l), int(b - 6)))
+        p.drawLine(QPoint(int(r - 6 - clen), int(b)), QPoint(int(r - 6), int(b)))
+        p.drawLine(QPoint(int(r), int(b - 6 - clen)), QPoint(int(r), int(b - 6)))
+
+        # 4) 顶边居中极简角标（贴合上边框，不挡图标也不挡上方提示）
+        if self._badge_text:
+            font = QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold)
+            p.setFont(font)
+            fm = p.fontMetrics()
+            tw = fm.horizontalAdvance(self._badge_text)
+            pill_w = tw + 16
+            pill_h = 20
+            pill_rect = QRectF((self.width() - pill_w) / 2.0, 0.0, pill_w, pill_h)
+            p.setPen(Qt.PenStyle.NoPen)
+            p.setBrush(pal["pill_bg"])
+            p.drawRoundedRect(pill_rect, 9.0, 9.0)
+            p.setPen(pal["pill_fg"])
+            p.drawText(pill_rect, Qt.AlignmentFlag.AlignCenter, self._badge_text)
+        p.end()
 
 
 class DynamicBuildBarOverlay(QWidget):
@@ -172,6 +229,10 @@ class DynamicBuildBarOverlay(QWidget):
         self._click_through = True
         self._modal_open = False
         self._dragging = False
+        self._user_positioned = False
+        self._anchor_bottom_y: int | None = None
+        self._last_render_sig: Any = None
+        self._pending_refit = False
         self._drag_offset = QPoint(0, 0)
         self._current_advice: DynamicBuildAdvice | None = None
         self._pixmap_cache: dict[str, QPixmap] = {}
@@ -190,15 +251,18 @@ class DynamicBuildBarOverlay(QWidget):
 
         self._panel = QFrame(self)
         self._panel.setObjectName("BuildBar")
+        self._max_bar_width = 404
+        self._panel.setFixedWidth(self._max_bar_width)
+        self.setFixedWidth(self._max_bar_width)
         root_lay.addWidget(self._panel)
 
         p_lay = QVBoxLayout(self._panel)
         p_lay.setContentsMargins(10, 7, 10, 8)
         p_lay.setSpacing(5)
 
-        # 极简第 1 行：英雄 · 方案名 (1/N) + 已选海克斯迷你胶囊 + 「+」 + 紧凑热键提示
+        # 第 1 行（固定紧凑顶栏）：英雄 · 方案名 (1/N) + 「+」 + 紧凑热键提示
         hdr = QHBoxLayout()
-        hdr.setSpacing(6)
+        hdr.setSpacing(5)
         self.lbl_champ = QLabel("海克斯大乱斗", self._panel)
         self.lbl_champ.setStyleSheet("color: #f8fafc; font-weight: 700; font-size: 12px;")
         self.lbl_archetype = QLabel("等待对局", self._panel)
@@ -213,29 +277,47 @@ class DynamicBuildBarOverlay(QWidget):
         self.btn_next_style.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_next_style.setStyleSheet(
             "QPushButton { color: #fde68a; background: rgba(245,158,11,34); border: 1px solid rgba(251,191,36,130); "
-            "border-radius: 5px; padding: 1px 6px; font-size: 10px; font-weight: 700; }"
+            "border-radius: 5px; padding: 1px 5px; font-size: 10px; font-weight: 700; }"
             "QPushButton:hover { background: rgba(245,158,11,72); }"
         )
         self.btn_next_style.clicked.connect(self.sig_next_style.emit)
         self.btn_next_style.hide()
 
-        self.aug_chips_lay = QHBoxLayout()
-        self.aug_chips_lay.setSpacing(4)
+        self.btn_add_aug = QPushButton("+", self._panel)
+        self.btn_add_aug.setFixedSize(19, 19)
+        self.btn_add_aug.setToolTip("按住 Alt 点击手动添加已选海克斯")
+        self.btn_add_aug.setStyleSheet(
+            "QPushButton { color: #94a3b8; background: rgba(30,41,59,160); border: 1px dashed #475569; "
+            "border-radius: 5px; padding: 0px; font-size: 11px; font-weight: 700; }"
+            "QPushButton:hover { color: #f8fafc; border-color: #38bdf8; }"
+        )
+        self.btn_add_aug.clicked.connect(self._prompt_add_augment)
 
-        self.lbl_hint = QLabel(f"{hk_pick}扫 / {hk_next}切 / {hk_toggle}隐", self._panel)
-        self.lbl_hint.setStyleSheet("color: #94a3b8; font-size: 10px;")
+        self.lbl_hint = QLabel(f"{hk_pick}扫/{hk_next}切/{hk_toggle}隐", self._panel)
+        self.lbl_hint.setStyleSheet("color: #94a3b8; font-size: 9.5px;")
         self.lbl_hint.setToolTip(f"{hk_pick}扫已选 · {hk_next}切方案 · {hk_cards}重扫三选一 · {hk_toggle}隐藏 · 按住Alt拖动")
 
         hdr.addWidget(self.lbl_champ)
         hdr.addWidget(self.lbl_archetype)
         hdr.addWidget(self.btn_next_style)
-        hdr.addLayout(self.aug_chips_lay)
+        hdr.addWidget(self.btn_add_aug)
         hdr.addStretch(1)
         hdr.addWidget(self.lbl_hint)
         p_lay.addLayout(hdr)
 
-        # 左侧 4 海克斯悬停扫描实时进度条（平时隐藏）
+        # 第 2 行（独立自动换行已选海克斯容器，宽度严控在 6 件套内绝不向右溢出遮挡 HUD）
+        self.aug_chips_wrap = QWidget(self._panel)
+        self.aug_chips_wrap.setStyleSheet("background: transparent;")
+        self.aug_chips_lay = QVBoxLayout(self.aug_chips_wrap)
+        self.aug_chips_lay.setContentsMargins(0, 0, 0, 0)
+        self.aug_chips_lay.setSpacing(4)
+        self.aug_chips_wrap.hide()
+        p_lay.addWidget(self.aug_chips_wrap)
+
+        # 左侧 4 海克斯悬停扫描实时进度条（平时隐藏，强制自动换行绝不撑宽浮层）
         self.lbl_scan_status = QLabel("", self._panel)
+        self.lbl_scan_status.setWordWrap(True)
+        self.lbl_scan_status.setMaximumWidth(self._max_bar_width - 20)
         self.lbl_scan_status.setStyleSheet(
             "color: #fef08a; background: rgba(234, 179, 8, 36); border: 1px solid rgba(250, 204, 21, 140); "
             "border-radius: 6px; padding: 2px 7px; font-size: 10px; font-weight: 600;"
@@ -249,7 +331,7 @@ class DynamicBuildBarOverlay(QWidget):
         p_lay.addLayout(self.items_row)
 
         self._apply_panel_style(interactive=False)
-        self.move(24, 24)
+        self._position_bottom_left()
 
     def _apply_panel_style(self, interactive: bool) -> None:
         border = "#38bdf8" if interactive else "rgba(148, 163, 184, 90)"
@@ -266,9 +348,42 @@ class DynamicBuildBarOverlay(QWidget):
         self._apply_panel_style(interactive=not enabled)
         _set_win32_click_through(self, enabled)
 
+    def _repin_anchor(self, target_h: int | None = None) -> None:
+        """按当前或目标高度幂等锁定底边锚点，确保窗口向上伸展、底边始终贴齐屏幕底部。"""
+        screen = self.screen() or QGuiApplication.primaryScreen()
+        if screen is None:
+            return
+        full_geo = screen.geometry()
+        h = target_h if (target_h and target_h > 0) else max(self.height(), self.sizeHint().height(), 44)
+        if not self._user_positioned:
+            x = full_geo.left()
+            y = max(full_geo.top(), full_geo.bottom() - h + 1)
+            if self.x() != x or self.y() != y:
+                self.move(x, y)
+            return
+        in_lower_half = (self.y() + h / 2) > (full_geo.top() + full_geo.height() / 2)
+        if in_lower_half and self._anchor_bottom_y is not None:
+            new_y = self._anchor_bottom_y - h
+        else:
+            new_y = self.y()
+        max_y = full_geo.bottom() - h + 1
+        clamped_y = max(full_geo.top(), min(max_y, int(new_y)))
+        if self.y() != clamped_y:
+            self.move(self.x(), clamped_y)
+
+    def _position_bottom_left(self, target_h: int | None = None) -> None:
+        """默认紧贴全屏最左下角（基于 screen.geometry()，绝对坐标幂等定位，绝不漂移）。"""
+        self._repin_anchor(target_h=target_h)
+
     def showEvent(self, event) -> None:
         super().showEvent(event)
+        self._repin_anchor(target_h=self.height())
         _set_win32_click_through(self, self._click_through)
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        if not self._dragging:
+            self._repin_anchor(target_h=event.size().height())
 
     def mousePressEvent(self, event) -> None:
         if not self._click_through and event.button() == Qt.MouseButton.LeftButton:
@@ -278,20 +393,55 @@ class DynamicBuildBarOverlay(QWidget):
 
     def mouseMoveEvent(self, event) -> None:
         if self._dragging and not self._click_through:
+            self._user_positioned = True
             self.move(event.globalPosition().toPoint() - self._drag_offset)
             event.accept()
 
     def mouseReleaseEvent(self, event) -> None:
-        self._dragging = False
+        if self._dragging:
+            self._dragging = False
+            if self._user_positioned:
+                self._anchor_bottom_y = self.y() + self.height()
         super().mouseReleaseEvent(event)
 
     @staticmethod
-    def _clear_layout(lay: QHBoxLayout) -> None:
+    def _clear_layout(lay: QHBoxLayout | QVBoxLayout) -> None:
         while lay.count():
             item = lay.takeAt(0)
             w = item.widget()
             if w is not None:
+                w.hide()
+                w.setParent(None)
                 w.deleteLater()
+            elif item.layout() is not None:
+                DynamicBuildBarOverlay._clear_layout(item.layout())
+
+    def _run_deferred_refit(self) -> None:
+        self._pending_refit = False
+        self._fit_size_keep_anchor(schedule_follow_up=False)
+
+    def _fit_size_keep_anchor(self, schedule_follow_up: bool = True) -> None:
+        """同步重算紧凑高度并幂等锁定锚点，绝不漂移、绝不掉出屏幕底边。"""
+        self.setFixedWidth(self._max_bar_width)
+        self._panel.setFixedWidth(self._max_bar_width)
+        self.aug_chips_lay.invalidate()
+        self.aug_chips_lay.activate()
+        self.aug_chips_wrap.updateGeometry()
+        if self._panel.layout() is not None:
+            self._panel.layout().invalidate()
+            self._panel.layout().activate()
+        self._panel.updateGeometry()
+        if self.layout() is not None:
+            self.layout().invalidate()
+            self.layout().activate()
+        min_h = 96 if self.items_row.count() > 0 else 44
+        target_h = max(min_h, int(self._panel.sizeHint().height()), int(self.sizeHint().height()))
+        if self.height() != target_h:
+            self.resize(self._max_bar_width, target_h)
+        self._repin_anchor(target_h=self.height())
+        if schedule_follow_up and not self._pending_refit:
+            self._pending_refit = True
+            QTimer.singleShot(0, self._run_deferred_refit)
 
     def _get_item_pixmap(self, item_id: str) -> QPixmap | None:
         if item_id in self._pixmap_cache:
@@ -318,10 +468,16 @@ class DynamicBuildBarOverlay(QWidget):
             dlg.setComboBoxItems(names)
             dlg.setComboBoxEditable(True)
             dlg.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint, True)
-            # 停靠在浮层正下方，绝不与上方方案卡片重叠
+            # 自动避让屏幕底边：浮层在下半区时弹出到浮层正上方，避免被任务栏遮挡
             geo = self.frameGeometry()
             dlg.adjustSize()
-            dlg.move(geo.left(), geo.bottom() + 8)
+            screen = self.screen() or QGuiApplication.primaryScreen()
+            dlg_y = geo.bottom() + 8
+            if screen is not None:
+                sgeo = screen.availableGeometry()
+                if dlg_y + dlg.height() > sgeo.bottom():
+                    dlg_y = max(sgeo.top() + 8, geo.top() - dlg.height() - 8)
+            dlg.move(geo.left(), dlg_y)
             if dlg.exec() == QInputDialog.DialogCode.Accepted:
                 name = dlg.textValue().strip()
                 if name:
@@ -339,13 +495,25 @@ class DynamicBuildBarOverlay(QWidget):
         else:
             self.lbl_scan_status.clear()
             self.lbl_scan_status.hide()
-        self.adjustSize()
+        self._fit_size_keep_anchor()
 
     def update_build(self, advice: DynamicBuildAdvice, style_idx: int = 0, style_total: int = 1) -> None:
+        sig = (
+            advice.champion_id,
+            advice.champion_name,
+            advice.archetype_label,
+            style_idx,
+            style_total,
+            tuple(str(a.get("id") or "") for a in advice.picked_augments),
+            tuple((it.item_id, bool(it.owned), bool(it.is_next), str(it.synergy_reason or "")) for it in advice.items),
+        )
+        if sig == self._last_render_sig:
+            return
+        self._last_render_sig = sig
         self._current_advice = advice
         self.lbl_champ.setText(advice.champion_name or f"英雄 #{advice.champion_id}")
         raw_arch = advice.archetype_label or ""
-        short_arch = raw_arch[:10] + ("…" if len(raw_arch) > 10 else "")
+        short_arch = raw_arch[:8] + ("…" if len(raw_arch) > 8 else "")
         self.lbl_archetype.setText(short_arch)
         self.lbl_archetype.setToolTip(raw_arch)
         if style_total > 1:
@@ -355,34 +523,43 @@ class DynamicBuildBarOverlay(QWidget):
         else:
             self.btn_next_style.hide()
 
-        # 顶栏内联已选海克斯迷你胶囊 + 「+」按钮
+        # 独立换行已选海克斯行：按 384px 内容宽度自动折行，绝不横向撑宽遮挡游戏 HUD
         self._clear_layout(self.aug_chips_lay)
-        for aug in advice.picked_augments:
-            aid = aug["id"]
-            color = RARITY_COLORS.get(aug.get("rarity", "silver"), "#cbd5e1")
-            aname = str(aug.get("name") or "")
-            short_a = aname[:5] + ("…" if len(aname) > 5 else "")
-            btn = QPushButton(f"{short_a} ×", self._panel)
-            desc_o = str((self.store.augments.get(aid) or {}).get("desc") or "").strip()
-            btn.setToolTip(f"【{aname}】\n{desc_o}\n（按住 Alt 点击移除）" if desc_o else f"{aname}（按住 Alt 点击移除）")
-            btn.setStyleSheet(
-                f"QPushButton {{ color: {color}; background: rgba(30,41,59,200); "
-                f"border: 1px solid {color}; border-radius: 5px; padding: 1px 5px; font-size: 10px; }}"
-                f"QPushButton:hover {{ background: rgba(239,68,68,80); }}"
-            )
-            btn.clicked.connect(lambda _=False, x=aid: self.sig_remove_augment.emit(x))
-            self.aug_chips_lay.addWidget(btn)
-
-        btn_add = QPushButton("+", self._panel)
-        btn_add.setFixedSize(20, 20)
-        btn_add.setToolTip("按住 Alt 点击手动添加已选海克斯")
-        btn_add.setStyleSheet(
-            "QPushButton { color: #94a3b8; background: rgba(30,41,59,160); border: 1px dashed #475569; "
-            "border-radius: 5px; padding: 0px; font-size: 11px; font-weight: 700; }"
-            "QPushButton:hover { color: #f8fafc; border-color: #38bdf8; }"
-        )
-        btn_add.clicked.connect(self._prompt_add_augment)
-        self.aug_chips_lay.addWidget(btn_add)
+        if advice.picked_augments:
+            max_row_w = self._max_bar_width - 24
+            cur_row = QHBoxLayout()
+            cur_row.setContentsMargins(0, 0, 0, 0)
+            cur_row.setSpacing(4)
+            cur_w = 0
+            for aug in advice.picked_augments:
+                aid = aug["id"]
+                color = RARITY_COLORS.get(aug.get("rarity", "silver"), "#cbd5e1")
+                aname = str(aug.get("name") or "")
+                short_a = aname[:4] + ("…" if len(aname) > 4 else "")
+                btn = QPushButton(f"{short_a} ×", self.aug_chips_wrap)
+                desc_o = str((self.store.augments.get(aid) or {}).get("desc") or "").strip()
+                btn.setToolTip(f"【{aname}】\n{desc_o}\n（按住 Alt 点击移除）" if desc_o else f"{aname}（按住 Alt 点击移除）")
+                btn.setStyleSheet(
+                    f"QPushButton {{ color: {color}; background: rgba(30,41,59,200); "
+                    f"border: 1px solid {color}; border-radius: 5px; padding: 1px 5px; font-size: 9.5px; }}"
+                    f"QPushButton:hover {{ background: rgba(239,68,68,80); }}"
+                )
+                btn.clicked.connect(lambda _=False, x=aid: self.sig_remove_augment.emit(x))
+                chip_w = max(54, int(btn.sizeHint().width()))
+                if cur_w > 0 and (cur_w + 4 + chip_w) > max_row_w:
+                    cur_row.addStretch(1)
+                    self.aug_chips_lay.addLayout(cur_row)
+                    cur_row = QHBoxLayout()
+                    cur_row.setContentsMargins(0, 0, 0, 0)
+                    cur_row.setSpacing(4)
+                    cur_w = 0
+                cur_row.addWidget(btn)
+                cur_w += (4 if cur_w > 0 else 0) + chip_w
+            cur_row.addStretch(1)
+            self.aug_chips_lay.addLayout(cur_row)
+            self.aug_chips_wrap.show()
+        else:
+            self.aug_chips_wrap.hide()
 
         # 渲染紧凑 6 件套（仅图标 + 短名，边框颜色区分下一件/已出/联动，悬停看详情）
         self._clear_layout(self.items_row)
@@ -438,7 +615,7 @@ class DynamicBuildBarOverlay(QWidget):
             self.items_row.addWidget(cell)
 
         self.items_row.addStretch(1)
-        self.adjustSize()
+        self._fit_size_keep_anchor()
 
 
 class MayhemOverlayController(QObject):
@@ -498,8 +675,10 @@ class MayhemOverlayController(QObject):
         self._prev_hk_cards = False
         self._prev_hk_toggle = False
 
-        # 头像左侧 4 海克斯悬停扫描状态（F6 开关，12s 超时或满 4 个自动结束）
+        # 头像左侧已选海克斯扫描状态（F6 一键自动全扫，未命中时平滑降级到悬停补扫）
         self._picked_scan_lock = threading.Lock()
+        self._auto_picked_scan_pending = False
+        self._picked_scan_toast_until = 0.0
         self._picked_scan_active = False
         self._picked_scan_deadline = 0.0
         self._picked_scan_found: list[tuple[str, str]] = []  # [(aid, name), ...]
@@ -585,19 +764,19 @@ class MayhemOverlayController(QObject):
     def _toggle_picked_scan(self) -> None:
         with self._picked_scan_lock:
             currently_active = self._picked_scan_active
+            auto_pending = self._auto_picked_scan_pending
         if currently_active:
             self._finish_picked_scan(commit=True)
             return
+        if auto_pending:
+            return
         with self._picked_scan_lock:
-            self._picked_scan_active = True
-            self._picked_scan_deadline = time.monotonic() + 12.0
-            self._picked_scan_found = []
-            self._picked_scan_candidate = ("", 0)
-        hk_pick = format_hotkey_label(self.hotkeys["scan_picked"])
+            self._auto_picked_scan_pending = True
+            self._picked_scan_toast_until = 0.0
         self._user_hidden = False
         if self._current_champion_id > 0:
             self.build_bar.show()
-        self.sig_picked_scan_status.emit(f"🔍 请依次悬停头像左侧已选海克斯 (0/4) · 再按 {hk_pick} 结束")
+        self.sig_picked_scan_status.emit("🔍 正在一键自动扫描全部已选符文...")
         self._force_scan_flag.set()
 
     def _finish_picked_scan(self, commit: bool = True) -> None:
@@ -609,9 +788,13 @@ class MayhemOverlayController(QObject):
             self._picked_scan_found.clear()
             self._picked_scan_candidate = ("", 0)
         self.sig_picked_scan_status.emit("")
-        # 有效结果覆写同步；若本次 1 个都没扫到则保留原记录，防止误清空
+        # 合并新扫到的符文（保留已有不误删，最多 6 个）
         if commit and found:
-            self._picked_augment_ids = [aid for aid, _ in found[:4]]
+            merged = list(self._picked_augment_ids)
+            for aid, _ in found:
+                if aid not in merged and len(merged) < 6:
+                    merged.append(aid)
+            self._picked_augment_ids = merged
             self._manual_style_id = ""
             self._refresh_build_now()
 
@@ -731,10 +914,24 @@ class MayhemOverlayController(QObject):
             return
         for b in self.card_banners:
             b.hide()
+        # 按推荐优先级映射三色边框：红=本轮首选、金=次选推荐、白=一般/过渡
+        ranked = sorted(advices, key=lambda a: (1 if a.recommended else 0, float(a.score)), reverse=True)
+        level_by_slot: dict[int, str] = {}
+        for rank_i, adv in enumerate(ranked):
+            if rank_i == 0:
+                level_by_slot[adv.slot_index] = "red"
+            elif rank_i == 1 and adv.tier != "D":
+                level_by_slot[adv.slot_index] = "gold"
+            else:
+                level_by_slot[adv.slot_index] = "white"
         for adv in advices:
             idx = adv.slot_index
             if 0 <= idx < len(self.card_banners) and idx < len(layouts):
-                self.card_banners[idx].show_advice(layouts[idx].banner_rect, adv)
+                self.card_banners[idx].show_advice(
+                    layouts[idx].card_rect,
+                    adv,
+                    level=level_by_slot.get(idx, "white"),
+                )
 
     def _on_cards_hide(self) -> None:
         # 三选一弹窗消失时，若之前捕获到玩家点击了某张卡片，立即自动记为已选海克斯并刷新动态出装
@@ -968,7 +1165,48 @@ class MayhemOverlayController(QObject):
                     )
                     self.sig_build_ready.emit(adv)
 
-                # 优先处理：头像左侧 4 海克斯悬停扫描模式（150ms 局部追焦）
+                # 优先处理：F6 一键自动全扫头像左侧 3×2 已选海克斯槽位
+                with self._picked_scan_lock:
+                    do_auto_pick = self._auto_picked_scan_pending
+                    if do_auto_pick:
+                        self._auto_picked_scan_pending = False
+                    toast_until = self._picked_scan_toast_until
+
+                if toast_until > 0.0 and time.monotonic() >= toast_until:
+                    with self._picked_scan_lock:
+                        self._picked_scan_toast_until = 0.0
+                    self.sig_picked_scan_status.emit("")
+
+                if do_auto_pick:
+                    win_rect = get_lol_game_window_rect()
+                    matches = (
+                        self.ocr.scan_all_picked_augments_auto(win_rect=win_rect, min_confidence=0.66)
+                        if win_rect is not None
+                        else []
+                    )
+                    if matches:
+                        self._picked_augment_ids = [m.augment_id for m in matches[:6]]
+                        self._manual_style_id = ""
+                        self._refresh_build_now()
+                        short_names = "、".join(
+                            (m.name[:4] + "…" if len(m.name) > 4 else m.name) for m in matches[:6]
+                        )
+                        self.sig_picked_scan_status.emit(f"✓ 已识别 {len(matches)} 个：{short_names}")
+                        with self._picked_scan_lock:
+                            self._picked_scan_toast_until = time.monotonic() + 2.6
+                    else:
+                        # 自动扫未命中（如自定义 HUD 缩放）时平滑降级为手动悬停补扫
+                        hk_pick = format_hotkey_label(self.hotkeys["scan_picked"])
+                        with self._picked_scan_lock:
+                            self._picked_scan_active = True
+                            self._picked_scan_deadline = time.monotonic() + 12.0
+                            self._picked_scan_found = []
+                            self._picked_scan_candidate = ("", 0)
+                        self.sig_picked_scan_status.emit(f"🔍 鼠标划过左侧已选符文 · {hk_pick}结束")
+                    self._force_scan_flag.wait(0.20)
+                    continue
+
+                # 降级路径：头像左侧海克斯实时划扫模式（140ms 局部追焦，扫到一个实时写入一个，最多 6 个）
                 with self._picked_scan_lock:
                     pick_scan_on = self._picked_scan_active
                     pick_deadline = self._picked_scan_deadline
@@ -980,13 +1218,13 @@ class MayhemOverlayController(QObject):
                     else:
                         win_rect = get_lol_game_window_rect()
                         if win_rect is not None:
-                            m = self.ocr.scan_tooltip_at_cursor(win_rect=win_rect, min_confidence=0.68)
+                            m = self.ocr.scan_tooltip_at_cursor(win_rect=win_rect, min_confidence=0.62)
                             if m is not None:
                                 should_add = False
                                 with self._picked_scan_lock:
                                     seen_ids = {aid for aid, _ in self._picked_scan_found}
                                     if m.augment_id not in seen_ids:
-                                        if m.confidence >= 0.82:
+                                        if m.confidence >= 0.78:
                                             should_add = True
                                             self._picked_scan_candidate = ("", 0)
                                         else:
@@ -1007,14 +1245,21 @@ class MayhemOverlayController(QObject):
                                     else:
                                         found_snap = []
                                 if should_add and found_snap:
+                                    # 实时合并写入左下角出装栏，划过即见无需等结束
+                                    if m.augment_id not in self._picked_augment_ids and len(self._picked_augment_ids) < 6:
+                                        self._picked_augment_ids.append(m.augment_id)
+                                        self._manual_style_id = ""
+                                        self._refresh_build_now()
                                     hk_pick = format_hotkey_label(self.hotkeys["scan_picked"])
-                                    names_txt = "、".join(n for _, n in found_snap)
-                                    self.sig_picked_scan_status.emit(
-                                        f"🔍 已录已选海克斯 ({len(found_snap)}/4)：{names_txt} · 再按 {hk_pick} 结束"
+                                    short_names = "、".join(
+                                        (n[:4] + "…" if len(n) > 4 else n) for _, n in found_snap
                                     )
-                                    if len(found_snap) >= 4:
+                                    self.sig_picked_scan_status.emit(
+                                        f"🔍 已录({len(found_snap)}/6)：{short_names} · {hk_pick}结束"
+                                    )
+                                    if len(found_snap) >= 6:
                                         self._finish_picked_scan(commit=True)
-                    self._force_scan_flag.wait(0.15)
+                    self._force_scan_flag.wait(0.14)
                     continue
 
                 cards_showing = bool(self._active_advices)

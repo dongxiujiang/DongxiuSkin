@@ -13,7 +13,8 @@
   "injector_elevate": true,
   "license_path": "data/dongxiuskin_license.dat",
   "log_path": "data/dongxiuskin-run.log",
-  "mayhem_enabled": true,
+  "mayhem_enabled": false,
+  "mayhem_data_repo": "",
   "mayhem_hotkeys": {
     "scan_picked": "f6",
     "next_style": "f7",
