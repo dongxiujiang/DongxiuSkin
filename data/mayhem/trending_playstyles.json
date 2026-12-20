@@ -5173,6 +5173,42 @@
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1VHaX6DEMM"
       ]
+    },
+    {
+      "id": "dy_ext_7698984389024509007",
+      "name": "装甲冲击！海斗4.0最强的新坦克海克斯！ #海克斯…",
+      "platform": "抖音实证",
+      "hotTag": "🎵 今井jzg（符文乱斗版）",
+      "summary": "[本地ASR转写] 今井jzg（符文乱斗版）(847播)：装甲冲击！海斗4.0最强的新坦克海克斯！ #海克斯…",
+      "coreAugments": [
+        "装甲冲击"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3075",
+        "3036"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【装甲冲击】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7698984389024509007",
+      "transcriptSource": "asr",
+      "evidenceQuotes": [
+        "其他装备可以考虑15%的反甲,还有一点需要注意的是,装甲冲进15%以上海,在面对地方大前排的情况下,借工大穿甲也是很不错的选择"
+      ],
+      "creator": "今井jzg（符文乱斗版）",
+      "creators": [
+        "今井jzg（符文乱斗版）"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7698984389024509007"
+      ]
     }
   ],
   "154": [
@@ -5380,6 +5416,48 @@
       ]
     }
   ],
+  "42": [
+    {
+      "id": "dy_ext_7703890334924705064",
+      "name": "暴击飞弹·库奇视频套路",
+      "platform": "抖音实证",
+      "hotTag": "🎵 阿龙海斗",
+      "summary": "[本地ASR转写] 阿龙海斗(1070播)：暴击飞弹·库奇视频套路",
+      "coreAugments": [
+        "暴击飞弹",
+        "牙仙子"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6676",
+        "3036"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【暴击飞弹 / 牙仙子】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7703890334924705064",
+      "transcriptSource": "asr",
+      "evidenceQuotes": [
+        "第一件出收集者,能开头就可以",
+        "忽装直接超多页,收集者、荒野剑、独进、大穿甲、装币、无穷即可",
+        "飞机超级导弹,一发荷包、秒满血、C位瞬间争发",
+        "你感信飞机一个导弹能直接秒战什么"
+      ],
+      "creator": "阿龙海斗",
+      "creators": [
+        "阿龙海斗"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7703890334924705064"
+      ]
+    }
+  ],
   "805": [
     {
       "id": "bili_ext_BV1PyKU6FEWN",
@@ -5552,6 +5630,43 @@
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1pFwdzmEYf"
+      ]
+    }
+  ],
+  "236": [
+    {
+      "id": "dy_ext_7714198535415746752",
+      "name": "队友：他在玩雷霆战机？？？ 《亮剑+珠光手镯+珠光…",
+      "platform": "抖音实证",
+      "hotTag": "🎵 今井jzg（符文乱斗版）",
+      "summary": "[本地ASR转写] 今井jzg（符文乱斗版）(629播)：队友：他在玩雷霆战机？？？ 《亮剑+珠光手镯+珠光…",
+      "coreAugments": [
+        "珠光护手",
+        "？？？",
+        "珠光手镯"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [],
+      "skillOrder": "不学Q · 主Q副E · 有R点R",
+      "skillTip": "主Q副E、主Q副E、主Q副的技并不学Q、只学一级的技并不学Q、只学一级前不学Q、只学一级前不学Q、只学一级劳箭,网络卫片、卢教粮、卢圣 卢的反应",
+      "whenToUse": "抽到【珠光护手 / ？？？ / 珠光手镯】参考本视频路线（原视频未口播完整装备，请点链接核对画面）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7714198535415746752",
+      "transcriptSource": "asr",
+      "evidenceQuotes": [
+        "主Q副E、主Q副E、主Q副的技并不学Q、只学一级的技并不学Q、只学一级前不学Q、只学一级前不学Q、只学一级劳箭,网络卫片、卢教粮、卢圣 卢的反应"
+      ],
+      "creator": "今井jzg（符文乱斗版）",
+      "creators": [
+        "今井jzg（符文乱斗版）"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7714198535415746752"
       ]
     }
   ]
