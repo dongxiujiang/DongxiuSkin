@@ -1235,3 +1235,202 @@ def cross_verify_hero_extractions(
 
     verified_entries.sort(key=lambda e: (-int(e.get("creatorCount") or 1), -len(e.get("coreItemIds") or [])))
     return verified_entries
+
+
+def sync_creators_video_incremental(
+    store: DongxiuSkinMayhemDataStore,
+    per_creator: int = 12,
+    max_transcribe: int = 6,
+    whisper_model: str = "base",
+    rate_limit_sec: float = 1.0,
+    on_progress: Callable[[str], None] | None = None,
+) -> dict[str, Any]:
+    """供「手动更新数据」按钮直接调用的多主播视频增量提取与交叉对比合库引擎。
+
+    自动读取本地 auth_cookies.txt（B站/抖音登录态）与 creator_pool.json，
+    断点续跑、跳过 >15 分钟长录像、严守零造假门槛并保护 bili_verified_* 条目。
+    """
+    import time as _time
+    from collections import defaultdict
+    from datetime import datetime
+    from .fsutil import atomic_write_json
+
+    data_dir = Path(store.data_dir)
+    pool_path = data_dir / "creator_pool.json"
+    if not pool_path.exists():
+        return {"ok": False, "added": 0, "message": "未找到 creator_pool.json"}
+
+    rt = has_video_extractor_runtime()
+    if not (rt["yt_dlp"] and rt["faster_whisper"]):
+        return {"ok": False, "added": 0, "message": "缺少 yt-dlp/faster-whisper"}
+
+    pool_cfg = json.loads(pool_path.read_text(encoding="utf-8"))
+    creators = [c for c in (pool_cfg.get("creators") or []) if c.get("enabled") and c.get("channel_url")]
+    creators.sort(key=lambda c: -int(c.get("priority") or 0))
+    if not creators:
+        return {"ok": False, "added": 0, "message": "暂无启用的头部主播"}
+
+    extractor = DongxiuSkinMayhemVideoExtractor(
+        store,
+        whisper_model_size=whisper_model,
+        max_audio_seconds=240,
+    )
+
+    ckpt_path = data_dir / "multi_creator_checkpoint.json"
+    audit_path = data_dir / "multi_creator_audit.md"
+    ckpt: dict[str, Any] = {}
+    if ckpt_path.exists():
+        try:
+            ckpt = json.loads(ckpt_path.read_text(encoding="utf-8"))
+        except Exception:
+            ckpt = {}
+    cached_videos: dict[str, dict[str, Any]] = ckpt.setdefault("videos", {})
+
+    by_hero: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    ok_creators = 0
+    for idx, c in enumerate(creators):
+        if idx > 0:
+            _time.sleep(0.8)
+        if on_progress:
+            on_progress(f"扫描主播({idx + 1}/{len(creators)})")
+        vids = extractor.fetch_creator_channel_videos(c, max_videos=per_creator)
+        short_vids = [v for v in vids if int(v.get("duration_sec") or 0) <= 900]
+        if short_vids:
+            ok_creators += 1
+        for v in short_vids:
+            by_hero[v["champion_id"]].append(v)
+
+    hero_rank = sorted(
+        by_hero.keys(),
+        key=lambda cid: (
+            -len({v["creator_id"] for v in by_hero[cid]}),
+            -max(int(v.get("views") or 0) for v in by_hero[cid]),
+        ),
+    )
+
+    transcribed_now = 0
+    hero_raw_results: dict[str, list[VideoExtractionResult]] = defaultdict(list)
+
+    for cid in hero_rank:
+        vids = sorted(
+            by_hero[cid],
+            key=lambda v: (
+                -(1 if 45 <= int(v.get("duration_sec") or 0) <= 600 else 0),
+                -int(v.get("priority") or 0),
+                -int(v.get("views") or 0),
+            ),
+        )
+        picked_creators: set[str] = set()
+        for v in vids:
+            if len(picked_creators) >= 2:
+                break
+            if v["creator_id"] in picked_creators:
+                continue
+            vid_key = v["video_id"] or v["url"]
+            if vid_key in cached_videos:
+                hero_raw_results[cid].append(VideoExtractionResult(**cached_videos[vid_key]))
+                picked_creators.add(v["creator_id"])
+                continue
+            if transcribed_now >= max_transcribe:
+                continue
+
+            if on_progress:
+                on_progress(f"提取视频({transcribed_now + 1}/{max_transcribe}) {v['champion_name']}")
+            res = extractor.extract_from_url(v["url"], champion_id_hint=cid)
+            transcribed_now += 1
+            if res.ok:
+                cached_videos[vid_key] = {
+                    "ok": res.ok,
+                    "source_url": res.source_url,
+                    "platform": v["platform"],
+                    "video_id": res.video_id,
+                    "title": res.title,
+                    "author": v["creator_name"] or res.author,
+                    "views": res.views or v["views"],
+                    "duration_sec": res.duration_sec or v["duration_sec"],
+                    "transcript_source": res.transcript_source,
+                    "transcript_text": res.transcript_text[:2000],
+                    "champion_id": cid,
+                    "champion_name": v["champion_name"],
+                    "style_name": res.style_name,
+                    "core_augments": res.core_augments,
+                    "core_item_ids": res.core_item_ids,
+                    "core_item_names": res.core_item_names,
+                    "skill_order": res.skill_order,
+                    "skill_tip": res.skill_tip,
+                    "evidence_quotes": res.evidence_quotes,
+                    "summary": res.summary,
+                    "error": "",
+                }
+                res.author = v["creator_name"] or res.author
+                res.platform = v["platform"]
+                hero_raw_results[cid].append(res)
+                picked_creators.add(v["creator_id"])
+                ckpt["updated_at"] = datetime.now().isoformat(timespec="seconds")
+                atomic_write_json(ckpt_path, ckpt, ensure_ascii=False, indent=2)
+            _time.sleep(rate_limit_sec)
+
+    # 交叉对比并合入 trending_playstyles.json（严守零造假红线 + 保护 bili_verified_*）
+    verified_by_hero: dict[str, list[dict[str, Any]]] = {}
+    consensus_cnt = 0
+    for cid, res_list in hero_raw_results.items():
+        entries = cross_verify_hero_extractions(res_list)
+        strong = [e for e in entries if e.get("coreAugments") and (len(e.get("coreItemIds") or []) >= 2 or e.get("skillOrder"))]
+        if strong:
+            verified_by_hero[cid] = strong
+            consensus_cnt += sum(1 for e in strong if int(e.get("creatorCount") or 1) >= 2)
+
+    tp_path = data_dir / "trending_playstyles.json"
+    tp = json.loads(tp_path.read_text(encoding="utf-8")) if tp_path.exists() else {}
+    added = 0
+    for cid, entries in verified_by_hero.items():
+        cur = list(tp.get(cid) or [])
+        existing_urls = {str(x.get("sourceUrl") or "") for x in cur}
+        existing_ids = {str(x.get("id") or "") for x in cur}
+        for e in entries:
+            if e.get("id") in existing_ids or (e.get("sourceUrl") and e.get("sourceUrl") in existing_urls):
+                continue
+            insert_at = 0
+            while insert_at < len(cur) and str(cur[insert_at].get("id") or "").startswith("bili_verified_"):
+                insert_at += 1
+            cur.insert(insert_at, e)
+            existing_ids.add(str(e.get("id") or ""))
+            existing_urls.add(str(e.get("sourceUrl") or ""))
+            added += 1
+        tp[cid] = cur
+    if added > 0:
+        atomic_write_json(tp_path, tp, ensure_ascii=False, indent=2)
+
+    # 同步刷新审计表
+    lines = [
+        f"# 海克斯大乱斗·多平台头部主播交叉对比验证报告 ({datetime.now().strftime('%Y-%m-%d %H:%M:%S')})",
+        "",
+        f"- 有效扫描头部主播：{ok_creators}/{len(creators)} 位 | 覆盖英雄：{len(hero_rank)} 位",
+        f"- 本轮新转写：{transcribed_now} 条 | 累计缓存：{len(cached_videos)} 条 | 新增入库：{added} 套（🏆 多主播共识：{consensus_cnt} 套）",
+        "",
+        "| 英雄 | 验证等级 | 涉及主播 | 核心海克斯 | 交叉实证装备 | 技能加点 | 原视频验真链接 |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+    ]
+    for cid, entries in verified_by_hero.items():
+        cname = str((store.champions.get(cid) or {}).get("name") or cid)
+        for e in entries:
+            inames = [str((store.items.get(str(i)) or {}).get("name") or i) for i in (e.get("coreItemIds") or [])]
+            badge = f"🏆 {e.get('creatorCount', 1)}主播共识" if int(e.get("creatorCount") or 1) >= 2 else "✅ 单主播实证"
+            urls = " / ".join(e.get("sourceUrls") or [e.get("sourceUrl", "")])
+            lines.append(
+                f"| {cname}({cid}) | {badge} | {' / '.join(e.get('creators') or [])} | "
+                f"{' / '.join(e.get('coreAugments') or [])} | {' + '.join(inames) or '(见原视频)'} | "
+                f"{e.get('skillOrder') or '(未提)'} | {urls} |"
+            )
+    audit_path.write_text("\n".join(lines), encoding="utf-8")
+
+    return {
+        "ok": True,
+        "ok_creators": ok_creators,
+        "total_creators": len(creators),
+        "heroes_discovered": len(hero_rank),
+        "transcribed_now": transcribed_now,
+        "added": added,
+        "consensus": consensus_cnt,
+        "message": f"多主播扫描 {ok_creators}/{len(creators)} 位，新增 {added} 套实证（{consensus_cnt} 套共识）",
+    }

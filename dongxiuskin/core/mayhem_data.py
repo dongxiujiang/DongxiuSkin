@@ -223,7 +223,11 @@ class DongxiuSkinMayhemDataStore:
                     last_err = exc
         raise RuntimeError(f"下载 {rel} 失败: {last_err}")
 
-    def check_and_update(self, force: bool = False) -> MayhemUpdateResult:
+    def check_and_update(
+        self,
+        force: bool = False,
+        on_progress: Callable[[str], None] | None = None,
+    ) -> MayhemUpdateResult:
         """同步检查远端版本并在需要时原子更新本地数据包（上游统计 + 实时版本/符文/热门方案全量同步）。"""
         self.data_dir.mkdir(parents=True, exist_ok=True)
         base_updated = False
@@ -244,11 +248,37 @@ class DongxiuSkinMayhemDataStore:
         # 2) 实时抓取最新游戏版本、全量现役海克斯符文与热门套路，并自动清理旧版本已移除内容
         from .mayhem_live_sync import sync_live_mayhem_data
 
+        if on_progress:
+            on_progress("同步版本与符文...")
         # 若基础统计刚发生更新，强制重跑一次实时合并与清理，避免旧上游覆盖新符文
         live_res = sync_live_mayhem_data(self.data_dir, force=bool(force or base_updated))
+
+        # 3) 用户点击「手动更新数据」(force=True) 时，自动执行多平台头部主播视频增量提取与交叉对比验证
+        vid_added = 0
+        vid_msg = ""
+        if force:
+            try:
+                self.load_local()
+                from .mayhem_video_extractor import sync_creators_video_incremental
+
+                vid_res = sync_creators_video_incremental(
+                    self,
+                    per_creator=12,
+                    max_transcribe=6,
+                    whisper_model="base",
+                    rate_limit_sec=1.0,
+                    on_progress=on_progress,
+                )
+                if vid_res.get("ok"):
+                    vid_added = int(vid_res.get("added") or 0)
+                    vid_msg = str(vid_res.get("message") or "")
+            except Exception as exc:  # noqa: BLE001
+                self._log("mayhem_video_sync_failed", error=str(exc))
+
         if live_res.ok:
             self.load_local()
-            any_updated = bool(base_updated or live_res.updated)
+            any_updated = bool(base_updated or live_res.updated or vid_added > 0)
+            final_msg = f"{live_res.message} · {vid_msg}" if vid_msg else live_res.message
             self._log(
                 "mayhem_data_updated",
                 patch=live_res.patch or self.patch,
@@ -256,8 +286,9 @@ class DongxiuSkinMayhemDataStore:
                 updated=any_updated,
                 augments=live_res.augments_total,
                 builds=live_res.builds_total,
+                video_added=vid_added,
             )
-            return MayhemUpdateResult(True, any_updated, live_res.patch or self.patch, self.seq, live_res.message)
+            return MayhemUpdateResult(True, any_updated, live_res.patch or self.patch, self.seq, final_msg)
 
         if base_updated:
             self.load_local()
@@ -333,9 +364,10 @@ class DongxiuSkinMayhemDataStore:
         self,
         on_done: Callable[[MayhemUpdateResult], None] | None = None,
         force: bool = False,
+        on_progress: Callable[[str], None] | None = None,
     ) -> threading.Thread:
         def _worker() -> None:
-            res = self.check_and_update(force=force)
+            res = self.check_and_update(force=force, on_progress=on_progress)
             if on_done:
                 try:
                     on_done(res)

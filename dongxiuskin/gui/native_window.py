@@ -73,6 +73,7 @@ class DongxiuSkinNativeWindow(QMainWindow):
     _sig_sync_done = Signal(bool, str)
     _sig_lcu_probed = Signal(bool, int)
     _sig_mayhem_updated = Signal(bool, bool, str, bool)  # ok, updated, message, is_manual
+    _sig_mayhem_progress = Signal(str)
 
     def __init__(self, app: DongxiuSkinApp) -> None:
         super().__init__()
@@ -99,6 +100,7 @@ class DongxiuSkinNativeWindow(QMainWindow):
         self._sig_sync_done.connect(self._on_skin_sync_done)
         self._sig_lcu_probed.connect(self._on_lcu_probed)
         self._sig_mayhem_updated.connect(self._on_mayhem_updated)
+        self._sig_mayhem_progress.connect(self._on_mayhem_progress)
 
         self.mayhem_store = DongxiuSkinMayhemDataStore(
             data_dir=app.config.resolve("data/mayhem"),
@@ -1552,12 +1554,17 @@ class DongxiuSkinNativeWindow(QMainWindow):
             self.mayhem_ctrl.stop()
             self.toast.show_message("海克斯局内推荐浮层已关闭", "info")
 
+    def _on_mayhem_progress(self, msg: str) -> None:
+        if msg:
+            self.mayhem_page.btn_update.setText(msg[:14])
+
     def _on_mayhem_check_update(self) -> None:
         self.mayhem_page.btn_update.setEnabled(False)
         self.mayhem_page.btn_update.setText("手动更新中...")
         self.mayhem_store.check_and_update_async(
             on_done=lambda res: self._sig_mayhem_updated.emit(res.ok, res.updated, res.message, True),
             force=True,
+            on_progress=lambda msg: self._sig_mayhem_progress.emit(msg),
         )
 
     def _on_mayhem_updated(self, ok: bool, updated: bool, message: str, is_manual: bool = False) -> None:

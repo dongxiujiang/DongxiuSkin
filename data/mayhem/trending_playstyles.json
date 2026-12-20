@@ -1889,6 +1889,44 @@
       "sourceUrl": "https://www.bilibili.com/video/BV1CbC3B5E2r"
     },
     {
+      "id": "bili_ext_BV1i9CLzeEBe",
+      "name": "寒冰6种大招玩法",
+      "platform": "B站头部实证",
+      "hotTag": "1664播",
+      "summary": "[平台字幕] 乱斗螃蟹(1664播)：寒冰6种大招玩法",
+      "coreAugments": [
+        "嗡嗡怪兽",
+        "小蜜蜂！！！",
+        "王冠之重",
+        "秘术冲拳"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3042",
+        "3153",
+        "6672"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【王冠之重 / 秘术冲拳 / 嗡嗡怪兽】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1i9CLzeEBe",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "前期守护者魔切无穷即可过渡",
+        "守护者加破败加海妖等",
+        "第二种王冠之重成长流",
+        "这套就算只拿到王冠之重"
+      ],
+      "creatorCount": 1,
+      "creators": [
+        "乱斗螃蟹"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1i9CLzeEBe"
+      ]
+    },
+    {
       "id": "bili_ext_BV1xkUTzqEAC",
       "name": "作弊：我能回城！·艾希视频套路",
       "platform": "B站头部实证",
@@ -1925,6 +1963,48 @@
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1xkUTzqEAC"
       ]
+    },
+    {
+      "id": "am_combo_22_ashe-法爆ap大招流寒冰",
+      "name": "珠光护手·艾希热门流",
+      "platform": "抖音·B站热门",
+      "hotTag": "T0上分",
+      "summary": "大招有高额AP加成，并且是魔法伤害",
+      "coreAugments": [
+        "珠光护手",
+        "有始有终",
+        "缩小引擎"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3118",
+        "3089",
+        "4645",
+        "3135",
+        "3157"
+      ],
+      "whenToUse": "抽到【珠光护手 / 有始有终】即可直接成型",
+      "whenNotToUse": ""
+    },
+    {
+      "id": "am_combo_22_ashe-无限大招流",
+      "name": "无限循环往复·艾希热门流",
+      "platform": "抖音·B站热门",
+      "hotTag": "黑科技",
+      "summary": "极致的堆大招cd，强不强的不谈，爽是真爽",
+      "coreAugments": [
+        "无限循环往复",
+        "缩小引擎",
+        "纯粹主义者 - 术师"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3118",
+        "4005",
+        "4628"
+      ],
+      "whenToUse": "抽到【无限循环往复 / 缩小引擎】即可直接成型",
+      "whenNotToUse": ""
     }
   ],
   "23": [
@@ -1997,6 +2077,86 @@
       "whenToUse": "想赌心之钢肉蛮王，或抽到【尖端发明家 / 钢化你心 / 圣火】",
       "whenNotToUse": "对面全员百分比真伤时可参考半肉暴击备选（纳沃利+无尽）",
       "sourceUrl": "https://www.bilibili.com/video/BV1DBdiBtEqV"
+    },
+    {
+      "id": "am_combo_23_tryndamere-master-of-duality",
+      "name": "物法皆修·泰达米尔热门流",
+      "platform": "抖音·B站热门",
+      "hotTag": "黑科技",
+      "summary": "q技能法强加成回血，羊刀加烁刃然后纯肉 叠起来一q回满非常变态",
+      "coreAugments": [
+        "物法皆修"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3084",
+        "2502",
+        "6665",
+        "3075",
+        "3068"
+      ],
+      "whenToUse": "抽到【物法皆修】即可直接成型",
+      "whenNotToUse": ""
+    },
+    {
+      "id": "am_combo_23_tryndamere-暴击流",
+      "name": "更万用的瞄准镜·泰达米尔热门流",
+      "platform": "抖音·B站热门",
+      "hotTag": "T0上分",
+      "summary": "手短容易被拉扯，有瞄准镜必拿",
+      "coreAugments": [
+        "更万用的瞄准镜",
+        "罪恶快感",
+        "秘术冲拳"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "2512",
+        "3031",
+        "3036"
+      ],
+      "whenToUse": "抽到【更万用的瞄准镜 / 罪恶快感】即可直接成型",
+      "whenNotToUse": ""
+    },
+    {
+      "id": "am_combo_23_tryndamere-无敌流",
+      "name": "双刀流·泰达米尔热门流",
+      "platform": "抖音·B站热门",
+      "hotTag": "T0上分",
+      "summary": "缩短大招 / 就是干",
+      "coreAugments": [
+        "双刀流",
+        "小丑学院",
+        "终极唤醒"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "2512",
+        "3031",
+        "3036"
+      ],
+      "whenToUse": "抽到【双刀流 / 小丑学院】即可直接成型",
+      "whenNotToUse": ""
+    },
+    {
+      "id": "am_combo_23_tryndamere-ultimate_revolution",
+      "name": "终极刷新·泰达米尔热门流",
+      "platform": "抖音·B站热门",
+      "hotTag": "T0上分",
+      "summary": "瞄准镜最强AD",
+      "coreAugments": [
+        "终极刷新",
+        "更万用的瞄准镜",
+        "升级：无尽之刃"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "2512",
+        "3031",
+        "3036"
+      ],
+      "whenToUse": "抽到【终极刷新 / 更万用的瞄准镜】即可直接成型",
+      "whenNotToUse": ""
     }
   ],
   "24": [
@@ -2580,6 +2740,61 @@
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1cDxQ6nEY7"
       ]
+    },
+    {
+      "id": "am_combo_30_karthus-clown-college",
+      "name": "小丑学院·卡尔萨斯热门流",
+      "platform": "抖音·B站热门",
+      "hotTag": "T0上分",
+      "summary": "可以开e再开小丑学院过去烧对方，阵亡后的恐惧盒子还可以把人多困在e里",
+      "coreAugments": [
+        "小丑学院"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "2503",
+        "6653",
+        "4645"
+      ],
+      "whenToUse": "抽到【小丑学院】即可直接成型",
+      "whenNotToUse": ""
+    },
+    {
+      "id": "am_combo_30_karthus-infinite-recursion",
+      "name": "无限循环往复·卡尔萨斯热门流",
+      "platform": "抖音·B站热门",
+      "hotTag": "T0上分",
+      "summary": "无限循环往复让卡尔萨斯大招循环更离谱，持续压低全队血线。",
+      "coreAugments": [
+        "无限循环往复"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "2503",
+        "6653",
+        "4645"
+      ],
+      "whenToUse": "抽到【无限循环往复】即可直接成型",
+      "whenNotToUse": ""
+    },
+    {
+      "id": "am_combo_30_karthus-大法师极速大招流",
+      "name": "由心及物·卡尔萨斯热门流",
+      "platform": "抖音·B站热门",
+      "hotTag": "T0上分",
+      "summary": "释放w技能会减少大招的冷却，利用大法师羁绊提供的技能冷却返还机制。在释放R技能后，通过W和Q技能频繁触发羁绊效果，大幅缩减R技能的冷却时间，实现高频率全屏打击。 / 释放R技能后立即释放W，随后在W和R冷却期间疯狂释放Q。W转好后再放W，可实现约16秒一个大招。",
+      "coreAugments": [
+        "由心及物",
+        "海洋龙魂"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "2503",
+        "6653",
+        "4645"
+      ],
+      "whenToUse": "抽到【由心及物 / 海洋龙魂】即可直接成型",
+      "whenNotToUse": ""
     }
   ],
   "31": [
@@ -3202,6 +3417,26 @@
       ],
       "whenToUse": "抽到【秘术冲拳】即可直接成型",
       "whenNotToUse": ""
+    },
+    {
+      "id": "bili_BV1rqySzTEFd",
+      "name": "不死斩海斗刀妹；秘书冲拳刀妹，Q键要按烂了",
+      "platform": "B站热门",
+      "hotTag": "B站黑科技",
+      "summary": "B站 UP主「录斩播」(2.4万播放)：不死斩海斗刀妹；秘书冲拳刀妹，Q键要按烂了 | 年度大会员每月可领5B币券，想支持up的话可以用这个券给up充个电 https://account.bilibili.com/account/big/myPackage 谢谢支持！",
+      "coreAugments": [
+        "秘术冲拳"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3074",
+        "6333",
+        "2517"
+      ],
+      "skillOrder": "",
+      "whenToUse": "抽到【秘术冲拳】可玩，原帖未写明完整出装，请点原视频核对实机出装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1rqySzTEFd"
     }
   ],
   "40": [
@@ -3281,6 +3516,122 @@
       "whenToUse": "锁定赌居家办公AP船长，或抽到【王冠之重 / 珠光护手 / 循环往复】",
       "whenNotToUse": "纯物理暴击符文局建议直接用AramHex统计夺萃收集者暴击流",
       "sourceUrl": "https://www.bilibili.com/video/BV1uB1ez5E5j"
+    },
+    {
+      "id": "am_combo_41_gangplank-back-to-basics",
+      "name": "回归基本功·普朗克热门流",
+      "platform": "抖音·B站热门",
+      "hotTag": "T0上分",
+      "summary": "每一个连桶增加35%伤害，指数增长怕不怕",
+      "coreAugments": [
+        "回归基本功"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3508",
+        "6676",
+        "3031"
+      ],
+      "whenToUse": "抽到【回归基本功】即可直接成型",
+      "whenNotToUse": ""
+    },
+    {
+      "id": "am_combo_41_gangplank-dont-blink",
+      "name": "唯快不破·普朗克热门流",
+      "platform": "抖音·B站热门",
+      "hotTag": "T0上分",
+      "summary": "桶的移速为0，直接增幅33%+伤害",
+      "coreAugments": [
+        "唯快不破"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3508",
+        "6676",
+        "3031"
+      ],
+      "whenToUse": "抽到【唯快不破】即可直接成型",
+      "whenNotToUse": ""
+    },
+    {
+      "id": "am_combo_41_gangplank-ethereal-weapon",
+      "name": "虚幻武器·普朗克热门流",
+      "platform": "抖音·B站热门",
+      "hotTag": "黑科技",
+      "summary": "全自动火刀，熟练度不够的可以玩玩",
+      "coreAugments": [
+        "虚幻武器"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3508",
+        "6676",
+        "3031"
+      ],
+      "whenToUse": "抽到【虚幻武器】即可直接成型",
+      "whenNotToUse": ""
+    },
+    {
+      "id": "am_combo_41_gangplank-qq船长",
+      "name": "秘术冲拳·普朗克热门流",
+      "platform": "抖音·B站热门",
+      "hotTag": "T0上分",
+      "summary": "有秘术冲拳后可以实现无限Q，黄昏与黎明可以让Q技能直接触发火刀，不会连桶不敢A火刀的玩家必备，主Q就完事了。",
+      "coreAugments": [
+        "秘术冲拳",
+        "升级：耀光",
+        "面包和黄油"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3508",
+        "6676",
+        "3031"
+      ],
+      "whenToUse": "抽到【秘术冲拳 / 升级：耀光】即可直接成型",
+      "whenNotToUse": ""
+    },
+    {
+      "id": "bili_BV1nKU5zLEii",
+      "name": "【乱斗教授】缩小引擎+牙仙子+珠光护手+珠光手镯天…",
+      "platform": "B站热门",
+      "hotTag": "B站黑科技",
+      "summary": "B站 UP主「乱斗爽局」(6449播放)：【乱斗教授】缩小引擎+牙仙子+珠光护手+珠光手镯天… | 源:乱斗教授 持续更新海斗爽局",
+      "coreAugments": [
+        "珠光手镯",
+        "珠光护手",
+        "缩小引擎"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3508",
+        "6676",
+        "3031"
+      ],
+      "skillOrder": "",
+      "whenToUse": "抽到【珠光手镯 / 珠光护手】可玩，原帖未写明完整出装，请点原视频核对实机出装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1nKU5zLEii"
+    },
+    {
+      "id": "bili_BV1ifyAzvE1u",
+      "name": "【乱斗摆渡人-青珂】纯犟种局！两方大招互秒！居家办…",
+      "platform": "B站热门",
+      "hotTag": "B站黑科技",
+      "summary": "B站 UP主「海克斯放映员」(2.2万播放)：【乱斗摆渡人-青珂】纯犟种局！两方大招互秒！居家办… | 每日分享海斗天花板，乱斗摆渡人-青珂的精彩对局！ 一键三连，加速更新海克斯大乱斗精彩对局！！！",
+      "coreAugments": [
+        "作弊：我能回城！"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3508",
+        "6676",
+        "3031"
+      ],
+      "skillOrder": "",
+      "whenToUse": "抽到【作弊：我能回城！】可玩，原帖未写明完整出装，请点原视频核对实机出装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1ifyAzvE1u"
     }
   ],
   "42": [
@@ -5382,6 +5733,26 @@
       "whenToUse": "抽到【作弊：我能回城！】即可直接成型",
       "whenNotToUse": "",
       "sourceUrl": "https://www.bilibili.com/video/BV1z8ULzmEPP"
+    },
+    {
+      "id": "bili_BV1EBUhztE16",
+      "name": "【乱斗摆渡人-青珂】单曲红人一Q秒人EZ 310%…",
+      "platform": "B站热门",
+      "hotTag": "B站热播",
+      "summary": "B站 UP主「海克斯放映员」(4.1万播放)：【乱斗摆渡人-青珂】单曲红人一Q秒人EZ 310%… | 每日分享海斗天花板，乱斗摆渡人-青珂的精彩对局！ 一键三连，加速更新海克斯大乱斗精彩对局！！！",
+      "coreAugments": [
+        "单曲红人"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3078",
+        "3004",
+        "2517"
+      ],
+      "skillOrder": "",
+      "whenToUse": "抽到【单曲红人】可玩，原帖未写明完整出装，请点原视频核对实机出装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1EBUhztE16"
     }
   ],
   "82": [
@@ -9420,6 +9791,42 @@
     }
   ],
   "517": [
+    {
+      "id": "bili_ext_BV13GCuzMEAJ",
+      "name": "塞拉斯最全解析：到底该玩AP还是AD？两套公式化出…",
+      "platform": "B站头部实证",
+      "hotTag": "5.5万播",
+      "summary": "[本地ASR转写] 可乐乱斗(5.5万播)：塞拉斯最全解析：到底该玩AP还是AD？两套公式化出…",
+      "coreAugments": [
+        "回归基本功",
+        "牙仙子",
+        "神射法师"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "4645",
+        "3089",
+        "3031"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【回归基本功 / 牙仙子 / 神射法师】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV13GCuzMEAJ",
+      "transcriptSource": "asr",
+      "evidenceQuotes": [
+        "最重要的是AD塞拉斯基本不需要太高的熟练度就能轻松上手,那么接下来说说塞拉斯的两种初装选择,AP塞拉斯核心装备、影验、乌妖、帽子,后续装备根据阵容选择,如果生存能力交叉的情况下可以选择精神,对面注多的情况下可以选择法川棒",
+        "核心装备、细烂刀、爆击书、词舞、法爆书和词舞的连动可以大大提高生存能力,后续补出无尽尽不提高伤害,如果注多的情况下可以出法川帐,这类解释一下为什么AD塞拉斯要出法川帐而不是穿",
+        "但是塞拉斯被动有的高温物理加成,但打出来的伤害依旧是魔法伤害,最后海克斯选择,全平身法,回归基本功,牙仙子,旋转之胜,最后总结,两种玩法也可以根据不同的场景去选择如果对面有不错的大招可以投,那就必严玩AP,如果对面大招都"
+      ],
+      "creatorCount": 1,
+      "creators": [
+        "可乐乱斗"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV13GCuzMEAJ"
+      ]
+    },
     {
       "id": "bili_ext_BV1c6UGz5ECt",
       "name": "回归基本功·塞拉斯视频套路",
