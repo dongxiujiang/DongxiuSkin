@@ -371,10 +371,12 @@ class DongxiuSkinMayhemVideoExtractor:
         store: DongxiuSkinMayhemDataStore,
         whisper_model_size: str = "base",
         max_audio_seconds: int = 300,
+        cookies_from_browser: str = "",
     ) -> None:
         self.store = store
         self.whisper_model_size = whisper_model_size
         self.max_audio_seconds = max_audio_seconds
+        self.cookies_from_browser = (cookies_from_browser or "").strip()
         self._champ_matcher = _build_champion_matcher(store.champions)
         self._name_to_item_id = self._build_item_name_index()
         self._valid_aug_names = {str(v.get("name") or "") for v in store.augments.values() if v.get("name")}
@@ -426,6 +428,8 @@ class DongxiuSkinMayhemVideoExtractor:
         }
         if ffmpeg_exe:
             common_opts["ffmpeg_location"] = str(Path(ffmpeg_exe).parent)
+        if self.cookies_from_browser:
+            common_opts["cookiesfrombrowser"] = (self.cookies_from_browser,)
 
         is_bili = "bilibili.com" in url.lower() or "b23.tv" in url.lower()
 
@@ -1076,3 +1080,149 @@ class DongxiuSkinMayhemVideoExtractor:
 
         candidates.sort(key=lambda x: -x["score"])
         return candidates[:limit]
+
+    def fetch_creator_channel_videos(
+        self,
+        creator: dict[str, Any],
+        max_videos: int = 15,
+    ) -> list[dict[str, Any]]:
+        """直接拉取单个头部主播主页最新投稿列表（绕开 B站搜索 API 限流，支持 B站/抖音主页 URL）。"""
+        import time as _time
+        import yt_dlp  # type: ignore
+
+        ch_url = str(creator.get("channel_url") or "").strip()
+        if not ch_url:
+            return []
+        opts: dict[str, Any] = {
+            "quiet": True,
+            "no_warnings": True,
+            "extract_flat": True,
+            "playlistend": max_videos,
+            "socket_timeout": 20,
+        }
+        if self.cookies_from_browser:
+            opts["cookiesfrombrowser"] = (self.cookies_from_browser,)
+
+        raw_entries: list[dict[str, Any]] = []
+        try:
+            with yt_dlp.YoutubeDL(opts) as ydl:
+                info = ydl.extract_info(ch_url, download=False) or {}
+                raw_entries = list(info.get("entries") or [])
+        except Exception:
+            return []
+
+        exclude_re = re.compile(r"(云顶|金铲铲|铲子|羁绊|手游|吃鸡|三星四费|三星五费|小程序|合集|盘点|全英雄|全位置|更新公告|热补丁)")
+        out: list[dict[str, Any]] = []
+        for e in raw_entries[:max_videos]:
+            vid = str(e.get("id") or "").strip()
+            vurl = str(e.get("url") or "").strip()
+            title = str(e.get("title") or "").strip()
+            views = int(e.get("view_count") or 0)
+            dur = int(e.get("duration") or 0)
+
+            # B站 flat-playlist 只给 BV 号，不给标题；用无风控单视频 view 接口补齐标题/时长/播放量
+            if vid.startswith("BV"):
+                vurl = f"https://www.bilibili.com/video/{vid}"
+                if not title or title == "None":
+                    bm = _fetch_bili_api_meta(vid, timeout=8.0)
+                    title = str(bm.get("title") or "")
+                    views = int((bm.get("stat") or {}).get("view") or views)
+                    dur = int(bm.get("duration") or dur)
+                    _time.sleep(0.25)
+
+            if not title or exclude_re.search(title):
+                continue
+            cid = self._detect_champion(title, "")
+            if not cid:
+                continue
+            out.append({
+                "creator_id": str(creator.get("id") or ""),
+                "creator_name": str(creator.get("name") or ""),
+                "platform": str(creator.get("platform") or "B站"),
+                "priority": int(creator.get("priority") or 5),
+                "video_id": vid,
+                "url": vurl,
+                "title": title,
+                "views": views,
+                "duration_sec": dur,
+                "champion_id": cid,
+                "champion_name": str((self.store.champions.get(cid) or {}).get("name") or cid),
+            })
+        return out
+
+
+def cross_verify_hero_extractions(
+    extractions: list[VideoExtractionResult],
+) -> list[dict[str, Any]]:
+    """对同一英雄来自多位头部主播的提取结果进行交叉对比验证，生成共识与差异摘要。"""
+    valid = [
+        r for r in extractions
+        if r.ok and (r.core_augments or len(r.core_item_ids) >= 2 or r.skill_order)
+    ]
+    if not valid:
+        return []
+
+    # 按主核心海克斯（或套路方向）聚类，跨主播比较
+    clusters: list[list[VideoExtractionResult]] = []
+    for r in valid:
+        r_augs = set(r.core_augments)
+        placed = False
+        for cl in clusters:
+            cl_augs = set()
+            for x in cl:
+                cl_augs.update(x.core_augments)
+            if r_augs and (r_augs & cl_augs):
+                cl.append(r)
+                placed = True
+                break
+        if not placed:
+            clusters.append([r])
+
+    verified_entries: list[dict[str, Any]] = []
+    for cl in clusters:
+        creators = list(dict.fromkeys(r.author or r.platform for r in cl))
+        is_consensus = len(creators) >= 2
+
+        # 统计装备与海克斯出现频次（多主播共同提及的排在最前）
+        aug_cnt: dict[str, int] = {}
+        item_cnt: dict[str, int] = {}
+        item_order: list[str] = []
+        skill_votes: list[tuple[str, str, str]] = []
+        for r in cl:
+            for a in r.core_augments:
+                aug_cnt[a] = aug_cnt.get(a, 0) + 1
+            for iid in r.core_item_ids:
+                item_cnt[iid] = item_cnt.get(iid, 0) + 1
+                if iid not in item_order:
+                    item_order.append(iid)
+            if r.skill_order:
+                skill_votes.append((r.skill_order, r.skill_tip, r.author))
+
+        best_rep = max(cl, key=lambda x: (len(x.core_item_ids), 1 if x.skill_order else 0, x.views))
+        merged_augs = sorted(aug_cnt.keys(), key=lambda a: (-aug_cnt[a], a))[:4]
+        merged_items = sorted(item_order, key=lambda i: (-item_cnt[i], item_order.index(i)))[:6]
+        consensus_items = [i for i in merged_items if item_cnt[i] >= 2]
+        skill_order = skill_votes[0][0] if skill_votes else ""
+        skill_tip = skill_votes[0][1] if skill_votes else ""
+
+        entry = best_rep.to_playstyle_entry()
+        entry["coreAugments"] = merged_augs
+        entry["coreItemIds"] = merged_items
+        entry["skillOrder"] = skill_order
+        entry["skillTip"] = skill_tip
+        entry["creatorCount"] = len(creators)
+        entry["creators"] = creators
+        entry["sourceUrls"] = list(dict.fromkeys(r.source_url for r in cl if r.source_url))
+        if is_consensus:
+            entry["platform"] = "多主播共识验证"
+            entry["hotTag"] = f"🏆 {len(creators)}位主播共识"
+            entry["summary"] = (
+                f"经【{' / '.join(creators[:3])}】交叉对比验证（共识核心装备 {len(consensus_items)} 件）："
+                f"{best_rep.title}"
+            )
+        else:
+            entry["platform"] = f"{best_rep.platform or 'B站'}头部实证"
+        verified_entries.append(entry)
+
+    verified_entries.sort(key=lambda e: (-int(e.get("creatorCount") or 1), -len(e.get("coreItemIds") or [])))
+    return verified_entries

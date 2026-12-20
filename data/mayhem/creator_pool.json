@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "description": "海克斯大乱斗多平台头部教学主播池（B站 + 抖音），用于定向抓取与多主播交叉对比验真。",
+  "creators": [
+    {
+      "id": "bili_kele",
+      "platform": "B站",
+      "name": "可乐乱斗",
+      "uid": "456043901",
+      "channel_url": "https://space.bilibili.com/456043901/video",
+      "role": "高密度焚诀/出装机制教学",
+      "priority": 10,
+      "enabled": true
+    },
+    {
+      "id": "bili_pangxie",
+      "platform": "B站",
+      "name": "乱斗螃蟹",
+      "uid": "3493140895893734",
+      "channel_url": "https://space.bilibili.com/3493140895893734/video",
+      "role": "多路线机制/出装攻略",
+      "priority": 10,
+      "enabled": true
+    },
+    {
+      "id": "bili_hengshaoye",
+      "platform": "B站",
+      "name": "恒少爷加里奥",
+      "uid": "34829931",
+      "channel_url": "https://space.bilibili.com/34829931/video",
+      "role": "黑科技体系教学",
+      "priority": 9,
+      "enabled": true
+    },
+    {
+      "id": "bili_beishao",
+      "platform": "B站",
+      "name": "无敌北勺",
+      "uid": "3546627826518333",
+      "channel_url": "https://space.bilibili.com/3546627826518333/video",
+      "role": "多套居家办公/体系拆解",
+      "priority": 9,
+      "enabled": true
+    },
+    {
+      "id": "bili_anyitianqing",
+      "platform": "B站",
+      "name": "安逸天晴",
+      "uid": "4891797",
+      "channel_url": "https://space.bilibili.com/4891797/video",
+      "role": "万场大乱斗黑科技与互刷原理",
+      "priority": 9,
+      "enabled": true
+    },
+    {
+      "id": "bili_luxiangting",
+      "platform": "B站·抖音同步",
+      "name": "大乱斗录像厅(乱斗教授/小傅)",
+      "uid": "35736064",
+      "channel_url": "https://space.bilibili.com/35736064/video",
+      "role": "全网头部爽局实况与高分套路",
+      "priority": 8,
+      "enabled": true
+    },
+    {
+      "id": "bili_fangyingyuan",
+      "platform": "B站·抖音同步",
+      "name": "海克斯放映员(乱斗摆渡人-青珂)",
+      "uid": "356289713",
+      "channel_url": "https://space.bilibili.com/356289713/video",
+      "role": "头部主播天胡对局实况",
+      "priority": 8,
+      "enabled": true
+    },
+    {
+      "id": "bili_fujiaoshou",
+      "platform": "B站",
+      "name": "年少有为治颈椎(乱斗副教授)",
+      "uid": "21225681",
+      "channel_url": "https://space.bilibili.com/21225681/video",
+      "role": "海斗4.0高播实况",
+      "priority": 7,
+      "enabled": true
+    },
+    {
+      "id": "dy_wangwenjian",
+      "platform": "抖音",
+      "name": "王稳健233",
+      "uid": "",
+      "channel_url": "",
+      "role": "抖音海斗头部整活/联动套路主播（填入主页URL并开启浏览器Cookie后自动抓取）",
+      "priority": 9,
+      "enabled": false
+    },
+    {
+      "id": "dy_awei",
+      "platform": "抖音",
+      "name": "乱斗阿伟",
+      "uid": "",
+      "channel_url": "",
+      "role": "抖音大乱斗/海克斯硬核套路主播（填入主页URL并开启浏览器Cookie后自动抓取）",
+      "priority": 9,
+      "enabled": false
+    },
+    {
+      "id": "dy_jinjing",
+      "platform": "抖音",
+      "name": "今井jzg",
+      "uid": "",
+      "channel_url": "",
+      "role": "抖音技术流/陀螺王细节教学主播（填入主页URL并开启浏览器Cookie后自动抓取）",
+      "priority": 9,
+      "enabled": false
+    }
+  ]
+}

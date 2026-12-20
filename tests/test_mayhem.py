@@ -449,6 +449,43 @@ class TestMayhemEngine(unittest.TestCase):
         self.assertEqual(empty_res.core_item_ids, [])
         self.assertEqual(empty_res.skill_order, "")
 
+    def test_multi_creator_cross_verification(self) -> None:
+        import json
+        from pathlib import Path
+        from dongxiuskin.core.mayhem_video_extractor import (
+            VideoExtractionResult,
+            cross_verify_hero_extractions,
+        )
+
+        pool_path = Path(self.store.data_dir) / "creator_pool.json"
+        self.assertTrue(pool_path.exists(), "缺少多平台头部主播池 creator_pool.json")
+        pool = json.loads(pool_path.read_text(encoding="utf-8"))
+        creators = pool.get("creators") or []
+        self.assertGreaterEqual(len([c for c in creators if c.get("enabled")]), 5)
+
+        r1 = VideoExtractionResult(
+            ok=True, source_url="https://www.bilibili.com/video/BV1testA", platform="B站",
+            video_id="BV1testA", title="吸血鬼死亡之环教学", author="可乐乱斗", views=50000,
+            champion_id="8", champion_name="弗拉基米尔",
+            core_augments=["死亡之环", "回归基本功"], core_item_ids=["3089", "4645", "3065"],
+            core_item_names=["灭世者的死亡之帽", "影焰", "振奋盔甲"],
+        )
+        r2 = VideoExtractionResult(
+            ok=True, source_url="https://www.bilibili.com/video/BV1testB", platform="抖音",
+            video_id="BV1testB", title="回归基本功吸血鬼", author="乱斗副教授", views=30000,
+            champion_id="8", champion_name="弗拉基米尔",
+            core_augments=["回归基本功", "坦克引擎"], core_item_ids=["4645", "3089", "4629"],
+            core_item_names=["影焰", "灭世者的死亡之帽", "星界驱驰"],
+        )
+        merged = cross_verify_hero_extractions([r1, r2])
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["creatorCount"], 2)
+        self.assertEqual(merged[0]["platform"], "多主播共识验证")
+        self.assertIn("🏆", merged[0]["hotTag"])
+        # 两位主播共同提到的 3089(大帽) 和 4645(影焰) 应排在最前面
+        self.assertEqual(set(merged[0]["coreItemIds"][:2]), {"3089", "4645"})
+        self.assertEqual(len(merged[0]["sourceUrls"]), 2)
+
 
 if __name__ == "__main__":
     unittest.main()
