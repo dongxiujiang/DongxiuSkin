@@ -339,6 +339,54 @@ class TestMayhemEngine(unittest.TestCase):
         self.assertIsNotNone(MayhemOverlayController)
         self.assertIsNotNone(MayhemExplorerPage)
 
+    def test_locked_gambling_mode_skill_order_and_no_frankenstein(self) -> None:
+        # 1) 杜绝缝合怪：远程法师(拉克丝99)与射手(金克丝222)拿到尖端发明家(1002)绝不能推心之钢(3084)
+        for cid in ("99", "222"):
+            adv = self.engine.recommend_build(cid, picked_ids=["1002"])
+            ids = {x.item_id for x in adv.items}
+            self.assertNotIn("3084", ids, f"远程英雄 {cid} 选尖端发明家不应出心之钢")
+            self.assertEqual(sum(1 for x in adv.items if x.is_boot), 1, f"英雄 {cid} 不应出现双鞋")
+            self.assertTrue(adv.skill_order, f"英雄 {cid} 必须输出技能加点推荐")
+
+        # 2) 船长(41) 锁定 AP居家办公流：保持纯AP出装 + 主W副E + 单鞋 + 情境替换装
+        gp_adv = self.engine.recommend_build(
+            "41",
+            picked_ids=["1002"],
+            preferred_style_id="dy_gp_ap_wfh",
+            lock_style=True,
+        )
+        self.assertEqual(gp_adv.locked_style_id, "dy_gp_ap_wfh")
+        self.assertEqual(gp_adv.skill_order, "主W副E · 有R点R")
+        self.assertEqual(sum(1 for x in gp_adv.items if x.is_boot), 1)
+        self.assertIn("3118", {x.item_id for x in gp_adv.items})
+        self.assertTrue(len(gp_adv.situational_items) >= 2)
+
+        # 3) 锁定流派下的三选一联动：命中核心(终极刷新 1088)标红推荐；全未命中则建议刷新(Reroll)
+        hit_cards = self.engine.recommend_augments("41", ["1088", "1002", "1087"], locked_style_id="dy_gp_ap_wfh")
+        self.assertTrue(hit_cards[0].recommended and hit_cards[0].matches_locked_style)
+        miss_cards = self.engine.recommend_augments("41", ["1087", "1152", "1002"], locked_style_id="dy_gp_ap_wfh")
+        self.assertTrue(all(c.reroll_suggested for c in miss_cards))
+
+        # 4) 互斥冲突过滤：已选回归基本功(1004)时，终极刷新(1088)必须标记冲突且不可作为首选
+        conflict_cards = self.engine.recommend_augments("41", ["1088", "1048", "1103"], picked_ids=["1004"])
+        self.assertTrue(conflict_cards[0].conflict_warning)
+        self.assertFalse(conflict_cards[0].recommended)
+
+        # 5) 验证 5 大代表英雄的抖音热门多流派 + 独立加点全部入库且无双鞋
+        expected_styles = {
+            "41": ("dy_gp_ap_wfh", "主W副E"),
+            "23": ("dy_tryn_archmage_qe", "主E副Q"),
+            "22": ("dy_ashe_ap_wfh", "主W副E"),
+            "30": ("dy_karthus_tapdance", "主E副Q"),
+            "222": ("dy_jinx_ap_traps", "主W副E"),
+        }
+        for cid, (sid, sk_prefix) in expected_styles.items():
+            styles = self.engine.recommend_playstyles(cid)
+            found = [s for s in styles if s.style_id == sid]
+            self.assertTrue(found, f"缺少核心抖音流派 {cid}/{sid}")
+            self.assertIn(sk_prefix, found[0].skill_order)
+            self.assertEqual(sum(1 for it in found[0].items if it.is_boot), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

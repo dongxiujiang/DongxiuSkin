@@ -157,6 +157,10 @@ class DongxiuSkinMayhemDataStore:
     def synergy_rules(self) -> list[dict[str, Any]]:
         return list(self._synergy_rules.get("rules") or [])
 
+    @property
+    def conflict_rules(self) -> list[dict[str, Any]]:
+        return list(self._synergy_rules.get("conflict_rules") or [])
+
     def _log(self, event: str, **kw: Any) -> None:
         if self.logger and hasattr(self.logger, "emit"):
             try:

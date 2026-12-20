@@ -132,7 +132,13 @@ class _SingleCardBanner(QWidget):
         self._badge_text: str = ""
 
     def show_advice(self, rect: ScreenRect, adv: AugmentCardAdvice, level: str = "") -> None:
-        if level in self._PALETTES:
+        if adv.conflict_warning:
+            self._level = "white"
+        elif adv.matches_locked_style:
+            self._level = "red"
+        elif adv.reroll_suggested:
+            self._level = "white"
+        elif level in self._PALETTES:
             self._level = level
         elif adv.recommended:
             self._level = "red"
@@ -142,7 +148,14 @@ class _SingleCardBanner(QWidget):
             self._level = "white"
 
         pal = self._PALETTES[self._level]
-        self._badge_text = f"{pal['tag']} · {adv.tier}"
+        if adv.conflict_warning:
+            self._badge_text = "⚠️ 避坑 · 冲突"
+        elif adv.matches_locked_style:
+            self._badge_text = f"🎯 核心必拿 · {adv.tier}"
+        elif adv.reroll_suggested:
+            self._badge_text = f"🔄 建议刷新 · {adv.tier}"
+        else:
+            self._badge_text = f"{pal['tag']} · {adv.tier}"
 
         # 物理像素 -> Qt 逻辑像素，四周外扩 8px 留给外发光与顶部角标
         dpr = max(1.0, float(self.devicePixelRatioF()))
@@ -217,6 +230,7 @@ class DynamicBuildBarOverlay(QWidget):
     sig_add_augment = Signal(str)
     sig_clear_augments = Signal()
     sig_next_style = Signal()
+    sig_toggle_lock = Signal()
 
     def __init__(
         self,
@@ -324,6 +338,34 @@ class DynamicBuildBarOverlay(QWidget):
         )
         self.lbl_scan_status.hide()
         p_lay.addWidget(self.lbl_scan_status)
+
+        # 技能加点 + 锁定赌套路开关 + 情境备选紧凑栏（严控在 404px 内绝不撑宽）
+        self.meta_row_wrap = QWidget(self._panel)
+        self.meta_row_wrap.setStyleSheet("background: transparent;")
+        meta_row = QHBoxLayout(self.meta_row_wrap)
+        meta_row.setContentsMargins(0, 0, 0, 0)
+        meta_row.setSpacing(6)
+        self.lbl_skill_order = QLabel("", self.meta_row_wrap)
+        self.lbl_skill_order.setStyleSheet(
+            "color: #34d399; background: rgba(16,185,129,24); border: 1px solid rgba(52,211,153,90); "
+            "border-radius: 5px; padding: 1px 6px; font-size: 9.5px; font-weight: 700;"
+        )
+        self.lbl_situational = QLabel("", self.meta_row_wrap)
+        self.lbl_situational.setStyleSheet("color: #94a3b8; font-size: 9.5px;")
+        self.btn_lock_style = QPushButton("🔓 随缘", self.meta_row_wrap)
+        self.btn_lock_style.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_lock_style.setToolTip("按住 Alt 点击切换：锁定赌套路（死等目标海克斯） / 随缘顺应")
+        self.btn_lock_style.setStyleSheet(
+            "QPushButton { color: #cbd5e1; background: rgba(51,65,85,170); border: 1px solid rgba(148,163,184,90); "
+            "border-radius: 5px; padding: 1px 6px; font-size: 9.5px; font-weight: 600; }"
+            "QPushButton:hover { border-color: #f59e0b; color: #fde68a; }"
+        )
+        self.btn_lock_style.clicked.connect(self.sig_toggle_lock.emit)
+        meta_row.addWidget(self.lbl_skill_order)
+        meta_row.addWidget(self.lbl_situational, 1)
+        meta_row.addWidget(self.btn_lock_style)
+        self.meta_row_wrap.hide()
+        p_lay.addWidget(self.meta_row_wrap)
 
         # 极简第 2 行：紧凑 6 件套装备图标与短名
         self.items_row = QHBoxLayout()
@@ -502,6 +544,8 @@ class DynamicBuildBarOverlay(QWidget):
             advice.champion_id,
             advice.champion_name,
             advice.archetype_label,
+            advice.skill_order,
+            advice.locked_style_id,
             style_idx,
             style_total,
             tuple(str(a.get("id") or "") for a in advice.picked_augments),
@@ -522,6 +566,35 @@ class DynamicBuildBarOverlay(QWidget):
             self.btn_next_style.show()
         else:
             self.btn_next_style.hide()
+
+        # 更新技能加点 + 情境替换 + 锁定赌套路开关
+        if advice.skill_order or advice.situational_items or advice.locked_style_id:
+            self.lbl_skill_order.setText(f"加点:{advice.skill_order}" if advice.skill_order else "加点:常规")
+            self.lbl_skill_order.setToolTip(advice.skill_tip or advice.skill_order)
+            if advice.situational_items:
+                sit_txt = "备:" + "/".join(x.name[:2] for x in advice.situational_items[:3])
+                sit_tip = "情境替换装：\n" + "\n".join(
+                    f"• {x.name}（{x.synergy_reason or '情境'}）" for x in advice.situational_items
+                )
+                self.lbl_situational.setText(sit_txt)
+                self.lbl_situational.setToolTip(sit_tip)
+            else:
+                self.lbl_situational.setText("")
+            is_locked = bool(advice.locked_style_id)
+            self.btn_lock_style.setText("🔒 赌套路" if is_locked else "🔓 随缘")
+            if is_locked:
+                self.btn_lock_style.setStyleSheet(
+                    "QPushButton { color: #fef3c7; background: rgba(217,119,6,185); border: 1px solid #fbbf24; "
+                    "border-radius: 5px; padding: 1px 6px; font-size: 9.5px; font-weight: 700; }"
+                )
+            else:
+                self.btn_lock_style.setStyleSheet(
+                    "QPushButton { color: #cbd5e1; background: rgba(51,65,85,170); border: 1px solid rgba(148,163,184,90); "
+                    "border-radius: 5px; padding: 1px 6px; font-size: 9.5px; font-weight: 600; }"
+                )
+            self.meta_row_wrap.show()
+        else:
+            self.meta_row_wrap.hide()
 
         # 独立换行已选海克斯行：按 384px 内容宽度自动折行，绝不横向撑宽遮挡游戏 HUD
         self._clear_layout(self.aug_chips_lay)
@@ -662,6 +735,7 @@ class MayhemOverlayController(QObject):
         self._owned_items: list[str] = []
         self._picked_augment_ids: list[str] = []
         self._manual_style_id: str = ""
+        self._lock_style: bool = False
         self._style_cycle_ids: list[str] = []
         self._style_cycle_idx: int = 0
 
@@ -695,6 +769,7 @@ class MayhemOverlayController(QObject):
         self.build_bar.sig_add_augment.connect(self._on_add_augment)
         self.build_bar.sig_clear_augments.connect(self._on_clear_augments)
         self.build_bar.sig_next_style.connect(self._cycle_next_style)
+        self.build_bar.sig_toggle_lock.connect(self._toggle_lock_style)
 
         # 60ms 轻量主线程定时器：处理 Alt 穿透切换、F8/F9 热键与左键落点追踪
         self._input_timer = QTimer(self)
@@ -814,14 +889,16 @@ class MayhemOverlayController(QObject):
         champion_id: int,
         style_id: str,
         picked_ids: list[str] | None = None,
+        lock_style: bool = True,
     ) -> None:
-        """从主界面手动应用指定方案到游戏内悬浮出装条。"""
+        """从主界面手动应用指定方案到游戏内悬浮出装条（默认锁定为赌套路模式，传入空 style_id 则解锁回随缘模式）。"""
         cid = int(champion_id or 0)
         if cid <= 0 or not self.store.loaded:
             return
         self._current_champion_id = cid
         self._fallback_champion_id = cid
         self._manual_style_id = style_id or ""
+        self._lock_style = bool(lock_style and self._manual_style_id)
         if picked_ids is not None:
             self._picked_augment_ids = list(picked_ids)
         self._user_hidden = False
@@ -831,12 +908,27 @@ class MayhemOverlayController(QObject):
             self._picked_augment_ids,
             self._owned_items,
             preferred_style_id=self._manual_style_id,
+            lock_style=self._lock_style,
         )
         idx, total = self._sync_style_pool(adv)
         self.build_bar.update_build(adv, idx, total)
         self.build_bar.show()
         if not self._input_timer.isActive():
             self._input_timer.start()
+
+    def _toggle_lock_style(self) -> None:
+        if self._current_champion_id <= 0 or not self.store.loaded:
+            return
+        if self._lock_style:
+            self._lock_style = False
+        else:
+            cur_sid = self._manual_style_id
+            if not cur_sid and self.build_bar._current_advice is not None:
+                cur_sid = self.build_bar._current_advice.active_style_id
+            if cur_sid:
+                self._manual_style_id = cur_sid
+                self._lock_style = True
+        self._refresh_build_now()
 
     def _cycle_next_style(self) -> None:
         if self._current_champion_id <= 0 or not self.store.loaded or len(self._style_cycle_ids) <= 1:
@@ -849,6 +941,7 @@ class MayhemOverlayController(QObject):
             self._picked_augment_ids,
             self._owned_items,
             preferred_style_id=target_sid,
+            lock_style=self._lock_style,
         )
         self.build_bar.update_build(adv, self._style_cycle_idx, len(self._style_cycle_ids))
         if (self._enabled or self._demo_preview) and not self._user_hidden:
@@ -884,6 +977,8 @@ class MayhemOverlayController(QObject):
                 self._current_champion_id,
                 self._picked_augment_ids,
                 self._owned_items,
+                preferred_style_id=self._manual_style_id if self._lock_style else "",
+                lock_style=self._lock_style,
             )
             self.sig_build_ready.emit(adv)
 
@@ -1000,7 +1095,8 @@ class MayhemOverlayController(QObject):
                         for adv in self._active_advices:
                             if adv.slot_index == lay.slot_index:
                                 self._pending_pick_aid = adv.augment_id
-                                self._manual_style_id = ""
+                                if not self._lock_style:
+                                    self._manual_style_id = ""
                                 self.sig_cards_hide.emit()
                                 break
                         break
@@ -1079,6 +1175,7 @@ class MayhemOverlayController(QObject):
                     self._picked_augment_ids.clear()
                     self._pending_pick_aid = ""
                     self._manual_style_id = ""
+                    self._lock_style = False
                     self._style_cycle_ids.clear()
                     self._style_cycle_idx = 0
                     with self._picked_scan_lock:
@@ -1154,7 +1251,7 @@ class MayhemOverlayController(QObject):
                 self._force_scan_flag.clear()
 
             if cid > 0 and self.store.loaded:
-                sig = (cid, tuple(self._picked_augment_ids), tuple(self._owned_items), self._manual_style_id)
+                sig = (cid, tuple(self._picked_augment_ids), tuple(self._owned_items), self._manual_style_id, self._lock_style)
                 if sig != last_build_sig:
                     last_build_sig = sig
                     adv = self.engine.recommend_build(
@@ -1162,6 +1259,7 @@ class MayhemOverlayController(QObject):
                         self._picked_augment_ids,
                         self._owned_items,
                         preferred_style_id=self._manual_style_id,
+                        lock_style=self._lock_style,
                     )
                     self.sig_build_ready.emit(adv)
 
@@ -1283,7 +1381,13 @@ class MayhemOverlayController(QObject):
                             cards_shown_at = time.monotonic()
                             last_cards_verify = cards_shown_at
                             cand_ids = [m.augment_id for _, m in valid_slots]
-                            recs = self.engine.recommend_augments(cid, cand_ids, self._picked_augment_ids)
+                            locked_sid = self._manual_style_id if self._lock_style else ""
+                            recs = self.engine.recommend_augments(
+                                cid,
+                                cand_ids,
+                                self._picked_augment_ids,
+                                locked_style_id=locked_sid,
+                            )
                             for rec, (real_slot, _) in zip(recs, valid_slots):
                                 rec.slot_index = real_slot
                             self.sig_cards_ready.emit(layouts, recs)
@@ -1304,7 +1408,13 @@ class MayhemOverlayController(QObject):
                             if new_ids != old_ids:
                                 cards_shown_at = time.monotonic()
                                 cand_ids = [m.augment_id for _, m in valid_slots]
-                                recs = self.engine.recommend_augments(cid, cand_ids, self._picked_augment_ids)
+                                locked_sid = self._manual_style_id if self._lock_style else ""
+                                recs = self.engine.recommend_augments(
+                                    cid,
+                                    cand_ids,
+                                    self._picked_augment_ids,
+                                    locked_style_id=locked_sid,
+                                )
                                 for rec, (real_slot, _) in zip(recs, valid_slots):
                                     rec.slot_index = real_slot
                                 self.sig_cards_ready.emit(layouts, recs)

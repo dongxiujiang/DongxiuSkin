@@ -913,9 +913,14 @@ class MayhemExplorerPage(QWidget):
     def _handle_apply_playstyle(self, style_id: str) -> None:
         if not self._selected_champ_id.isdigit():
             return
-        self._applied_style_id = style_id
-        if self._on_apply_playstyle:
-            self._on_apply_playstyle(int(self._selected_champ_id), style_id, list(self._sim_picked_ids))
+        if self._applied_style_id == style_id:
+            self._applied_style_id = ""
+            if self._on_apply_playstyle:
+                self._on_apply_playstyle(int(self._selected_champ_id), "", list(self._sim_picked_ids))
+        else:
+            self._applied_style_id = style_id
+            if self._on_apply_playstyle:
+                self._on_apply_playstyle(int(self._selected_champ_id), style_id, list(self._sim_picked_ids))
         self._render_current_champion()
 
     def _delete_custom_playstyle(self, style_id: str) -> None:
@@ -949,12 +954,16 @@ class MayhemExplorerPage(QWidget):
         ed_items = QLineEdit(dlg)
         ed_items.setPlaceholderText("核心装备中文名，逗号/空格分隔（留空则自动补全）")
 
+        ed_skill = QLineEdit(dlg)
+        ed_skill.setPlaceholderText("如：主W副E · 有R点R（留空则自动推断）")
+
         ed_summary = QLineEdit(dlg)
         ed_summary.setPlaceholderText("一句话玩法思路或适用场景（可选）")
 
         form.addRow("套路名称 *：", ed_name)
         form.addRow("核心海克斯：", ed_augs)
         form.addRow("核心装备：", ed_items)
+        form.addRow("技能加点：", ed_skill)
         form.addRow("玩法备注：", ed_summary)
 
         btns = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel, dlg)
@@ -989,6 +998,7 @@ class MayhemExplorerPage(QWidget):
                 "coreAugments": resolved_augs[:4],
                 "coreItemIds": resolved_item_ids[:5],
                 "coreItems": raw_item_tokens[:5],
+                "skillOrder": ed_skill.text().strip(),
                 "summary": ed_summary.text().strip() or f"{cname}自定义收藏套路。",
             },
         )
@@ -1027,6 +1037,8 @@ class MayhemExplorerPage(QWidget):
             item = lay.takeAt(0)
             w = item.widget()
             if w is not None:
+                w.hide()
+                w.setParent(None)
                 w.deleteLater()
 
     def _render_current_champion(self) -> None:
@@ -1143,12 +1155,17 @@ class MayhemExplorerPage(QWidget):
                 ch1.addWidget(lbl_w)
 
             is_applied = (ps.style_id == self._applied_style_id)
-            btn_apply = QPushButton("✓ 已应用" if is_applied else "应用到浮层", card)
+            btn_apply = QPushButton("🔒 已锁定 · 解锁" if is_applied else "🔒 锁定到浮层", card)
             btn_apply.setCursor(Qt.CursorShape.PointingHandCursor)
             btn_apply.setFixedHeight(25)
+            btn_apply.setToolTip(
+                "已锁定为赌套路模式：出装、加点与三选一均围绕此套路（再次点击切回随缘模式）"
+                if is_applied
+                else "应用并锁定此套路到局内浮层，死等目标海克斯时三选一会优先标红核心卡"
+            )
             if is_applied:
                 btn_apply.setStyleSheet(
-                    "QPushButton { background: #059669; color: #ffffff; border: 1px solid #059669; "
+                    "QPushButton { background: #d97706; color: #ffffff; border: 1px solid #d97706; "
                     "border-radius: 6px; padding: 0px 9px; font-size: 11px; font-weight: 700; }"
                 )
             else:
@@ -1198,6 +1215,15 @@ class MayhemExplorerPage(QWidget):
                     f"color: {tag_col}; background: rgba(148,163,184,26); padding: 1px 6px; border-radius: 5px; font-size: 10px; font-weight: 700;"
                 )
                 ch2.addWidget(lbl_tag)
+
+            if ps.skill_order:
+                lbl_sk = QLabel(f"⚡ 加点：{ps.skill_order}", card)
+                lbl_sk.setToolTip(ps.skill_tip or ps.skill_order)
+                lbl_sk.setStyleSheet(
+                    "color: #0f766e; background: rgba(13,148,136,22); border: 1px solid rgba(13,148,136,75); "
+                    "padding: 1px 7px; border-radius: 5px; font-size: 10px; font-weight: 700;"
+                )
+                ch2.addWidget(lbl_sk)
 
             if ps.matched_augments:
                 lbl_m = QLabel("✓ 匹配 " + "+".join(ps.matched_augments[:2]), card)
@@ -1266,6 +1292,22 @@ class MayhemExplorerPage(QWidget):
                 c_lay.addWidget(lbl_tag)
                 i_row.addWidget(cell, 1)
             cl.addLayout(i_row)
+
+            # 第 4 行：加点要点 + 情境替换装（打肉/重伤/保命）
+            foot_parts: list[str] = []
+            if ps.skill_tip:
+                foot_parts.append(f"🎯 加点要点：{ps.skill_tip}")
+            if ps.situational_items:
+                sit_str = " · ".join(
+                    f"{x.name}({x.synergy_reason or '替换'})" for x in ps.situational_items[:3]
+                )
+                foot_parts.append(f"🔄 情境替换：{sit_str}")
+            if foot_parts:
+                lbl_foot = QLabel("\n".join(foot_parts), card)
+                lbl_foot.setObjectName("MutedLabel")
+                lbl_foot.setStyleSheet("font-size: 10.5px;")
+                lbl_foot.setWordWrap(True)
+                cl.addWidget(lbl_foot)
 
             self.builds_list_lay.addWidget(card)
 

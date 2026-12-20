@@ -22,7 +22,8 @@ BILI_SEARCH_API = "https://api.bilibili.com/x/web-interface/search/type"
 BILI_VIDEO_QUERIES: tuple[str, ...] = (
     "海克斯大乱斗 黑科技",
     "海克斯大乱斗 套路",
-    "海克斯大乱斗 玩法",
+    "海克斯大乱斗 居家办公",
+    "海克斯大乱斗 抖音",
     "海克斯大乱斗 4.0",
     "符文大乱斗 黑科技",
 )
@@ -158,6 +159,12 @@ _BILI_AUGMENT_ALIASES: dict[str, str] = {
     "大法师": "大法师",
     "巫师帽": "巫师帽",
     "扇巴掌": "扇巴掌",
+    "居家办公": "作弊：我能回城！",
+    "踢踏舞": "踢踏舞",
+    "无限夹子": "面包和奶酪",
+    "无限大招": "终极刷新",
+    "尤里卡": "尤里卡",
+    "回归基本功": "回归基本功",
     "一板一眼": "一板一眼",
     "接二连三": "接二连三",
     "闪电打击": "闪电打击",
@@ -466,6 +473,9 @@ def sync_bilibili_playstyles(
         desc_snip = desc[:90].strip() if desc and desc != "-" and desc != author else ""
         summary = f"{meta_prefix}：{clean_title}" + (f" | {desc_snip}" if desc_snip else "")
 
+        skill_m = re.search(r"主([QWEqwe])副([QWEqwe])", full_text)
+        skill_order = f"主{skill_m.group(1).upper()}副{skill_m.group(2).upper()} · 有R点R" if skill_m else ""
+
         plist.append({
             "id": pid,
             "name": clean_title,
@@ -475,6 +485,7 @@ def sync_bilibili_playstyles(
             "coreAugments": augs[:3],
             "optionalAugments": [],
             "coreItemIds": core_items,
+            "skillOrder": skill_order,
             "whenToUse": f"抽到【{' / '.join(augs[:2])}】即可直接成型",
             "whenNotToUse": "",
             "sourceUrl": src_url,

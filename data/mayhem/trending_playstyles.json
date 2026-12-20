@@ -226,25 +226,6 @@
       "whenNotToUse": ""
     },
     {
-      "id": "am_1067",
-      "name": "猛猛干",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "随便游龙",
-      "coreAugments": [
-        "钢化你心"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3084",
-        "2501",
-        "2502",
-        "3083"
-      ],
-      "whenToUse": "没有任何技巧，就是干",
-      "whenNotToUse": ""
-    },
-    {
       "id": "am_723",
       "name": "穿甲帝王蟹",
       "platform": "抖音·B站热门",
@@ -413,44 +394,6 @@
         "3089"
       ],
       "whenToUse": "这个流派刚需物转法和钢化你心，前两个海克斯没有这些建议玩别的流派。但是一旦成型极其强势，霸王血铠和帽子做出来即可两个红怒q一个万血蒙多",
-      "whenNotToUse": ""
-    },
-    {
-      "id": "am_982",
-      "name": "无cd",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "虚幻武器滚键盘触发秘书冲拳",
-      "coreAugments": [
-        "虚幻武器"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3118",
-        "6653",
-        "2503",
-        "3116"
-      ],
-      "whenToUse": "拿到就是给了",
-      "whenNotToUse": ""
-    },
-    {
-      "id": "am_1058",
-      "name": "无限w",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "攻速转换CD",
-      "coreAugments": [
-        "纯粹主义者 - 术师"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3118",
-        "4629",
-        "3089",
-        "3003"
-      ],
-      "whenToUse": "抽到【纯粹主义者 - 术师】即可直接成型",
       "whenNotToUse": ""
     },
     {
@@ -837,25 +780,6 @@
       "whenNotToUse": "对面有丽桑卓/泰坦/马尔扎哈等多重稳定点控"
     },
     {
-      "id": "am_7dcb1e90-1860-4d28-99e6-da0b6ae4e499",
-      "name": "无限q",
-      "platform": "B站·社区热门",
-      "hotTag": "社区热梗",
-      "summary": "社区热门【无限q】玩法，核心围绕【秘术冲拳】触发英雄机制质变。",
-      "coreAugments": [
-        "秘术冲拳"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3124",
-        "3153",
-        "3085",
-        "6672"
-      ],
-      "whenToUse": "抽到【秘术冲拳】即可直接成型",
-      "whenNotToUse": ""
-    },
-    {
       "id": "am_721",
       "name": "无限q流剑圣",
       "platform": "抖音·B站热门",
@@ -975,29 +899,6 @@
       "whenNotToUse": ""
     },
     {
-      "id": "am_50473ed9-cf86-4d61-984b-f4d7c43a8e6b",
-      "name": "瑞天帝",
-      "platform": "B站·社区热门",
-      "hotTag": "社区热梗",
-      "summary": "社区热门【瑞天帝】玩法，核心围绕【物理转魔法】触发英雄机制质变。",
-      "coreAugments": [
-        "物理转魔法",
-        "歌利亚巨人"
-      ],
-      "optionalAugments": [
-        "男爵之手",
-        "亮出你的剑"
-      ],
-      "coreItemIds": [
-        "3089",
-        "4645",
-        "3135",
-        "6655"
-      ],
-      "whenToUse": "抽到【物理转魔法】即可直接成型",
-      "whenNotToUse": ""
-    },
-    {
       "id": "am_865",
       "name": "21亿法强属性循环流",
       "platform": "抖音·B站热门",
@@ -1015,26 +916,6 @@
         "6655"
       ],
       "whenToUse": "必须优先选择“物理转魔法”和“由心及物”海克斯；瑞兹缺乏机动性，在没有足够移速海克斯前不要出售鞋子；若敌方坦克较多需补出虚空之杖；多件泪滴装备叠层较慢，需…",
-      "whenNotToUse": ""
-    },
-    {
-      "id": "am_1ad33592-b581-4540-8c6a-919ffcc817cc",
-      "name": "出装",
-      "platform": "B站·社区热门",
-      "hotTag": "社区热梗",
-      "summary": "由心及物 溢流 吸血习性 霸符兄弟",
-      "coreAugments": [
-        "溢流",
-        "由心及物"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3118",
-        "4629",
-        "3089",
-        "3003"
-      ],
-      "whenToUse": "抽到【溢流】即可直接成型",
       "whenNotToUse": ""
     },
     {
@@ -1235,25 +1116,6 @@
       ],
       "whenToUse": "队伍缺前排开团且对面百分比真伤少",
       "whenNotToUse": "对面有薇恩/大嘴且拿了巨人杀手"
-    },
-    {
-      "id": "am_797d17d4-8d76-4677-b7f9-86e452d5d878",
-      "name": "秒殺流",
-      "platform": "B站·社区热门",
-      "hotTag": "社区热梗",
-      "summary": "打人超痛",
-      "coreAugments": [
-        "升级：无尽之刃"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3031",
-        "4645",
-        "6676",
-        "3084"
-      ],
-      "whenToUse": "抽到【升级：无尽之刃】即可直接成型",
-      "whenNotToUse": ""
     },
     {
       "id": "am_616",
@@ -1714,25 +1576,6 @@
       "whenNotToUse": ""
     },
     {
-      "id": "am_9f20da52-81e0-460d-bb59-468ffe5e7b31",
-      "name": "大招",
-      "platform": "B站·社区热门",
-      "hotTag": "社区热梗",
-      "summary": "大招流",
-      "coreAugments": [
-        "沃格勒特的巫师帽"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3089",
-        "4645",
-        "3135",
-        "6655"
-      ],
-      "whenToUse": "抽到【沃格勒特的巫师帽】即可直接成型",
-      "whenNotToUse": ""
-    },
-    {
       "id": "am_579",
       "name": "沃格勒特的巫师帽·厄运小姐黑科技",
       "platform": "抖音·B站热门",
@@ -1832,184 +1675,216 @@
   ],
   "22": [
     {
-      "id": "dy_ashe_ult_refresh",
-      "name": "终极刷新无限冰箭开团",
-      "platform": "抖音热门",
-      "hotTag": "整活",
-      "summary": "终极刷新+终极唤醒拉满大招频率，一波团连射两发水晶箭控到对面怀疑人生。",
+      "id": "dy_ashe_ap_wfh",
+      "name": "AP居家办公·无限大招寒冰",
+      "platform": "抖音·B站热门",
+      "hotTag": "抖音爆火",
+      "summary": "出门直奔冷却AP流死等居家办公/终极刷新/老练狙神，10秒一发全图AP核弹水晶箭，W远程挂兰德里与帝国指令折磨全场。",
       "coreAugments": [
         "终极刷新",
-        "终极唤醒"
+        "作弊：我能回城！",
+        "老练狙神",
+        "尤里卡"
       ],
       "optionalAugments": [
-        "奥术公理",
-        "面包和奶酪"
+        "大法师",
+        "珠光护手",
+        "无限循环往复",
+        "狙神飞星"
       ],
       "coreItemIds": [
         "3118",
-        "6696",
-        "3158"
+        "3158",
+        "6653",
+        "4005",
+        "4628",
+        "3089"
       ],
-      "whenToUse": "己方输出充足、极度缺远程先手开团",
-      "whenNotToUse": "你是队内唯一ADC，切忌放弃平A输出"
+      "situationalItemIds": [
+        "3165",
+        "4645",
+        "3135"
+      ],
+      "skillOrder": "主W副E · 有R点R",
+      "skillTip": "主W拉满远程消耗与减速频率，有R必点靠残疫+兰德里全图抽奖",
+      "whenToUse": "想玩居家办公AP大招寒冰，或抽到终极刷新/回城/老练狙神/尤里卡",
+      "whenNotToUse": "己方极度缺持续AD物理输出时可切回踢踏舞或常规AD流"
     },
     {
-      "id": "bili_ashe_hurricane",
-      "name": "双发飓风减速机关枪",
-      "platform": "B站热门",
-      "hotTag": "T0上分",
-      "summary": "双发快射+台风配卢安娜的飓风，全屏减速拉扯兼顾高频攻击特效。",
+      "id": "dy_ashe_tapdance",
+      "name": "踢踏舞·万速游龙攻速寒冰",
+      "platform": "抖音·B站热门",
+      "hotTag": "抖音黑科技",
+      "summary": "围绕踢踏舞+双发快射+飓风，普攻与分裂箭疯狂叠加移速与攻速，自带减速+几千移速全图拉扯风筝。",
       "coreAugments": [
+        "踢踏舞",
         "双发快射",
+        "双刀流",
         "台风"
       ],
       "optionalAugments": [
-        "踢踏舞",
-        "小蜜蜂！！！"
+        "万用瞄准镜",
+        "灵魂虹吸",
+        "闪电打击"
       ],
       "coreItemIds": [
         "6672",
+        "3006",
         "3085",
-        "3153"
+        "3153",
+        "3124",
+        "3036"
       ],
-      "whenToUse": "对面近战笨重战士多，拉扯空间大",
-      "whenNotToUse": "对面高爆发多刺客贴脸秒杀"
+      "situationalItemIds": [
+        "6673",
+        "3033",
+        "3031"
+      ],
+      "skillOrder": "主Q副W · 有R点R",
+      "skillTip": "主Q配合飓风极速叠满踢踏舞层数与特效伤害，副W补远程留人",
+      "whenToUse": "想赌踢踏舞/攻速特效流，或抽到踢踏舞/双刀流/双发快射",
+      "whenNotToUse": "对面刺客极多时补不朽盾弓保命"
     },
     {
-      "id": "am_666",
-      "name": "法爆ap大招流寒冰",
+      "id": "dy_ashe_ad_crit",
+      "name": "常规暴击特效·走A寒冰",
       "platform": "抖音·B站热门",
       "hotTag": "T0上分",
-      "summary": "大招有高额AP加成，并且是魔法伤害",
+      "summary": "高胜率传统射手寒冰，育恩塔尔+飓风+无尽稳定打团，减速拉扯兼顾持续伤害。",
       "coreAugments": [
-        "珠光护手"
+        "双发快射",
+        "暴击飞弹",
+        "万用瞄准镜"
       ],
-      "optionalAugments": [],
+      "optionalAugments": [
+        "踢踏舞",
+        "珠光护手",
+        "关键暴击"
+      ],
       "coreItemIds": [
-        "3118",
-        "4645",
-        "3089",
-        "3135",
-        "4628"
+        "3032",
+        "3006",
+        "3085",
+        "3031",
+        "3036",
+        "3153"
       ],
-      "whenToUse": "抽到【珠光护手】即可直接成型",
-      "whenNotToUse": ""
-    },
-    {
-      "id": "am_667",
-      "name": "无限大招流",
-      "platform": "抖音·B站热门",
-      "hotTag": "黑科技",
-      "summary": "极致的堆大招cd，强不强的不谈，爽是真爽",
-      "coreAugments": [
-        "无限循环往复"
+      "situationalItemIds": [
+        "6673",
+        "3033",
+        "3072"
       ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3118",
-        "4629",
-        "3089",
-        "3003"
-      ],
-      "whenToUse": "抽到【无限循环往复】即可直接成型",
-      "whenNotToUse": ""
-    },
-    {
-      "id": "bili_BV1g9CazBEZ6",
-      "name": "大法师·艾希B站套路",
-      "platform": "B站热门",
-      "hotTag": "B站热播",
-      "summary": "B站 UP主「无敌北勺」(15.8万播放)：大法师·艾希B站套路",
-      "coreAugments": [
-        "大法师"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3118",
-        "4005",
-        "4628"
-      ],
-      "whenToUse": "抽到【大法师】即可直接成型",
-      "whenNotToUse": "",
-      "sourceUrl": "https://www.bilibili.com/video/BV1g9CazBEZ6"
+      "skillOrder": "主W副Q · 有R点R",
+      "skillTip": "前期主W清线换血，中期点满Q打满团战走A输出",
+      "whenToUse": "常规高胜率起步，最稳健的AD输出路线",
+      "whenNotToUse": "无明显短板，对面前排肉必出多米尼克/破败"
     }
   ],
   "23": [
     {
-      "id": "am_1149",
-      "name": "终极刷新·泰达米尔黑科技",
+      "id": "dy_tryn_heartsteel",
+      "name": "心之钢·不死肉盾蛮王",
       "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "瞄准镜最强AD",
+      "hotTag": "抖音爆火",
+      "summary": "第一件直奔心之钢，配合狂徒+巨九+无终恨意叠出上万血，开大5秒真男人疯狂白嫖钢层数，肉到打不动。",
       "coreAugments": [
-        "终极刷新"
+        "钢化你心",
+        "尖端发明家",
+        "歌利亚巨人",
+        "坦克引擎"
       ],
-      "optionalAugments": [],
+      "optionalAugments": [
+        "坚若磐石",
+        "慢炖",
+        "无休回复"
+      ],
       "coreItemIds": [
-        "6696",
-        "6676",
-        "6333",
-        "2512"
+        "3084",
+        "3111",
+        "3083",
+        "3748",
+        "2502",
+        "3065"
       ],
-      "whenToUse": "抽到【终极刷新】即可直接成型",
-      "whenNotToUse": ""
+      "situationalItemIds": [
+        "3075",
+        "6665",
+        "3143"
+      ],
+      "skillOrder": "主Q副E · 有R点R",
+      "skillTip": "主Q提供高额续航和攻击力，副E频繁进出战场蹭心之钢层数",
+      "whenToUse": "想玩肉蛮王死等心之钢/钢化你心/尖端发明家，或己方缺前排",
+      "whenNotToUse": "对面全员百分比真伤（VN/剑姬/大嘴）时注意补兰顿/死舞"
     },
     {
-      "id": "am_1109",
-      "name": "无敌流",
+      "id": "dy_tryn_archmage_qe",
+      "name": "大法师·无限QE风火轮蛮王",
       "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "缩短大招",
+      "hotTag": "抖音黑科技",
+      "summary": "围绕大法师/尤里卡/循环往复走AP急速流，E技能高额AP加成无限转圈，Q技能吃满法强一口回半管血。",
       "coreAugments": [
-        "双刀流"
+        "大法师",
+        "尤里卡",
+        "无限循环往复",
+        "面包和奶酪"
       ],
-      "optionalAugments": [],
+      "optionalAugments": [
+        "循环往复",
+        "物法皆修",
+        "珠光护手"
+      ],
       "coreItemIds": [
-        "3124",
-        "3153",
-        "3085",
-        "6672"
-      ],
-      "whenToUse": "就是干",
-      "whenNotToUse": ""
-    },
-    {
-      "id": "am_910",
-      "name": "暴击流",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "手短容易被拉扯，有瞄准镜必拿",
-      "coreAugments": [
-        "更万用的瞄准镜"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3094",
-        "3032",
-        "3031",
-        "6672"
-      ],
-      "whenToUse": "抽到【更万用的瞄准镜】即可直接成型",
-      "whenNotToUse": ""
-    },
-    {
-      "id": "am_513",
-      "name": "物法皆修·泰达米尔黑科技",
-      "platform": "抖音·B站热门",
-      "hotTag": "黑科技",
-      "summary": "q技能法强加成回血，羊刀加烁刃然后纯肉 叠起来一q回满非常变态",
-      "coreAugments": [
-        "物法皆修"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3124",
         "3115",
-        "3302",
-        "2512"
+        "3158",
+        "3100",
+        "4633",
+        "3089",
+        "3157"
       ],
-      "whenToUse": "抽到【物法皆修】即可直接成型",
-      "whenNotToUse": ""
+      "situationalItemIds": [
+        "3084",
+        "4629",
+        "3135"
+      ],
+      "skillOrder": "主E副Q · 有R点R",
+      "skillTip": "E旋风斩吃高额AP加成且大法师无限刷新，副Q回血拉满永动机",
+      "whenToUse": "想赌大法师无限QE快乐流，或抽到大法师/尤里卡/无限循环往复",
+      "whenNotToUse": "纯物理符文局建议转常规暴击AD流"
+    },
+    {
+      "id": "dy_tryn_ad_crit",
+      "name": "常规暴击·五秒真男人AD蛮王",
+      "platform": "抖音·B站热门",
+      "hotTag": "T0上分",
+      "summary": "经典高胜率暴击攻速蛮王，海妖+纳沃利烁刃+无尽三刀砍翻后排，暴击减E冷却黏死所有脆皮。",
+      "coreAugments": [
+        "秘术冲拳",
+        "踢踏舞",
+        "双刀流",
+        "亮出你的剑"
+      ],
+      "optionalAugments": [
+        "终极刷新",
+        "暴击律动",
+        "灵魂虹吸"
+      ],
+      "coreItemIds": [
+        "6672",
+        "3006",
+        "6675",
+        "3031",
+        "3036",
+        "3153"
+      ],
+      "situationalItemIds": [
+        "6333",
+        "3033",
+        "6673"
+      ],
+      "skillOrder": "主Q副E · 有R点R",
+      "skillTip": "主Q拉满残血攻击力，副E配合高暴击实现两刀一个E追杀",
+      "whenToUse": "常规稳健上分，或抽到攻速/暴击/普攻特效海克斯",
+      "whenNotToUse": "对面强控极多时把攻速靴换成水银之靴"
     }
   ],
   "24": [
@@ -2408,25 +2283,6 @@
       "whenNotToUse": ""
     },
     {
-      "id": "am_1009",
-      "name": "打丢子",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "专打丢丢，锯齿出门",
-      "coreAugments": [
-        "踢踏舞"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3124",
-        "3153",
-        "3085",
-        "6672"
-      ],
-      "whenToUse": "抽到【踢踏舞】即可直接成型",
-      "whenNotToUse": ""
-    },
-    {
       "id": "am_584",
       "name": "神射法师·图奇黑科技",
       "platform": "抖音·B站热门",
@@ -2507,169 +2363,74 @@
   ],
   "30": [
     {
-      "id": "viral_karthus_wfh",
-      "name": "居家办公流·泉水核弹死歌",
+      "id": "dy_karthus_wfh",
+      "name": "居家办公·泉水核弹AP死歌",
       "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "命运之武器/纯粹主义者+尤里卡+蓝色屏障，站在队友身后把技能急速拉满，居家办公持续丢Q放R炸屏。",
+      "hotTag": "抖音爆火",
+      "summary": "死等终极刷新/作弊回城/珠光护手/尤里卡，残疫+兰德里+影焰+大帽拉满法强法穿，泉水10秒一首安魂曲炸穿全场。",
       "coreAugments": [
-        "尤里卡",
-        "命运之武器"
+        "终极刷新",
+        "作弊：我能回城！",
+        "珠光护手",
+        "尤里卡"
       ],
       "optionalAugments": [
-        "蓝色屏障",
-        "终极刷新",
-        "珠光护手"
+        "大法师",
+        "无限循环往复",
+        "命运之武器"
       ],
       "coreItemIds": [
         "3118",
+        "3020",
+        "6653",
         "4645",
         "3089",
         "3135"
       ],
-      "whenToUse": "抽到尤里卡/命运之武器/蓝色屏障，安全距离疯狂输出",
-      "whenNotToUse": "对面全员强突进且己方毫无保护时注意补中娅"
+      "situationalItemIds": [
+        "2503",
+        "3157",
+        "3165"
+      ],
+      "skillOrder": "主Q副E · 有R点R",
+      "skillTip": "主Q清线消耗，有R必点，靠残疫+影焰全图斩杀残血",
+      "whenToUse": "想玩居家办公泉水核弹死歌，或抽到终极刷新/回城/珠光护手/尤里卡",
+      "whenNotToUse": "兵线压到门牙塔时记得出来用Q/E守线避免被强推"
     },
     {
-      "id": "dybili_karthus_ult",
-      "name": "终极刷新双大收割流",
+      "id": "dy_karthus_tapdance",
+      "name": "踢踏舞·极速贴脸烫人死歌",
       "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "终极刷新+残疫+影焰，残局连续两段安魂曲让对面全员无处可逃。",
+      "hotTag": "抖音黑科技",
+      "summary": "靠踢踏舞/速度恶魔/炼狱导管拉满移速，开着E技能配冰杖+双面具在人堆里高速漂移烫死全场，金身拖伤害。",
       "coreAugments": [
-        "终极刷新",
-        "珠光护手"
-      ],
-      "optionalAugments": [
-        "终极唤醒",
-        "科学狂人"
-      ],
-      "coreItemIds": [
-        "3118",
-        "4645",
-        "3089"
-      ],
-      "whenToUse": "己方消耗能力强、能稳定压低敌方血线",
-      "whenNotToUse": "对面有多重金身/无敌/护盾体系"
-    },
-    {
-      "id": "am_560",
-      "name": "小丑学院·卡尔萨斯黑科技",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "可以开e再开小丑学院过去烧对方，阵亡后的恐惧盒子还可以把人多困在e里",
-      "coreAugments": [
+        "踢踏舞",
+        "炼狱导管",
+        "无限循环往复",
         "小丑学院"
       ],
-      "optionalAugments": [],
+      "optionalAugments": [
+        "速度恶魔",
+        "尤里卡",
+        "珠光护手"
+      ],
       "coreItemIds": [
-        "4629",
-        "3157",
-        "4646",
-        "2503"
-      ],
-      "whenToUse": "抽到【小丑学院】即可直接成型",
-      "whenNotToUse": ""
-    },
-    {
-      "id": "am_577",
-      "name": "无限循环往复·卡尔萨斯黑科技",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "无限循环往复让卡尔萨斯大招循环更离谱，持续压低全队血线。",
-      "coreAugments": [
-        "无限循环往复",
-        "循环往复"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3118",
-        "4629",
-        "3089",
-        "3003"
-      ],
-      "whenToUse": "抽到【无限循环往复】即可直接成型",
-      "whenNotToUse": ""
-    },
-    {
-      "id": "am_576",
-      "name": "终极刷新·卡尔萨斯黑科技",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "卡尔萨斯拿到终极刷新后团战压制力极强，几乎每波都能稳定双大。",
-      "coreAugments": [
-        "终极刷新"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3118",
-        "6696",
-        "3157",
-        "4646"
-      ],
-      "whenToUse": "抽到【终极刷新】即可直接成型",
-      "whenNotToUse": ""
-    },
-    {
-      "id": "am_770",
-      "name": "大法师极速大招流",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "释放w技能会减少大招的冷却，利用大法师羁绊提供的技能冷却返还机制。在释放R技能后，通过W和Q技能频繁触发羁绊效果，大幅缩减R技能的冷却时间，实现高频率全屏打击。",
-      "coreAugments": [
-        "由心及物",
-        "大法师"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3084",
-        "2501",
-        "2502",
-        "3083"
-      ],
-      "whenToUse": "释放R技能后立即释放W，随后在W和R冷却期间疯狂释放Q。W转好后再放W，可实现约16秒一个大招。",
-      "whenNotToUse": ""
-    },
-    {
-      "id": "am_578",
-      "name": "尤里卡·卡尔萨斯黑科技",
-      "platform": "抖音·B站热门",
-      "hotTag": "黑科技",
-      "summary": "尤里卡同样能大幅提升卡尔萨斯大招频率，滚雪球能力很强。",
-      "coreAugments": [
-        "尤里卡"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3118",
-        "4629",
-        "3089",
-        "3003"
-      ],
-      "whenToUse": "抽到【尤里卡】即可直接成型",
-      "whenNotToUse": ""
-    },
-    {
-      "id": "bili_BV1bvmdzCEVi",
-      "name": "姿态玩海斗4.0：越死越兴奋！无限循环+最大雪球+…",
-      "platform": "B站热门",
-      "hotTag": "B站黑科技",
-      "summary": "B站 UP主「紫皮大蒜的皮克司」(3784播放)：姿态玩海斗4.0：越死越兴奋！无限循环+最大雪球+… | 姿态玩海斗4.0：越死越兴奋！无限循环+最大雪球+有始有终+小蜜蜂+没法力死歌26杀，法强高达1131，全程拿命打输出，越死越快乐，伤害遥遥领先！",
-      "coreAugments": [
-        "小蜜蜂！！！",
-        "有始有终"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3118",
-        "3089",
-        "4645",
-        "3135",
+        "6653",
+        "3020",
+        "3116",
+        "2503",
+        "4633",
         "3157"
       ],
-      "whenToUse": "抽到【小蜜蜂！！！ / 有始有终】即可直接成型",
-      "whenNotToUse": "",
-      "sourceUrl": "https://www.bilibili.com/video/BV1bvmdzCEVi"
+      "situationalItemIds": [
+        "3135",
+        "3165",
+        "3089"
+      ],
+      "skillOrder": "主E副Q · 有R点R",
+      "skillTip": "主E最大化贴脸持续AOE伤害，冰杖+双面具黏住不放，金身期间E照常烫人",
+      "whenToUse": "想玩贴脸泥头车/踢踏舞死歌，或抽到踢踏舞/炼狱导管/小丑学院",
+      "whenNotToUse": "对面全员超长手Poke时优先转居家办公大招流"
     }
   ],
   "31": [
@@ -2824,25 +2585,6 @@
         "3116"
       ],
       "whenToUse": "抽到【虚幻武器】即可直接成型",
-      "whenNotToUse": ""
-    },
-    {
-      "id": "am_1107",
-      "name": "一打五",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "叠蛟龙",
-      "coreAugments": [
-        "超凡邪恶"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3089",
-        "4645",
-        "3135",
-        "6655"
-      ],
-      "whenToUse": "段体拿到全能吸血",
       "whenNotToUse": ""
     },
     {
@@ -3155,6 +2897,25 @@
       ],
       "whenToUse": "抽到【珠光护手】即可直接成型",
       "whenNotToUse": ""
+    },
+    {
+      "id": "bili_BV1SDUBzaEQh",
+      "name": "迷人蝴蝶·娑娜B站套路",
+      "platform": "B站热门",
+      "hotTag": "B站黑科技",
+      "summary": "B站 UP主「克拉米缇」(4478播放)：迷人蝴蝶·娑娜B站套路",
+      "coreAugments": [
+        "迷人蝴蝶"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6617",
+        "2526",
+        "6616"
+      ],
+      "whenToUse": "抽到【迷人蝴蝶】即可直接成型",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1SDUBzaEQh"
     }
   ],
   "38": [
@@ -3280,165 +3041,107 @@
   ],
   "41": [
     {
-      "id": "dy_gp_ult_bomb",
-      "name": "终极刷新无限R轰炸流",
-      "platform": "抖音热门",
-      "hotTag": "整活",
-      "summary": "终极刷新+残疫+公理圆弧，团战1秒连下多发加农炮幕全屏轰炸。",
+      "id": "dy_gp_ap_wfh",
+      "name": "AP居家办公·无限大招船长",
+      "platform": "抖音·B站热门",
+      "hotTag": "抖音爆火",
+      "summary": "出门直接走AP冷却流死等居家办公/终极刷新/珠光护手，泉水或塔后无限放全图核弹大招，W一口橘子回半血。",
       "coreAugments": [
         "终极刷新",
-        "终极唤醒"
+        "作弊：我能回城！",
+        "珠光护手",
+        "尤里卡"
       ],
       "optionalAugments": [
-        "珠光护手",
-        "炼狱导管"
+        "大法师",
+        "老练狙神",
+        "无限循环往复",
+        "珠光手镯"
       ],
       "coreItemIds": [
         "3118",
-        "6696",
-        "6653"
+        "3158",
+        "6653",
+        "4645",
+        "3089",
+        "3135"
       ],
-      "whenToUse": "不擅长连桶或想玩全图大招火力覆盖时",
-      "whenNotToUse": "队友严重缺物理持续输出"
+      "situationalItemIds": [
+        "3157",
+        "2503",
+        "3165"
+      ],
+      "skillOrder": "主W副E · 有R点R",
+      "skillTip": "W吃高额AP加成回血保命，E放桶触发被动加速，R是全图核心输出",
+      "whenToUse": "想玩居家办公整活流（可直接锁定死等），或抽到终极刷新/珠光护手/回城",
+      "whenNotToUse": "己方全员短手缺前排且想稳赢时慎选"
     },
     {
-      "id": "bili_gp_crit_barrel",
-      "name": "珠光护手一桶核爆流",
-      "platform": "B站热门",
+      "id": "dy_gp_ad_crit",
+      "name": "一桶核爆·暴击AD船长",
+      "platform": "抖音·B站热门",
       "hotTag": "T0上分",
-      "summary": "夺萃之镰+收集者+无尽拉满暴击，一发三连桶直接清空后排血条。",
+      "summary": "常规高胜率暴击船长，三相+收集者+无尽拉满桶子暴击伤害，抽到珠光护手或暴击类符文直接一桶清屏。",
       "coreAugments": [
         "珠光护手",
+        "升级：收集者",
         "关键暴击"
       ],
       "optionalAugments": [
-        "升级：无尽之刃",
-        "大腕"
-      ],
-      "coreItemIds": [
-        "3508",
-        "6676",
-        "3031"
-      ],
-      "whenToUse": "熟练连桶且对面后排脆皮站位集中",
-      "whenNotToUse": "对面全是超长手秒点桶的ADC"
-    },
-    {
-      "id": "am_798",
-      "name": "回归基本功船长",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "回归基本功可以巨幅提高桶子伤害，实现一桶秒杀，桶子本身自带40%护甲穿透，打肉也非常疼。",
-      "coreAugments": [
+        "由暴生急",
+        "暴击飞弹",
         "回归基本功"
       ],
-      "optionalAugments": [],
       "coreItemIds": [
-        "3508",
+        "3078",
+        "3158",
         "6676",
         "3031",
         "3036",
-        "3142"
+        "3508"
       ],
-      "whenToUse": "需要扎实的连桶基本功，同时注意利用走位躲避长手英雄的消耗。",
-      "whenNotToUse": ""
+      "situationalItemIds": [
+        "6673",
+        "3033",
+        "6333"
+      ],
+      "skillOrder": "主Q副E · 有R点R",
+      "skillTip": "主Q刷银蛇币升级大招，副E缩短炸药桶充能时间",
+      "whenToUse": "常规高胜率起步，或抽到暴击/穿甲类海克斯",
+      "whenNotToUse": "对面多长手Poke难以近身点桶时可转AP居家办公"
     },
     {
-      "id": "am_69",
-      "name": "回归基本功·普朗克黑科技",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "每一个连桶增加35%伤害，指数增长怕不怕",
-      "coreAugments": [
-        "回归基本功"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3508",
-        "6676",
-        "3031",
-        "3036",
-        "3142"
-      ],
-      "whenToUse": "抽到【回归基本功】即可直接成型",
-      "whenNotToUse": ""
-    },
-    {
-      "id": "am_70",
-      "name": "唯快不破·普朗克黑科技",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "桶的移速为0，直接增幅33%+伤害",
-      "coreAugments": [
-        "唯快不破"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3124",
-        "3153",
-        "3085",
-        "6672"
-      ],
-      "whenToUse": "抽到【唯快不破】即可直接成型",
-      "whenNotToUse": ""
-    },
-    {
-      "id": "am_796",
-      "name": "qq船长",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "有秘术冲拳后可以实现无限Q，黄昏与黎明可以让Q技能直接触发火刀，不会连桶不敢A火刀的玩家必备，主Q就完事了。",
-      "coreAugments": [
-        "秘术冲拳"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3124",
-        "3153",
-        "3085",
-        "6672"
-      ],
-      "whenToUse": "抽到【秘术冲拳】即可直接成型",
-      "whenNotToUse": ""
-    },
-    {
-      "id": "am_797",
-      "name": "唯快不破增伤流",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "船长80%的伤害来源于火药桶（E），而火药桶被系统判定为移速为0的敌方目标。船长在炸桶时不仅能获得自身加速，还能减速敌人，从而轻松拉开移速差，使E技能稳定获得40%的满额伤害增幅。",
-      "coreAugments": [
-        "唯快不破"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3124",
-        "3153",
-        "3085",
-        "6672"
-      ],
-      "whenToUse": "炸桶后获得的二段加速能进一步维持移速差，确保持续的高额伤害。",
-      "whenNotToUse": ""
-    },
-    {
-      "id": "am_204",
-      "name": "虚幻武器·普朗克黑科技",
+      "id": "dy_gp_basic_attack",
+      "name": "回归基本功·极限桶子船长",
       "platform": "抖音·B站热门",
       "hotTag": "黑科技",
-      "summary": "全自动火刀，熟练度不够的可以玩玩",
+      "summary": "放弃大招换取超高基础技能伤害与急速，无限连桶+Q技能暴击秒杀前排与脆皮。",
       "coreAugments": [
-        "虚幻武器"
+        "回归基本功",
+        "面包和黄油",
+        "珠光护手"
       ],
-      "optionalAugments": [],
+      "optionalAugments": [
+        "面包和奶酪",
+        "由暴生急"
+      ],
       "coreItemIds": [
-        "3508",
+        "3078",
+        "3158",
         "6676",
         "3031",
         "3036",
-        "3078"
+        "6673"
       ],
-      "whenToUse": "抽到【虚幻武器】即可直接成型",
-      "whenNotToUse": ""
+      "situationalItemIds": [
+        "3508",
+        "3033",
+        "6333"
+      ],
+      "skillOrder": "主Q副E · 不依赖R",
+      "skillTip": "回归基本功禁用大招，把所有技能点投入Q与E拉满连桶爆发",
+      "whenToUse": "首轮抽到回归基本功，专精连桶和Q爆发",
+      "whenNotToUse": "未抽到回归基本功时按常规AD暴击流玩即可"
     }
   ],
   "42": [
@@ -3519,27 +3222,7 @@
       "sourceUrl": "https://www.bilibili.com/video/BV1ZjyAzPEWm"
     }
   ],
-  "43": [
-    {
-      "id": "am_662",
-      "name": "核弹流",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "对面脆皮多时可以玩",
-      "coreAugments": [
-        "珠光护手"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "4645",
-        "3089",
-        "3135",
-        "6617"
-      ],
-      "whenToUse": "rq打出爆炸伤害",
-      "whenNotToUse": ""
-    }
-  ],
+  "43": [],
   "45": [
     {
       "id": "viral_new_45_5",
@@ -3664,25 +3347,6 @@
         "3157"
       ],
       "whenToUse": "抽到【扇巴掌】即可直接成型",
-      "whenNotToUse": ""
-    },
-    {
-      "id": "am_1119",
-      "name": "小冰棍",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "留w收头快速叠装备",
-      "coreAugments": [
-        "最万用的瞄准镜"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3094",
-        "3032",
-        "3031",
-        "6672"
-      ],
-      "whenToUse": "我是射手，运距离撕咬",
       "whenNotToUse": ""
     },
     {
@@ -3905,25 +3569,6 @@
       "whenNotToUse": ""
     },
     {
-      "id": "am_1115",
-      "name": "秒人流",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "秒人流",
-      "coreAugments": [
-        "珠光护手"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3031",
-        "6676",
-        "3032",
-        "3036"
-      ],
-      "whenToUse": "一r秒",
-      "whenNotToUse": ""
-    },
-    {
       "id": "am_1928201082",
       "name": "命运之武器·凯特琳黑科技",
       "platform": "抖音·B站热门",
@@ -4078,6 +3723,25 @@
       "whenToUse": "抽到【虚幻武器】即可直接成型",
       "whenNotToUse": "",
       "sourceUrl": "https://www.bilibili.com/video/BV12naZ6dE7Z"
+    },
+    {
+      "id": "bili_BV1UMUizWEqW",
+      "name": "大法师漏电机器人？这机器人怎么一直在漏电啊？别问…",
+      "platform": "B站热门",
+      "hotTag": "B站黑科技",
+      "summary": "B站 UP主「联盟ob猿」(1.0万播放)：大法师漏电机器人？这机器人怎么一直在漏电啊？别问… | 兄弟们有海斗素材可以投稿主页邮箱~ 视频制作不易，点个关注，感谢兄弟们！",
+      "coreAugments": [
+        "大法师"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3084",
+        "3083",
+        "3119"
+      ],
+      "whenToUse": "抽到【大法师】即可直接成型",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1UMUizWEqW"
     }
   ],
   "54": [
@@ -4142,26 +3806,6 @@
         "3084"
       ],
       "whenToUse": "抽到【终极刷新】即可直接成型",
-      "whenNotToUse": ""
-    },
-    {
-      "id": "am_1030",
-      "name": "大招流",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "通过海克斯减少大招cd",
-      "coreAugments": [
-        "尤里卡",
-        "终极刷新"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3118",
-        "4629",
-        "3089",
-        "3003"
-      ],
-      "whenToUse": "拿可以减大招cd的海克斯，配终极刷新更好",
       "whenNotToUse": ""
     },
     {
@@ -4733,26 +4377,6 @@
         "6672"
       ],
       "whenToUse": "珠光护手可以把双发快射当虚幻武器用\n银色 台风 逃跑计划\n金色 接二连三 闪电打击 吸血习性\n彩色 双刀流 踢踏舞 物法皆修",
-      "whenNotToUse": ""
-    },
-    {
-      "id": "am_739",
-      "name": "暴击流",
-      "platform": "抖音·B站热门",
-      "hotTag": "黑科技",
-      "summary": "针对敌方长手阵容的爆发玩法，主打瞬间的高额物理伤害。",
-      "coreAugments": [
-        "会心防御"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3031",
-        "6676",
-        "3036",
-        "3094",
-        "3087"
-      ],
-      "whenToUse": "适合敌方阵容手长、需要互爆的局面。海克斯选择应偏向暴击相关属性。",
       "whenNotToUse": ""
     },
     {
@@ -5415,44 +5039,6 @@
       "whenNotToUse": ""
     },
     {
-      "id": "am_1089",
-      "name": "增伤流",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "增加q的伤害",
-      "coreAugments": [
-        "有始有终"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "2502",
-        "3161",
-        "3071",
-        "3078"
-      ],
-      "whenToUse": "抽到【有始有终】即可直接成型",
-      "whenNotToUse": ""
-    },
-    {
-      "id": "am_1100",
-      "name": "手感好",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "手感最好流",
-      "coreAugments": [
-        "亮出你的剑"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3153",
-        "3124",
-        "3085",
-        "3031"
-      ],
-      "whenToUse": "开局就有伤害，买个守护者之刃，和眼泪，后面按顺序出",
-      "whenNotToUse": ""
-    },
-    {
       "id": "am_714",
       "name": "纯粹术士全屏大招无限技能流",
       "platform": "抖音·B站热门",
@@ -5927,25 +5513,6 @@
         "6655"
       ],
       "whenToUse": "用r清兵线",
-      "whenNotToUse": ""
-    },
-    {
-      "id": "am_1034",
-      "name": "爆杀流",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "ap爆发",
-      "coreAugments": [
-        "尤里卡"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3118",
-        "4629",
-        "3089",
-        "3003"
-      ],
-      "whenToUse": "正常出装，刷到以下任意符文都行",
       "whenNotToUse": ""
     },
     {
@@ -6742,25 +6309,6 @@
       "whenNotToUse": ""
     },
     {
-      "id": "am_d799aace-0cea-48c1-8290-e59334c7d342",
-      "name": "高伤",
-      "platform": "B站·社区热门",
-      "hotTag": "社区热梗",
-      "summary": "触发扳机炼狱输出高伤害",
-      "coreAugments": [
-        "扳机炼狱"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3124",
-        "3153",
-        "3085",
-        "6672"
-      ],
-      "whenToUse": "抽到【扳机炼狱】即可直接成型",
-      "whenNotToUse": ""
-    },
-    {
       "id": "am_79",
       "name": "终极唤醒·赫卡里姆黑科技",
       "platform": "抖音·B站热门",
@@ -6835,6 +6383,26 @@
       "whenToUse": "抽到【急急小子】即可直接成型",
       "whenNotToUse": "",
       "sourceUrl": "https://www.bilibili.com/video/BV1vZmQz3EYV"
+    },
+    {
+      "id": "bili_BV1KcmZzyEkm",
+      "name": "当你人马拿到保持坚定+泰坦的坚决叠出1000双抗！🐴",
+      "platform": "B站热门",
+      "hotTag": "B站热播",
+      "summary": "B站 UP主「许小年Aink」(6.5万播放)：当你人马拿到保持坚定+泰坦的坚决叠出1000双抗！🐴 | 宝包，我占有欲大爆发了🥰，你的硬币都是我的🤗，快给我一百个硬币😋 《咿呀！》出自坎公骑冠剑的蒂尼亚 BV1oc411u7i4 1:00处 bgm：Maxi poi☆poi poi",
+      "coreAugments": [
+        "泰坦的坚决",
+        "保持坚定"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "2517",
+        "6333",
+        "3004"
+      ],
+      "whenToUse": "抽到【泰坦的坚决 / 保持坚定】即可直接成型",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1KcmZzyEkm"
     }
   ],
   "122": [
@@ -7804,30 +7372,6 @@
       "whenNotToUse": "对面全员硬控突脸刺客"
     },
     {
-      "id": "am_c72ff8ce-887d-4068-867b-1c84c3147e1b",
-      "name": "烬天帝",
-      "platform": "B站·社区热门",
-      "hotTag": "社区热梗",
-      "summary": "踢踏舞，急急小子，纯粹主义术士刚需，其他凑百分比数值，通过踢踏舞移速转攻速，烬被动攻速转攻击力并提供爆发移速，出装出无穷饥渴把攻击力转化为cd，急急小子把cd转化为移速，再踢踏舞移速转攻速，纯粹主义术士可以加入循环（攻速转cd，踢踏舞…",
-      "coreAugments": [
-        "踢踏舞",
-        "急急小子"
-      ],
-      "optionalAugments": [
-        "纯粹主义者 - 术师",
-        "亮出你的剑",
-        "男爵之手"
-      ],
-      "coreItemIds": [
-        "3124",
-        "3153",
-        "3085",
-        "6672"
-      ],
-      "whenToUse": "抽到【踢踏舞】即可直接成型",
-      "whenNotToUse": ""
-    },
-    {
       "id": "am_89",
       "name": "回归基本功·烬黑科技",
       "platform": "抖音·B站热门",
@@ -7951,92 +7495,75 @@
   ],
   "222": [
     {
-      "id": "viral_new_222_4",
-      "name": "暴击飞弹无限炮台流",
+      "id": "dy_jinx_ap_traps",
+      "name": "AP无限夹子·封路折磨金克丝",
       "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "满暴击炮形态每次平A触发多道飞弹，收割起飞后全屏弹幕覆盖。",
+      "hotTag": "抖音爆火",
+      "summary": "抖音爆火整活流！极限堆技能急速与法强，W远程高伤Poke，E夹子满地铺成三角阵/回字阵，踩中直接连环禁锢到死。",
       "coreAugments": [
-        "暴击飞弹"
+        "无限循环往复",
+        "尤里卡",
+        "面包和奶酪",
+        "大法师"
       ],
       "optionalAugments": [
-        "由暴生急",
-        "登峰造极境"
+        "珠光护手",
+        "循环往复",
+        "炼狱导管",
+        "老练狙神"
       ],
       "coreItemIds": [
-        "3085",
-        "3031",
-        "6676",
-        "3094",
-        "3036"
+        "6655",
+        "3158",
+        "6653",
+        "4629",
+        "4645",
+        "3089"
       ],
-      "whenToUse": "抽到【暴击飞弹】即可直接成型",
-      "whenNotToUse": ""
+      "situationalItemIds": [
+        "3135",
+        "3157",
+        "2503"
+      ],
+      "skillOrder": "主W副E · 有R点R",
+      "skillTip": "主W吃高额伤害远程摸奖清线，副E把夹子CD压到极低铺满夹子阵，最后点Q",
+      "whenToUse": "想玩AP无限夹子整活流（可锁定死等CD符文），或抽到无限循环/尤里卡/面包和奶酪",
+      "whenNotToUse": "己方全AP缺物理持续输出时建议切回常规AD暴击流"
     },
     {
-      "id": "dybili_jinx_tap",
-      "name": "踢踏舞飓风极速收割流",
+      "id": "dy_jinx_ad_crit",
+      "name": "常规AD暴击·罪恶快感收割金克丝",
       "platform": "抖音·B站热门",
       "hotTag": "T0上分",
-      "summary": "罪恶快感被动叠加踢踏舞与飓风炮形态，拿到一个助攻直接全图极速清屏。",
+      "summary": "经典高胜率炮形态金克丝，育恩塔尔+飓风+无尽团战蹭助攻触发罪恶快感疯狂走A收割。",
       "coreAugments": [
+        "暴击飞弹",
         "踢踏舞",
-        "双发快射"
+        "双发快射",
+        "万用瞄准镜"
       ],
       "optionalAugments": [
-        "万用瞄准镜",
+        "珠光护手",
+        "台风",
         "关键暴击"
       ],
       "coreItemIds": [
         "3032",
+        "3006",
         "3085",
-        "3031"
-      ],
-      "whenToUse": "己方有前排与软辅保驾，中后期无敌",
-      "whenNotToUse": "对面三刺客强切且无队友保护"
-    },
-    {
-      "id": "dy_jinx_scope",
-      "name": "万用瞄准镜超远炮台",
-      "platform": "抖音热门",
-      "hotTag": "T0上分",
-      "summary": "炮形态叠射程海克斯，站安全距离狂轰AOE暴击炮弹，拆塔打团双无解。",
-      "coreAugments": [
-        "万用瞄准镜",
-        "关键暴击"
-      ],
-      "optionalAugments": [
-        "更万用的瞄准镜",
-        "珠光护手"
-      ],
-      "coreItemIds": [
-        "3032",
         "3031",
-        "3094"
-      ],
-      "whenToUse": "阵地战消耗局，射程压制敌方后排",
-      "whenNotToUse": "对面强突脸阵容贴身秒杀"
-    },
-    {
-      "id": "bili_BV1gcUFzpEbB",
-      "name": "双暴击导弹金克斯，比寒冰还爽！满血照样一炮斩杀",
-      "platform": "B站热门",
-      "hotTag": "B站黑科技",
-      "summary": "B站 UP主「大乱斗录像厅」(1919播放)：双暴击导弹金克斯，比寒冰还爽！满血照样一炮斩杀 | 乱斗摆渡人-青珂",
-      "coreAugments": [
-        "暴击飞弹"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3031",
-        "6676",
         "3036",
-        "3094",
-        "3085"
+        "6673"
       ],
-      "whenToUse": "抽到【暴击飞弹】即可直接成型",
-      "whenNotToUse": "",
-      "sourceUrl": "https://www.bilibili.com/video/BV1gcUFzpEbB"
+      "situationalItemIds": [
+        "3033",
+        "3153",
+        "3072"
+      ],
+      "skillOrder": "主Q副W · 有R点R",
+      "skillTip": "主Q提升炮形态射程与机枪攻速，副W减速留人，E用来封走位防切",
+      "whenToUse": "常规高胜率起步，或抽到暴击飞弹/踢踏舞/双发快射/瞄准镜",
+      "whenNotToUse": "对面多回复前排时把多米尼克换成凡性的提醒"
     }
   ],
   "223": [
@@ -8061,26 +7588,6 @@
       ],
       "whenToUse": "队伍需要超级前排抗伤兼保护C位",
       "whenNotToUse": "对面有薇恩+巨人杀手双克制"
-    },
-    {
-      "id": "am_972",
-      "name": "丢子流",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "用于打多丢子阵容，心之钢加歌莉娅/坦克引擎可使舌头达到一个屏幕长，一个Q可打丢子半血。",
-      "coreAugments": [
-        "歌利亚巨人",
-        "坦克引擎"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3084",
-        "2501",
-        "2502",
-        "3083"
-      ],
-      "whenToUse": "由于丢子太多，所以不用刻意钢血量，心之钢只用于加体型。",
-      "whenNotToUse": ""
     },
     {
       "id": "am_786",
@@ -9480,28 +8987,7 @@
       "whenNotToUse": ""
     }
   ],
-  "497": [
-    {
-      "id": "am_676",
-      "name": "残忍洛",
-      "platform": "抖音·B站热门",
-      "hotTag": "T0上分",
-      "summary": "开R把敌人聚在一起然后用W抬起来，可以在小范围内刷两拨彗星，伤害非常高",
-      "coreAugments": [
-        "残忍"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "3118",
-        "3157",
-        "4645",
-        "4629",
-        "2502"
-      ],
-      "whenToUse": "抽到【残忍】即可直接成型",
-      "whenNotToUse": ""
-    }
-  ],
+  "497": [],
   "516": [
     {
       "id": "am_46",
