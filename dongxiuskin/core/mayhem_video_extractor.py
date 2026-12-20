@@ -21,6 +21,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
+from .mayhem_auth import build_cookie_header_for_domain, get_auth_cookie_path, get_auth_status
 from .mayhem_bilibili_sync import _BILI_AUGMENT_ALIASES, _CN_CHAMP_NICKNAMES, _build_champion_matcher, _clean_build_title
 from .mayhem_data import DongxiuSkinMayhemDataStore
 
@@ -428,13 +429,17 @@ class DongxiuSkinMayhemVideoExtractor:
         }
         if ffmpeg_exe:
             common_opts["ffmpeg_location"] = str(Path(ffmpeg_exe).parent)
-        if self.cookies_from_browser:
+        cookie_file = get_auth_cookie_path(self.store.data_dir)
+        if cookie_file.exists() and cookie_file.stat().st_size > 20:
+            common_opts["cookiefile"] = str(cookie_file)
+        elif self.cookies_from_browser:
             common_opts["cookiesfrombrowser"] = (self.cookies_from_browser,)
 
         is_bili = "bilibili.com" in url.lower() or "b23.tv" in url.lower()
+        bili_authed = bool(get_auth_status(self.store.data_dir).get("bilibili_logged_in"))
 
-        # 1) 非 B 站链接先探测现成字幕（未登录 B 站实测无公开字幕，跳过双次请求可将超时率减半）
-        if not is_bili:
+        # 1) 非 B 站链接或 B 站已登录时先探测现成字幕（已登录可解锁 B 站官方/AI 字幕，秒级免 ASR！）
+        if (not is_bili) or bili_authed:
             try:
                 sub_opts = {
                     **common_opts,
@@ -1018,10 +1023,11 @@ class DongxiuSkinMayhemVideoExtractor:
             f"海克斯大乱斗 {nick} 黑科技 套路",
         ]
         ctx = ssl.create_default_context()
+        bili_cookie_hdr = build_cookie_header_for_domain(self.store.data_dir, "bilibili.com")
         headers = {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36",
             "Referer": "https://search.bilibili.com/",
-            "Cookie": "buvid3=00000000-0000-0000-0000-000000000000infoc;",
+            "Cookie": bili_cookie_hdr or "buvid3=00000000-0000-0000-0000-000000000000infoc;",
         }
         seen_bv: set[str] = set()
         candidates: list[dict[str, Any]] = []
@@ -1100,7 +1106,10 @@ class DongxiuSkinMayhemVideoExtractor:
             "playlistend": max_videos,
             "socket_timeout": 20,
         }
-        if self.cookies_from_browser:
+        cookie_file = get_auth_cookie_path(self.store.data_dir)
+        if cookie_file.exists() and cookie_file.stat().st_size > 20:
+            opts["cookiefile"] = str(cookie_file)
+        elif self.cookies_from_browser:
             opts["cookiesfrombrowser"] = (self.cookies_from_browser,)
 
         raw_entries: list[dict[str, Any]] = []

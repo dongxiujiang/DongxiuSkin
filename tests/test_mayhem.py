@@ -489,6 +489,42 @@ class TestMayhemEngine(unittest.TestCase):
         self.assertEqual(set(merged[0]["coreItemIds"][:2]), {"3089", "4645"})
         self.assertEqual(len(merged[0]["sourceUrls"]), 2)
 
+    def test_mayhem_auth_cookie_roundtrip(self) -> None:
+        import tempfile
+        from dongxiuskin.core.mayhem_auth import (
+            build_cookie_header_for_domain,
+            clear_auth_cookies,
+            get_auth_cookie_path,
+            get_auth_status,
+            merge_cookies,
+            parse_raw_cookie_header,
+        )
+
+        with tempfile.TemporaryDirectory() as td:
+            st0 = get_auth_status(td)
+            self.assertFalse(st0["bilibili_logged_in"])
+            self.assertFalse(st0["douyin_logged_in"])
+
+            b_items = parse_raw_cookie_header("SESSDATA=abc123; DedeUserID=987654; bili_jct=xyz", "bilibili.com")
+            d_items = parse_raw_cookie_header("Cookie: sessionid=dy_tok; ttwid=tw_1", "douyin.com")
+            merge_cookies(get_auth_cookie_path(td), b_items)
+            merge_cookies(get_auth_cookie_path(td), d_items)
+
+            st1 = get_auth_status(td)
+            self.assertTrue(st1["bilibili_logged_in"])
+            self.assertEqual(st1["bilibili_uid"], "987654")
+            self.assertTrue(st1["douyin_logged_in"])
+            hdr = build_cookie_header_for_domain(td, "bilibili.com")
+            self.assertIn("SESSDATA=abc123", hdr)
+
+            clear_auth_cookies(td, "bilibili")
+            st2 = get_auth_status(td)
+            self.assertFalse(st2["bilibili_logged_in"])
+            self.assertTrue(st2["douyin_logged_in"])
+
+            clear_auth_cookies(td, "all")
+            self.assertFalse(get_auth_cookie_path(td).exists())
+
 
 if __name__ == "__main__":
     unittest.main()

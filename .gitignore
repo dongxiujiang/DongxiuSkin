@@ -3,6 +3,8 @@ data/overlay-engine/
 data/overlay/
 data/*.log
 data/*.dat
+data/mayhem/auth_cookies.txt
+data/mayhem/*_checkpoint.json
 *.log
 *.tmp
 *.bak

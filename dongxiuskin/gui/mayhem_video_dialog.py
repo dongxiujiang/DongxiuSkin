@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..core.mayhem_auth import get_auth_status
 from ..core.mayhem_data import DongxiuSkinMayhemDataStore
 from ..core.mayhem_engine import DongxiuSkinMayhemEngine
 from ..core.mayhem_video_extractor import (
@@ -65,22 +66,36 @@ class MayhemVideoExtractDialog(QDialog):
         root.setContentsMargins(14, 12, 14, 12)
         root.setSpacing(10)
 
-        # 环境提示条
+        # 环境 + B站/抖音一键扫码登录状态条
+        env_row = QHBoxLayout()
+        env_row.setSpacing(8)
         rt = has_video_extractor_runtime()
         rt_ok = rt["yt_dlp"] and rt["faster_whisper"]
         rt_txt = (
-            "✓ 视频拉取 (yt-dlp) + 本地离线中文 ASR (faster-whisper) 已就绪 · 仅提取原文提及的装备与加点，绝不编造"
+            "✓ 视频提取 (yt-dlp + 本地中文ASR) 就绪"
             if rt_ok
-            else "⚠️ 缺少 yt-dlp 或 faster-whisper，请先安装依赖以启用无字幕视频本地语音转文本"
+            else "⚠️ 缺少 yt-dlp 或 faster-whisper"
         )
-        lbl_env = QLabel(rt_txt, self)
-        lbl_env.setWordWrap(True)
-        lbl_env.setStyleSheet(
+        self.lbl_env = QLabel(rt_txt, self)
+        self.lbl_env.setWordWrap(True)
+        self.lbl_env.setStyleSheet(
             f"color: {'#047857' if rt_ok else '#b45309'}; "
             f"background: {'rgba(16,185,129,18)' if rt_ok else 'rgba(245,158,11,22)'}; "
-            "border-radius: 6px; padding: 6px 10px; font-size: 11px; font-weight: 600;"
+            "border-radius: 6px; padding: 5px 10px; font-size: 11px; font-weight: 600;"
         )
-        root.addWidget(lbl_env)
+        self.btn_auth = QPushButton("🔑 B站/抖音扫码登录", self)
+        self.btn_auth.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_auth.setToolTip("手机一键扫码登录 B站/抖音（免 412 限流、解锁 B站官方字幕与抖音链接）")
+        self.btn_auth.setStyleSheet(
+            "QPushButton { background: rgba(124,58,237,18); color: #6d28d9; border: 1px solid rgba(124,58,237,110); "
+            "border-radius: 6px; padding: 5px 10px; font-size: 11px; font-weight: 700; }"
+            "QPushButton:hover { background: rgba(124,58,237,34); }"
+        )
+        self.btn_auth.clicked.connect(self._open_auth_manager)
+        env_row.addWidget(self.lbl_env, 1)
+        env_row.addWidget(self.btn_auth)
+        root.addLayout(env_row)
+        self._refresh_auth_badge()
 
         # 1) 输入链接 / 搜索当前英雄教学
         in_row = QHBoxLayout()
@@ -183,6 +198,19 @@ class MayhemVideoExtractDialog(QDialog):
         btn_row.addWidget(self.btn_save)
         btn_row.addWidget(btn_close)
         root.addLayout(btn_row)
+
+    def _refresh_auth_badge(self) -> None:
+        st = get_auth_status(self.store.data_dir)
+        b_s = "B站✓" if st["bilibili_logged_in"] else "B站未登"
+        d_s = "抖音✓" if st["douyin_logged_in"] else "抖音未登"
+        self.btn_auth.setText(f"🔑 {b_s} · {d_s}")
+
+    def _open_auth_manager(self) -> None:
+        from .mayhem_auth_dialog import MayhemAuthManagerDialog
+
+        dlg = MayhemAuthManagerDialog(self.store.data_dir, parent=self)
+        dlg.exec()
+        self._refresh_auth_badge()
 
     def _set_busy(self, busy: bool) -> None:
         self._busy = busy
