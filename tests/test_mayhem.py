@@ -261,7 +261,7 @@ class TestMayhemEngine(unittest.TestCase):
                 self.assertFalse(bid.startswith("am_"), f"不应再包含未实证的 arammayhem 猜测套路: {cid}/{bid}")
                 self.assertIn(
                     b.get("platform"),
-                    ("B站头部实证", "抖音头部实证", "B站·抖音同步头部实证", "多主播共识验证", "B站实况验证", "B站视频实证", "抖音视频实证"),
+                    ("B站实证", "抖音实证", "B站头部实证", "抖音头部实证", "B站·抖音同步头部实证", "多主播共识验证", "B站实况验证", "B站视频实证", "抖音视频实证"),
                 )
                 surl = str(b.get("sourceUrl") or "")
                 self.assertTrue(

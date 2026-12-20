@@ -187,6 +187,8 @@ class PlaystyleBuild:
     skill_tip: str = ""
     situational_items: list[BuildItemAdvice] = field(default_factory=list)
     source_url: str = ""
+    creator_name: str = ""
+    prerequisite_tags: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -918,6 +920,25 @@ class DongxiuSkinMayhemEngine:
             style_obj.skill_order = str((raw_combo or {}).get("skillOrder") or "").strip()
             style_obj.skill_tip = str((raw_combo or {}).get("skillTip") or "").strip()
             style_obj.source_url = str((raw_combo or {}).get("sourceUrl") or "").strip()
+            creators_list = list((raw_combo or {}).get("creators") or [])
+            style_obj.creator_name = str(
+                (raw_combo or {}).get("creator")
+                or (creators_list[0] if creators_list else "")
+            ).strip()
+            explicit_prereqs = [str(x) for x in ((raw_combo or {}).get("prerequisiteTags") or []) if str(x).strip()]
+            if not explicit_prereqs and style_obj.source_url:
+                aug_joined = " ".join(style_obj.key_augments)
+                if "纯粹主义者" in aug_joined:
+                    explicit_prereqs.append("⚡ 需纯粹主义者")
+                else:
+                    explicit_prereqs.append("✓ 无纯粹主义可用")
+                if "回归基本功" in aug_joined:
+                    explicit_prereqs.append("🚫 回归基本功(禁R)")
+                if "作弊：我能回城" in aug_joined or "居家办公" in style_obj.title:
+                    explicit_prereqs.append("🏠 居家办公")
+                if "大法师" in aug_joined:
+                    explicit_prereqs.append("🧙 大法师体系")
+            style_obj.prerequisite_tags = explicit_prereqs
             explicit_sit = [str(x) for x in ((raw_combo or {}).get("situationalItemIds") or [])]
             style_obj.situational_items = self._build_situational_items(
                 arch,
@@ -987,11 +1008,34 @@ class DongxiuSkinMayhemEngine:
                 for tg in (self.store.items.get(iid, {}).get("tags") or []):
                     if tg != "boots" and tg not in inferred_tags:
                         inferred_tags.append(tg)
-            if not core_item_ids and (champ.get("core_builds") or []):
-                core_item_ids = [str(x) for x in (champ["core_builds"][0].get("items") or [])]
-                inferred_tags = list(champ["core_builds"][0].get("tags") or [])
-
-            built_items = self._assemble_six_items(champ, core_item_ids, inferred_tags, owned_set)
+            # 严守零掺假：带原视频链接的 B站/抖音 实证套路绝不用 AramHex 统计装偷偷补满 6 件，
+            # 视频提取出几件就原样展示几件，保证点开「原视频验真」100% 与主播一致！
+            has_video_src = bool(str(combo.get("sourceUrl") or "").strip())
+            if has_video_src and core_item_ids:
+                built_items = []
+                next_marked = False
+                for iid in core_item_ids[:6]:
+                    info = self.store.items.get(iid) or {}
+                    owned = iid in owned_set
+                    is_next = (not owned) and (not next_marked)
+                    if is_next:
+                        next_marked = True
+                    built_items.append(
+                        BuildItemAdvice(
+                            item_id=iid,
+                            name=str(info.get("name") or f"装备#{iid}"),
+                            icon_url=str(info.get("icon") or ""),
+                            is_boot=bool(info.get("is_boot")),
+                            owned=owned,
+                            is_next=is_next,
+                            synergy_reason="",
+                        )
+                    )
+            else:
+                if not core_item_ids and (champ.get("core_builds") or []):
+                    core_item_ids = [str(x) for x in (champ["core_builds"][0].get("items") or [])]
+                    inferred_tags = list(champ["core_builds"][0].get("tags") or [])
+                built_items = self._assemble_six_items(champ, core_item_ids, inferred_tags, owned_set)
             styles.append(
                 _attach_meta(
                     PlaystyleBuild(
@@ -1027,11 +1071,34 @@ class DongxiuSkinMayhemEngine:
                 for tg in (self.store.items.get(iid, {}).get("tags") or []):
                     if tg != "boots" and tg not in inferred_tags:
                         inferred_tags.append(tg)
-            if not core_item_ids and (champ.get("core_builds") or []):
-                core_item_ids = [str(x) for x in (champ["core_builds"][0].get("items") or [])]
-                inferred_tags = list(champ["core_builds"][0].get("tags") or [])
-
-            built_items = self._assemble_six_items(champ, core_item_ids, inferred_tags, owned_set)
+            # 严守零掺假：带原视频链接的 B站/抖音 实证套路绝不用 AramHex 统计装偷偷补满 6 件，
+            # 视频提取出几件就原样展示几件，保证点开「原视频验真」100% 与主播一致！
+            has_video_src = bool(str(combo.get("sourceUrl") or "").strip())
+            if has_video_src and core_item_ids:
+                built_items = []
+                next_marked = False
+                for iid in core_item_ids[:6]:
+                    info = self.store.items.get(iid) or {}
+                    owned = iid in owned_set
+                    is_next = (not owned) and (not next_marked)
+                    if is_next:
+                        next_marked = True
+                    built_items.append(
+                        BuildItemAdvice(
+                            item_id=iid,
+                            name=str(info.get("name") or f"装备#{iid}"),
+                            icon_url=str(info.get("icon") or ""),
+                            is_boot=bool(info.get("is_boot")),
+                            owned=owned,
+                            is_next=is_next,
+                            synergy_reason="",
+                        )
+                    )
+            else:
+                if not core_item_ids and (champ.get("core_builds") or []):
+                    core_item_ids = [str(x) for x in (champ["core_builds"][0].get("items") or [])]
+                    inferred_tags = list(champ["core_builds"][0].get("tags") or [])
+                built_items = self._assemble_six_items(champ, core_item_ids, inferred_tags, owned_set)
             styles.append(
                 _attach_meta(
                     PlaystyleBuild(

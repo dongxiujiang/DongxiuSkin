@@ -314,6 +314,8 @@ class MayhemExplorerPage(QWidget):
 
     _sig_item_icon = Signal(str, str)   # item_id, path
     _sig_champ_icon = Signal(str, str)  # champ_id, path
+    _sig_hero_sync_progress = Signal(str)
+    _sig_hero_sync_done = Signal(str, bool, str)  # champ_id, ok, msg
 
     def __init__(
         self,
@@ -340,7 +342,8 @@ class MayhemExplorerPage(QWidget):
 
         self._selected_champ_id: str = ""
         self._selected_style_id: str = ""
-        self._source_filter: str = "all"  # all | trending | stats
+        self._source_filter: str = "trending"  # trending(默认B站/抖音实证) | stats(AramHex统计) | all
+        self._hero_syncing: bool = False
         self._sim_picked_ids: list[str] = []
         self._role_filter: str = "all"
         self._strength_filter: str = "all"
@@ -366,6 +369,8 @@ class MayhemExplorerPage(QWidget):
 
         self._sig_item_icon.connect(self._on_item_icon_loaded)
         self._sig_champ_icon.connect(self._on_champ_icon_loaded)
+        self._sig_hero_sync_progress.connect(self._on_hero_sync_progress)
+        self._sig_hero_sync_done.connect(self._on_hero_sync_done)
 
         self._build_ui(initial_enabled)
         self.reload_data(defer_grid=True)
@@ -648,35 +653,47 @@ class MayhemExplorerPage(QWidget):
         self.lbl_builds_title.setObjectName("SectionTitle")
         bc_lay.addWidget(self.lbl_builds_title)
 
-        # 来源快捷筛选栏：全部 / 抖音·B站热门 / 数据统计
+        # 来源快捷筛选栏：默认 B站/抖音实证，AramHex 统计退居独立 Tab 互不混杂
         src_filter_row = QHBoxLayout()
         src_filter_row.setSpacing(6)
         self._src_filter_btns: dict[str, QPushButton] = {}
         for key, label in (
-            ("all", "全部方案"),
-            ("trending", "🔥 抖音·B站热门"),
-            ("stats", "数据统计"),
+            ("trending", "🔥 抖音·B站实证"),
+            ("stats", "数据统计(AramHex)"),
+            ("all", "全部"),
         ):
             fb = QPushButton(label, builds_card)
             fb.setCursor(Qt.CursorShape.PointingHandCursor)
             fb.setCheckable(True)
-            fb.setChecked(key == "all")
+            fb.setChecked(key == "trending")
             fb.clicked.connect(lambda _=False, k=key: self._set_source_filter(k))
             src_filter_row.addWidget(fb)
             self._src_filter_btns[key] = fb
         src_filter_row.addStretch(1)
-        self.btn_video_extract = QPushButton("📹 视频提取套路", builds_card)
+
+        self.btn_hero_sync = QPushButton("🔍 搜本英雄套路", builds_card)
+        self.btn_hero_sync.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_hero_sync.setToolTip("针对当前英雄一键定向搜索多套最新 B站/抖音 教学视频并提取入库")
+        self.btn_hero_sync.setStyleSheet(
+            "QPushButton { background: rgba(245,158,11,22); color: #b45309; border: 1px solid rgba(245,158,11,130); "
+            "border-radius: 6px; padding: 3px 9px; font-size: 11px; font-weight: 700; }"
+            "QPushButton:hover { background: rgba(245,158,11,42); }"
+        )
+        self.btn_hero_sync.clicked.connect(self._sync_current_hero_videos)
+        src_filter_row.addWidget(self.btn_hero_sync)
+
+        self.btn_video_extract = QPushButton("📹 视频提取", builds_card)
         self.btn_video_extract.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.btn_video_extract.setToolTip("粘贴 B 站 / 抖音视频链接，或自动搜本英雄高播教学视频转文本分析出装与加点")
+        self.btn_video_extract.setToolTip("粘贴单条 B 站 / 抖音视频链接，转文本分析出装与加点")
         self.btn_video_extract.setStyleSheet(
             "QPushButton { background: rgba(14,165,233,20); color: #0369a1; border: 1px solid rgba(14,165,233,120); "
-            "border-radius: 6px; padding: 3px 10px; font-size: 11px; font-weight: 700; }"
+            "border-radius: 6px; padding: 3px 9px; font-size: 11px; font-weight: 700; }"
             "QPushButton:hover { background: rgba(14,165,233,38); }"
         )
         self.btn_video_extract.clicked.connect(self._open_video_extract_dialog)
         src_filter_row.addWidget(self.btn_video_extract)
 
-        self.btn_add_custom = QPushButton("+ 新增我的套路", builds_card)
+        self.btn_add_custom = QPushButton("+ 我的套路", builds_card)
         self.btn_add_custom.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_add_custom.setStyleSheet(
             "QPushButton { background: rgba(16,185,129,22); color: #047857; border: 1px solid rgba(16,185,129,120); "
@@ -1162,7 +1179,7 @@ class MayhemExplorerPage(QWidget):
         trending_count = sum(1 for ps in all_styles if _is_trending(ps))
         if "trending" in getattr(self, "_src_filter_btns", {}):
             self._src_filter_btns["trending"].setText(
-                f"🔥 抖音·B站热门 ({trending_count})" if trending_count else "🔥 抖音·B站热门"
+                f"🔥 抖音·B站实证 ({trending_count})" if trending_count else "🔥 抖音·B站实证 (0)"
             )
 
         if self._source_filter == "trending":
@@ -1176,22 +1193,55 @@ class MayhemExplorerPage(QWidget):
         if self._sim_picked_ids and self.chk_only_matched.isChecked() and matched_styles:
             playstyles = matched_styles
             self.lbl_builds_title.setText(
-                f"⚡ 按已选 {len(self._sim_picked_ids)} 个符文推荐出装（匹配 {len(playstyles)} 套 / 共 {len(all_styles)} 套 · 有多少推多少）"
+                f"⚡ 按已选 {len(self._sim_picked_ids)} 个符文推荐出装（匹配 {len(playstyles)} 套 / 共 {len(all_styles)} 套）"
             )
         else:
             playstyles = filtered_styles
             if self._source_filter == "trending" and not playstyles:
                 self.lbl_builds_title.setText(
-                    f"该英雄暂无热门套路（共 {len(all_styles)} 套国服出装方案，点「全部方案」查看）"
+                    "该英雄暂无 B站/抖音 实证套路（可一键定向搜抓，或切去「数据统计(AramHex)」参考）"
                 )
             elif self._sim_picked_ids:
                 self.lbl_builds_title.setText(
-                    f"⚡ 按已选 {len(self._sim_picked_ids)} 个符文排序展示（全量 {len(playstyles)} 套 · 专属推荐置顶）"
+                    f"⚡ 按已选 {len(self._sim_picked_ids)} 个符文排序展示（共 {len(playstyles)} 套 · 专属推荐置顶）"
                 )
             else:
                 self.lbl_builds_title.setText(
-                    f"国服海克斯大乱斗出装方案（共 {len(playstyles)} 套 · 左侧点选符文或局内按 F6 自动重排）"
+                    f"海克斯大乱斗实证方案（共 {len(playstyles)} 套 · 按博主与前提独立展示）"
+                    if self._source_filter == "trending"
+                    else f"国服海克斯大乱斗出装方案（共 {len(playstyles)} 套 · 左侧点选符文或局内按 F6 自动重排）"
                 )
+
+        if self._source_filter == "trending" and not playstyles:
+            empty_card = QFrame(self)
+            empty_card.setObjectName("SubCard")
+            el = QVBoxLayout(empty_card)
+            el.setContentsMargins(16, 18, 16, 18)
+            el.setSpacing(10)
+            lbl_e = QLabel(
+                "当前英雄尚未抓取到 B站/抖音 实证套路。\n"
+                "点击下方按钮即可定向搜索该英雄多套最新 B站/抖音 教学视频并提取真实出装与加点：",
+                empty_card,
+            )
+            lbl_e.setWordWrap(True)
+            lbl_e.setStyleSheet("font-size: 12px; color: #475569;")
+            el.addWidget(lbl_e)
+            erow = QHBoxLayout()
+            btn_go = QPushButton("🔍 立即搜索本英雄 B站/抖音 套路", empty_card)
+            btn_go.setCursor(Qt.CursorShape.PointingHandCursor)
+            btn_go.setStyleSheet(
+                "QPushButton { background: #d97706; color: #ffffff; border: 1px solid #d97706; "
+                "border-radius: 6px; padding: 6px 14px; font-size: 12px; font-weight: 700; }"
+            )
+            btn_go.clicked.connect(self._sync_current_hero_videos)
+            btn_stat = QPushButton("临时查看数据统计(AramHex)", empty_card)
+            btn_stat.setCursor(Qt.CursorShape.PointingHandCursor)
+            btn_stat.clicked.connect(lambda: self._set_source_filter("stats"))
+            erow.addWidget(btn_go)
+            erow.addWidget(btn_stat)
+            erow.addStretch(1)
+            el.addLayout(erow)
+            self.builds_list_lay.addWidget(empty_card)
 
         for ps in playstyles:
             card = QFrame(self)
@@ -1310,6 +1360,29 @@ class MayhemExplorerPage(QWidget):
             ch2.addStretch(1)
             cl.addLayout(ch2)
 
+            # 第 2.5 行：关键前提标签（明确区分有无纯粹主义者、回归基本功、居家办公等，避免混淆）
+            prereqs = list(getattr(ps, "prerequisite_tags", []) or [])
+            if prereqs:
+                ch_pre = QHBoxLayout()
+                ch_pre.setSpacing(5)
+                for pt in prereqs[:5]:
+                    if "需纯粹主义" in pt or pt.startswith("⚡"):
+                        p_col, p_bg, p_bd = "#b45309", "rgba(245,158,11,24)", "rgba(245,158,11,110)"
+                    elif "无纯粹主义" in pt:
+                        p_col, p_bg, p_bd = "#047857", "rgba(16,185,129,20)", "rgba(16,185,129,90)"
+                    elif "回归基本功" in pt:
+                        p_col, p_bg, p_bd = "#be123c", "rgba(225,29,72,18)", "rgba(225,29,72,95)"
+                    else:
+                        p_col, p_bg, p_bd = "#4338ca", "rgba(99,102,241,18)", "rgba(99,102,241,85)"
+                    lbl_pt = QLabel(pt, card)
+                    lbl_pt.setStyleSheet(
+                        f"color: {p_col}; background: {p_bg}; border: 1px solid {p_bd}; "
+                        "padding: 1px 6px; border-radius: 5px; font-size: 10px; font-weight: 700;"
+                    )
+                    ch_pre.addWidget(lbl_pt)
+                ch_pre.addStretch(1)
+                cl.addLayout(ch_pre)
+
             info_parts: list[str] = []
             if ps.summary:
                 info_parts.append(ps.summary)
@@ -1333,7 +1406,9 @@ class MayhemExplorerPage(QWidget):
             i_row.setSpacing(6)
             for it in ps.items:
                 cell = QFrame(card)
-                cell.setMinimumWidth(56)
+                cell.setMinimumWidth(68)
+                if len(ps.items) < 6:
+                    cell.setMaximumWidth(114)
                 if it.synergy_reason:
                     cell.setStyleSheet("QFrame { border: 1.5px solid #a855f7; border-radius: 7px; background: rgba(168,85,247,14); }")
                 else:
@@ -1367,6 +1442,8 @@ class MayhemExplorerPage(QWidget):
                 c_lay.addWidget(lbl_n)
                 c_lay.addWidget(lbl_tag)
                 i_row.addWidget(cell, 1)
+            if len(ps.items) < 6:
+                i_row.addStretch(1)
             cl.addLayout(i_row)
 
             # 第 4 行：加点要点 + 情境替换装（打肉/重伤/保命）
@@ -1488,3 +1565,44 @@ class MayhemExplorerPage(QWidget):
                 cell_item.setToolTip(full_tip)
                 self.tbl_augs.setItem(r_idx, col_idx, cell_item)
             self.tbl_augs.setRowHeight(r_idx, 30)
+
+    def _sync_current_hero_videos(self) -> None:
+        if self._hero_syncing or not self._selected_champ_id:
+            return
+        cid = self._selected_champ_id
+        self._hero_syncing = True
+        self.btn_hero_sync.setEnabled(False)
+        self.btn_hero_sync.setText("⏳ 正在搜抓...")
+
+        def _worker() -> None:
+            try:
+                from ..core.mayhem_video_extractor import sync_single_champion_videos
+
+                res = sync_single_champion_videos(
+                    self.store,
+                    cid,
+                    max_videos=4,
+                    whisper_model="base",
+                    on_progress=lambda m: self._sig_hero_sync_progress.emit(m),
+                )
+                self._sig_hero_sync_done.emit(cid, bool(res.get("ok")), str(res.get("message") or ""))
+            except Exception as exc:  # noqa: BLE001
+                self._sig_hero_sync_done.emit(cid, False, f"搜抓失败：{exc}")
+
+        threading.Thread(target=_worker, daemon=True, name="MayhemHeroSync").start()
+
+    def _on_hero_sync_progress(self, msg: str) -> None:
+        short = msg if len(msg) <= 22 else msg[:21] + "…"
+        self.btn_hero_sync.setText(f"⏳ {short}")
+        self.lbl_builds_title.setText(f"⏳ {msg}")
+
+    def _on_hero_sync_done(self, cid: str, ok: bool, msg: str) -> None:
+        self._hero_syncing = False
+        self.btn_hero_sync.setEnabled(True)
+        self.btn_hero_sync.setText("🔍 搜本英雄套路")
+        if ok:
+            self.store.load_local()
+        if cid == self._selected_champ_id:
+            self._render_current_champion()
+            if msg:
+                self.lbl_builds_title.setText(f"{'✅ ' if ok else '⚠️ '}{msg}")

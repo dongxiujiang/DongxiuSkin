@@ -3,23 +3,22 @@
     {
       "id": "bili_ext_BV1xkUTzqEAC",
       "name": "作弊：我能回城！·艾希视频套路",
-      "platform": "多主播共识验证",
-      "hotTag": "🏆 3位主播共识",
-      "summary": "经【恒少爷加里奥 / 无敌北勺 / 乱斗螃蟹】交叉对比验证（共识核心装备 3 件）：海斗最大毒瘤寒冰，5套居家办公体系玩法，只要成型都能无限大招 ！",
+      "platform": "B站实证",
+      "hotTag": "📺 无敌北勺",
+      "summary": "[本地ASR转写] 无敌北勺(1634播)：作弊：我能回城！·艾希视频套路",
       "coreAugments": [
-        "大法师",
-        "秘术冲拳",
         "作弊：我能回城！",
-        "嗡嗡怪兽"
+        "大法师",
+        "缩小引擎",
+        "秘术冲拳"
       ],
       "optionalAugments": [],
       "coreItemIds": [
+        "4005",
         "3115",
         "3153",
-        "3087",
-        "4005",
         "126697",
-        "3042"
+        "3087"
       ],
       "skillOrder": "",
       "skillTip": "",
@@ -33,15 +32,60 @@
         "海斗居家办公千千万、独六寒冰射手战一半本期视频就给大家分享无种寒冰居家办公的海克斯搭配玩法让你居家办公路上快人一步",
         "第一种大法师无线护刷大招流必被海克斯大法师连动海克斯推荐纯粹主义者数师游离卡、无线循环往复、缩小引擎"
       ],
-      "creatorCount": 3,
+      "creator": "无敌北勺",
       "creators": [
-        "恒少爷加里奥",
-        "无敌北勺",
-        "乱斗螃蟹"
+        "无敌北勺"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "⚡ 需纯粹主义者",
+        "🏠 居家办公",
+        "🧙 大法师体系"
       ],
       "sourceUrls": [
-        "https://www.bilibili.com/video/BV16wUvzBETi",
-        "https://www.bilibili.com/video/BV1xkUTzqEAC",
+        "https://www.bilibili.com/video/BV1xkUTzqEAC"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1i9CLzeEBe",
+      "name": "寒冰6种大招玩法",
+      "platform": "B站实证",
+      "hotTag": "📺 乱斗螃蟹",
+      "summary": "[平台字幕] 乱斗螃蟹(1664播)：寒冰6种大招玩法",
+      "coreAugments": [
+        "王冠之重",
+        "秘术冲拳",
+        "嗡嗡怪兽",
+        "小蜜蜂！！！"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3042",
+        "3153",
+        "6672",
+        "3087"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【王冠之重 / 秘术冲拳 / 嗡嗡怪兽】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1i9CLzeEBe",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "前期守护者魔切无穷即可过渡",
+        "守护者加破败加海妖等",
+        "第二种王冠之重成长流",
+        "这套就算只拿到王冠之重"
+      ],
+      "creator": "乱斗螃蟹",
+      "creators": [
+        "乱斗螃蟹"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
         "https://www.bilibili.com/video/BV1i9CLzeEBe"
       ]
     }
@@ -50,23 +94,22 @@
     {
       "id": "bili_ext_BV1c6UGz5ECt",
       "name": "回归基本功·塞拉斯视频套路",
-      "platform": "多主播共识验证",
-      "hotTag": "🏆 2位主播共识",
-      "summary": "经【可乐乱斗 / 无敌北勺】交叉对比验证（共识核心装备 1 件）：海斗4.0塞拉斯三套玩法解析，99%的人都玩错了！玩法思路、海克斯搭配、装备选择一次性讲完，看完就会！",
+      "platform": "B站实证",
+      "hotTag": "📺 无敌北勺",
+      "summary": "[本地ASR转写] 无敌北勺(5937播)：回归基本功·塞拉斯视频套路",
       "coreAugments": [
         "回归基本功",
-        "牙仙子",
-        "神射法师",
-        "钢化你心"
+        "钢化你心",
+        "高压锅",
+        "牙仙子"
       ],
       "optionalAugments": [],
       "coreItemIds": [
-        "3089",
-        "4645",
-        "3031",
         "3083",
         "6665",
-        "4646"
+        "3089",
+        "4646",
+        "3086"
       ],
       "skillOrder": "主W · 有R点R",
       "skillTip": "AD报级刘前期需要靠技能数值过度,技能加点主W-6速异",
@@ -81,14 +124,58 @@
         "海克斯推荐回归基本功全平身法、无线循环往后、牙仙子、低音轰明",
         "第二套玩法,万血坦克刘,塞拉斯开局金色池子很容易刷钢化你心和高压锅这种海克斯"
       ],
-      "creatorCount": 2,
+      "creator": "无敌北勺",
       "creators": [
-        "可乐乱斗",
         "无敌北勺"
       ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🚫 回归基本功(禁R)"
+      ],
       "sourceUrls": [
-        "https://www.bilibili.com/video/BV13GCuzMEAJ",
         "https://www.bilibili.com/video/BV1c6UGz5ECt"
+      ]
+    },
+    {
+      "id": "bili_ext_BV13GCuzMEAJ",
+      "name": "塞拉斯最全解析：到底该玩AP还是AD？两套公式化出…",
+      "platform": "B站实证",
+      "hotTag": "📺 可乐乱斗",
+      "summary": "[本地ASR转写] 可乐乱斗(5.5万播)：塞拉斯最全解析：到底该玩AP还是AD？两套公式化出…",
+      "coreAugments": [
+        "回归基本功",
+        "牙仙子",
+        "神射法师"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "4645",
+        "3089",
+        "3031"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【回归基本功 / 牙仙子 / 神射法师】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV13GCuzMEAJ",
+      "transcriptSource": "asr",
+      "evidenceQuotes": [
+        "最重要的是AD塞拉斯基本不需要太高的熟练度就能轻松上手,那么接下来说说塞拉斯的两种初装选择,AP塞拉斯核心装备、影验、乌妖、帽子,后续装备根据阵容选择,如果生存能力交叉的情况下可以选择精神,对面注多的情况下可以选择法川棒",
+        "核心装备、细烂刀、爆击书、词舞、法爆书和词舞的连动可以大大提高生存能力,后续补出无尽尽不提高伤害,如果注多的情况下可以出法川帐,这类解释一下为什么AD塞拉斯要出法川帐而不是穿",
+        "但是塞拉斯被动有的高温物理加成,但打出来的伤害依旧是魔法伤害,最后海克斯选择,全平身法,回归基本功,牙仙子,旋转之胜,最后总结,两种玩法也可以根据不同的场景去选择如果对面有不错的大招可以投,那就必严玩AP,如果对面大招都"
+      ],
+      "creator": "可乐乱斗",
+      "creators": [
+        "可乐乱斗"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🚫 回归基本功(禁R)"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV13GCuzMEAJ"
       ]
     }
   ],
@@ -96,14 +183,12 @@
     {
       "id": "bili_ext_BV1bJmfznECA",
       "name": "死亡之环吸血鬼：5倍伤害bug！全能吸血冲突到底有…",
-      "platform": "多主播共识验证",
-      "hotTag": "🏆 2位主播共识",
-      "summary": "经【可乐乱斗 / 年少有为治颈椎(乱斗副教授)】交叉对比验证（共识核心装备 0 件）：死亡之环吸血鬼：5倍伤害bug！全能吸血冲突到底有没有修复？",
+      "platform": "B站实证",
+      "hotTag": "📺 可乐乱斗",
+      "summary": "[本地ASR转写] 可乐乱斗(5.2万播)：死亡之环吸血鬼：5倍伤害bug！全能吸血冲突到底有…",
       "coreAugments": [
-        "回归基本功",
-        "坦克引擎",
-        "最终形态",
-        "死亡之环"
+        "死亡之环",
+        "回归基本功"
       ],
       "optionalAugments": [],
       "coreItemIds": [
@@ -124,14 +209,17 @@
         "线版本该海克斯依旧存在两个离谱Bug,开具海克斯死亡之环",
         "导致死亡之环的伤害变低,而这个Bug在上版本中已经被修复"
       ],
-      "creatorCount": 2,
+      "creator": "可乐乱斗",
       "creators": [
-        "可乐乱斗",
-        "年少有为治颈椎(乱斗副教授)"
+        "可乐乱斗"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🚫 回归基本功(禁R)"
       ],
       "sourceUrls": [
-        "https://www.bilibili.com/video/BV1bJmfznECA",
-        "https://www.bilibili.com/video/BV1MNUezmEjW"
+        "https://www.bilibili.com/video/BV1bJmfznECA"
       ]
     }
   ],
@@ -139,13 +227,13 @@
     {
       "id": "bili_ext_BV1cDxQ6nEY7",
       "name": "蓝色屏障·卡尔萨斯视频套路",
-      "platform": "B站头部实证",
-      "hotTag": "17.3万播",
+      "platform": "B站实证",
+      "hotTag": "📺 可乐乱斗",
       "summary": "[本地ASR转写] 可乐乱斗(17.3万播)：蓝色屏障·卡尔萨斯视频套路",
       "coreAugments": [
-        "命运之武器",
+        "蓝色屏障",
         "回归基本功",
-        "蓝色屏障"
+        "命运之武器"
       ],
       "optionalAugments": [],
       "coreItemIds": [
@@ -163,9 +251,14 @@
         "最后,成装为时光帐,大天使,面具,火剧,实现器,影验",
         "最后,海克斯推荐,小处学院,回归基本功,命运之武器,一流,数数果之合,超翻邪恶,游星其务,海洋楼盆"
       ],
-      "creatorCount": 1,
+      "creator": "可乐乱斗",
       "creators": [
         "可乐乱斗"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🚫 回归基本功(禁R)"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1cDxQ6nEY7"
@@ -174,12 +267,12 @@
     {
       "id": "bili_ext_BV11SUez2E28",
       "name": "大法师·卡尔萨斯视频套路",
-      "platform": "B站头部实证",
-      "hotTag": "3.0万播",
+      "platform": "B站实证",
+      "hotTag": "📺 无敌北勺",
       "summary": "[本地ASR转写] 无敌北勺(3.0万播)：大法师·卡尔萨斯视频套路",
       "coreAugments": [
-        "作弊：我能回城！",
         "大法师",
+        "作弊：我能回城！",
         "纯粹主义者 - 术师"
       ],
       "optionalAugments": [],
@@ -199,9 +292,15 @@
         "但是死哥的胜率只有45.4%,胜率帮排行倒数第八,一个居家办公的诱惑困住了所有独狗",
         "但是死哥的大法师早就被移出卡吃了"
       ],
-      "creatorCount": 1,
+      "creator": "无敌北勺",
       "creators": [
         "无敌北勺"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "⚡ 需纯粹主义者 - 术师",
+        "🏠 居家办公",
+        "🧙 大法师体系"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV11SUez2E28"
@@ -212,16 +311,15 @@
     {
       "id": "bili_ext_BV1nEmUz3Ecb",
       "name": "装甲冲击·锤石视频套路",
-      "platform": "多主播共识验证",
-      "hotTag": "🏆 2位主播共识",
-      "summary": "经【可乐乱斗 / 无敌北勺】交叉对比验证（共识核心装备 0 件）：海斗的锤石不再是陀螺，两套秒人玩法伤害爆炸，灵魂越多伤害越高",
+      "platform": "B站实证",
+      "hotTag": "📺 无敌北勺",
+      "summary": "[本地ASR转写] 无敌北勺(1635播)：装甲冲击·锤石视频套路",
       "coreAugments": [
         "装甲冲击",
         "命运之武器"
       ],
       "optionalAugments": [],
       "coreItemIds": [
-        "3075",
         "126697",
         "6676",
         "3031",
@@ -240,62 +338,25 @@
         "第二装装甲冲击垂石装甲冲击是垂石胜率最高的海克斯原因还是垂石的灵魂被动灵魂可以提供互甲和法强装甲冲击的伤害又受益于互甲加成收集的灵魂越多互甲就越高伤害也就越高",
         "经典的左脚踩右脚连斗海克斯推荐兼不可破、孤雄者大使主旧超兼定封采命运之武器"
       ],
-      "creatorCount": 2,
+      "creator": "无敌北勺",
       "creators": [
-        "可乐乱斗",
         "无敌北勺"
       ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
       "sourceUrls": [
-        "https://www.bilibili.com/video/BV18yyazBEao",
         "https://www.bilibili.com/video/BV1nEmUz3Ecb"
       ]
     }
   ],
   "24": [
     {
-      "id": "bili_ext_BV1ebxM61Eho",
-      "name": "命运武器最全解析，六个位置六件装备，出对装备才能所…",
-      "platform": "多主播共识验证",
-      "hotTag": "🏆 2位主播共识",
-      "summary": "经【可乐乱斗 / PBE联盟】交叉对比验证（共识核心装备 0 件）：命运武器最全解析，六个位置六件装备，出对装备才能所向披靡！",
-      "coreAugments": [
-        "牙仙子",
-        "终极九头蛇"
-      ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "226668",
-        "6695",
-        "4645",
-        "6621"
-      ],
-      "skillOrder": "",
-      "skillTip": "",
-      "whenToUse": "抽到【牙仙子】参考本视频路线",
-      "whenNotToUse": "",
-      "sourceUrl": "https://www.bilibili.com/video/BV1ebxM61Eho",
-      "transcriptSource": "subtitle",
-      "evidenceQuotes": [
-        "第一个物理系刺客适配装备巨蛇之牙",
-        "影焰跟巨蛇之牙一样",
-        "完全就是个加强版本的牙仙子",
-        "隐线就是加强版本的牙仙子作为对比"
-      ],
-      "creatorCount": 2,
-      "creators": [
-        "可乐乱斗",
-        "PBE联盟"
-      ],
-      "sourceUrls": [
-        "https://www.bilibili.com/video/BV1wgHL6MECk",
-        "https://www.bilibili.com/video/BV1ebxM61Eho"
-      ]
-    },
-    {
       "id": "dy_ext_7707954815736794387",
       "name": "别再出老穿透装了！改版后命运武器如何出装？各个位置…",
-      "platform": "抖音头部实证",
-      "hotTag": "542播",
+      "platform": "抖音实证",
+      "hotTag": "🎵 阿龙海斗",
       "summary": "[本地ASR转写] 阿龙海斗(542播)：别再出老穿透装了！改版后命运武器如何出装？各个位置…",
       "coreAugments": [
         "装甲冲击"
@@ -318,12 +379,55 @@
         "坦克雷英雄首选千变者假修,护假魔扣,生命值三条属性全持,点钱双抗血量一起党,是被坦克雷所有英雄对军",
         "如果对面是猜刀对,拿到装甲冲击,可以首选反甲"
       ],
-      "creatorCount": 1,
+      "creator": "阿龙海斗",
       "creators": [
         "阿龙海斗"
       ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
       "sourceUrls": [
         "https://www.douyin.com/video/7707954815736794387"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1ebxM61Eho",
+      "name": "命运武器最全解析，六个位置六件装备，出对装备才能所…",
+      "platform": "B站实证",
+      "hotTag": "📺 PBE联盟",
+      "summary": "[平台字幕] PBE联盟(51.3万播)：命运武器最全解析，六个位置六件装备，出对装备才能所…",
+      "coreAugments": [
+        "牙仙子"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6695",
+        "4645",
+        "6621"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【牙仙子】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1ebxM61Eho",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "第一个物理系刺客适配装备巨蛇之牙",
+        "影焰跟巨蛇之牙一样",
+        "完全就是个加强版本的牙仙子",
+        "隐线就是加强版本的牙仙子作为对比"
+      ],
+      "creator": "PBE联盟",
+      "creators": [
+        "PBE联盟"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1ebxM61Eho"
       ]
     }
   ],
@@ -331,13 +435,13 @@
     {
       "id": "bili_ext_BV1dekhzBE6v",
       "name": "大法师轮子妈：全屏都是飞轮！无限技能+多重射击轮子…",
-      "platform": "B站头部实证",
-      "hotTag": "58.9万播",
+      "platform": "B站实证",
+      "hotTag": "📺 可乐乱斗",
       "summary": "[本地ASR转写] 可乐乱斗(58.9万播)：大法师轮子妈：全屏都是飞轮！无限技能+多重射击轮子…",
       "coreAugments": [
-        "多重射击",
         "大法师",
         "循环往复",
+        "多重射击",
         "无限循环往复"
       ],
       "optionalAugments": [],
@@ -358,9 +462,14 @@
         "无限非轮、无限法盾、效果看比移动版女强、大法师,释放一个技能会反缓练一个随机技能的CD,数额相当于30元技能的冷却",
         "例如无限循环往复,面包乃闹、循环往复"
       ],
-      "creatorCount": 1,
+      "creator": "可乐乱斗",
       "creators": [
         "可乐乱斗"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🧙 大法师体系"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1dekhzBE6v"
@@ -371,23 +480,19 @@
     {
       "id": "bili_ext_BV1PVWR6xEfc",
       "name": "嗡嗡怪兽AP赵信：5.0攻速无限回血！站撸防御塔…",
-      "platform": "多主播共识验证",
-      "hotTag": "🏆 2位主播共识",
-      "summary": "经【可乐乱斗 / 乱斗螃蟹】交叉对比验证（共识核心装备 0 件）：嗡嗡怪兽AP赵信：5.0攻速无限回血！站撸防御塔！究极抽血泵！",
+      "platform": "B站实证",
+      "hotTag": "📺 可乐乱斗",
+      "summary": "[本地ASR转写] 可乐乱斗(33.6万播)：嗡嗡怪兽AP赵信：5.0攻速无限回血！站撸防御塔…",
       "coreAugments": [
         "嗡嗡怪兽",
-        "双刀流",
-        "泰坦的坚决",
-        "王冠之重"
+        "双刀流"
       ],
       "optionalAugments": [],
       "coreItemIds": [
         "3087",
         "3065",
         "6665",
-        "3153",
-        "3086",
-        "2501"
+        "3153"
       ],
       "skillOrder": "",
       "skillTip": "",
@@ -398,13 +503,57 @@
       "evidenceQuotes": [
         "这把主播果断拿下将他们放导,第四个HX双刀刘,这把可以说是HX4天虎,同时对面还有T末,还是有个小机制要跟大家讲一下的,即使造型比T末质忙,打出的普攻依旧能体加被动的成熟,因为被动不仅是会击算攻击的效,同时只要你打出普攻"
       ],
-      "creatorCount": 2,
+      "creator": "可乐乱斗",
       "creators": [
-        "可乐乱斗",
-        "乱斗螃蟹"
+        "可乐乱斗"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
       ],
       "sourceUrls": [
-        "https://www.bilibili.com/video/BV1PVWR6xEfc",
+        "https://www.bilibili.com/video/BV1PVWR6xEfc"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1C5k6zVE4S",
+      "name": "嗡嗡怪兽赵信，不死之身",
+      "platform": "B站实证",
+      "hotTag": "📺 乱斗螃蟹",
+      "summary": "[平台字幕] 乱斗螃蟹(1.3万播)：嗡嗡怪兽赵信，不死之身",
+      "coreAugments": [
+        "嗡嗡怪兽",
+        "秘术冲拳",
+        "王冠之重",
+        "泰坦的坚决"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3086",
+        "2501",
+        "2517"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【嗡嗡怪兽 / 秘术冲拳 / 王冠之重】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1C5k6zVE4S",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "狂热者出装",
+        "可以先刚后期通过霸王血铠转攻速",
+        "新版海斗一定要玩一把嗡嗡怪兽",
+        "为什么嗡嗡怪兽如此变态"
+      ],
+      "creator": "乱斗螃蟹",
+      "creators": [
+        "乱斗螃蟹"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
         "https://www.bilibili.com/video/BV1C5k6zVE4S"
       ]
     }
@@ -413,14 +562,13 @@
     {
       "id": "bili_ext_BV1bzyDz9EHx",
       "name": "全网最快成型：2件装备11级达成无限EQ互刷！大法…",
-      "platform": "多主播共识验证",
-      "hotTag": "🏆 2位主播共识",
-      "summary": "经【可乐乱斗 / 乱斗螃蟹】交叉对比验证（共识核心装备 1 件）：全网最快成型：2件装备11级达成无限EQ互刷！大法师蛮王焚诀！",
+      "platform": "B站实证",
+      "hotTag": "📺 可乐乱斗",
+      "summary": "[本地ASR转写] 可乐乱斗(26.3万播)：全网最快成型：2件装备11级达成无限EQ互刷！大法…",
       "coreAugments": [
         "大法师",
-        "循环往复",
-        "无限循环往复",
-        "秘术冲拳"
+        "纯粹主义者 - 术师",
+        "循环往复"
       ],
       "optionalAugments": [],
       "coreItemIds": [
@@ -443,13 +591,59 @@
         "这绝对是全网成型最快的大法师满王,等级位11级,装备只有两件,今天一级之力拿下胜利,来看是如何做到的",
         "开局第一个海格斯大法师,要知道大法师是根据技能百分之三十的CD去减练一个技能"
       ],
-      "creatorCount": 2,
+      "creator": "可乐乱斗",
       "creators": [
-        "可乐乱斗",
-        "乱斗螃蟹"
+        "可乐乱斗"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "⚡ 需纯粹主义者 - 术师",
+        "🧙 大法师体系"
       ],
       "sourceUrls": [
-        "https://www.bilibili.com/video/BV1bzyDz9EHx",
+        "https://www.bilibili.com/video/BV1bzyDz9EHx"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1gSmRz5Er3",
+      "name": "无限大招蛮王",
+      "platform": "B站实证",
+      "hotTag": "📺 乱斗螃蟹",
+      "summary": "[平台字幕] 乱斗螃蟹(5027播)：无限大招蛮王",
+      "coreAugments": [
+        "秘术冲拳",
+        "大法师",
+        "终极刷新",
+        "无限循环往复"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6692",
+        "3115"
+      ],
+      "skillOrder": "只学1级E · 有R点R",
+      "skillTip": "满级Q只点一级ECD卡在180左右",
+      "whenToUse": "抽到【秘术冲拳 / 大法师 / 终极刷新】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1gSmRz5Er3",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "满级Q只点一级ECD卡在180左右",
+        "命运武器可以升级星蚀攻击力加CD",
+        "如果是单术式蛮王可以升级纳什攻速法强CD",
+        "新版海盗一定要玩一把无限大招",
+        "轻松无限大招"
+      ],
+      "creator": "乱斗螃蟹",
+      "creators": [
+        "乱斗螃蟹"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🧙 大法师体系"
+      ],
+      "sourceUrls": [
         "https://www.bilibili.com/video/BV1gSmRz5Er3"
       ]
     }
@@ -458,12 +652,12 @@
     {
       "id": "bili_ext_BV1Aj4E6bEuX",
       "name": "弹跳蜜蜂戏命师：「丢子克星」平A超远距离多次弹射…",
-      "platform": "B站头部实证",
-      "hotTag": "19.0万播",
+      "platform": "B站实证",
+      "hotTag": "📺 可乐乱斗",
       "summary": "[本地ASR转写] 可乐乱斗(19.0万播)：弹跳蜜蜂戏命师：「丢子克星」平A超远距离多次弹射…",
       "coreAugments": [
-        "命运之武器",
-        "弹跳蜜蜂"
+        "弹跳蜜蜂",
+        "命运之武器"
       ],
       "optionalAugments": [],
       "coreItemIds": [
@@ -481,9 +675,13 @@
         "这样以来不仅可以打出更高的伤害,还能做到更远的弹射,最后装备推荐,器栏刀,收集者,剧杀,无尽,三轮刃,无穷机可,其中三轮刃的10%的最大声明伤害和器栏刀的伤害都可以被弹跳蜜风锁传导",
         "最后其他一个是推荐,割的压距能,中级九头蛇,小丑水院,大万,命运之武器,古充暴起"
       ],
-      "creatorCount": 1,
+      "creator": "可乐乱斗",
       "creators": [
         "可乐乱斗"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1Aj4E6bEuX"
@@ -494,23 +692,21 @@
     {
       "id": "bili_ext_BV1C1CbzjEYz",
       "name": "秘术冲拳·特朗德尔视频套路",
-      "platform": "多主播共识验证",
-      "hotTag": "🏆 3位主播共识",
-      "summary": "经【无敌北勺 / 乱斗螃蟹 / 安逸天晴】交叉对比验证（共识核心装备 0 件）：海斗4.0求你别硬玩帝令巨魔!!",
+      "platform": "B站实证",
+      "hotTag": "📺 安逸天晴",
+      "summary": "[本地ASR转写] 安逸天晴(3.8万播)：秘术冲拳·特朗德尔视频套路",
       "coreAugments": [
+        "秘术冲拳",
         "大法师",
-        "回归基本功",
-        "地形专家",
         "拯救"
       ],
       "optionalAugments": [],
       "coreItemIds": [
-        "3100",
-        "6653",
-        "4005",
-        "3074",
         "126697",
-        "6610"
+        "6610",
+        "6676",
+        "3065",
+        "2504"
       ],
       "skillOrder": "",
       "skillTip": "",
@@ -522,16 +718,58 @@
         "虚区巨魔,装备选择,狂妄,焚天,收集者,后续三件装备,全选防御装,比如死我,绿甲,败魔,甲修等等,打着打着你就会发现,数值怪,竟然是我自己,进500的攻击力,大招一吸,进三次版的双抗,那在海克斯方面,推荐古兰闪光,异力不",
         "相信很多宝宝遇到海斗的巨魔,十二八九都是开局裸地令家后续一堆法强装备,然后去找地形装夹和大法师这两个海克斯"
       ],
-      "creatorCount": 3,
+      "creator": "安逸天晴",
       "creators": [
-        "无敌北勺",
-        "乱斗螃蟹",
         "安逸天晴"
       ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🧙 大法师体系"
+      ],
       "sourceUrls": [
-        "https://www.bilibili.com/video/BV1xYUvz7Eub",
-        "https://www.bilibili.com/video/BV1a1CDzdECV",
         "https://www.bilibili.com/video/BV1C1CbzjEYz"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1xYUvz7Eub",
+      "name": "地形专家·特朗德尔视频套路",
+      "platform": "B站实证",
+      "hotTag": "📺 无敌北勺",
+      "summary": "[本地ASR转写] 无敌北勺(2994播)：地形专家·特朗德尔视频套路",
+      "coreAugments": [
+        "地形专家",
+        "大法师"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3100",
+        "6653",
+        "4005"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【地形专家 / 大法师】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1xYUvz7Eub",
+      "transcriptSource": "asr",
+      "evidenceQuotes": [
+        "无腰这件装备的被动可以提供50%的公速,可以为数式转化成32.2.急速",
+        "伤害装备必出,火剧,面具,影烟,放鞋者的祖宙",
+        "有大法师的情况下,W给一反环4.5秒,一给W反环4.2秒",
+        "因此拿到大法师加数式,只需要在補充70.7%的技能急速,就可以实现无线一"
+      ],
+      "creator": "无敌北勺",
+      "creators": [
+        "无敌北勺"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🧙 大法师体系"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1xYUvz7Eub"
       ]
     }
   ],
@@ -539,12 +777,12 @@
     {
       "id": "bili_ext_BV1YKmozHEa9",
       "name": "大法师·艾尼维亚视频套路",
-      "platform": "B站头部实证",
-      "hotTag": "1453播",
+      "platform": "B站实证",
+      "hotTag": "📺 无敌北勺",
       "summary": "[本地ASR转写] 无敌北勺(1453播)：大法师·艾尼维亚视频套路",
       "coreAugments": [
-        "地形专家",
-        "大法师"
+        "大法师",
+        "地形专家"
       ],
       "optionalAugments": [],
       "coreItemIds": [
@@ -565,9 +803,14 @@
         "无线长城冰鳥绝对是海斗最折磨的玩法,大法师韩冰也就只能承证五个人,但是无线长城冰鳥可以折磨九个人,一对冰强往那一放,不光对手干灯眼安,就连对游也不能性命",
         "一句游戏下来,自己脸上笑息息,对有和对手MMP,而想要完全无线长城也是非常简单,那就是大法师QW护刷"
       ],
-      "creatorCount": 1,
+      "creator": "无敌北勺",
       "creators": [
         "无敌北勺"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🧙 大法师体系"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1YKmozHEa9"
@@ -578,13 +821,13 @@
     {
       "id": "bili_ext_BV1UAU3zSE43",
       "name": "8分钟叠到1000层！一棒一个！狗头Q一下叠一堆",
-      "platform": "B站头部实证",
-      "hotTag": "3358播",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅(乱斗教授/小傅)",
       "summary": "[平台字幕] 大乱斗录像厅(乱斗教授/小傅)(3358播)：8分钟叠到1000层！一棒一个！狗头Q一下叠一堆",
       "coreAugments": [
-        "叠角龙",
-        "牙仙子",
         "装甲冲击",
+        "牙仙子",
+        "叠角龙",
         "黄铜爆音"
       ],
       "optionalAugments": [],
@@ -603,9 +846,13 @@
         "蝶角龙完了升级焚天升级耀光牙仙子命运武器",
         "唉这个感觉比迪比那个叠角龙叠的快"
       ],
-      "creatorCount": 1,
+      "creator": "大乱斗录像厅(乱斗教授/小傅)",
       "creators": [
         "大乱斗录像厅(乱斗教授/小傅)"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1UAU3zSE43"
@@ -616,13 +863,13 @@
     {
       "id": "bili_ext_BV17vywzAEGQ",
       "name": "无限喷火小火龙",
-      "platform": "B站头部实证",
-      "hotTag": "2.5万播",
+      "platform": "B站实证",
+      "hotTag": "📺 乱斗螃蟹",
       "summary": "[平台字幕] 乱斗螃蟹(2.5万播)：无限喷火小火龙",
       "coreAugments": [
+        "大法师",
         "回归基本功",
         "多重射击",
-        "大法师",
         "狙神飞星"
       ],
       "optionalAugments": [],
@@ -643,9 +890,15 @@
         "搭配大法师",
         "单大法师的情况下"
       ],
-      "creatorCount": 1,
+      "creator": "乱斗螃蟹",
       "creators": [
         "乱斗螃蟹"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🚫 回归基本功(禁R)",
+        "🧙 大法师体系"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV17vywzAEGQ"
@@ -656,8 +909,8 @@
     {
       "id": "bili_ext_BV1eXCRzqEcy",
       "name": "蓝量装是陷阱?!按两下技能就输出第一",
-      "platform": "B站头部实证",
-      "hotTag": "2.5万播",
+      "platform": "B站实证",
+      "hotTag": "📺 安逸天晴",
       "summary": "[本地ASR转写] 安逸天晴(2.5万播)：蓝量装是陷阱?!按两下技能就输出第一",
       "coreAugments": [
         "你摸不到"
@@ -680,9 +933,13 @@
         "像主胞,摇到游石有中家、沙鱼、幼儿家,你摸不到半部天湖",
         "尤其要注意一下这个你摸不到的,看到了可以游先选"
       ],
-      "creatorCount": 1,
+      "creator": "安逸天晴",
       "creators": [
         "安逸天晴"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1eXCRzqEcy"
@@ -693,8 +950,8 @@
     {
       "id": "bili_ext_BV1W6sa6aE2G",
       "name": "「英雄联盟：曙光」到底更新了啥？一期视频讲明白，L…",
-      "platform": "B站头部实证",
-      "hotTag": "2.1万播",
+      "platform": "B站实证",
+      "hotTag": "📺 恒少爷加里奥",
       "summary": "[平台字幕] 恒少爷加里奥(2.1万播)：「英雄联盟：曙光」到底更新了啥？一期视频讲明白，L…",
       "coreAugments": [
         "虚空裂隙"
@@ -718,9 +975,13 @@
         "双抗智慧末刃新增移速破败提升百分比伤害",
         "我先投虚空裂隙一票"
       ],
-      "creatorCount": 1,
+      "creator": "恒少爷加里奥",
       "creators": [
         "恒少爷加里奥"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1W6sa6aE2G"
@@ -729,14 +990,12 @@
     {
       "id": "dy_ext_7714622089273134379",
       "name": "别再硬玩居家办公流！这五个大招核爆流一定要玩！出装…",
-      "platform": "抖音头部实证",
-      "hotTag": "343播",
+      "platform": "抖音实证",
+      "hotTag": "🎵 阿龙海斗",
       "summary": "[本地ASR转写] 阿龙海斗(343播)：别再硬玩居家办公流！这五个大招核爆流一定要玩！出装…",
       "coreAugments": [
-        "作弊：我能回城！",
-        "大法师",
         "暴击飞弹",
-        "终极刷新"
+        "作弊：我能回城！"
       ],
       "optionalAugments": [],
       "coreItemIds": [
@@ -756,12 +1015,16 @@
         "第三名,大招和暴飞机,这套玩法主要是靠大招导弹打伤害,大火箭本身非的救援,能在安全距离回压里输出",
         "拿到主光大万后,一发导弹对面根本吃不消,飞机一次能处存刺发导弹,而且A人还剪导弹CD,刺发导弹妥妥直接接管比赛,一发一个退皮快乐拉买"
       ],
-      "creatorCount": 1,
+      "creator": "阿龙海斗",
       "creators": [
         "阿龙海斗"
       ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🏠 居家办公"
+      ],
       "sourceUrls": [
-        "https://www.douyin.com/video/7712754221061295386",
         "https://www.douyin.com/video/7714622089273134379"
       ]
     }
@@ -770,13 +1033,13 @@
     {
       "id": "bili_ext_BV1QfWk6KEMs",
       "name": "秘术冲拳·亚恒视频套路",
-      "platform": "B站头部实证",
-      "hotTag": "1.9万播",
+      "platform": "B站实证",
+      "hotTag": "📺 恒少爷加里奥",
       "summary": "[平台字幕] 恒少爷加里奥(1.9万播)：秘术冲拳·亚恒视频套路",
       "coreAugments": [
+        "秘术冲拳",
         "命运之武器",
-        "屹立不倒",
-        "秘术冲拳"
+        "屹立不倒"
       ],
       "optionalAugments": [],
       "coreItemIds": [
@@ -796,9 +1059,13 @@
         "这把开局还建海克斯刷到命运之武器",
         "直接拿下命运之武器"
       ],
-      "creatorCount": 1,
+      "creator": "恒少爷加里奥",
       "creators": [
         "恒少爷加里奥"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1QfWk6KEMs"
@@ -809,14 +1076,14 @@
     {
       "id": "bili_ext_BV1Awnt6ME3s",
       "name": "一秒7环艾克毁了海斗4.0",
-      "platform": "B站头部实证",
-      "hotTag": "5.2万播",
+      "platform": "B站实证",
+      "hotTag": "📺 谭皮革打游戏",
       "summary": "[平台字幕] 谭皮革打游戏(5.2万播)：一秒7环艾克毁了海斗4.0",
       "coreAugments": [
         "回归基本功",
         "小蜜蜂！！！",
-        "有始有终",
-        "虚幻武器"
+        "虚幻武器",
+        "有始有终"
       ],
       "optionalAugments": [],
       "coreItemIds": [
@@ -836,9 +1103,15 @@
         "直接递到一个回归基本功啊",
         "这把小蜜蜂是他妈制变出来的"
       ],
-      "creatorCount": 1,
+      "creator": "谭皮革打游戏",
       "creators": [
         "谭皮革打游戏"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🚫 回归基本功(禁R)",
+        "🗡️ 虚幻武器"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1Awnt6ME3s"
@@ -849,8 +1122,8 @@
     {
       "id": "bili_ext_BV1CVyDzrEci",
       "name": "泰坦的坚决全面解析，被设计师偷偷加强，叠加速度提升…",
-      "platform": "B站头部实证",
-      "hotTag": "2.9万播",
+      "platform": "B站实证",
+      "hotTag": "📺 PBE联盟",
       "summary": "[平台字幕] PBE联盟(2.9万播)：泰坦的坚决全面解析，被设计师偷偷加强，叠加速度提升…",
       "coreAugments": [
         "泰坦的坚决"
@@ -872,9 +1145,13 @@
         "拿到泰坦的坚决后",
         "泰坦的坚决造成伤害或者承受伤害时获得层数"
       ],
-      "creatorCount": 1,
+      "creator": "PBE联盟",
       "creators": [
         "PBE联盟"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1CVyDzrEci"
@@ -885,12 +1162,12 @@
     {
       "id": "dy_ext_7639415261954690338",
       "name": "虚幻武器电刀提莫的出装玩法，一发普攻能打1700伤…",
-      "platform": "抖音头部实证",
-      "hotTag": "21.1万播",
+      "platform": "抖音实证",
+      "hotTag": "🎵 乐子（爽飞边子了）",
       "summary": "[本地ASR转写] 乐子（爽飞边子了）(21.1万播)：虚幻武器电刀提莫的出装玩法，一发普攻能打1700伤…",
       "coreAugments": [
-        "尤里卡",
-        "虚幻武器"
+        "虚幻武器",
+        "尤里卡"
       ],
       "optionalAugments": [],
       "coreItemIds": [
@@ -910,9 +1187,14 @@
         "出电刀啊,送口罩日,电刀最多可以电骑个人,并且复加给你的教,而徐旺一进呢,就是给你的教,也就是说被电刀就吃毒,而且1.10时10时10秒,徐旺五七那只CD1秒,整好能出发4次纳士之亚上海,外加两次皇后的黎明州人,被电刀颠",
         "不是个骂,你徐旺五七一题目还从双烧中没有大招了,就这几把R不没CD海绣司,你不纯噩心对于我们吗"
       ],
-      "creatorCount": 1,
+      "creator": "乐子（爽飞边子了）",
       "creators": [
         "乐子（爽飞边子了）"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🗡️ 虚幻武器"
       ],
       "sourceUrls": [
         "https://www.douyin.com/video/7639415261954690338"
@@ -923,8 +1205,8 @@
     {
       "id": "dy_ext_7716309286594366756",
       "name": "小蜜蜂卡莎的正确出装！次级目标也能引爆电浆 @小铃…",
-      "platform": "抖音头部实证",
-      "hotTag": "4.7万播",
+      "platform": "抖音实证",
+      "hotTag": "🎵 乐子（爽飞边子了）",
       "summary": "[本地ASR转写] 乐子（爽飞边子了）(4.7万播)：小蜜蜂卡莎的正确出装！次级目标也能引爆电浆 @小铃…",
       "coreAugments": [
         "小蜜蜂！！！",
@@ -945,9 +1227,14 @@
         "这些还能接化一保命,黄昏是有虚后武器才出的,卡杀计划打不住三个这一家,虚后武器第四场,黄昏与另一名第五下引爆,满整出风的一来这一套,弄明白这两个出风去编达到卡杀",
         "这时只需要出电刀、閃电也能挂电机啊,刚好把插第第五下补上,因为卡杀被动是IP加成的一岁生命值百分米伤害,所以别出途中,川普人有来奥蠢也批高发强的,还有爽会编制的"
       ],
-      "creatorCount": 1,
+      "creator": "乐子（爽飞边子了）",
       "creators": [
         "乐子（爽飞边子了）"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🗡️ 虚幻武器"
       ],
       "sourceUrls": [
         "https://www.douyin.com/video/7716309286594366756"
@@ -958,8 +1245,8 @@
     {
       "id": "bili_ext_BV1FQUjzpEnr",
       "name": "一R秒杀?!三环60%AP伤害",
-      "platform": "B站头部实证",
-      "hotTag": "8134播",
+      "platform": "B站实证",
+      "hotTag": "📺 安逸天晴",
       "summary": "[本地ASR转写] 安逸天晴(8134播)：一R秒杀?!三环60%AP伤害",
       "coreAugments": [
         "拯救",
@@ -981,9 +1268,13 @@
         "还需要搭配海克斯珠光手桌、",
         "接下来就看几个片段感受一下,APR克上如何立万狂兰,拯救队友与水深火热"
       ],
-      "creatorCount": 1,
+      "creator": "安逸天晴",
       "creators": [
         "安逸天晴"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1FQUjzpEnr"
@@ -994,14 +1285,14 @@
     {
       "id": "bili_ext_BV1eDUHztEoN",
       "name": "核弹酒桶",
-      "platform": "B站头部实证",
-      "hotTag": "203播",
+      "platform": "B站实证",
+      "hotTag": "📺 乱斗螃蟹",
       "summary": "[平台字幕] 乱斗螃蟹(203播)：核弹酒桶",
       "coreAugments": [
-        "命运之武器",
-        "王冠之重",
         "珠光护手",
-        "连锁反应"
+        "连锁反应",
+        "命运之武器",
+        "王冠之重"
       ],
       "optionalAugments": [],
       "coreItemIds": [
@@ -1022,9 +1313,13 @@
         "今天给大家推荐两个不需要搭配珠光护手",
         "第一个核弹酒桶核心玩法连锁反应R2"
       ],
-      "creatorCount": 1,
+      "creator": "乱斗螃蟹",
       "creators": [
         "乱斗螃蟹"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1eDUHztEoN"
@@ -1035,13 +1330,13 @@
     {
       "id": "bili_ext_BV1rM1nz4E5Z",
       "name": "死亡之环·沃里克视频套路",
-      "platform": "B站头部实证",
-      "hotTag": "1.1万播",
+      "platform": "B站实证",
+      "hotTag": "📺 恒少爷加里奥",
       "summary": "[平台字幕] 恒少爷加里奥(1.1万播)：死亡之环·沃里克视频套路",
       "coreAugments": [
-        "循环往复",
         "死亡之环",
         "灵魂虹吸",
+        "循环往复",
         "虹吸"
       ],
       "optionalAugments": [],
@@ -1062,9 +1357,13 @@
         "小刷一下死亡之环",
         "等于我每一次攻击都能吃到死亡之环的真伤"
       ],
-      "creatorCount": 1,
+      "creator": "恒少爷加里奥",
       "creators": [
         "恒少爷加里奥"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1rM1nz4E5Z"
@@ -1075,23 +1374,22 @@
     {
       "id": "bili_ext_BV1VEU5zTES1",
       "name": "无限w剑姬",
-      "platform": "多主播共识验证",
-      "hotTag": "🏆 2位主播共识",
-      "summary": "经【恒少爷加里奥 / 乱斗螃蟹】交叉对比验证（共识核心装备 0 件）：无限w剑姬",
+      "platform": "B站实证",
+      "hotTag": "📺 乱斗螃蟹",
+      "summary": "[平台字幕] 乱斗螃蟹(377播)：无限w剑姬",
       "coreAugments": [
-        "回归基本功",
+        "大法师",
         "秘术冲拳",
-        "命运之武器",
-        "大法师"
+        "回归基本功",
+        "命运之武器"
       ],
       "optionalAugments": [],
       "coreItemIds": [
-        "3036",
-        "3065",
-        "3074",
         "3177",
         "126697",
-        "3042"
+        "3042",
+        "6333",
+        "6692"
       ],
       "skillOrder": "",
       "skillTip": "",
@@ -1105,14 +1403,62 @@
         "比秘术冲拳剑姬还好玩的全新AP剑姬",
         "此时我们搭配大法师的刷新机制"
       ],
-      "creatorCount": 2,
+      "creator": "乱斗螃蟹",
       "creators": [
-        "恒少爷加里奥",
         "乱斗螃蟹"
       ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🚫 回归基本功(禁R)",
+        "🧙 大法师体系"
+      ],
       "sourceUrls": [
-        "https://www.bilibili.com/video/BV12L4p6yEcu",
         "https://www.bilibili.com/video/BV1VEU5zTES1"
+      ]
+    },
+    {
+      "id": "bili_ext_BV12L4p6yEcu",
+      "name": "回归基本功·菲奥娜视频套路",
+      "platform": "B站实证",
+      "hotTag": "📺 恒少爷加里奥",
+      "summary": "[平台字幕] 恒少爷加里奥(2.5万播)：回归基本功·菲奥娜视频套路",
+      "coreAugments": [
+        "回归基本功",
+        "秘术冲拳",
+        "歌利亚巨人",
+        "虚幻武器"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3036",
+        "3065",
+        "3074"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【回归基本功 / 秘术冲拳 / 歌利亚巨人】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV12L4p6yEcu",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "也可把大穿甲或把鞋子脱了",
+        "换成绿甲",
+        "拿到秘术冲拳普攻减Q冷却",
+        "再补回归基本功"
+      ],
+      "creator": "恒少爷加里奥",
+      "creators": [
+        "恒少爷加里奥"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🚫 回归基本功(禁R)",
+        "🗡️ 虚幻武器"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV12L4p6yEcu"
       ]
     }
   ],
@@ -1120,14 +1466,14 @@
     {
       "id": "bili_ext_BV1r9kfzbEnX",
       "name": "无限眩晕瑞文",
-      "platform": "B站头部实证",
-      "hotTag": "1.1万播",
+      "platform": "B站实证",
+      "hotTag": "📺 乱斗螃蟹",
       "summary": "[平台字幕] 乱斗螃蟹(1.1万播)：无限眩晕瑞文",
       "coreAugments": [
-        "回归基本功",
-        "大地苏醒",
         "大法师",
-        "高压锅"
+        "回归基本功",
+        "高压锅",
+        "大地苏醒"
       ],
       "optionalAugments": [],
       "coreItemIds": [
@@ -1150,9 +1496,15 @@
         "还有高压锅的岩浆灼烧",
         "如果看到了大法师"
       ],
-      "creatorCount": 1,
+      "creator": "乱斗螃蟹",
       "creators": [
         "乱斗螃蟹"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🚫 回归基本功(禁R)",
+        "🧙 大法师体系"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1r9kfzbEnX"
@@ -1163,8 +1515,8 @@
     {
       "id": "bili_ext_BV1V5CozGEXA",
       "name": "毒牙圣手・奶蛇",
-      "platform": "B站头部实证",
-      "hotTag": "18.3万播",
+      "platform": "B站实证",
+      "hotTag": "📺 安逸天晴",
       "summary": "[本地ASR转写] 安逸天晴(18.3万播)：毒牙圣手・奶蛇",
       "coreAugments": [
         "小蜜蜂！！！",
@@ -1186,9 +1538,13 @@
         "当然,如果有超繁邪恶、小蜜蜂、练狱导馆这些,那将是紧上天花",
         "接下来就看几个片段感受一下,卡萧佩亚如何立碗狂蓝,拯救队友与水深火"
       ],
-      "creatorCount": 1,
+      "creator": "安逸天晴",
       "creators": [
         "安逸天晴"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1V5CozGEXA"
@@ -1199,12 +1555,12 @@
     {
       "id": "bili_ext_BV1oj4G6PE3J",
       "name": "小蜜蜂！！！·易视频套路",
-      "platform": "B站头部实证",
-      "hotTag": "8.7万播",
+      "platform": "B站实证",
+      "hotTag": "📺 恒少爷加里奥",
       "summary": "[平台字幕] 恒少爷加里奥(8.7万播)：小蜜蜂！！！·易视频套路",
       "coreAugments": [
-        "命运之武器",
         "小蜜蜂！！！",
+        "命运之武器",
         "易损",
         "秘术冲拳"
       ],
@@ -1228,9 +1584,13 @@
         "第一个海克斯要小蜜蜂和屹立不倒",
         "但我还是比较喜欢玩小蜜蜂"
       ],
-      "creatorCount": 1,
+      "creator": "恒少爷加里奥",
       "creators": [
         "恒少爷加里奥"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1oj4G6PE3J"
@@ -1241,14 +1601,14 @@
     {
       "id": "bili_ext_BV1QCxq6ZEk5",
       "name": "互秒版本还得看刺客！牙仙子百暴流狮子狗蹲草一刀一个。",
-      "platform": "B站头部实证",
-      "hotTag": "2.6万播",
+      "platform": "B站实证",
+      "hotTag": "📺 恒少爷加里奥",
       "summary": "[平台字幕] 恒少爷加里奥(2.6万播)：互秒版本还得看刺客！牙仙子百暴流狮子狗蹲草一刀一个。",
       "coreAugments": [
+        "牙仙子",
         "回归基本功",
         "大力",
-        "小丑学院",
-        "牙仙子"
+        "小丑学院"
       ],
       "optionalAugments": [],
       "coreItemIds": [
@@ -1268,9 +1628,14 @@
         "开局第一个海克斯直接拿下牙仙子",
         "第二轮大力刷脸上了"
       ],
-      "creatorCount": 1,
+      "creator": "恒少爷加里奥",
       "creators": [
         "恒少爷加里奥"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🚫 回归基本功(禁R)"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1QCxq6ZEk5"
@@ -1281,13 +1646,13 @@
     {
       "id": "bili_ext_BV1tVCTzfEXQ",
       "name": "无限导弹蝎子",
-      "platform": "B站头部实证",
-      "hotTag": "1.8万播",
+      "platform": "B站实证",
+      "hotTag": "📺 乱斗螃蟹",
       "summary": "[平台字幕] 乱斗螃蟹(1.8万播)：无限导弹蝎子",
       "coreAugments": [
-        "单曲红人",
-        "暴击飞弹",
         "罪恶快感",
+        "暴击飞弹",
+        "单曲红人",
         "罪恶快感！"
       ],
       "optionalAugments": [],
@@ -1308,9 +1673,13 @@
         "当前版本拿到罪恶快感",
         "只需要在E的途中开启罪恶快感"
       ],
-      "creatorCount": 1,
+      "creator": "乱斗螃蟹",
       "creators": [
         "乱斗螃蟹"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1tVCTzfEXQ"
@@ -1321,14 +1690,14 @@
     {
       "id": "bili_ext_BV18byZzyEdq",
       "name": "究极九头蛇+单曲红人杰斯，后期叠满穿甲炮炮真伤。",
-      "platform": "B站头部实证",
-      "hotTag": "3311播",
+      "platform": "B站实证",
+      "hotTag": "📺 恒少爷加里奥",
       "summary": "[平台字幕] 恒少爷加里奥(3311播)：究极九头蛇+单曲红人杰斯，后期叠满穿甲炮炮真伤。",
       "coreAugments": [
         "单曲红人",
-        "循环往复",
+        "科学狂人",
         "无限循环往复",
-        "科学狂人"
+        "循环往复"
       ],
       "optionalAugments": [],
       "coreItemIds": [
@@ -1349,9 +1718,13 @@
         "这轮人才海克斯要是能来个无限循环往复",
         "除了科学狂人直接拿下"
       ],
-      "creatorCount": 1,
+      "creator": "恒少爷加里奥",
       "creators": [
         "恒少爷加里奥"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV18byZzyEdq"
@@ -1362,12 +1735,12 @@
     {
       "id": "bili_ext_BV15KCCzgEYF",
       "name": "嗡嗡怪兽纳尔",
-      "platform": "B站头部实证",
-      "hotTag": "2965播",
+      "platform": "B站实证",
+      "hotTag": "📺 乱斗螃蟹",
       "summary": "[平台字幕] 乱斗螃蟹(2965播)：嗡嗡怪兽纳尔",
       "coreAugments": [
-        "伤不过三",
         "嗡嗡怪兽",
+        "伤不过三",
         "歌利亚巨人",
         "科学狂人"
       ],
@@ -1388,9 +1761,13 @@
         "谁才是嗡嗡怪兽最好玩的英雄",
         "此时我们搭配嗡嗡怪兽"
       ],
-      "creatorCount": 1,
+      "creator": "乱斗螃蟹",
       "creators": [
         "乱斗螃蟹"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV15KCCzgEYF"
@@ -1401,14 +1778,14 @@
     {
       "id": "bili_ext_BV11WkWzAEcP",
       "name": "无限压家流船长如何平滑过渡",
-      "platform": "B站头部实证",
-      "hotTag": "1589播",
+      "platform": "B站实证",
+      "hotTag": "📺 乱斗螃蟹",
       "summary": "[平台字幕] 乱斗螃蟹(1589播)：无限压家流船长如何平滑过渡",
       "coreAugments": [
-        "大腕",
+        "珠光护手",
         "易损",
         "王冠之重",
-        "珠光护手"
+        "大腕"
       ],
       "optionalAugments": [],
       "coreItemIds": [
@@ -1428,9 +1805,13 @@
         "一定要有珠光手镯",
         "易损珠光护手"
       ],
-      "creatorCount": 1,
+      "creator": "乱斗螃蟹",
       "creators": [
         "乱斗螃蟹"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV11WkWzAEcP"
@@ -1441,8 +1822,8 @@
     {
       "id": "bili_ext_BV1qWm2zFE11",
       "name": "【乱斗副教授·海斗4.0】秘术冲拳+虚幻武器·电风…",
-      "platform": "B站头部实证",
-      "hotTag": "1274播",
+      "platform": "B站实证",
+      "hotTag": "📺 年少有为治颈椎(乱斗副教授)",
       "summary": "[平台字幕] 年少有为治颈椎(乱斗副教授)(1274播)：【乱斗副教授·海斗4.0】秘术冲拳+虚幻武器·电风…",
       "coreAugments": [
         "秘术冲拳",
@@ -1468,9 +1849,14 @@
         "整个吸蓝刀一会儿你的军",
         "他虚幻触发不了"
       ],
-      "creatorCount": 1,
+      "creator": "年少有为治颈椎(乱斗副教授)",
       "creators": [
         "年少有为治颈椎(乱斗副教授)"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🗡️ 虚幻武器"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1qWm2zFE11"
@@ -1481,12 +1867,12 @@
     {
       "id": "bili_ext_BV1h6CWzLENE",
       "name": "无限灼烧飞机",
-      "platform": "B站头部实证",
-      "hotTag": "374播",
+      "platform": "B站实证",
+      "hotTag": "📺 乱斗螃蟹",
       "summary": "[平台字幕] 乱斗螃蟹(374播)：无限灼烧飞机",
       "coreAugments": [
-        "回归基本功",
         "大法师",
+        "回归基本功",
         "王冠之重",
         "缩小引擎"
       ],
@@ -1510,9 +1896,15 @@
         "大法师无限飞机核心玩法",
         "搭配大法师的刷新机制"
       ],
-      "creatorCount": 1,
+      "creator": "乱斗螃蟹",
       "creators": [
         "乱斗螃蟹"
+      ],
+      "creatorCount": 1,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🚫 回归基本功(禁R)",
+        "🧙 大法师体系"
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1h6CWzLENE"
