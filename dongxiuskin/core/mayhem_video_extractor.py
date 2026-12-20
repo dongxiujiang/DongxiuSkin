@@ -1137,6 +1137,7 @@ class DongxiuSkinMayhemVideoExtractor:
         self,
         creator: dict[str, Any],
         max_videos: int = 15,
+        prefetched_raw_entries: list[dict[str, Any]] | None = None,
     ) -> list[dict[str, Any]]:
         """直接拉取单个头部主播主页最新投稿列表（绕开 B站搜索 API 限流，支持 B站/抖音主页 URL）。"""
         import time as _time
@@ -1147,7 +1148,9 @@ class DongxiuSkinMayhemVideoExtractor:
             return []
 
         raw_entries: list[dict[str, Any]] = []
-        if "douyin.com" in ch_url.lower():
+        if prefetched_raw_entries is not None:
+            raw_entries = list(prefetched_raw_entries)
+        elif "douyin.com" in ch_url.lower():
             from .mayhem_douyin_helper import fetch_douyin_user_videos_subprocess
 
             raw_entries = fetch_douyin_user_videos_subprocess(
@@ -1342,12 +1345,35 @@ def sync_creators_video_incremental(
 
     by_hero: dict[str, list[dict[str, Any]]] = defaultdict(list)
     ok_creators = 0
-    for idx, c in enumerate(creators):
-        if idx > 0:
-            _time.sleep(0.8)
+
+    # 1) 抖音博主走单次无头浏览器会话批量扫描（10 位博主共用一次 Chromium 启动，省去 ~60s）
+    dy_creators = [c for c in creators if "douyin.com" in str(c.get("channel_url") or "").lower()]
+    dy_batch_map: dict[str, list[dict[str, Any]]] = {}
+    if dy_creators:
         if on_progress:
-            on_progress(f"扫描主播({idx + 1}/{len(creators)})")
-        vids = extractor.fetch_creator_channel_videos(c, max_videos=per_creator)
+            on_progress(f"批量扫描抖音 {len(dy_creators)} 位博主...")
+        from .mayhem_douyin_helper import fetch_douyin_creators_batch_subprocess
+
+        dy_batch_map = fetch_douyin_creators_batch_subprocess(
+            [str(c.get("channel_url") or "") for c in dy_creators],
+            store.data_dir,
+            max_videos=per_creator,
+        )
+
+    bili_idx = 0
+    for c in creators:
+        ch_url = str(c.get("channel_url") or "")
+        if "douyin.com" in ch_url.lower():
+            vids = extractor.fetch_creator_channel_videos(
+                c, max_videos=per_creator, prefetched_raw_entries=dy_batch_map.get(ch_url, [])
+            )
+        else:
+            bili_idx += 1
+            if bili_idx > 1:
+                _time.sleep(0.6)
+            if on_progress:
+                on_progress(f"扫描B站主播({bili_idx}/{len(creators) - len(dy_creators)})")
+            vids = extractor.fetch_creator_channel_videos(c, max_videos=per_creator)
         short_vids = [v for v in vids if int(v.get("duration_sec") or 0) <= 900]
         if short_vids:
             ok_creators += 1

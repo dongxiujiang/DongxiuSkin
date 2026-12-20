@@ -174,14 +174,83 @@ def fetch_douyin_user_videos_subprocess(
     return []
 
 
-def _run_webengine_user_probe(user_url: str, cookie_path: Path, limit: int = 12) -> list[dict[str, Any]]:
+def fetch_douyin_creators_batch_subprocess(
+    channel_urls: list[str],
+    data_dir: Path | str,
+    max_videos: int = 12,
+    timeout_sec: float = 160.0,
+) -> dict[str, list[dict[str, Any]]]:
+    """在单次无头 QWebEngine 会话中批量扫描多位抖音主播主页（显著降低多进程启动开销）。"""
+    import tempfile
+
+    urls = [u for u in channel_urls if u and "douyin.com" in u]
+    if not urls:
+        return {}
+    cookie_path = get_auth_cookie_path(data_dir)
+    repo_root = Path(__file__).resolve().parents[2]
+    creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+    eff_timeout = max(timeout_sec, len(urls) * 15.0 + 25.0)
+    with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8", delete=False) as tf:
+        json.dump(urls, tf, ensure_ascii=False)
+        batch_path = Path(tf.name)
+    try:
+        cmd = [
+            sys.executable,
+            "-m",
+            "dongxiuskin.core.mayhem_douyin_helper",
+            "--batch-file",
+            str(batch_path),
+            "--cookies",
+            str(cookie_path),
+            "--limit",
+            str(max_videos),
+        ]
+        proc = subprocess.run(
+            cmd,
+            cwd=str(repo_root),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=eff_timeout,
+            creationflags=creationflags,
+        )
+        out_map: dict[str, list[dict[str, Any]]] = {}
+        for line in (proc.stdout or "").splitlines():
+            if line.startswith("DX_DY_ITEM:"):
+                item = json.loads(line[len("DX_DY_ITEM:"):])
+                out_map[str(item.get("url") or "")] = list(item.get("videos") or [])
+            elif line.startswith("DX_DY_BATCH_JSON:"):
+                return json.loads(line[len("DX_DY_BATCH_JSON:"):])
+        return out_map
+    except subprocess.TimeoutExpired as exc:
+        out_map = {}
+        raw_out = exc.stdout if isinstance(exc.stdout, str) else (exc.stdout.decode("utf-8", "replace") if exc.stdout else "")
+        for line in raw_out.splitlines():
+            if line.startswith("DX_DY_ITEM:"):
+                try:
+                    item = json.loads(line[len("DX_DY_ITEM:"):])
+                    out_map[str(item.get("url") or "")] = list(item.get("videos") or [])
+                except Exception:
+                    pass
+        return out_map
+    except Exception:
+        return {}
+    finally:
+        try:
+            batch_path.unlink(missing_ok=True)
+        except Exception:
+            pass
+
+
+def _run_webengine_batch_probe(user_urls: list[str], cookie_path: Path, limit: int = 12) -> dict[str, list[dict[str, Any]]]:
     from PySide6.QtCore import QEventLoop, QTimer, QUrl
     from PySide6.QtNetwork import QNetworkCookie
     from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineProfile
     from PySide6.QtWidgets import QApplication
 
     app = QApplication.instance() or QApplication([])
-    profile = QWebEngineProfile("dxskin_dy_worker")
+    profile = QWebEngineProfile("dxskin_dy_batch")
     profile.setHttpUserAgent(_DESKTOP_UA)
     store = profile.cookieStore()
     if cookie_path.exists():
@@ -195,6 +264,11 @@ def _run_webengine_user_probe(user_url: str, cookie_path: Path, limit: int = 12)
             store.setCookie(qc, QUrl("https://www.douyin.com/"))
 
     page = QWebEnginePage(profile)
+    # 首次等待 350ms 确保 Cookie 异步写入完成
+    settle = QEventLoop()
+    QTimer.singleShot(350, settle.quit)
+    settle.exec()
+
     js = r"""
     (() => {
       const container =
@@ -217,54 +291,75 @@ def _run_webengine_user_probe(user_url: str, cookie_path: Path, limit: int = 12)
       return JSON.stringify(out);
     })()
     """
-    box: list[Any] = [None]
-    loop = QEventLoop()
-    poll_timer = QTimer()
-    poll_timer.setInterval(800)
 
-    def _check_dom() -> None:
-        def _on_js(res: Any) -> None:
-            if res and res != "[]":
-                box[0] = res
-                poll_timer.stop()
-                if loop.isRunning():
-                    loop.quit()
-        page.runJavaScript(js, _on_js)
+    results: dict[str, list[dict[str, Any]]] = {}
+    for user_url in user_urls:
+        box: list[Any] = [None]
+        loop = QEventLoop()
+        poll_timer = QTimer()
+        poll_timer.setInterval(650)
 
-    poll_timer.timeout.connect(_check_dom)
-    page.loadFinished.connect(lambda _ok: poll_timer.start())
-    QTimer.singleShot(18000, lambda: (poll_timer.stop(), loop.quit() if loop.isRunning() else None))
-    # 给 QtWebEngineCookieStore 350ms 异步落盘时间后再加载主页
-    QTimer.singleShot(350, lambda: page.load(QUrl(user_url)))
-    loop.exec()
-    poll_timer.stop()
+        def _check_dom(b=box, pt=poll_timer, lp=loop) -> None:
+            def _on_js(res: Any) -> None:
+                if res and res != "[]":
+                    b[0] = res
+                    pt.stop()
+                    if lp.isRunning():
+                        lp.quit()
+            page.runJavaScript(js, _on_js)
+
+        poll_timer.timeout.connect(_check_dom)
+        on_fin = lambda _ok, pt=poll_timer: pt.start()
+        page.loadFinished.connect(on_fin)
+        QTimer.singleShot(9500, lambda pt=poll_timer, lp=loop: (pt.stop(), lp.quit() if lp.isRunning() else None))
+        page.load(QUrl(user_url))
+        loop.exec()
+        poll_timer.stop()
+        try:
+            page.loadFinished.disconnect(on_fin)
+        except Exception:
+            pass
+
+        out: list[dict[str, Any]] = []
+        if box[0]:
+            try:
+                raw_list = json.loads(box[0])
+                for item in raw_list[:limit]:
+                    raw_txt = str(item.get("raw") or "")
+                    out.append({
+                        "id": str(item.get("id") or ""),
+                        "url": str(item.get("url") or ""),
+                        "title": _clean_douyin_card_title(raw_txt),
+                        "view_count": _parse_cn_count(raw_txt),
+                        "duration": 0,
+                    })
+            except Exception:
+                pass
+        results[user_url] = out
+        print("DX_DY_ITEM:" + json.dumps({"url": user_url, "videos": out}, ensure_ascii=False), flush=True)
 
     page.deleteLater()
     profile.deleteLater()
+    return results
 
-    if not box[0]:
-        return []
-    raw_list = json.loads(box[0])
-    out: list[dict[str, Any]] = []
-    for item in raw_list[:limit]:
-        raw_txt = str(item.get("raw") or "")
-        out.append({
-            "id": str(item.get("id") or ""),
-            "url": str(item.get("url") or ""),
-            "title": _clean_douyin_card_title(raw_txt),
-            "view_count": _parse_cn_count(raw_txt),
-            "duration": 0,
-        })
-    return out
+
+def _run_webengine_user_probe(user_url: str, cookie_path: Path, limit: int = 12) -> list[dict[str, Any]]:
+    return _run_webengine_batch_probe([user_url], cookie_path, limit=limit).get(user_url, [])
 
 
 if __name__ == "__main__":
     import argparse
 
     ap = argparse.ArgumentParser()
-    ap.add_argument("--user-url", required=True)
+    ap.add_argument("--user-url", default="")
+    ap.add_argument("--batch-file", default="")
     ap.add_argument("--cookies", default="")
     ap.add_argument("--limit", type=int, default=12)
     args = ap.parse_args()
-    rows = _run_webengine_user_probe(args.user_url, Path(args.cookies), limit=args.limit)
-    print("DX_DY_JSON:" + json.dumps(rows, ensure_ascii=False), flush=True)
+    if args.batch_file:
+        urls = json.loads(Path(args.batch_file).read_text(encoding="utf-8"))
+        batch = _run_webengine_batch_probe(urls, Path(args.cookies), limit=args.limit)
+        print("DX_DY_BATCH_JSON:" + json.dumps(batch, ensure_ascii=False), flush=True)
+    elif args.user_url:
+        rows = _run_webengine_user_probe(args.user_url, Path(args.cookies), limit=args.limit)
+        print("DX_DY_JSON:" + json.dumps(rows, ensure_ascii=False), flush=True)
