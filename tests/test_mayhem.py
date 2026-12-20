@@ -405,6 +405,50 @@ class TestMayhemEngine(unittest.TestCase):
                 self.assertIn(sk_prefix, styles[sid].skill_order)
                 self.assertTrue(styles[sid].source_url.startswith("https://www.bilibili.com/video/BV"))
 
+    def test_video_text_extractor_structured_analysis_and_zero_hallucination(self) -> None:
+        from dongxiuskin.core.mayhem_video_extractor import (
+            DongxiuSkinMayhemVideoExtractor,
+            normalize_video_input,
+        )
+
+        # 1) URL / BV / 抖音分享口令规范化
+        u1, p1, v1 = normalize_video_input("BV1bzyDz9EHx")
+        self.assertEqual((u1, p1, v1), ("https://www.bilibili.com/video/BV1bzyDz9EHx", "B站视频实证", "BV1bzyDz9EHx"))
+        u2, p2, _ = normalize_video_input("8.25 复制打开抖音，看看【海斗教学】 https://v.douyin.com/iABC123/ ")
+        self.assertEqual(u2, "https://v.douyin.com/iABC123/")
+        self.assertEqual(p2, "抖音视频实证")
+
+        ext = DongxiuSkinMayhemVideoExtractor(self.store)
+
+        # 2) 口语/黑话/加点精确映射验证（还原可乐乱斗大法师蛮王口播）
+        res = ext.analyze_text(
+            title="全网最快成型：2件装备11级达成无限EQ互刷！大法师蛮王焚诀！",
+            transcript="开局拿大法师和纯粹术师。11级前不要学W，只学一级E，主Q。两件成型出纳什和星界，最后六神装是纳什星界暴击书振奋黑切帽子。",
+            source_url="https://www.bilibili.com/video/BV1bzyDz9EHx",
+            platform="B站视频实证",
+            video_id="BV1bzyDz9EHx",
+            transcript_source="asr",
+        )
+        self.assertTrue(res.ok)
+        self.assertEqual(res.champion_id, "23")
+        self.assertIn("大法师", res.core_augments)
+        self.assertIn("纯粹主义者 - 术师", res.core_augments)
+        self.assertEqual(res.core_item_ids, ["3115", "4629", "4645", "3065", "3071", "3089"])
+        self.assertIn("不学W", res.skill_order)
+        self.assertIn("只学1级E", res.skill_order)
+        self.assertIn("主Q", res.skill_order)
+        self.assertTrue(res.evidence_quotes)
+
+        # 3) 零造假红线：逐字稿未提装备与加点时必须诚实留空，绝不盲猜
+        empty_res = ext.analyze_text(
+            title="海克斯大乱斗蛮王精彩集锦",
+            transcript="这波操作太秀了，直接五杀拿下比赛。",
+            champion_id_hint="23",
+            transcript_source="asr",
+        )
+        self.assertEqual(empty_res.core_item_ids, [])
+        self.assertEqual(empty_res.skill_order, "")
+
 
 if __name__ == "__main__":
     unittest.main()

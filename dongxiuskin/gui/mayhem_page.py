@@ -658,6 +658,17 @@ class MayhemExplorerPage(QWidget):
             src_filter_row.addWidget(fb)
             self._src_filter_btns[key] = fb
         src_filter_row.addStretch(1)
+        self.btn_video_extract = QPushButton("📹 视频提取套路", builds_card)
+        self.btn_video_extract.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_video_extract.setToolTip("粘贴 B 站 / 抖音视频链接，或自动搜本英雄高播教学视频转文本分析出装与加点")
+        self.btn_video_extract.setStyleSheet(
+            "QPushButton { background: rgba(14,165,233,20); color: #0369a1; border: 1px solid rgba(14,165,233,120); "
+            "border-radius: 6px; padding: 3px 10px; font-size: 11px; font-weight: 700; }"
+            "QPushButton:hover { background: rgba(14,165,233,38); }"
+        )
+        self.btn_video_extract.clicked.connect(self._open_video_extract_dialog)
+        src_filter_row.addWidget(self.btn_video_extract)
+
         self.btn_add_custom = QPushButton("+ 新增我的套路", builds_card)
         self.btn_add_custom.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_add_custom.setStyleSheet(
@@ -927,6 +938,16 @@ class MayhemExplorerPage(QWidget):
         if not self._selected_champ_id:
             return
         if self.store.delete_custom_playstyle(self._selected_champ_id, style_id):
+            self._render_current_champion()
+
+    def _open_video_extract_dialog(self) -> None:
+        cid = self._selected_champ_id
+        if not cid or cid not in self.store.champions:
+            return
+        from .mayhem_video_dialog import MayhemVideoExtractDialog
+
+        dlg = MayhemVideoExtractDialog(self.store, self.engine, cid, parent=self)
+        if dlg.exec() == QDialog.DialogCode.Accepted:
             self._render_current_champion()
 
     def _open_add_custom_playstyle_dialog(self) -> None:

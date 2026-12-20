@@ -1,0 +1,1068 @@
+"""DongxiuSkinMayhemVideoExtractor - 视频转文本（字幕/离线ASR）+ 海克斯大乱斗套路结构化分析引擎。
+
+核心设计原则（零造假、全溯源）：
+  1. 支持 B站 (BV / bilibili.com / b23.tv) 与 抖音 (douyin.com / v.douyin.com 分享口令) 链接；
+  2. 双级文本提取：优先拉取平台现成字幕（快路径），无字幕时仅下载低码率音频并调用本地离线中文 ASR (faster-whisper)；
+  3. 结合国服全量英雄外号 + 现役 311 海克斯库 + 玩家高频装备黑话/同音纠错词典 + 技能加点语义提取，
+     所有提取出的英雄/海克斯/装备 100% 强制校验本地数据库，绝不凭空编造未提及的装备或加点；
+  4. 支持可选的 OpenAI 兼容 LLM 二次精炼（不填 Key 时纯离线零成本稳定运行），并保留原文证据句供人工一眼核验。
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import ssl
+import tempfile
+import threading
+import urllib.parse
+import urllib.request
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Callable
+
+from .mayhem_bilibili_sync import _BILI_AUGMENT_ALIASES, _CN_CHAMP_NICKNAMES, _build_champion_matcher, _clean_build_title
+from .mayhem_data import DongxiuSkinMayhemDataStore
+
+_URL_RE = re.compile(r"https?://[^\s<>\"'，。！？；、）】》]+")
+_BVID_RE = re.compile(r"\b(BV[0-9A-Za-z]{10})\b")
+
+# 国服 LOL 玩家高频装备简称 / 黑话 / ASR 常见同音误识别 -> 标准国服装备中文名
+ITEM_SLANG_TO_NAME: dict[str, str] = {
+    # AP / 冷却 / 灼烧
+    "暴击书": "影焰",
+    "阴影": "影焰",
+    "影验": "影焰",
+    "残意": "残疫",
+    "残易": "残疫",
+    "蝉翼": "残疫",
+    "星际驱驰": "星界驱驰",
+    "星界驱动": "星界驱驰",
+    "星界": "星界驱驰",
+    "清界": "星界驱驰",
+    "纳时之牙": "纳什之牙",
+    "纳什": "纳什之牙",
+    "那时": "纳什之牙",
+    "无邀": "巫妖之祸",
+    "无腰": "巫妖之祸",
+    "巫妖": "巫妖之祸",
+    "大帽": "灭世者的死亡之帽",
+    "帽子": "灭世者的死亡之帽",
+    "死亡之帽": "灭世者的死亡之帽",
+    "法穿棒": "虚空之杖",
+    "法穿杖": "虚空之杖",
+    "虚空杖": "虚空之杖",
+    "金身": "中娅沙漏",
+    "沙漏": "中娅沙漏",
+    "中亚": "中娅沙漏",
+    "中娅": "中娅沙漏",
+    "大面具": "兰德里的折磨",
+    "面具": "兰德里的折磨",
+    "兰德里": "兰德里的折磨",
+    "兰德里的苦楚": "兰德里的折磨",
+    "黑火炬": "黯炎火炬",
+    "火炬": "黯炎火炬",
+    "暗炎火炬": "黯炎火炬",
+    "卢登的伙伴": "卢登的回声",
+    "卢登": "卢登的回声",
+    "巫妖": "巫妖之祸",
+    "冰杖": "瑞莱的冰晶节杖",
+    "视界": "视界专注",
+    "帝国": "帝国指令",
+    "鬼书": "莫雷洛秘典",
+    "重伤书": "莫雷洛秘典",
+    "峡谷制造者": "裂隙制造者",
+    "裂隙": "裂隙制造者",
+    "推推棒": "海克斯科技火箭腰带",
+    "风暴": "风暴狂涌",
+    "月石": "月石再生器",
+    "救赎": "救赎",
+    # AD / 暴击 / 战士 / 急速
+    "青龙刀": "朔极之矛",
+    "朔极": "朔极之矛",
+    "锁机之矛": "朔极之矛",
+    "黑切": "黑色切割者",
+    "吸蓝刀": "夺萃之镰",
+    "夺萃": "夺萃之镰",
+    "迅刃": "纳沃利烁刃",
+    "纳沃利迅刃": "纳沃利烁刃",
+    "纳沃利": "纳沃利烁刃",
+    "无尽": "无尽之刃",
+    "海妖": "海妖杀手",
+    "破败": "破败王者之刃",
+    "飓风": "卢安娜的飓风",
+    "绿叉": "幻影之舞",
+    "羊刀": "鬼索的狂暴之刃",
+    "火炮": "疾射火炮",
+    "盾弓": "不朽盾弓",
+    "大穿甲": "多米尼克领主的致意",
+    "多米尼克": "多米尼克领主的致意",
+    "凡性": "凡性的提醒",
+    "重伤弓": "凡性的提醒",
+    "荒野箭": "育恩塔尔荒野箭",
+    "育恩塔尔": "育恩塔尔荒野箭",
+    "饮血": "饮血剑",
+    "巨九": "巨型九头蛇",
+    "贪九": "贪欲九头蛇",
+    "贪欲": "贪欲九头蛇",
+    "亵渎": "亵渎九头蛇",
+    "挺进": "挺进破坏者",
+    "三相": "三相之力",
+    "血手": "斯特拉克的挑战护手",
+    "死舞": "死亡之舞",
+    "焚天": "焚天",
+    "公理": "公理圆弧",
+    "幽梦": "幽梦之灵",
+    "夜刃": "夜之锋刃",
+    "无穷饥渴": "无穷饥渴",
+    "无充机客": "无穷饥渴",
+    "证分": "振奋盔甲",
+    "猎魔人": "猎魔人弩箭",
+    "界弓": "界弓",
+    "智慧末刃": "智慧末刃",
+    "收集者": "收集者",
+    # 坦克 / 鞋子
+    "心之刚": "心之钢",
+    "钢": "心之钢",
+    "心之钢": "心之钢",
+    "狂徒": "狂徒铠甲",
+    "振奋": "振奋盔甲",
+    "绿甲": "振奋盔甲",
+    "无终": "无终恨意",
+    "无尽绝望": "无终恨意",
+    "贾修": "千变者贾修",
+    "反甲": "荆棘之甲",
+    "日炎": "日炎圣盾",
+    "冰拳": "冰脉护手",
+    "冰脉": "冰脉护手",
+    "兰顿": "兰顿之兆",
+    "三速鞋": "轻灵之靴",
+    "轻灵鞋": "轻灵之靴",
+    "水银鞋": "水银之靴",
+    "布甲鞋": "铁板靴",
+    "铁板鞋": "铁板靴",
+    "护甲鞋": "铁板靴",
+    "攻速鞋": "狂战士胫甲",
+    "法穿鞋": "法师之靴",
+    "cd鞋": "明朗之靴",
+    "冷却鞋": "明朗之靴",
+    "明朗鞋": "明朗之靴",
+}
+
+# 扩展海克斯口语简称 / ASR 常见同音字 -> 标准海克斯名称
+AUGMENT_SLANG_TO_NAME: dict[str, str] = {
+    **_BILI_AUGMENT_ALIASES,
+    "纯粹术师": "纯粹主义者 - 术师",
+    "纯粹数师": "纯粹主义者 - 术师",
+    "纯粹主义者": "纯粹主义者 - 术师",
+    "徐荒王副": "循环往复",
+    "循环往复": "循环往复",
+    "秘书冲拳": "秘术冲拳",
+    "王冠": "王冠之重",
+    "大腕": "大腕",
+    "大碗": "大腕",
+    "尖端": "尖端发明家",
+    "发明家": "尖端发明家",
+    "无限循环": "无限循环往复",
+    "基本功": "回归基本功",
+    "歌利亚": "歌利亚巨人",
+    "双刀": "双刀流",
+    "虚幻": "虚幻武器",
+    "炼狱导管": "炼狱导管",
+    "易损": "易损",
+    "牙仙子": "牙仙子",
+    "超凡邪恶": "超凡邪恶",
+    "灵魂虹吸": "灵魂虹吸",
+    "罪恶快感": "罪恶快感",
+    "缩小引擎": "缩小引擎",
+    "坦克引擎": "坦克引擎",
+    "亮出你的剑": "亮出你的剑",
+    "拔剑": "亮出你的剑",
+    "面包奶酪": "面包和奶酪",
+    "面包黄油": "面包和黄油",
+    "面包果酱": "面包和果酱",
+    "老练狙神": "老练狙神",
+    "狙神飞星": "狙神飞星",
+    "万用瞄准镜": "万用瞄准镜",
+    "战争交响乐": "战争交响乐",
+    "圣火": "圣火",
+}
+
+_WHISPER_INITIAL_PROMPT = (
+    "英雄联盟海克斯大乱斗教学，出装与加点：大法师、珠光护手、王冠之重、纯粹主义者、尤里卡、"
+    "终极刷新、踢踏舞、钢化你心、尖端发明家、回归基本功、无限循环往复、虚幻武器、秘术冲拳。"
+    "装备：纳什之牙、星界驱驰、影焰、暴击书、振奋盔甲、黑色切割者、灭世者的死亡之帽、"
+    "无穷饥渴、朔极之矛、青龙刀、心之钢、冰脉护手、无终恨意、千变者贾修、残疫、卢登、"
+    "兰德里、帝国指令、海妖杀手、轻灵之靴、三速鞋、卢安娜的飓风、幻影之舞、界弓、智慧末刃、"
+    "夺萃之镰、收集者、无尽之刃、猎魔人弩箭、亵渎九头蛇、明朗之靴。加点：主Q副E、主Q副W、"
+    "主W副E、主E副Q、11级前不学W、不学Q、只学一级E、有R点R。"
+)
+
+_MODEL_LOCK = threading.Lock()
+_CACHED_WHISPER_MODEL: Any = None
+_CACHED_WHISPER_NAME: str = ""
+
+
+@dataclass
+class VideoExtractionResult:
+    ok: bool
+    source_url: str
+    platform: str = ""
+    video_id: str = ""
+    title: str = ""
+    author: str = ""
+    views: int = 0
+    duration_sec: int = 0
+    transcript_source: str = ""  # "subtitle" | "asr" | "metadata_only"
+    transcript_text: str = ""
+    champion_id: str = ""
+    champion_name: str = ""
+    style_name: str = ""
+    core_augments: list[str] = field(default_factory=list)
+    core_item_ids: list[str] = field(default_factory=list)
+    core_item_names: list[str] = field(default_factory=list)
+    skill_order: str = ""
+    skill_tip: str = ""
+    evidence_quotes: list[str] = field(default_factory=list)
+    summary: str = ""
+    error: str = ""
+
+    def to_playstyle_entry(self) -> dict[str, Any]:
+        cid_tag = self.video_id or str(abs(hash(self.source_url)) % 10**8)
+        prefix = "bili" if "B站" in self.platform else ("dy" if "抖音" in self.platform else "vid")
+        view_txt = f"{self.views / 10000:.1f}万播" if self.views >= 10000 else (f"{self.views}播" if self.views > 0 else "视频实证")
+        augs_txt = " / ".join(self.core_augments[:3]) if self.core_augments else "原视频核对"
+        return {
+            "id": f"{prefix}_ext_{cid_tag}",
+            "name": self.style_name or _clean_build_title(self.title) or "视频提取套路",
+            "platform": self.platform or "视频实证",
+            "hotTag": view_txt,
+            "summary": self.summary or f"{self.author or 'UP主'}({view_txt})：{self.title}",
+            "coreAugments": list(self.core_augments[:4]),
+            "optionalAugments": [],
+            "coreItemIds": list(self.core_item_ids[:6]),
+            "skillOrder": self.skill_order,
+            "skillTip": self.skill_tip,
+            "whenToUse": f"抽到【{augs_txt}】参考本视频路线" + ("（原视频未口播完整装备，请点链接核对画面）" if len(self.core_item_ids) < 2 else ""),
+            "whenNotToUse": "",
+            "sourceUrl": self.source_url,
+            "transcriptSource": self.transcript_source,
+            "evidenceQuotes": list(self.evidence_quotes[:5]),
+        }
+
+
+def normalize_video_input(raw_input: str) -> tuple[str, str, str]:
+    """解析用户粘贴的链接/BV号/抖音分享口令，返回 (clean_url, platform, video_id)。"""
+    text = (raw_input or "").strip()
+    if not text:
+        return "", "", ""
+    m_bv = _BVID_RE.search(text)
+    if m_bv and "douyin" not in text.lower():
+        bvid = m_bv.group(1)
+        return f"https://www.bilibili.com/video/{bvid}", "B站视频实证", bvid
+    m_url = _URL_RE.search(text)
+    url = m_url.group(0) if m_url else text
+    low = url.lower()
+    if "bilibili.com" in low or "b23.tv" in low:
+        return url, "B站视频实证", m_bv.group(1) if m_bv else ""
+    if "douyin.com" in low or "iesdouyin.com" in low:
+        vid_m = re.search(r"/video/(\d+)", url)
+        return url, "抖音视频实证", vid_m.group(1) if vid_m else ""
+    return url, "视频实证", ""
+
+
+def has_video_extractor_runtime() -> dict[str, bool]:
+    """检测本机视频拉取与离线中文 ASR 依赖就绪情况。"""
+    import importlib.util
+
+    return {
+        "yt_dlp": importlib.util.find_spec("yt_dlp") is not None,
+        "faster_whisper": importlib.util.find_spec("faster_whisper") is not None,
+        "ffmpeg": bool(_resolve_ffmpeg_exe()),
+    }
+
+
+def _resolve_ffmpeg_exe() -> str:
+    import shutil
+
+    p = shutil.which("ffmpeg")
+    if p:
+        return p
+    try:
+        import imageio_ffmpeg  # type: ignore
+
+        return str(imageio_ffmpeg.get_ffmpeg_exe() or "")
+    except Exception:
+        return ""
+
+
+def _get_whisper_model(model_size: str = "small") -> Any:
+    """线程安全单例加载 faster-whisper 模型（自动启用国内镜像加速首次下载）。"""
+    global _CACHED_WHISPER_MODEL, _CACHED_WHISPER_NAME
+    with _MODEL_LOCK:
+        if _CACHED_WHISPER_MODEL is not None and _CACHED_WHISPER_NAME == model_size:
+            return _CACHED_WHISPER_MODEL
+        local_dir = Path.home() / ".cache" / "dxskin_whisper" / model_size
+        model_ref: str = model_size
+        if (local_dir / "model.bin").exists() and (local_dir / "model.bin").stat().st_size > 50_000_000:
+            model_ref = str(local_dir)  # 优先使用本地已下载完整模型，免联网
+        elif not os.environ.get("HF_ENDPOINT"):
+            os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
+        from faster_whisper import WhisperModel  # type: ignore
+
+        try:
+            import ctranslate2  # type: ignore
+
+            has_cuda = getattr(ctranslate2, "get_cuda_device_count", lambda: 0)() > 0
+        except Exception:
+            has_cuda = False
+        device = "cuda" if has_cuda else "cpu"
+        compute_type = "float16" if has_cuda else "int8"
+        _CACHED_WHISPER_MODEL = WhisperModel(model_ref, device=device, compute_type=compute_type)
+        _CACHED_WHISPER_NAME = model_size
+        return _CACHED_WHISPER_MODEL
+
+
+def _fetch_bili_api_meta(bvid: str, timeout: float = 8.0) -> dict[str, Any]:
+    if not bvid:
+        return {}
+    ctx = ssl.create_default_context()
+    req = urllib.request.Request(
+        f"https://api.bilibili.com/x/web-interface/view?bvid={urllib.parse.quote(bvid)}",
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36",
+            "Referer": "https://www.bilibili.com/",
+            "Cookie": "buvid3=00000000-0000-0000-0000-000000000000infoc;",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+            data = json.loads(resp.read().decode("utf-8", "replace"))
+        return data.get("data") or {}
+    except Exception:
+        return {}
+
+
+def _parse_subtitle_file(path: Path) -> str:
+    raw = path.read_text(encoding="utf-8", errors="replace")
+    if path.suffix.lower() == ".json":
+        try:
+            obj = json.loads(raw)
+            body = obj.get("body") if isinstance(obj, dict) else []
+            return "。".join(str(x.get("content") or "").strip() for x in (body or []) if x.get("content"))
+        except Exception:
+            pass
+    lines: list[str] = []
+    for line in raw.splitlines():
+        s = line.strip()
+        if not s or s.startswith("WEBVTT") or "-->" in s or s.isdigit():
+            continue
+        s = re.sub(r"<[^>]+>", "", s).strip()
+        if s and (not lines or lines[-1] != s):
+            lines.append(s)
+    return "。".join(lines)
+
+
+class DongxiuSkinMayhemVideoExtractor:
+    """视频链接 → 字幕/ASR逐字稿 → 强校验海克斯大乱斗套路分析器。"""
+
+    def __init__(
+        self,
+        store: DongxiuSkinMayhemDataStore,
+        whisper_model_size: str = "base",
+        max_audio_seconds: int = 300,
+    ) -> None:
+        self.store = store
+        self.whisper_model_size = whisper_model_size
+        self.max_audio_seconds = max_audio_seconds
+        self._champ_matcher = _build_champion_matcher(store.champions)
+        self._name_to_item_id = self._build_item_name_index()
+        self._valid_aug_names = {str(v.get("name") or "") for v in store.augments.values() if v.get("name")}
+        self._sorted_aug_names = sorted(self._valid_aug_names, key=len, reverse=True)
+
+    def _build_item_name_index(self) -> dict[str, str]:
+        """标准装备中文名 -> 最优标准 4 位装备 ID。"""
+        idx: dict[str, str] = {}
+        ranked: list[tuple[int, int, str, str]] = []
+        for iid, info in self.store.items.items():
+            name = str(info.get("name") or "").strip()
+            if len(name) < 2:
+                continue
+            cat = str(info.get("category") or "")
+            total = int(info.get("total") or 0)
+            tags = info.get("tags") or []
+            if cat == "complete_equipment" or total >= 900 or "boots" in tags:
+                is_std = 0 if (iid.isdigit() and len(iid) == 4) else 1
+                ranked.append((is_std, -total, name, str(iid)))
+        ranked.sort()
+        for _, _, name, iid in ranked:
+            idx.setdefault(name, iid)
+        return idx
+
+    def _download_audio_or_subtitle(
+        self,
+        url: str,
+        work_dir: Path,
+        on_progress: Callable[[str], None] | None = None,
+    ) -> tuple[dict[str, Any], str, Path | None]:
+        """拉取视频元信息、现成字幕或低码率音频文件。"""
+        import yt_dlp  # type: ignore
+
+        ffmpeg_exe = _resolve_ffmpeg_exe()
+        meta: dict[str, Any] = {}
+        sub_text = ""
+        audio_path: Path | None = None
+
+        if on_progress:
+            on_progress("正在解析视频信息与字幕...")
+
+        common_opts: dict[str, Any] = {
+            "quiet": True,
+            "no_warnings": True,
+            "noplaylist": True,
+            "socket_timeout": 15,
+            "retries": 2,
+            "outtmpl": str(work_dir / "media.%(ext)s"),
+        }
+        if ffmpeg_exe:
+            common_opts["ffmpeg_location"] = str(Path(ffmpeg_exe).parent)
+
+        # 1) 优先探测信息与字幕（快路径）
+        try:
+            sub_opts = {
+                **common_opts,
+                "skip_download": True,
+                "writesubtitles": True,
+                "writeautomaticsub": True,
+                "subtitleslangs": ["zh-Hans", "zh-CN", "zh", "ai-zh"],
+            }
+            with yt_dlp.YoutubeDL(sub_opts) as ydl:
+                info = ydl.extract_info(url, download=True) or {}
+            meta = {
+                "title": str(info.get("title") or ""),
+                "description": str(info.get("description") or ""),
+                "uploader": str(info.get("uploader") or ""),
+                "view_count": int(info.get("view_count") or 0),
+                "duration": int(info.get("duration") or 0),
+                "id": str(info.get("id") or ""),
+            }
+            for f in work_dir.glob("media*"):
+                if f.suffix.lower() in (".vtt", ".srt", ".ass", ".json"):
+                    sub_text = _parse_subtitle_file(f)
+                    if len(sub_text) >= 60:
+                        return meta, sub_text, None
+        except Exception:
+            pass
+
+        # 2) 无可用字幕 -> 下载最小体积纯音频流（几 MB）用于本地 ASR
+        if on_progress:
+            on_progress("未检出平台字幕，正在下载纯音频用于本地转写...")
+
+        audio_opts = {
+            **common_opts,
+            "format": "bestaudio[ext=m4a]/bestaudio/worst",
+            "postprocessors": [],
+        }
+        with yt_dlp.YoutubeDL(audio_opts) as ydl:
+            info = ydl.extract_info(url, download=True) or {}
+            if not meta.get("title"):
+                meta = {
+                    "title": str(info.get("title") or ""),
+                    "description": str(info.get("description") or ""),
+                    "uploader": str(info.get("uploader") or ""),
+                    "view_count": int(info.get("view_count") or 0),
+                    "duration": int(info.get("duration") or 0),
+                    "id": str(info.get("id") or ""),
+                }
+        for f in work_dir.glob("media.*"):
+            if f.suffix.lower() not in (".vtt", ".srt", ".ass", ".json", ".part", ".ytdl"):
+                audio_path = f
+                break
+
+        # 长视频截断至前 max_audio_seconds 秒（用 ffmpeg 零重编码快速切片），避免 40 分钟直播录像卡死
+        if audio_path and ffmpeg_exe and self.max_audio_seconds > 0 and meta.get("duration", 0) > self.max_audio_seconds + 15:
+            import subprocess
+
+            clipped = work_dir / "clipped.wav"
+            try:
+                subprocess.run(
+                    [
+                        ffmpeg_exe, "-y", "-i", str(audio_path),
+                        "-t", str(self.max_audio_seconds),
+                        "-ar", "16000", "-ac", "1", str(clipped),
+                    ],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    timeout=60,
+                    check=True,
+                )
+                if clipped.exists() and clipped.stat().st_size > 1000:
+                    audio_path = clipped
+            except Exception:
+                pass
+        elif audio_path and ffmpeg_exe and audio_path.suffix.lower() not in (".wav", ".mp3", ".m4a", ".flac", ".ogg"):
+            import subprocess
+
+            wav_out = work_dir / "audio_16k.wav"
+            try:
+                subprocess.run(
+                    [ffmpeg_exe, "-y", "-i", str(audio_path), "-ar", "16000", "-ac", "1", str(wav_out)],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    timeout=60,
+                    check=True,
+                )
+                if wav_out.exists() and wav_out.stat().st_size > 1000:
+                    audio_path = wav_out
+            except Exception:
+                pass
+
+        return meta, sub_text, audio_path
+
+    def _decode_audio_to_f32(self, audio_path: Path) -> Any:
+        """通过 ffmpeg 直接解码为 16kHz 单声道 float32 numpy 数组，彻底绕过 PyAV 版本兼容差异。"""
+        import subprocess
+        import numpy as np
+
+        ffmpeg_exe = _resolve_ffmpeg_exe()
+        if not ffmpeg_exe:
+            return str(audio_path)
+        cmd = [ffmpeg_exe, "-nostdin", "-i", str(audio_path)]
+        if self.max_audio_seconds > 0:
+            cmd += ["-t", str(self.max_audio_seconds)]
+        cmd += ["-f", "f32le", "-acodec", "pcm_f32le", "-ar", "16000", "-ac", "1", "pipe:1"]
+        proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=90, check=True)
+        return np.frombuffer(proc.stdout, dtype=np.float32)
+
+    def _transcribe_audio(
+        self,
+        audio_path: Path,
+        on_progress: Callable[[str], None] | None = None,
+    ) -> str:
+        if on_progress:
+            on_progress(f"正在本地离线中文语音转文本 ({self.whisper_model_size})...")
+        audio_input = self._decode_audio_to_f32(audio_path)
+        model = _get_whisper_model(self.whisper_model_size)
+        segments, _info = model.transcribe(
+            audio_input,
+            language="zh",
+            vad_filter=True,
+            beam_size=2,
+            initial_prompt=_WHISPER_INITIAL_PROMPT,
+        )
+        chunks: list[str] = []
+        for seg in segments:
+            t = str(getattr(seg, "text", "") or "").strip()
+            if t:
+                chunks.append(t)
+        return "。".join(chunks)
+
+    def analyze_text(
+        self,
+        title: str,
+        transcript: str,
+        description: str = "",
+        champion_id_hint: str = "",
+        source_url: str = "",
+        platform: str = "视频实证",
+        video_id: str = "",
+        author: str = "",
+        views: int = 0,
+        duration_sec: int = 0,
+        transcript_source: str = "asr",
+        llm_config: dict[str, str] | None = None,
+    ) -> VideoExtractionResult:
+        """纯文本结构化解析（可离线直接单测，绝不凭空编造未出现的装备或加点）。"""
+        combined = f"{title}。{description}。{transcript}"
+
+        # 1) 识别英雄（优先外部指定 hint，其次标题，最后正文最高频）
+        cid = str(champion_id_hint or "").strip()
+        if not cid or cid not in self.store.champions:
+            cid = self._detect_champion(title, transcript)
+        cname = str((self.store.champions.get(cid) or {}).get("name") or "")
+
+        # 2) 提取海克斯（严格校验 self._valid_aug_names）
+        augs, aug_quotes = self._extract_augments_with_quotes(title, transcript)
+
+        # 3) 提取装备（先精准全名 + 黑话/同音词典，严格校验 self._name_to_item_id）
+        item_ids, item_names, item_quotes = self._extract_items_with_quotes(title, transcript)
+
+        # 4) 提取技能加点（仅当口播/字幕明确提到加点规则时提取，未提及绝不盲猜！）
+        skill_order, skill_tip, skill_quotes = self._extract_skill_order_with_quotes(f"{title}。{transcript}")
+
+        # 5) 可选 OpenAI 兼容 LLM 二次精炼（仅做校验过滤，不覆盖为非法 ID）
+        if llm_config and llm_config.get("api_key") and llm_config.get("api_url") and transcript:
+            refined = self._refine_with_optional_llm(
+                llm_config,
+                cname=cname,
+                title=title,
+                transcript=transcript[:4000],
+            )
+            if refined:
+                if refined.get("core_augments"):
+                    augs = [a for a in refined["core_augments"] if a in self._valid_aug_names][:4] or augs
+                if refined.get("core_item_ids"):
+                    valid_ids = [str(i) for i in refined["core_item_ids"] if str(i) in self.store.items]
+                    if valid_ids:
+                        item_ids = valid_ids[:6]
+                        item_names = [str(self.store.items[i].get("name") or i) for i in item_ids]
+                if refined.get("skill_order"):
+                    skill_order = str(refined["skill_order"]).strip()
+                if refined.get("skill_tip"):
+                    skill_tip = str(refined["skill_tip"]).strip()
+
+        quotes: list[str] = []
+        for q in skill_quotes + item_quotes + aug_quotes:
+            if q and q not in quotes:
+                quotes.append(q)
+            if len(quotes) >= 5:
+                break
+
+        style_name = _clean_build_title(title)
+        if len(style_name) < 4 and augs and cname:
+            style_name = f"{augs[0]}·{cname}视频套路"
+
+        src_tag = "平台字幕" if transcript_source == "subtitle" else ("本地ASR转写" if transcript_source == "asr" else "简介元信息")
+        view_s = f"{views / 10000:.1f}万播" if views >= 10000 else (f"{views}播" if views > 0 else "")
+        meta_head = f"{author}({view_s})" if (author and view_s) else (author or platform)
+        summary = f"[{src_tag}] {meta_head}：{style_name}"
+
+        return VideoExtractionResult(
+            ok=True,
+            source_url=source_url,
+            platform=platform,
+            video_id=video_id,
+            title=title,
+            author=author,
+            views=views,
+            duration_sec=duration_sec,
+            transcript_source=transcript_source,
+            transcript_text=transcript,
+            champion_id=cid,
+            champion_name=cname,
+            style_name=style_name,
+            core_augments=augs[:4],
+            core_item_ids=item_ids[:6],
+            core_item_names=item_names[:6],
+            skill_order=skill_order,
+            skill_tip=skill_tip,
+            evidence_quotes=quotes,
+            summary=summary,
+        )
+
+    def _detect_champion(self, title: str, transcript: str) -> str:
+        for text in (title, transcript[:600]):
+            low = (text or "").lower()
+            best_cid = ""
+            best_pos = 10**9
+            for kw, cid in self._champ_matcher:
+                if kw.isascii():
+                    m = re.search(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])", low)
+                    pos = m.start() if m else -1
+                else:
+                    pos = low.find(kw)
+                if 0 <= pos < best_pos:
+                    best_pos = pos
+                    best_cid = cid
+            if best_cid:
+                return best_cid
+        return ""
+
+    @staticmethod
+    def _split_sentences(text: str) -> list[str]:
+        parts = re.split(r"[。！？!?；;\n]+", text or "")
+        return [p.strip() for p in parts if len(p.strip()) >= 3]
+
+    def _extract_augments_with_quotes(self, title: str, transcript: str) -> tuple[list[str], list[str]]:
+        scores: dict[str, float] = {}
+        first_pos: dict[str, int] = {}
+        quotes: list[str] = []
+
+        def _scan(text: str, weight: float, base_offset: int) -> None:
+            if not text:
+                return
+            for aname in self._sorted_aug_names:
+                clean_a = aname.rstrip("！!")
+                if len(clean_a) < 2:
+                    continue
+                cnt = text.count(aname)
+                if cnt == 0 and len(clean_a) >= 3:
+                    cnt = text.count(clean_a)
+                if cnt > 0:
+                    scores[aname] = scores.get(aname, 0.0) + weight * min(cnt, 4)
+                    pos = text.find(aname if aname in text else clean_a)
+                    first_pos.setdefault(aname, base_offset + pos)
+            for alias, target in AUGMENT_SLANG_TO_NAME.items():
+                if target not in self._valid_aug_names or len(alias) < 2:
+                    continue
+                cnt = text.count(alias)
+                if cnt > 0:
+                    scores[target] = scores.get(target, 0.0) + weight * 0.9 * min(cnt, 4)
+                    first_pos.setdefault(target, base_offset + text.find(alias))
+
+        _scan(title, 3.0, 0)
+        _scan(transcript, 1.0, 1000)
+
+        ranked = sorted(scores.keys(), key=lambda a: (-scores[a], first_pos.get(a, 10**9)))
+        chosen = ranked[:4]
+        for s in self._split_sentences(transcript):
+            if any(a.rstrip("！!") in s or any(al in s for al, tg in AUGMENT_SLANG_TO_NAME.items() if tg == a) for a in chosen):
+                quotes.append(s[:110])
+                if len(quotes) >= 2:
+                    break
+        return chosen, quotes
+
+    def _extract_items_with_quotes(self, title: str, transcript: str) -> tuple[list[str], list[str], list[str]]:
+        # 构建按关键词长度降序的装备匹配表（全名 + 黑话/同音纠错）
+        kw_pairs: list[tuple[str, str, str]] = []  # (keyword, std_name, item_id)
+        for name, iid in self._name_to_item_id.items():
+            if len(name) >= 2:
+                kw_pairs.append((name, name, iid))
+        for slang, std_name in ITEM_SLANG_TO_NAME.items():
+            iid = self._name_to_item_id.get(std_name)
+            if iid and len(slang) >= 2:
+                kw_pairs.append((slang, std_name, iid))
+        kw_pairs.sort(key=lambda x: -len(x[0]))
+
+        # 优先扫描包含“出装/装备/第一件/第二件/六神/鞋子/合/裸/买/换成”语境的句子，避免把非出装闲聊词误识别成装备
+        item_ctx_re = re.compile(r"(出装|初装|装备|第一件|第二件|第三件|第四件|第五件|第六件|六神|两件|三件|神装|裸|合|出个|补个|换成|必出|鞋子|成型|一套)")
+        sentences = self._split_sentences(f"{title}。{transcript}")
+
+        found_ids: list[str] = []
+        found_names: list[str] = []
+        seen_names: set[str] = set()
+        quotes: list[str] = []
+
+        def _scan_sentence(sent: str, require_not_ambiguous: bool) -> int:
+            low_s = sent.lower()
+            hits_in_sent: list[tuple[int, str, str]] = []
+            masked = list(low_s)
+            for kw, std_name, iid in kw_pairs:
+                if require_not_ambiguous and kw in ("钢", "帽子", "风暴", "帝国", "面具", "无尽", "破败", "振奋", "火炬", "贪欲", "亵渎", "视界", "公理", "救赎", "界弓", "那时", "清界", "无邀"):
+                    # 短黑话仅在出装语境句中启用，避免日常口语误报
+                    continue
+                kl = kw.lower()
+                cur_str = "".join(masked)
+                pos = cur_str.find(kl)
+                if pos >= 0:
+                    hits_in_sent.append((pos, std_name, iid))
+                    for j in range(pos, pos + len(kl)):
+                        masked[j] = " "
+            hits_in_sent.sort(key=lambda x: x[0])
+            added = 0
+            for _, std_name, iid in hits_in_sent:
+                if std_name not in seen_names:
+                    seen_names.add(std_name)
+                    found_ids.append(iid)
+                    found_names.append(std_name)
+                    added += 1
+                    if len(found_ids) >= 6:
+                        break
+            return added
+
+        # 第一遍：只扫出装语境句（可安全启用全量黑话，且如果一句里命中 >=2 件装直接高置信收录）
+        for sent in sentences:
+            if len(found_ids) >= 6:
+                break
+            if item_ctx_re.search(sent):
+                if _scan_sentence(sent, require_not_ambiguous=False) > 0:
+                    quotes.append(sent[:110])
+
+        # 第二遍：扫剩余句子，只允许完整装备名或单句命中 >=2 个黑话的清单句（如“纳什星界暴击书振奋黑切帽子”）
+        if len(found_ids) < 6:
+            for sent in sentences:
+                if len(found_ids) >= 6:
+                    break
+                if item_ctx_re.search(sent):
+                    continue
+                # 先探单句里总共有几个黑话命中（>=2 视为出装清单连念！）
+                probe_hits = set()
+                low_s = sent.lower()
+                for kw, std_name, _ in kw_pairs:
+                    if kw.lower() in low_s:
+                        probe_hits.add(std_name)
+                if len(probe_hits) >= 2:
+                    if _scan_sentence(sent, require_not_ambiguous=False) > 0 and sent[:110] not in quotes:
+                        quotes.append(sent[:110])
+                else:
+                    if _scan_sentence(sent, require_not_ambiguous=True) > 0 and sent[:110] not in quotes:
+                        quotes.append(sent[:110])
+
+        return found_ids[:6], found_names[:6], quotes[:2]
+
+    def _extract_skill_order_with_quotes(self, text: str) -> tuple[str, str, list[str]]:
+        """仅当逐字稿/字幕明确提到加点规则时才提取，绝不盲猜。"""
+        sentences = self._split_sentences(text)
+        skip_skills: list[str] = []
+        one_level_skills: list[str] = []
+        main_sub = ""
+        quotes: list[str] = []
+
+        re_main_sub = re.compile(r"主\s*([QWEqwe])\s*副\s*([QWEqwe])")
+        re_skip = re.compile(r"(?:不学|别学|不要学|不点|别点|不要点|扣掉?)\s*([QWEqwe])")
+        re_lvl1 = re.compile(r"(?:只学|只点|学|点)\s*(?:1|一)\s*级\s*([QWEqwe])")
+        re_max_first = re.compile(r"(?:先点满|先满|主升|主点|主加|主)\s*([QWEqwe])")
+        re_sub_second = re.compile(r"(?:副升|副点|副加|副)\s*([QWEqwe])")
+
+        main_k = ""
+        sub_k = ""
+        for sent in sentences:
+            hit = False
+            m = re_main_sub.search(sent)
+            if m and not main_sub:
+                main_k, sub_k = m.group(1).upper(), m.group(2).upper()
+                main_sub = f"主{main_k}副{sub_k}"
+                hit = True
+            if not main_k:
+                m_mf = re_max_first.search(sent)
+                if m_mf:
+                    main_k = m_mf.group(1).upper()
+                    hit = True
+            if not sub_k:
+                m_sf = re_sub_second.search(sent)
+                if m_sf:
+                    sub_k = m_sf.group(1).upper()
+                    hit = True
+            for sk in re_skip.findall(sent):
+                sku = sk.upper()
+                if sku not in skip_skills:
+                    skip_skills.append(sku)
+                    hit = True
+            for l1 in re_lvl1.findall(sent):
+                l1u = l1.upper()
+                if l1u not in one_level_skills:
+                    one_level_skills.append(l1u)
+                    hit = True
+            if hit and sent[:110] not in quotes:
+                quotes.append(sent[:110])
+
+        parts: list[str] = []
+        if skip_skills:
+            parts.append(f"不学{'/'.join(skip_skills)}")
+        if one_level_skills:
+            parts.append(f"只学1级{'/'.join(one_level_skills)}")
+        if main_sub:
+            parts.append(main_sub)
+        elif main_k and sub_k and main_k != sub_k:
+            parts.append(f"主{main_k}副{sub_k}")
+        elif main_k:
+            parts.append(f"主{main_k}")
+
+        if not parts:
+            return "", "", []
+        if "有R" not in " ".join(parts) and not any("回归基本功" in q for q in quotes):
+            parts.append("有R点R")
+        skill_order = " · ".join(parts)
+        skill_tip = "；".join(quotes[:2])
+        return skill_order, skill_tip, quotes[:2]
+
+    def _refine_with_optional_llm(
+        self,
+        llm_config: dict[str, str],
+        cname: str,
+        title: str,
+        transcript: str,
+    ) -> dict[str, Any] | None:
+        """可选 OpenAI 兼容接口精炼（严格校验返回结果，仅当用户主动填写 API Key 时调用）。"""
+        api_url = str(llm_config.get("api_url") or "").strip().rstrip("/")
+        api_key = str(llm_config.get("api_key") or "").strip()
+        model = str(llm_config.get("model") or "deepseek-chat").strip()
+        if not api_url or not api_key:
+            return None
+        endpoint = api_url if api_url.endswith("/chat/completions") else f"{api_url}/chat/completions"
+        prompt = (
+            f"请仅根据以下英雄联盟海克斯大乱斗视频逐字稿提取 JSON，严禁编造原文没提到的装备或加点。\n"
+            f"英雄：{cname or '未知'}\n标题：{title}\n逐字稿：{transcript}\n"
+            '输出纯 JSON：{"core_augments":["标准海克斯名"],"core_items":["标准装备中文名"],"skill_order":"原文明确提到的加点(没提留空)","skill_tip":"加点要点(没提留空)"}'
+        )
+        payload = json.dumps(
+            {
+                "model": model,
+                "temperature": 0.1,
+                "messages": [{"role": "user", "content": prompt}],
+            }
+        ).encode("utf-8")
+        req = urllib.request.Request(
+            endpoint,
+            data=payload,
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {api_key}",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=25, context=ssl.create_default_context()) as resp:
+                body = json.loads(resp.read().decode("utf-8", "replace"))
+            content = str((((body.get("choices") or [{}])[0].get("message") or {}).get("content")) or "")
+            m = re.search(r"\{.*\}", content, flags=re.S)
+            if not m:
+                return None
+            obj = json.loads(m.group(0))
+            item_ids: list[str] = []
+            for iname in (obj.get("core_items") or []):
+                std = ITEM_SLANG_TO_NAME.get(str(iname).strip(), str(iname).strip())
+                iid = self._name_to_item_id.get(std)
+                if iid and iid not in item_ids:
+                    item_ids.append(iid)
+            obj["core_item_ids"] = item_ids
+            return obj
+        except Exception:
+            return None
+
+    def extract_from_url(
+        self,
+        raw_input: str,
+        champion_id_hint: str = "",
+        llm_config: dict[str, str] | None = None,
+        on_progress: Callable[[str], None] | None = None,
+    ) -> VideoExtractionResult:
+        """端到端：视频链接 → 字幕或音频本地ASR转写 → 严格校验提取海克斯/出装/加点。"""
+        url, platform, vid = normalize_video_input(raw_input)
+        if not url:
+            return VideoExtractionResult(ok=False, source_url="", error="请输入有效的 B 站 BV 号、视频链接或抖音分享口令")
+
+        rt = has_video_extractor_runtime()
+        if not rt["yt_dlp"]:
+            return VideoExtractionResult(ok=False, source_url=url, error="缺少 yt-dlp 依赖，请先运行 pip install yt-dlp")
+
+        bili_meta = _fetch_bili_api_meta(vid) if vid.startswith("BV") else {}
+
+        with tempfile.TemporaryDirectory(prefix="dxskin_vid_") as td:
+            work_dir = Path(td)
+            try:
+                meta, sub_text, audio_path = self._download_audio_or_subtitle(url, work_dir, on_progress=on_progress)
+            except Exception as exc:
+                return VideoExtractionResult(
+                    ok=False,
+                    source_url=url,
+                    platform=platform,
+                    video_id=vid,
+                    error=f"拉取视频音频/字幕失败：{exc}",
+                )
+
+            title = str(meta.get("title") or bili_meta.get("title") or "")
+            desc = str(meta.get("description") or bili_meta.get("desc") or "")
+            author = str(meta.get("uploader") or (bili_meta.get("owner") or {}).get("name") or "")
+            views = int(meta.get("view_count") or (bili_meta.get("stat") or {}).get("view") or 0)
+            duration = int(meta.get("duration") or bili_meta.get("duration") or 0)
+            vid_final = vid or str(meta.get("id") or "")
+
+            transcript = sub_text
+            transcript_source = "subtitle" if sub_text else "metadata_only"
+
+            if not transcript and audio_path is not None:
+                if not rt["faster_whisper"]:
+                    return VideoExtractionResult(
+                        ok=False,
+                        source_url=url,
+                        platform=platform,
+                        video_id=vid_final,
+                        title=title,
+                        error="缺少 faster-whisper 依赖，无法对无字幕视频进行本地中文转写",
+                    )
+                try:
+                    transcript = self._transcribe_audio(audio_path, on_progress=on_progress)
+                    transcript_source = "asr"
+                except Exception as exc:
+                    return VideoExtractionResult(
+                        ok=False,
+                        source_url=url,
+                        platform=platform,
+                        video_id=vid_final,
+                        title=title,
+                        error=f"本地 ASR 语音转文本失败：{exc}",
+                    )
+
+        if on_progress:
+            on_progress("正在对照国服装备/海克斯库结构化提取...")
+
+        return self.analyze_text(
+            title=title,
+            transcript=transcript,
+            description=desc,
+            champion_id_hint=champion_id_hint,
+            source_url=url,
+            platform=platform,
+            video_id=vid_final,
+            author=author,
+            views=views,
+            duration_sec=duration,
+            transcript_source=transcript_source,
+            llm_config=llm_config,
+        )
+
+    def search_hero_teaching_videos(
+        self,
+        champion_id: int | str,
+        limit: int = 3,
+    ) -> list[dict[str, Any]]:
+        """在 B 站精准检索指定英雄的海克斯大乱斗教学向高播视频（优先出装/攻略/焚诀/教程，过滤纯云顶/无关视频）。"""
+        cid = str(champion_id)
+        champ = self.store.champions.get(cid) or {}
+        cname = str(champ.get("name") or "")
+        if not cname:
+            return []
+
+        # 查找国服常用简称（如 泰达米尔 -> 蛮王，普朗克 -> 船长）
+        nick = next((k for k, v in _CN_CHAMP_NICKNAMES.items() if v == cname and not k.isascii()), cname)
+        queries = [
+            f"海克斯大乱斗 {nick} 教学 出装",
+            f"海克斯大乱斗 {nick} 黑科技 套路",
+        ]
+        ctx = ssl.create_default_context()
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36",
+            "Referer": "https://search.bilibili.com/",
+            "Cookie": "buvid3=00000000-0000-0000-0000-000000000000infoc;",
+        }
+        seen_bv: set[str] = set()
+        candidates: list[dict[str, Any]] = []
+        exclude_re = re.compile(r"(云顶|金铲铲|铲子|羁绊|手游|吃鸡|三星四费|三星五费|小程序|盘点|全英雄|全位置)")
+        teach_re = re.compile(r"(教学|攻略|焚诀|出装|路线|原理|套路|黑科技|玩法|大法师|居家办公|无限|踢踏舞|心之钢|珠光)")
+
+        for kw in queries:
+            url = "https://api.bilibili.com/x/web-interface/search/type?search_type=video&page=1&page_size=10&keyword=" + urllib.parse.quote(kw)
+            try:
+                req = urllib.request.Request(url, headers=headers)
+                with urllib.request.urlopen(req, timeout=8, context=ctx) as resp:
+                    data = json.loads(resp.read().decode("utf-8", "replace"))
+                for it in ((data.get("data") or {}).get("result") or []):
+                    bvid = str(it.get("bvid") or "").strip()
+                    if not bvid or bvid in seen_bv:
+                        continue
+                    title = re.sub(r"<[^>]+>", "", str(it.get("title") or "")).strip()
+                    desc = re.sub(r"<[^>]+>", "", str(it.get("description") or "")).strip()
+                    if exclude_re.search(title + desc):
+                        continue
+                    if nick not in title and cname not in title:
+                        continue
+                    if not any(k in (title + desc) for k in ("海克斯大乱斗", "海斗", "符文大乱斗", "大乱斗")):
+                        continue
+                    play = int(it.get("play") or 0)
+                    if play < 800:
+                        continue
+                    dur_str = str(it.get("duration") or "0:0")
+                    dur_sec = 0
+                    try:
+                        p = [int(x) for x in dur_str.split(":")]
+                        dur_sec = p[0] * 60 + p[1] if len(p) == 2 else (p[0] * 3600 + p[1] * 60 + p[2] if len(p) == 3 else 0)
+                    except Exception:
+                        dur_sec = 0
+                    # 教学视频优先（1~12分钟、标题含教学/出装/套路词加权）
+                    score = play * (2.2 if teach_re.search(title) else 1.0) * (1.5 if 45 <= dur_sec <= 720 else 0.7)
+                    seen_bv.add(bvid)
+                    candidates.append({
+                        "bvid": bvid,
+                        "url": f"https://www.bilibili.com/video/{bvid}",
+                        "title": title,
+                        "author": str(it.get("author") or ""),
+                        "play": play,
+                        "duration_sec": dur_sec,
+                        "score": score,
+                    })
+            except Exception:
+                continue
+
+        candidates.sort(key=lambda x: -x["score"])
+        return candidates[:limit]

@@ -1,0 +1,319 @@
+"""MayhemVideoExtractDialog - 客户端内置视频转文本（字幕/离线ASR）套路提取与核验弹窗。"""
+from __future__ import annotations
+
+import re
+import threading
+from typing import Any
+
+from PySide6.QtCore import Qt, QUrl, Signal
+from PySide6.QtGui import QDesktopServices
+from PySide6.QtWidgets import (
+    QDialog,
+    QFormLayout,
+    QFrame,
+    QHBoxLayout,
+    QLabel,
+    QLineEdit,
+    QPlainTextEdit,
+    QPushButton,
+    QVBoxLayout,
+    QWidget,
+)
+
+from ..core.mayhem_data import DongxiuSkinMayhemDataStore
+from ..core.mayhem_engine import DongxiuSkinMayhemEngine
+from ..core.mayhem_video_extractor import (
+    DongxiuSkinMayhemVideoExtractor,
+    VideoExtractionResult,
+    has_video_extractor_runtime,
+)
+
+
+class MayhemVideoExtractDialog(QDialog):
+    """内置视频链接/单英雄教学自动提取套路对话框（支持 B站 & 抖音，全程后台线程不卡 UI）。"""
+
+    _sig_progress = Signal(str)
+    _sig_extracted = Signal(object)  # VideoExtractionResult
+    _sig_search_done = Signal(list)
+
+    def __init__(
+        self,
+        store: DongxiuSkinMayhemDataStore,
+        engine: DongxiuSkinMayhemEngine,
+        champion_id: str,
+        parent: QWidget | None = None,
+    ) -> None:
+        super().__init__(parent)
+        self.store = store
+        self.engine = engine
+        self.champion_id = str(champion_id)
+        self.champion_name = str((store.champions.get(self.champion_id) or {}).get("name") or self.champion_id)
+        self._extractor = DongxiuSkinMayhemVideoExtractor(store)
+        self._last_result: VideoExtractionResult | None = None
+        self._busy = False
+
+        self.setWindowTitle(f"📹 视频转文本提取【{self.champion_name}】真实套路")
+        self.setMinimumSize(640, 560)
+        self._build_ui()
+
+        self._sig_progress.connect(self._on_progress)
+        self._sig_extracted.connect(self._on_extracted)
+        self._sig_search_done.connect(self._on_search_done)
+
+    def _build_ui(self) -> None:
+        root = QVBoxLayout(self)
+        root.setContentsMargins(14, 12, 14, 12)
+        root.setSpacing(10)
+
+        # 环境提示条
+        rt = has_video_extractor_runtime()
+        rt_ok = rt["yt_dlp"] and rt["faster_whisper"]
+        rt_txt = (
+            "✓ 视频拉取 (yt-dlp) + 本地离线中文 ASR (faster-whisper) 已就绪 · 仅提取原文提及的装备与加点，绝不编造"
+            if rt_ok
+            else "⚠️ 缺少 yt-dlp 或 faster-whisper，请先安装依赖以启用无字幕视频本地语音转文本"
+        )
+        lbl_env = QLabel(rt_txt, self)
+        lbl_env.setWordWrap(True)
+        lbl_env.setStyleSheet(
+            f"color: {'#047857' if rt_ok else '#b45309'}; "
+            f"background: {'rgba(16,185,129,18)' if rt_ok else 'rgba(245,158,11,22)'}; "
+            "border-radius: 6px; padding: 6px 10px; font-size: 11px; font-weight: 600;"
+        )
+        root.addWidget(lbl_env)
+
+        # 1) 输入链接 / 搜索当前英雄教学
+        in_row = QHBoxLayout()
+        in_row.setSpacing(6)
+        self.ed_url = QLineEdit(self)
+        self.ed_url.setPlaceholderText("粘贴 B 站 BV 号 / 视频链接 / 抖音分享口令...")
+        self.btn_extract = QPushButton("开始提取文本", self)
+        self.btn_extract.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_extract.setStyleSheet(
+            "QPushButton { background: #0284c7; color: #ffffff; border: 1px solid #0284c7; "
+            "border-radius: 6px; padding: 5px 12px; font-weight: 700; }"
+        )
+        self.btn_extract.clicked.connect(self._start_extract)
+
+        self.btn_search_hero = QPushButton(f"🔍 搜{self.champion_name}B站教学", self)
+        self.btn_search_hero.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_search_hero.setStyleSheet(
+            "QPushButton { background: rgba(234,88,12,18); color: #c2410c; border: 1px solid rgba(234,88,12,110); "
+            "border-radius: 6px; padding: 5px 10px; font-weight: 700; }"
+        )
+        self.btn_search_hero.clicked.connect(self._start_search_hero)
+
+        in_row.addWidget(self.ed_url, 1)
+        in_row.addWidget(self.btn_extract)
+        in_row.addWidget(self.btn_search_hero)
+        root.addLayout(in_row)
+
+        # 候选教学视频列表容器（点一下直接填充并开始提取）
+        self.cand_wrap = QFrame(self)
+        self.cand_wrap.setObjectName("SubCard")
+        self.cand_lay = QVBoxLayout(self.cand_wrap)
+        self.cand_lay.setContentsMargins(8, 6, 8, 6)
+        self.cand_lay.setSpacing(4)
+        self.cand_wrap.hide()
+        root.addWidget(self.cand_wrap)
+
+        # 进度条提示
+        self.lbl_status = QLabel("输入视频链接或点击右侧「搜B站教学」开始提取。", self)
+        self.lbl_status.setObjectName("MutedLabel")
+        self.lbl_status.setWordWrap(True)
+        root.addWidget(self.lbl_status)
+
+        # 2) 结构化核验编辑表单
+        form_card = QFrame(self)
+        form_card.setObjectName("SubCard")
+        form = QFormLayout(form_card)
+        form.setContentsMargins(10, 10, 10, 10)
+        form.setSpacing(8)
+
+        self.ed_name = QLineEdit(form_card)
+        self.ed_augs = QLineEdit(form_card)
+        self.ed_items = QLineEdit(form_card)
+        self.ed_items.setPlaceholderText("原文明确提到的国服装备名，逗号分隔（可手动校对）")
+        self.ed_skill = QLineEdit(form_card)
+        self.ed_skill.setPlaceholderText("原文未提及则留空，绝不盲猜（如：11级前不学W · 1级E主Q）")
+        self.ed_skill_tip = QLineEdit(form_card)
+        self.ed_skill_tip.setPlaceholderText("加点或玩法要点（可选）")
+
+        src_row = QHBoxLayout()
+        self.lbl_src_url = QLabel("（提取后自动填入可验真原链接）", form_card)
+        self.lbl_src_url.setObjectName("MutedLabel")
+        self.btn_open_src = QPushButton("📎 打开原视频", form_card)
+        self.btn_open_src.setEnabled(False)
+        self.btn_open_src.clicked.connect(self._open_source_url)
+        src_row.addWidget(self.lbl_src_url, 1)
+        src_row.addWidget(self.btn_open_src)
+
+        form.addRow("套路名称：", self.ed_name)
+        form.addRow("核心海克斯：", self.ed_augs)
+        form.addRow("实证装备：", self.ed_items)
+        form.addRow("技能加点：", self.ed_skill)
+        form.addRow("加点要点：", self.ed_skill_tip)
+        form.addRow("来源链接：", src_row)
+        root.addWidget(form_card)
+
+        # 3) 原文逐字稿与证据句核验框
+        lbl_ev = QLabel("原文证据句与语音逐字稿（用于核对是否真实、无误识别）：", self)
+        lbl_ev.setStyleSheet("font-size: 11px; font-weight: 700;")
+        root.addWidget(lbl_ev)
+        self.txt_transcript = QPlainTextEdit(self)
+        self.txt_transcript.setReadOnly(True)
+        self.txt_transcript.setMinimumHeight(130)
+        self.txt_transcript.setPlaceholderText("提取完成后将在此展示语音转文本原话与命中的装备/加点证据句...")
+        root.addWidget(self.txt_transcript, 1)
+
+        # 4) 底部操作按钮
+        btn_row = QHBoxLayout()
+        btn_row.addStretch(1)
+        self.btn_save = QPushButton("保存到我的套路", self)
+        self.btn_save.setEnabled(False)
+        self.btn_save.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_save.setStyleSheet(
+            "QPushButton { background: #059669; color: #ffffff; border: 1px solid #059669; "
+            "border-radius: 6px; padding: 6px 14px; font-weight: 700; }"
+            "QPushButton:disabled { background: #94a3b8; border-color: #94a3b8; }"
+        )
+        self.btn_save.clicked.connect(self._save_and_close)
+        btn_close = QPushButton("关闭", self)
+        btn_close.clicked.connect(self.reject)
+        btn_row.addWidget(self.btn_save)
+        btn_row.addWidget(btn_close)
+        root.addLayout(btn_row)
+
+    def _set_busy(self, busy: bool) -> None:
+        self._busy = busy
+        self.btn_extract.setEnabled(not busy)
+        self.btn_search_hero.setEnabled(not busy)
+
+    def _start_search_hero(self) -> None:
+        if self._busy:
+            return
+        self._set_busy(True)
+        self.lbl_status.setText(f"正在检索 B 站【{self.champion_name}】高播海克斯教学视频...")
+
+        def _worker() -> None:
+            res = self._extractor.search_hero_teaching_videos(self.champion_id, limit=4)
+            self._sig_search_done.emit(res)
+
+        threading.Thread(target=_worker, daemon=True).start()
+
+    def _on_search_done(self, videos: list[dict[str, Any]]) -> None:
+        self._set_busy(False)
+        while self.cand_lay.count():
+            item = self.cand_lay.takeAt(0)
+            w = item.widget()
+            if w is not None:
+                w.hide()
+                w.setParent(None)
+                w.deleteLater()
+        if not videos:
+            self.cand_wrap.hide()
+            self.lbl_status.setText(f"未搜到【{self.champion_name}】高播 B 站教学视频，可直接粘贴抖音/B站链接提取。")
+            return
+        hdr = QLabel(f"找到 {len(videos)} 个高播教学候选（点击任意一条立即转写提取）：", self.cand_wrap)
+        hdr.setStyleSheet("font-size: 11px; font-weight: 700;")
+        self.cand_lay.addWidget(hdr)
+        for v in videos:
+            play_s = f"{v['play'] / 10000:.1f}万播" if v["play"] >= 10000 else f"{v['play']}播"
+            dur_s = f"{v['duration_sec'] // 60}:{v['duration_sec'] % 60:02d}"
+            btn = QPushButton(f"▶ [{play_s} · {dur_s}] {v['title'][:46]}", self.cand_wrap)
+            btn.setCursor(Qt.CursorShape.PointingHandCursor)
+            btn.setStyleSheet("QPushButton { text-align: left; padding: 4px 8px; font-size: 11px; }")
+            btn.clicked.connect(lambda _=False, u=v["url"]: self._pick_and_extract(u))
+            self.cand_lay.addWidget(btn)
+        self.cand_wrap.show()
+        self.lbl_status.setText("点击上方任意教学视频即可自动转写并分析出装/加点。")
+
+    def _pick_and_extract(self, url: str) -> None:
+        self.ed_url.setText(url)
+        self._start_extract()
+
+    def _start_extract(self) -> None:
+        raw = self.ed_url.text().strip()
+        if not raw or self._busy:
+            return
+        self._set_busy(True)
+        self.btn_save.setEnabled(False)
+        self.lbl_status.setText("正在启动提取任务...")
+
+        def _worker() -> None:
+            res = self._extractor.extract_from_url(
+                raw,
+                champion_id_hint=self.champion_id,
+                on_progress=lambda msg: self._sig_progress.emit(msg),
+            )
+            self._sig_extracted.emit(res)
+
+        threading.Thread(target=_worker, daemon=True).start()
+
+    def _on_progress(self, msg: str) -> None:
+        self.lbl_status.setText(f"⏳ {msg}")
+
+    def _on_extracted(self, res: VideoExtractionResult) -> None:
+        self._set_busy(False)
+        self._last_result = res
+        if not res.ok:
+            self.lbl_status.setText(f"❌ 提取失败：{res.error}")
+            return
+
+        src_label = {"subtitle": "平台字幕", "asr": "本地中文ASR转写", "metadata_only": "仅简介"}.get(res.transcript_source, res.transcript_source)
+        self.lbl_status.setText(
+            f"✅ 提取完成（来源：{src_label} · 命中 {len(res.core_augments)} 海克斯 / {len(res.core_item_ids)} 装备"
+            + (f" / 加点：{res.skill_order}" if res.skill_order else " / 原文未提加点")
+            + "）— 请核对后点保存"
+        )
+        self.ed_name.setText(res.style_name)
+        self.ed_augs.setText("、".join(res.core_augments))
+        self.ed_items.setText("、".join(res.core_item_names))
+        self.ed_skill.setText(res.skill_order)
+        self.ed_skill_tip.setText(res.skill_tip)
+        self.lbl_src_url.setText(res.source_url)
+        self.btn_open_src.setEnabled(bool(res.source_url))
+        self.btn_save.setEnabled(True)
+
+        blocks: list[str] = []
+        if res.evidence_quotes:
+            blocks.append("=== 关键证据句 ===\n" + "\n".join(f"• {q}" for q in res.evidence_quotes))
+        if res.transcript_text:
+            blocks.append("=== 完整语音/字幕文本 ===\n" + res.transcript_text)
+        else:
+            blocks.append("（该视频未提取到语音文本，仅解析了标题与简介）")
+        self.txt_transcript.setPlainText("\n\n".join(blocks))
+
+    def _open_source_url(self) -> None:
+        if self._last_result and self._last_result.source_url:
+            QDesktopServices.openUrl(QUrl(self._last_result.source_url))
+
+    def _save_and_close(self) -> None:
+        title = self.ed_name.text().strip()
+        if not title:
+            self.lbl_status.setText("⚠️ 请填写套路名称后再保存。")
+            return
+        raw_augs = [t.strip() for t in re.split(r"[,，、/\s]+", self.ed_augs.text().strip()) if t.strip()]
+        resolved_augs: list[str] = []
+        for tk in raw_augs:
+            m = self.engine.match_augment_text(tk)
+            an = m.name if (m and m.confidence >= 0.65) else tk
+            if an not in resolved_augs:
+                resolved_augs.append(an)
+
+        raw_items = [t.strip() for t in re.split(r"[,，、/\s]+", self.ed_items.text().strip()) if t.strip()]
+        resolved_item_ids = self.engine._resolve_item_ids_from_names(raw_items)
+
+        res = self._last_result
+        entry = {
+            "name": title,
+            "coreAugments": resolved_augs[:4],
+            "coreItemIds": resolved_item_ids[:6],
+            "coreItems": raw_items[:6],
+            "skillOrder": self.ed_skill.text().strip(),
+            "skillTip": self.ed_skill_tip.text().strip(),
+            "summary": (res.summary if res else f"视频提取：{title}"),
+            "sourceUrl": (res.source_url if res else ""),
+        }
+        self.store.add_custom_playstyle(self.champion_id, entry)
+        self.accept()
