@@ -119,7 +119,10 @@ class DongxiuSkinApp:
         if kind == "skin-picked-by-name":
             data = payload if isinstance(payload, dict) else {}
             name = str(data.get("name") or "").strip()
-            champ = int(data.get("championId") or 0)
+            try:
+                champ = int(data.get("championId") or 0)
+            except (TypeError, ValueError):
+                champ = 0
             if not name:
                 return
             sid = self._dongxiuskin_resolve_skin_id(name, champ)
@@ -145,7 +148,10 @@ class DongxiuSkinApp:
 
     def _dongxiuskin_apply_skin_pick(self, payload) -> None:
         data = payload if isinstance(payload, dict) else {}
-        skin_id = int(data.get("skinId") or 0)
+        try:
+            skin_id = int(data.get("skinId") or 0)
+        except (TypeError, ValueError):
+            return
         if skin_id <= 0:
             return
         items = [s for s in self.library.skins if int(s.get("skin_id", 0)) == skin_id]
@@ -192,9 +198,8 @@ class DongxiuSkinApp:
 
     def dongxiuskin_start(self, load_index: bool = True, start_bridge: bool = True) -> None:
         self.logger.emit("app_start", version=self.state.version)
-        if load_index and self.library.index_path.exists():
-            self.library.load_index()
-        else:
+        loaded = self.library.load_index() if (load_index and self.library.index_path.exists()) else []
+        if not loaded:
             self.library.scan()
             self.library.save_index()
         self.lcu = DongxiuSkinLcuClient.dongxiuskin_from_running_client(

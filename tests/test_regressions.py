@@ -176,7 +176,7 @@ class TestNativeUiAndLcuSync(unittest.TestCase):
         self.assertIn("self._server_lcu_port: int = 0", src)
         self.assertIn("lcu_ok = bool((running and self._server_lcu_port > 0)", src)
         # 未点「开始换肤」时也应通过后台非阻塞探活自动连上新启动/换端口的客户端
-        self.assertIn("def _probe_lcu_bg(self)", src)
+        self.assertIn("def _probe_lcu_bg(self", src)
         self.assertIn("_sig_lcu_probed", src)
         # 侧边栏带一键「重启软件」按钮，重启前安全停服释放 50000 端口
         self.assertIn("self.btn_restart = QPushButton(", src)

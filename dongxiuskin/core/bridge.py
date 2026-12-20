@@ -15,18 +15,20 @@
   POST /bridge/publish         插件事件（skin-picked / sona-ready / ...）
   GET  /asset/<name>           静态资源
   WS   /                       ROSE bridge：send(JSON) / subscribe / publish
-WebSocket 用纯标准库实现（无第三方依赖）。
+WebSocket 用纯标准库实现（无第三方依赖），严格遵循 RFC 6455 并限制请求/帧上限防 DoS。
 """
 from __future__ import annotations
 
 import base64
 import collections
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import queue
 import socket
 import struct
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Callable
@@ -34,6 +36,9 @@ from typing import Any, Callable
 from .logger import DongxiuSkinLogger
 
 WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
+MAX_POST_BODY_BYTES = 1 * 1024 * 1024   # 1 MiB
+MAX_WS_FRAME_BYTES = 2 * 1024 * 1024    # 2 MiB
+MAX_EVENT_QUEUE_SIZE = 500
 
 
 class DongxiuSkinBridge:
@@ -42,26 +47,57 @@ class DongxiuSkinBridge:
         self.logger = logger
         self.state_provider = state_provider
         self.asset_root = asset_root or Path("assets")
-        self.events: queue.Queue[dict] = queue.Queue()
+        self.events: queue.Queue[dict] = queue.Queue(maxsize=MAX_EVENT_QUEUE_SIZE)
         self._event_log: collections.deque[dict] = collections.deque(maxlen=200)
         self._event_lock = threading.Lock()
         self._server: ThreadingHTTPServer | None = None
         self._thread: threading.Thread | None = None
         self._on_event: Callable[[str, Any], None] | None = None
         self._ws_clients: set[socket.socket] = set()
+        self._ws_send_locks: dict[socket.socket, threading.Lock] = {}
         self._ws_lock = threading.Lock()
+        self._phase_lock = threading.Lock()
+        self._last_phase: str = ""
+        self._executor: ThreadPoolExecutor | None = None
 
     def set_event_handler(self, cb: Callable[[str, Any], None] | None) -> None:
         self._on_event = cb
 
+    def _dispatch_event(self, cb: Callable[[str, Any], None], kind: str, payload: Any) -> None:
+        try:
+            cb(kind, payload)
+        except Exception as exc:  # noqa: BLE001
+            self.logger.error(f"bridge event handler error ({kind}): {exc}", code=71)
+
     def publish(self, kind: str, payload: Any) -> None:
-        item = {"kind": kind, "payload": payload, "ts": __import__("time").time()}
+        item = {"kind": kind, "payload": payload, "ts": time.time()}
         with self._event_lock:
             self._event_log.append(item)
-        self.events.put(item)
-        if self._on_event:
-            threading.Thread(target=self._on_event, args=(kind, payload),
-                             daemon=True, name="DongxiuSkinBridgeEvent").start()
+        # 有界队列：满时丢弃最旧事件，避免无消费者时内存无限增长
+        while True:
+            try:
+                self.events.put_nowait(item)
+                break
+            except queue.Full:
+                try:
+                    self.events.get_nowait()
+                except queue.Empty:
+                    break
+        cb = self._on_event
+        if cb:
+            ex = self._executor
+            if ex is not None:
+                try:
+                    ex.submit(self._dispatch_event, cb, kind, payload)
+                    return
+                except RuntimeError:
+                    pass
+            threading.Thread(
+                target=self._dispatch_event,
+                args=(cb, kind, payload),
+                daemon=True,
+                name="DongxiuSkinBridgeEvent",
+            ).start()
 
     def recent_events(self, since_ts: float = 0.0) -> list[dict]:
         """返回 since_ts 之后的事件（不消费），供 ready 轮询抗断连。"""
@@ -70,27 +106,38 @@ class DongxiuSkinBridge:
 
     # ---- WebSocket 帧工具 ----
     @staticmethod
-    def _ws_send(sock: socket.socket, obj: Any) -> None:
-        raw = (obj if isinstance(obj, bytes) else json.dumps(obj, ensure_ascii=False).encode())
-        header = bytearray([0x81])
-        n = len(raw)
+    def _ws_build_frame(opcode: int, payload: bytes) -> bytes:
+        header = bytearray([0x80 | (opcode & 0x0F)])
+        n = len(payload)
         if n < 126:
             header.append(n)
         elif n < (1 << 16):
-            header.append(126); header.extend(struct.pack(">H", n))
+            header.append(126)
+            header.extend(struct.pack(">H", n))
         else:
-            header.append(127); header.extend(struct.pack(">Q", n))
-        sock.sendall(bytes(header) + raw)
+            header.append(127)
+            header.extend(struct.pack(">Q", n))
+        return bytes(header) + payload
+
+    @classmethod
+    def _ws_send(cls, sock: socket.socket, obj: Any, send_lock: threading.Lock | None = None) -> None:
+        raw = obj if isinstance(obj, bytes) else json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        frame = cls._ws_build_frame(0x1, raw)
+        if send_lock is not None:
+            with send_lock:
+                sock.sendall(frame)
+        else:
+            sock.sendall(frame)
 
     @staticmethod
     def _ws_recv_exact(sock: socket.socket, n: int) -> bytes:
-        buf = b""
+        buf = bytearray()
         while len(buf) < n:
             chunk = sock.recv(n - len(buf))
             if not chunk:
                 raise ConnectionError("eof")
-            buf += chunk
-        return buf
+            buf.extend(chunk)
+        return bytes(buf)
 
     def _ws_read_frame(self, sock: socket.socket) -> tuple[int, bytes]:
         b1, b2 = self._ws_recv_exact(sock, 2)
@@ -101,6 +148,8 @@ class DongxiuSkinBridge:
             length = struct.unpack(">H", self._ws_recv_exact(sock, 2))[0]
         elif length == 127:
             length = struct.unpack(">Q", self._ws_recv_exact(sock, 8))[0]
+        if length > MAX_WS_FRAME_BYTES:
+            raise ValueError(f"ws frame too large: {length}")
         mask = self._ws_recv_exact(sock, 4) if masked else None
         payload = self._ws_recv_exact(sock, length) if length else b""
         if mask:
@@ -112,10 +161,10 @@ class DongxiuSkinBridge:
         p = str(phase or "").strip()
         if not p:
             return
-        prev = getattr(self, "_last_phase", "")
-        if p == prev:
-            return
-        self._last_phase = p
+        with self._phase_lock:
+            if p == self._last_phase:
+                return
+            self._last_phase = p
         self.broadcast_ws("phase-change", {"phase": p})
 
     def broadcast_ws(self, kind: str, payload: Any) -> None:
@@ -126,18 +175,25 @@ class DongxiuSkinBridge:
         else:
             msg["payload"] = payload
         with self._ws_lock:
-            clients = list(self._ws_clients)
-        for sock in clients:
+            clients = [(sock, self._ws_send_locks.get(sock)) for sock in self._ws_clients]
+        for sock, slock in clients:
             try:
-                self._ws_send(sock, msg)
+                self._ws_send(sock, msg, send_lock=slock)
             except OSError:
                 with self._ws_lock:
                     self._ws_clients.discard(sock)
+                    self._ws_send_locks.pop(sock, None)
 
     def _handle_ws_upgrade(self, handler: BaseHTTPRequestHandler) -> None:
         """接管底层 socket，完成握手并进入帧循环。"""
         sock = handler.connection
-        key = handler.headers.get("Sec-WebSocket-Key", "")
+        key = (handler.headers.get("Sec-WebSocket-Key") or "").strip()
+        if not key:
+            handler.send_response(400)
+            handler.send_header("Content-Length", "0")
+            handler.end_headers()
+            handler.close_connection = True
+            return
         accept = base64.b64encode(hashlib.sha1((key + WS_GUID).encode()).digest()).decode()
         handshake = (
             "HTTP/1.1 101 Switching Protocols\r\n"
@@ -145,18 +201,23 @@ class DongxiuSkinBridge:
             "Connection: Upgrade\r\n"
             f"Sec-WebSocket-Accept: {accept}\r\n\r\n"
         )
+        send_lock = threading.Lock()
         sock.sendall(handshake.encode())
         with self._ws_lock:
             self._ws_clients.add(sock)
-        self.logger.emit("bridge_ws_connected", clients=len(self._ws_clients))
+            self._ws_send_locks[sock] = send_lock
+            client_count = len(self._ws_clients)
+        self.logger.emit("bridge_ws_connected", clients=client_count)
         try:
             sock.settimeout(None)
             while True:
                 opcode, payload = self._ws_read_frame(sock)
                 if opcode == 0x8:  # close
                     break
-                if opcode == 0x9:  # ping -> pong
-                    sock.sendall(b"\x8a\x80\x00\x00\x00\x00")
+                if opcode == 0x9:  # ping -> RFC 6455 unmasked pong
+                    pong = self._ws_build_frame(0xA, payload[:125])
+                    with send_lock:
+                        sock.sendall(pong)
                     continue
                 if opcode != 0x1:
                     continue
@@ -173,11 +234,12 @@ class DongxiuSkinBridge:
                 # 回环：把消息发给其他插件（ROSE 依赖 __roseBridge.subscribe）
                 self.broadcast_ws(kind, data)
                 self.logger.emit("bridge_ws_message", type=kind)
-        except (OSError, ConnectionError, struct.error):
+        except (OSError, ConnectionError, struct.error, ValueError):
             pass
         finally:
             with self._ws_lock:
                 self._ws_clients.discard(sock)
+                self._ws_send_locks.pop(sock, None)
             try:
                 sock.close()
             except OSError:
@@ -186,6 +248,8 @@ class DongxiuSkinBridge:
 
     def dongxiuskin_start(self, host: str = "127.0.0.1") -> None:
         bridge = self
+        if self._executor is None:
+            self._executor = ThreadPoolExecutor(max_workers=2, thread_name_prefix="DongxiuSkinBridgeEvent")
 
         class Handler(BaseHTTPRequestHandler):
             protocol_version = "HTTP/1.1"
@@ -249,12 +313,23 @@ class DongxiuSkinBridge:
 
             def do_POST(self):
                 path = self.path.split("?")[0]
-                length = int(self.headers.get("Content-Length", 0))
+                raw_len = self.headers.get("Content-Length", "0")
+                try:
+                    length = int(raw_len)
+                except ValueError:
+                    return self._send(400, {"error": "invalid_content_length"})
+                if length < 0:
+                    return self._send(400, {"error": "invalid_content_length"})
+                if length > MAX_POST_BODY_BYTES:
+                    self.close_connection = True
+                    return self._send(413, {"error": "payload_too_large"})
                 raw = self.rfile.read(length) if length else b"{}"
                 if path == "/bridge/publish":
                     try:
                         payload = json.loads(raw)
                     except ValueError:
+                        return self._send(400, {"error": "bad_json"})
+                    if not isinstance(payload, dict):
                         return self._send(400, {"error": "bad_json"})
                     kind = str(payload.get("kind", "event"))
                     # 忽略调试噪声事件，避免高频写盘与 WS 广播拖慢系统
@@ -274,12 +349,17 @@ class DongxiuSkinBridge:
 
     def dongxiuskin_stop(self) -> None:
         with self._ws_lock:
-            clients = list(self._ws_clients)
+            clients = [(sock, self._ws_send_locks.get(sock)) for sock in self._ws_clients]
             self._ws_clients.clear()
-        for sock in clients:
+            self._ws_send_locks.clear()
+        for sock, slock in clients:
             try:
                 # 主动发 WS Close 帧并 shutdown(SHUT_RDWR)，强制唤醒 Windows 上阻塞的 recv() 并通知客户端重连
-                sock.sendall(b"\x88\x00")
+                if slock is not None:
+                    with slock:
+                        sock.sendall(b"\x88\x00")
+                else:
+                    sock.sendall(b"\x88\x00")
             except OSError:
                 pass
             try:
@@ -296,3 +376,7 @@ class DongxiuSkinBridge:
             srv.shutdown()
             srv.server_close()
             self.logger.emit("bridge_stopped", port=self.port)
+        if self._executor is not None:
+            ex = self._executor
+            self._executor = None
+            ex.shutdown(wait=False, cancel_futures=True)

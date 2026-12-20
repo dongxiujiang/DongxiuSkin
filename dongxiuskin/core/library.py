@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Iterable
 
 from .config import DONGXIUSKIN_APP_DIR
+from .fsutil import atomic_write_json, backup_corrupt_file
 from .skinpack import DongxiuSkinPack
 
 
@@ -41,7 +42,12 @@ class DongxiuSkinLibrary:
         p = Path(path_str)
         if p.is_absolute():
             return str(p)
-        return str((self.root / p).resolve())
+        resolved = (self.root / p).resolve()
+        try:
+            resolved.relative_to(self.root)
+        except ValueError as exc:
+            raise ValueError(f"path escapes skin library root: {path_str}") from exc
+        return str(resolved)
 
     def scan(self, limit: int | None = None) -> list[dict]:
         found: Iterable[Path] = self.root.rglob("*.fantome")
@@ -75,22 +81,37 @@ class DongxiuSkinLibrary:
             "count": len(serialized),
             "skins": serialized,
         }
-        self.index_path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
-        return self.index_path
+        return atomic_write_json(self.index_path, payload, ensure_ascii=False, indent=1)
 
     def load_index(self) -> list[dict]:
         if not self.index_path.exists():
             return []
-        payload = json.loads(self.index_path.read_text(encoding="utf-8"))
+        try:
+            payload = json.loads(self.index_path.read_text(encoding="utf-8"))
+            if not isinstance(payload, dict):
+                raise ValueError("index root must be a JSON object")
+            raw_skins = payload.get("skins", [])
+            if not isinstance(raw_skins, list):
+                raise ValueError("index skins field must be a list")
+        except (ValueError, OSError):
+            backup_corrupt_file(self.index_path)
+            self.skins = []
+            return []
         root_prefix = str(self.root) + os.sep
         sep = os.sep
         loaded: list[dict] = []
-        for item in payload.get("skins", []):
+        for item in raw_skins:
+            if not isinstance(item, dict):
+                continue
             rec = dict(item)
             raw = rec.get("path")
             if raw:
                 s = str(raw)
                 if not os.path.isabs(s):
+                    # 防止恶意或损坏索引通过 ".." 逃逸皮肤库目录
+                    norm_parts = Path(s.replace("\\", "/")).parts
+                    if ".." in norm_parts:
+                        continue
                     rec["rel_path"] = s
                     rec["path"] = root_prefix + (s.replace("/", sep) if "/" in s else s)
             loaded.append(rec)

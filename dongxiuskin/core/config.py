@@ -11,6 +11,8 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
+from .fsutil import atomic_write_json, backup_corrupt_file
+
 DONGXIUSKIN_APP_DIR = Path(__file__).resolve().parents[2]
 
 
@@ -145,6 +147,8 @@ class DongxiuSkinConfig:
         if p.exists():
             try:
                 raw = json.loads(p.read_text(encoding="utf-8"))
+                if not isinstance(raw, dict):
+                    raise ValueError("config root must be a JSON object")
                 for k in list(asdict(cfg).keys()):
                     if k in raw and k != "extra":
                         if k == "mayhem_hotkeys" and isinstance(raw[k], dict):
@@ -155,9 +159,11 @@ class DongxiuSkinConfig:
                             cfg.mayhem_hotkeys = merged
                         else:
                             setattr(cfg, k, raw[k])
-                cfg.extra = raw.get("extra", {})
+                extra_val = raw.get("extra", {})
+                cfg.extra = dict(extra_val) if isinstance(extra_val, dict) else {}
             except (ValueError, OSError):
-                pass
+                backup_corrupt_file(p)
+        cfg._sanitize()
         # 新电脑若默认路径下没有 LOL（或被移动），自动全盘+进程+注册表探测并写回
         if not (cfg.game_path / "Game" / "League of Legends.exe").exists():
             found = _detect_lol_game_dir()
@@ -169,11 +175,27 @@ class DongxiuSkinConfig:
                     pass
         return cfg
 
+    def _sanitize(self) -> None:
+        """规整配置字段边界，防止外部手改或异常值导致启动崩溃。"""
+        try:
+            fs = float(self.font_scale)
+        except (TypeError, ValueError):
+            fs = 1.0
+        self.font_scale = max(0.5, min(3.0, fs))
+        if self.theme not in ("light", "dark"):
+            self.theme = "dark"
+        try:
+            port = int(self.bridge_port)
+        except (TypeError, ValueError):
+            port = 50000
+        self.bridge_port = port if 1024 <= port <= 65535 else 50000
+        if not isinstance(self.extra, dict):
+            self.extra = {}
+
     def save(self, path: str | os.PathLike | None = None) -> Path:
+        self._sanitize()
         p = Path(path) if path else DONGXIUSKIN_APP_DIR / "config.json"
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(json.dumps(asdict(self), ensure_ascii=False, indent=2), encoding="utf-8")
-        return p
+        return atomic_write_json(p, asdict(self), ensure_ascii=False, indent=2)
 
     def resolve(self, value: str | os.PathLike) -> Path:
         p = Path(value)

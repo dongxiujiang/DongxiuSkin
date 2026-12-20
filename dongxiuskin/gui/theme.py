@@ -106,9 +106,17 @@ def build_qss(name: str) -> str:
         font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif;
         outline: none;
     }}
-    QMainWindow, QWidget#RootCanvas {{
+    QMainWindow, QWidget#RootCanvas, QStackedWidget {{
         background-color: {t["bg0"]};
         color: {t["text1"]};
+    }}
+    QScrollArea, QScrollArea > QWidget > QWidget {{
+        background-color: transparent;
+        border: none;
+    }}
+    QLabel {{
+        color: {t["text1"]};
+        background-color: transparent;
     }}
     QFrame#Sidebar {{
         background-color: {t["bg1"]};

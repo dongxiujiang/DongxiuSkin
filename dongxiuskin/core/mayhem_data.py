@@ -19,6 +19,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
 
+from .fsutil import atomic_write_json
+
 
 def _build_repo_mirrors(repo: str, subdir: str = "data/mayhem") -> tuple[str, ...]:
     repo = repo.strip().strip("/")
@@ -148,9 +150,8 @@ class DongxiuSkinMayhemDataStore:
             return True
 
     def _save_custom_playstyles_locked(self) -> None:
-        self.data_dir.mkdir(parents=True, exist_ok=True)
         p = self.data_dir / "custom_playstyles.json"
-        p.write_text(json.dumps(self._custom_playstyles, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(p, self._custom_playstyles, ensure_ascii=False, indent=2)
 
     @property
     def synergy_rules(self) -> list[dict[str, Any]]:
