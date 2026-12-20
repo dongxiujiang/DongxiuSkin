@@ -1,0 +1,109 @@
+"""DongxiuSkin 30 轮深度优化专项回归测试（UI 几何、性能基准、多词搜索、快捷键、动态版本与线程清理）。"""
+from __future__ import annotations
+
+import os
+import tempfile
+import time
+import unittest
+from pathlib import Path
+
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QApplication
+
+from dongxiuskin.core.app import DongxiuSkinApp
+from dongxiuskin.core.config import DongxiuSkinConfig
+from dongxiuskin.core.library import DongxiuSkinLibrary
+from dongxiuskin.gui.mayhem_page import _HeroCard
+from dongxiuskin.gui.native_window import DongxiuSkinNativeWindow
+from dongxiuskin.gui.widgets import SkinTableModel
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class TestDongxiuSkinOptimizations(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls._app = QApplication.instance() or QApplication([])
+
+    def test_multi_token_search_and_o1_mark_downloaded(self) -> None:
+        model = SkinTableModel()
+        model.load_skins([
+            {"skin_id": 157009, "name": "Nightbringer Yasuo", "champion": "Yasuo", "patch": "16.24", "size": 20480, "path": ""},
+            {"skin_id": 99006, "name": "Star Guardian Lux", "champion": "Lux", "patch": "16.23", "size": 5600, "path": ""},
+        ])
+        # 空格分隔多关键词 AND 搜索
+        n1, _ = model.apply_filter(keyword="yasuo nightbringer")
+        self.assertEqual(n1, 1)
+        self.assertEqual(model.skin_at(0)["skin_id"], 157009)
+        n2, _ = model.apply_filter(keyword="lux 99006")
+        self.assertEqual(n2, 1)
+        # O(1) mark_downloaded 状态更新
+        self.assertFalse(model.find_by_id(99006)["downloaded"])
+        model.mark_downloaded(99006, True)
+        self.assertTrue(model.find_by_id(99006)["downloaded"])
+        # 主题切换同步刷新预缓存画刷
+        model.set_theme("dark")
+        self.assertIn("gold", model._brushes)
+
+    def test_library_load_index_fast_path_performance(self) -> None:
+        idx_path = ROOT / "data" / "dongxiuskin-library.json"
+        if not idx_path.exists():
+            self.skipTest("local index not present")
+        lib = DongxiuSkinLibrary(ROOT / "skins", idx_path)
+        t0 = time.perf_counter()
+        skins = lib.load_index()
+        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        self.assertGreater(len(skins), 1000)
+        # 放宽上限防止 CI 抖动，但远优于未优化前的 76ms+ 路径构造瓶颈
+        self.assertLess(elapsed_ms, 250.0)
+
+    def test_native_window_shortcuts_reset_filter_dynamic_patches_and_mayhem_grid_geometry(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="dxs_opt_") as td:
+            cfg = DongxiuSkinConfig.load()
+            cfg.log_path = str(Path(td) / "opt.log")
+            app = DongxiuSkinApp(config=cfg)
+            app.library.skins = [
+                {"skin_id": 157009, "name": "Nightbringer Yasuo", "champion": "Yasuo", "patch": "16.25", "size": 20480, "path": ""},
+                {"skin_id": 99006, "name": "Star Guardian Lux", "champion": "Lux", "patch": "16.22", "size": 5600, "path": ""},
+            ]
+            win = DongxiuSkinNativeWindow(app)
+            win._poll_timer.stop()
+            win.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen, True)
+            win.show()
+            self._app.processEvents()
+            try:
+                # 1. 搜索框清除按钮与动态版本下拉
+                self.assertTrue(win.edt_search.isClearButtonEnabled())
+                patch_items = [win.cmb_patch.itemData(i) for i in range(win.cmb_patch.count())]
+                self.assertIn("16.25", patch_items)
+                self.assertEqual(patch_items[1], "16.25")  # 最新版本排第一
+
+                # 2. 一键重置筛选
+                win.edt_search.setText("nonexistent_xyz")
+                win._apply_skin_filter()
+                self.assertIn("重置筛选", win.lbl_skin_perf.text())
+                win._reset_skin_filters()
+                self.assertEqual(win.edt_search.text(), "")
+                self.assertEqual(win.skin_model.rowCount(), 2)
+
+                # 3. 快捷键焦点切换
+                win._focus_active_search()
+                self.assertEqual(win.stack.currentIndex(), 1)
+
+                # 4. 海克斯英雄网格防抖与零纵向挤压校验
+                self.assertEqual(win.mayhem_page._hero_search_timer.interval(), 120)
+                win._switch_page(2)
+                self._app.processEvents()
+                cards = win.mayhem_page._grid_container.findChildren(_HeroCard)
+                self.assertGreater(len(cards), 0)
+                for card in cards[:14]:
+                    self.assertEqual(card.height(), 132)
+                    self.assertEqual(card.width(), 112)
+                # 确认容器高度足以容纳所有行不发生重叠挤压
+                self.assertGreaterEqual(win.mayhem_page._grid_container.height(), 160)
+            finally:
+                win.close()
+
+
+if __name__ == "__main__":
+    unittest.main()

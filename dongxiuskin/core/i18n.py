@@ -53,11 +53,18 @@ class DongxiuSkinZhMap:
         self._ensure_loaded()
 
     def champion_name(self, en_champ: str) -> str:
-        self._ensure_loaded()
-        key = str(en_champ or "").strip()
+        if not self._loaded:
+            self._ensure_loaded()
+        if not en_champ:
+            return ""
+        hit = self._champions.get(en_champ)
+        if hit:
+            return hit
+        key = str(en_champ).strip()
         if not key:
             return ""
-        hit = self._champions.get(key) or self._champions_lower.get(key.lower())
+        low = key.lower()
+        hit = self._champions.get(key) or self._champions_lower.get(low)
         if hit:
             return hit
         # 兼容极少数带语言后缀的包名，如 Jinx.en_US / Mordekaiser.en_US
@@ -66,13 +73,19 @@ class DongxiuSkinZhMap:
             hit = self._champions.get(base) or self._champions_lower.get(base.lower())
             if hit:
                 return hit
-        if key.lower() == "common":
+        if low == "common":
             return "通用"
         return key
 
     def champion_title(self, en_champ: str) -> str:
-        self._ensure_loaded()
-        key = str(en_champ or "").strip()
+        if not self._loaded:
+            self._ensure_loaded()
+        if not en_champ:
+            return ""
+        hit = self._titles.get(en_champ)
+        if hit:
+            return hit
+        key = str(en_champ).strip()
         if not key:
             return ""
         hit = self._titles.get(key) or self._titles_lower.get(key.lower())
@@ -91,10 +104,19 @@ class DongxiuSkinZhMap:
         return f"{zh} ({key})" if zh and zh != key else key
 
     def skin_name(self, skin_id: int | str, fallback: str = "") -> str:
-        self._ensure_loaded()
-        sid = str(skin_id or "").strip()
-        if sid and sid in self._skins:
-            return self._skins[sid]
+        if not self._loaded:
+            self._ensure_loaded()
+        if not skin_id:
+            return str(fallback or "")
+        sid = str(skin_id)
+        hit = self._skins.get(sid)
+        if hit is not None:
+            return hit
+        sid_s = sid.strip()
+        if sid_s != sid:
+            hit = self._skins.get(sid_s)
+            if hit is not None:
+                return hit
         return str(fallback or "")
 
     def search_haystack(self, skin_id: int | str, en_name: str, en_champ: str) -> str:

@@ -20,8 +20,8 @@ from PySide6.QtGui import QBrush, QColor, QFont, QPainter, QPen
 from PySide6.QtWidgets import QAbstractButton, QFrame, QHBoxLayout, QLabel, QWidget
 
 from ..core.i18n import (
-    dongxiuskin_search_haystack,
     dongxiuskin_zh_champion,
+    dongxiuskin_zh_champion_title,
     dongxiuskin_zh_skin,
 )
 from .theme import get_theme
@@ -105,9 +105,10 @@ class ToggleSwitch(QAbstractButton):
             track_border = QColor("#0284c7")
             knob_color = QColor("#ffffff")
         else:
-            track_bg = QColor("#cbd5e1")
-            track_border = QColor("#94a3b8")
-            knob_color = QColor("#ffffff")
+            dark_mode = self.palette().window().color().lightness() < 128
+            track_bg = QColor("#334155" if dark_mode else "#cbd5e1")
+            track_border = QColor("#475569" if dark_mode else "#94a3b8")
+            knob_color = QColor("#f8fafc" if dark_mode else "#ffffff")
         p.setBrush(track_bg)
         p.setPen(QPen(track_border, 1.2))
         p.drawRoundedRect(track_rect, 11, 11)
@@ -169,9 +170,24 @@ class SkinTableModel(QAbstractTableModel):
         self._theme_name: str = "light"
         self._mono_font = QFont("Consolas", 10)
         self._bold_font = QFont("Microsoft YaHei UI", 10, QFont.Weight.DemiBold)
+        self._brushes: dict[str, QBrush] = {}
+        self._rebuild_brushes()
+
+    def _rebuild_brushes(self) -> None:
+        t = get_theme(self._theme_name)
+        is_light = self._theme_name == "light"
+        self._brushes = {
+            "gold": QBrush(QColor(t["gold_bright"])),
+            "gold_bg": QBrush(QColor(t["gold_dim"])),
+            "teal": QBrush(QColor(t["teal"])),
+            "text2": QBrush(QColor(t["text2"])),
+            "dl_ok": QBrush(QColor("#059669" if is_light else "#34d399")),
+            "dl_no": QBrush(QColor("#d97706" if is_light else "#fbbf24")),
+        }
 
     def set_theme(self, theme_name: str) -> None:
         self._theme_name = theme_name
+        self._rebuild_brushes()
         if self._rows:
             self.dataChanged.emit(self.index(0, 0), self.index(len(self._rows) - 1, 5))
 
@@ -184,28 +200,42 @@ class SkinTableModel(QAbstractTableModel):
         prepared: list[dict[str, Any]] = []
         by_id: dict[int, dict[str, Any]] = {}
         by_champ: dict[str, list[dict[str, Any]]] = {}
+        champ_cache: dict[str, tuple[str, str]] = {}
+        path_exists = os.path.exists
+        zh_skin_fn = dongxiuskin_zh_skin
+        zh_champ_fn = dongxiuskin_zh_champion
+        zh_title_fn = dongxiuskin_zh_champion_title
         for s in skins:
             sid = int(s.get("skin_id", 0) or 0)
             name = str(s.get("name", ""))
             champ = str(s.get("champion", ""))
             patch = str(s.get("patch", ""))
             size = int(s.get("size", 0) or 0)
-            zh_name = dongxiuskin_zh_skin(sid, name)
-            zh_champ = dongxiuskin_zh_champion(champ)
+            zh_name = zh_skin_fn(sid, name)
+            cc = champ_cache.get(champ)
+            if cc is None:
+                cc = (zh_champ_fn(champ), zh_title_fn(champ))
+                champ_cache[champ] = cc
+            zh_champ, zh_title = cc
             p_str = str(s.get("path", ""))
-            dl = bool(p_str and os.path.exists(p_str))
+            dl = bool(p_str and path_exists(p_str))
+            kb = size / 1024.0
+            size_str = f"{kb:.0f} KB" if kb >= 10 else f"{kb:.1f} KB"
+            zh_lower = zh_name.lower()
             rec = {
                 "skin_id": sid,
                 "name": name,
                 "zh_name": zh_name,
+                "_zh_name_lower": zh_lower,
                 "champion": champ,
                 "zh_champion": zh_champ,
                 "patch": patch,
                 "size": size,
+                "_size_str": size_str,
                 "path": p_str,
                 "rel_path": str(s.get("rel_path", "")),
                 "downloaded": dl,
-                "_hay": dongxiuskin_search_haystack(sid, name, champ),
+                "_hay": f"{sid} {zh_lower} {zh_champ} {zh_title} {name} {champ}".lower(),
             }
             prepared.append(rec)
             by_id.setdefault(sid, rec)
@@ -219,17 +249,23 @@ class SkinTableModel(QAbstractTableModel):
 
     def mark_downloaded(self, skin_id: int, downloaded: bool = True) -> None:
         sid = int(skin_id)
-        for rec in self._all:
-            if rec["skin_id"] == sid:
-                rec["downloaded"] = downloaded
+        rec = self._by_id.get(sid)
+        if rec is None or rec.get("downloaded") == downloaded:
+            return
+        rec["downloaded"] = downloaded
         if self._rows:
             self.dataChanged.emit(self.index(0, 5), self.index(len(self._rows) - 1, 5))
 
     def refresh_downloaded_flags(self) -> None:
+        path_exists = os.path.exists
+        changed = False
         for rec in self._all:
             p = rec.get("path", "")
-            rec["downloaded"] = bool(p and os.path.exists(p))
-        if self._rows:
+            dl = bool(p and path_exists(p))
+            if rec.get("downloaded") != dl:
+                rec["downloaded"] = dl
+                changed = True
+        if changed and self._rows:
             self.dataChanged.emit(self.index(0, 5), self.index(len(self._rows) - 1, 5))
 
     def apply_filter(
@@ -241,15 +277,24 @@ class SkinTableModel(QAbstractTableModel):
         dl_state: str = "",
     ) -> tuple[int, float]:
         t0 = time.perf_counter()
-        kw = keyword.strip().lower()
+        tokens = [tok for tok in keyword.strip().lower().split() if tok]
         pool = self._by_champ.get(champion, []) if champion else self._all
-        if kw or patch or dl_state:
-            out = [
-                s for s in pool
-                if (not patch or s["patch"] == patch)
-                and (not dl_state or (dl_state == "downloaded" and s["downloaded"]) or (dl_state == "undownloaded" and not s["downloaded"]))
-                and (not kw or kw in s["_hay"])
-            ]
+        if tokens or patch or dl_state:
+            if len(tokens) == 1:
+                t_only = tokens[0]
+                out = [
+                    s for s in pool
+                    if (not patch or s["patch"] == patch)
+                    and (not dl_state or (dl_state == "downloaded" and s["downloaded"]) or (dl_state == "undownloaded" and not s["downloaded"]))
+                    and (t_only in s["_hay"])
+                ]
+            else:
+                out = [
+                    s for s in pool
+                    if (not patch or s["patch"] == patch)
+                    and (not dl_state or (dl_state == "downloaded" and s["downloaded"]) or (dl_state == "undownloaded" and not s["downloaded"]))
+                    and (not tokens or all(tok in s["_hay"] for tok in tokens))
+                ]
         else:
             out = list(pool)
 
@@ -258,7 +303,7 @@ class SkinTableModel(QAbstractTableModel):
         elif sort_mode == "size-desc":
             out.sort(key=lambda x: x["size"], reverse=True)
         elif sort_mode == "name-asc":
-            out.sort(key=lambda x: x["zh_name"].lower())
+            out.sort(key=lambda x: x["_zh_name_lower"])
 
         self.beginResetModel()
         self._rows = out
@@ -291,7 +336,6 @@ class SkinTableModel(QAbstractTableModel):
         row = self._rows[index.row()]
         col = index.column()
         is_def = row["skin_id"] == self._default_skin_id
-        t = get_theme(self._theme_name)
 
         if role == Qt.ItemDataRole.DisplayRole:
             if col == 0:
@@ -303,8 +347,7 @@ class SkinTableModel(QAbstractTableModel):
             if col == 3:
                 return row["patch"] or "-"
             if col == 4:
-                kb = row["size"] / 1024.0
-                return f"{kb:.0f} KB" if kb >= 10 else f"{kb:.1f} KB"
+                return row["_size_str"]
             if col == 5:
                 if is_def:
                     return "默认皮肤"
@@ -324,16 +367,16 @@ class SkinTableModel(QAbstractTableModel):
 
         if role == Qt.ItemDataRole.ForegroundRole:
             if col == 0 or is_def:
-                return QBrush(QColor(t["gold_bright"]))
+                return self._brushes["gold"]
             if col == 3:
-                return QBrush(QColor(t["teal"]))
+                return self._brushes["teal"]
             if col == 4:
-                return QBrush(QColor(t["text2"]))
+                return self._brushes["text2"]
             if col == 5:
-                return QBrush(QColor("#059669" if self._theme_name == "light" else "#34d399") if row.get("downloaded") else QColor("#d97706" if self._theme_name == "light" else "#fbbf24"))
+                return self._brushes["dl_ok"] if row.get("downloaded") else self._brushes["dl_no"]
 
         if role == Qt.ItemDataRole.BackgroundRole and is_def:
-            return QBrush(QColor(t["gold_dim"]))
+            return self._brushes["gold_bg"]
 
         if role == Qt.ItemDataRole.TextAlignmentRole:
             if col == 4:

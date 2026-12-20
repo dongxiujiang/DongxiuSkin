@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from PySide6.QtCore import QProcess, QThread, QTimer, Qt, Signal
-from PySide6.QtGui import QAction, QColor, QFont, QIcon, QTextCharFormat, QTextCursor
+from PySide6.QtGui import QAction, QColor, QFont, QIcon, QKeySequence, QShortcut, QTextCharFormat, QTextCursor
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QApplication,
@@ -116,6 +116,7 @@ class DongxiuSkinNativeWindow(QMainWindow):
         self._last_lcu_probe_ts: float = 0.0
         self._build_ui()
         self.toast = ToastOverlay(self)
+        self._setup_shortcuts()
         self._apply_theme(self.theme_name)
 
         champs = self.skin_model.load_skins(self.app.library.skins)
@@ -123,6 +124,7 @@ class DongxiuSkinNativeWindow(QMainWindow):
         self.cmb_champ.addItem(f"全部英雄 ({len(champs)})", "")
         for c in champs:
             self.cmb_champ.addItem(dongxiuskin_zh_champion_label(c), c)
+        self._populate_patch_combo()
         self.btn_nav_skins.setText(f"  皮肤列表 ({len(self.app.library.skins):,})")
         self.skin_model.set_default_skin_id(int(self.app.config.extra.get("default_skin_id", 0)))
 
@@ -517,8 +519,10 @@ class DongxiuSkinNativeWindow(QMainWindow):
         tb_filter.setSpacing(8)
         self.edt_search = QLineEdit(page)
         self.edt_search.setMinimumWidth(220)
-        self.edt_search.setPlaceholderText("输入中文/英文皮肤名、英雄名或编号秒搜（例如：亚索 / 黑夜使者 / 157009）...")
+        self.edt_search.setClearButtonEnabled(True)
+        self.edt_search.setPlaceholderText("输入中文/英文皮肤名、英雄名或编号（支持空格多词秒搜，Ctrl+F 聚焦）...")
         self.edt_search.textChanged.connect(lambda _: self._search_timer.start())
+        self.edt_search.returnPressed.connect(lambda: self.tbl_skins.setFocus())
 
         self.cmb_champ = QComboBox(page)
         self.cmb_champ.setMinimumWidth(148)
@@ -572,11 +576,17 @@ class DongxiuSkinNativeWindow(QMainWindow):
         tb_filter.addWidget(self.cmb_sort)
         lay.addLayout(tb_filter)
 
+        self.btn_reset_filter = QPushButton("重置筛选", page)
+        self.btn_reset_filter.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_reset_filter.setToolTip("一键清空搜索关键词与全部下拉筛选条件")
+        self.btn_reset_filter.clicked.connect(self._reset_skin_filters)
+
         tb_actions = QHBoxLayout()
         tb_actions.setSpacing(8)
         tb_actions.addWidget(btn_def)
         tb_actions.addWidget(btn_try)
         tb_actions.addWidget(self.btn_dl_skin)
+        tb_actions.addWidget(self.btn_reset_filter)
         tb_actions.addStretch(1)
         tb_actions.addWidget(self.btn_sync_skins)
         lay.addLayout(tb_actions)
@@ -1000,8 +1010,8 @@ class DongxiuSkinNativeWindow(QMainWindow):
     def _run_bg(self, fn: Callable[[], Any], on_done: Callable[[Any], None]) -> None:
         w = WorkerThread(fn, self)
         self._workers.append(w)
-        w.finished_ok.connect(lambda res: (on_done(res), self._workers.remove(w)))
-        w.finished_err.connect(lambda err: (self._append_log("err", err), self.toast.show_message(err, "err"), self._workers.remove(w)))
+        w.finished_ok.connect(lambda res: (on_done(res), self._prune_worker(w)))
+        w.finished_err.connect(lambda err: (self._append_log("err", err), self.toast.show_message(err, "err"), self._prune_worker(w)))
         w.start()
 
     def _on_activate_ifeo(self) -> None:
@@ -1073,7 +1083,40 @@ class DongxiuSkinNativeWindow(QMainWindow):
             sort_mode=str(self.cmb_sort.currentData() or "default"),
             dl_state=str(self.cmb_dl_state.currentData() or ""),
         )
-        self.lbl_skin_perf.setText(f"找到 {count:,} / {len(self.app.library.skins):,} 款 · {ms:.1f} ms")
+        if count == 0 and len(self.app.library.skins) > 0:
+            self.lbl_skin_perf.setText(f"未找到匹配皮肤 · 可点「重置筛选」 · {ms:.1f} ms")
+        else:
+            self.lbl_skin_perf.setText(f"找到 {count:,} / {len(self.app.library.skins):,} 款 · {ms:.1f} ms")
+
+    def _populate_patch_combo(self) -> None:
+        """从实际皮肤索引动态生成版本号下拉项（最新版本号排最前），避免版本硬编码过时。"""
+        def _ver_key(v: str) -> tuple[int, ...]:
+            parts = []
+            for seg in v.split("."):
+                try:
+                    parts.append(int(seg))
+                except ValueError:
+                    parts.append(0)
+            return tuple(parts)
+
+        patches = sorted(
+            {str(s.get("patch") or "").strip() for s in self.app.library.skins if str(s.get("patch") or "").strip()},
+            key=_ver_key,
+            reverse=True,
+        )
+        if not patches:
+            patches = ["16.23", "16.22", "16.21"]
+        prev = str(self.cmb_patch.currentData() or "")
+        self.cmb_patch.blockSignals(True)
+        try:
+            self.cmb_patch.clear()
+            self.cmb_patch.addItem("全部版本", "")
+            for p in patches:
+                self.cmb_patch.addItem(f"版本 {p}", p)
+            idx = self.cmb_patch.findData(prev)
+            self.cmb_patch.setCurrentIndex(idx if idx >= 0 else 0)
+        finally:
+            self.cmb_patch.blockSignals(False)
 
     def _selected_skin(self) -> dict[str, Any] | None:
         idx = self.tbl_skins.currentIndex()
@@ -1207,15 +1250,23 @@ class DongxiuSkinNativeWindow(QMainWindow):
         a_dl = QAction("手动下载这款皮肤" if not skin.get("downloaded") else "已下载到本地", self)
         a_dl.setEnabled(not skin.get("downloaded"))
         a_copy = QAction("复制皮肤编号", self)
+        a_copy_name = QAction("复制皮肤名称", self)
+        a_filter_champ = QAction(f"只看「{skin.get('zh_champion') or skin.get('champion') or '该英雄'}」全部皮肤", self)
         a_def.triggered.connect(self._on_set_selected_default)
         a_try.triggered.connect(self._on_try_selected_skin)
         a_dl.triggered.connect(self._on_download_selected_skin)
         a_copy.triggered.connect(lambda: (QApplication.clipboard().setText(str(skin["skin_id"])), self.toast.show_message("已复制皮肤编号", "ok")))
+        a_copy_name.triggered.connect(lambda: (QApplication.clipboard().setText(str(skin.get("zh_name") or skin.get("name") or "")), self.toast.show_message("已复制皮肤名称", "ok")))
+        champ_en = str(skin.get("champion") or "")
+        a_filter_champ.setEnabled(bool(champ_en))
+        a_filter_champ.triggered.connect(lambda: self._filter_by_champion(champ_en))
         menu.addAction(a_def)
         menu.addAction(a_try)
         menu.addAction(a_dl)
         menu.addSeparator()
+        menu.addAction(a_filter_champ)
         menu.addAction(a_copy)
+        menu.addAction(a_copy_name)
         menu.exec(self.tbl_skins.viewport().mapToGlobal(pos))
 
     def _append_log(self, tag: str, msg: str) -> None:
@@ -1537,8 +1588,8 @@ class DongxiuSkinNativeWindow(QMainWindow):
             self._refresh_mayhem_status()
             self.toast.show_message(msg, "ok" if ok else "err")
 
-        w.finished_ok.connect(_done)
-        w.finished_err.connect(lambda err: _done((False, err)))
+        w.finished_ok.connect(lambda res: (_done(res), self._prune_worker(w)))
+        w.finished_err.connect(lambda err: (_done((False, err)), self._prune_worker(w)))
         self._workers.append(w)
         w.start()
 
@@ -1557,9 +1608,90 @@ class DongxiuSkinNativeWindow(QMainWindow):
             self.mayhem_page.btn_preview.setText("关闭浮层预览")
             self.toast.show_message("已显示浮层预览（按住 Alt 键可拖动位置或点击修正海克斯）", "info")
 
+    def _prune_worker(self, w: WorkerThread) -> None:
+        try:
+            self._workers.remove(w)
+        except ValueError:
+            pass
+
+    def _setup_shortcuts(self) -> None:
+        self._shortcuts: list[QShortcut] = []
+        for idx in range(5):
+            sc = QShortcut(QKeySequence(f"Ctrl+{idx + 1}"), self)
+            sc.activated.connect(lambda i=idx: self._switch_page(i))
+            self._shortcuts.append(sc)
+        sc_find = QShortcut(QKeySequence("Ctrl+F"), self)
+        sc_find.activated.connect(self._focus_active_search)
+        self._shortcuts.append(sc_find)
+        sc_esc = QShortcut(QKeySequence("Escape"), self)
+        sc_esc.activated.connect(self._on_escape_shortcut)
+        self._shortcuts.append(sc_esc)
+
+    def _focus_active_search(self) -> None:
+        idx = self.stack.currentIndex()
+        if idx == 2:
+            if self.mayhem_page.inner_stack.currentIndex() == 0:
+                self.mayhem_page.ed_champ_search.setFocus()
+                self.mayhem_page.ed_champ_search.selectAll()
+            else:
+                self.mayhem_page.ed_aug_search.setFocus()
+                self.mayhem_page.ed_aug_search.selectAll()
+            return
+        if idx != 1:
+            self._switch_page(1)
+        self.edt_search.setFocus()
+        self.edt_search.selectAll()
+
+    def _on_escape_shortcut(self) -> None:
+        idx = self.stack.currentIndex()
+        if idx == 1 and self.edt_search.text():
+            self.edt_search.clear()
+        elif idx == 2:
+            if self.mayhem_page.inner_stack.currentIndex() == 1:
+                self.mayhem_page.inner_stack.setCurrentIndex(0)
+            elif self.mayhem_page.ed_champ_search.text():
+                self.mayhem_page.ed_champ_search.clear()
+
+    def _reset_skin_filters(self) -> None:
+        self.edt_search.blockSignals(True)
+        self.cmb_champ.blockSignals(True)
+        self.cmb_patch.blockSignals(True)
+        self.cmb_dl_state.blockSignals(True)
+        self.cmb_sort.blockSignals(True)
+        try:
+            self.edt_search.clear()
+            self.cmb_champ.setCurrentIndex(0)
+            self.cmb_patch.setCurrentIndex(0)
+            self.cmb_dl_state.setCurrentIndex(0)
+            self.cmb_sort.setCurrentIndex(0)
+        finally:
+            self.edt_search.blockSignals(False)
+            self.cmb_champ.blockSignals(False)
+            self.cmb_patch.blockSignals(False)
+            self.cmb_dl_state.blockSignals(False)
+            self.cmb_sort.blockSignals(False)
+        self._apply_skin_filter()
+        self.toast.show_message("已重置全部皮肤筛选条件", "info")
+
+    def _filter_by_champion(self, champ_en: str) -> None:
+        idx = self.cmb_champ.findData(champ_en)
+        if idx >= 0:
+            self.cmb_champ.setCurrentIndex(idx)
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        if hasattr(self, "toast") and self.toast.isVisible():
+            x = max(16, self.width() - self.toast.width() - 22)
+            y = max(16, self.height() - self.toast.height() - 22)
+            self.toast.move(x, y)
+
     def closeEvent(self, event) -> None:
         try:
             self.mayhem_ctrl.stop()
+        except Exception:
+            pass
+        try:
+            self.mayhem_page.shutdown()
         except Exception:
             pass
         self._stop_all_background()

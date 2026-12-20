@@ -108,9 +108,8 @@ class DongxiuSkinLibrary:
             if raw:
                 s = str(raw)
                 if not os.path.isabs(s):
-                    # 防止恶意或损坏索引通过 ".." 逃逸皮肤库目录
-                    norm_parts = Path(s.replace("\\", "/")).parts
-                    if ".." in norm_parts:
+                    # 快速路径防穿越：仅当包含 ".." 时才拆段校验，避免对 11,000+ 条目重复构造 Path
+                    if ".." in s and ".." in Path(s.replace("\\", "/")).parts:
                         continue
                     rec["rel_path"] = s
                     rec["path"] = root_prefix + (s.replace("/", sep) if "/" in s else s)

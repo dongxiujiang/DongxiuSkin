@@ -233,6 +233,15 @@ def build_qss(name: str) -> str:
         border: 1px solid {t["border"]};
         border-radius: 9px;
     }}
+    QFrame#HeroGridCard {{
+        background-color: {t["bg2"]};
+        border: 1px solid {t["border"]};
+        border-radius: 10px;
+    }}
+    QFrame#HeroGridCard:hover {{
+        background-color: {t["accent_dim"]};
+        border: 1.5px solid {t["border_accent"]};
+    }}
     QFrame#SubCard[state="done"] {{
         background-color: {t["ok_dim"]};
         border: 1px solid {t["ok"]};

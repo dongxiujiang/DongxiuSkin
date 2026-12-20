@@ -9,7 +9,7 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Callable
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QFont, QPixmap
 from PySide6.QtWidgets import (
     QAbstractItemView,
@@ -26,6 +26,7 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QPushButton,
     QScrollArea,
+    QSizePolicy,
     QStackedWidget,
     QTableWidget,
     QTableWidgetItem,
@@ -265,19 +266,19 @@ def _strength_tag(wr: float) -> tuple[str, str]:
 
 
 class _HeroCard(QFrame):
-    """英雄选择网格中的单个英雄卡片（点击进入整合详情页）。"""
+    """英雄选择网格中的单个英雄卡片（点击进入整合详情页，带悬停高亮反馈）。"""
 
     clicked = Signal(str)
 
     def __init__(self, cid: str, name: str, wr: float, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.cid = cid
-        self.setObjectName("SubCard")
-        self.setFixedSize(108, 128)
+        self.setObjectName("HeroGridCard")
+        self.setFixedSize(112, 132)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
 
         lay = QVBoxLayout(self)
-        lay.setContentsMargins(6, 7, 6, 6)
+        lay.setContentsMargins(6, 8, 6, 7)
         lay.setSpacing(4)
         lay.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
@@ -296,7 +297,7 @@ class _HeroCard(QFrame):
         tag_txt, tag_col = _strength_tag(wr)
         lbl_wr = QLabel(f"{tag_txt} · {wr * 100:.1f}%", self)
         lbl_wr.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        lbl_wr.setStyleSheet(f"color: {tag_col}; font-size: 10px; font-weight: 700;")
+        lbl_wr.setStyleSheet(f"color: {tag_col}; font-size: 10.5px; font-weight: 700;")
 
         lay.addWidget(self.lbl_avatar, 0, Qt.AlignmentFlag.AlignCenter)
         lay.addWidget(lbl_name)
@@ -354,12 +355,24 @@ class MayhemExplorerPage(QWidget):
         self._fetching_champs: set[str] = set()
         self._grid_rendered: bool = False
         self._pool = ThreadPoolExecutor(max_workers=2, thread_name_prefix="MayhemIcon")
+        self._hero_search_timer = QTimer(self)
+        self._hero_search_timer.setSingleShot(True)
+        self._hero_search_timer.setInterval(120)
+        self._hero_search_timer.timeout.connect(self._render_hero_grid)
 
         self._sig_item_icon.connect(self._on_item_icon_loaded)
         self._sig_champ_icon.connect(self._on_champ_icon_loaded)
 
         self._build_ui(initial_enabled)
         self.reload_data(defer_grid=True)
+
+    def shutdown(self) -> None:
+        """关闭页面后台图标加载线程池，防止退出时线程泄漏。"""
+        self._hero_search_timer.stop()
+        try:
+            self._pool.shutdown(wait=False, cancel_futures=True)
+        except Exception:
+            pass
 
     def showEvent(self, event) -> None:
         super().showEvent(event)
@@ -434,7 +447,7 @@ class MayhemExplorerPage(QWidget):
         self.ed_champ_search.setPlaceholderText("搜索英雄名 / 外号（如 剑圣、盲僧、石头人、压缩、EZ、女警、火男）/ 拼音首字母...")
         self.ed_champ_search.setClearButtonEnabled(True)
         self.ed_champ_search.setMinimumHeight(34)
-        self.ed_champ_search.textChanged.connect(self._render_hero_grid)
+        self.ed_champ_search.textChanged.connect(lambda _=None: self._hero_search_timer.start())
         top.addWidget(self.ed_champ_search, 1)
 
         self.cmb_strength = QComboBox(view)
@@ -461,13 +474,16 @@ class MayhemExplorerPage(QWidget):
         grp_row.addWidget(self.lbl_hero_count)
         v_lay.addLayout(grp_row)
 
-        # 英雄头像滚动网格
+        # 英雄头像滚动网格（固定行高避免 150% 高 DPI 下卡片纵向挤压）
         self.grid_scroll = QScrollArea(view)
         self.grid_scroll.setWidgetResizable(True)
         self.grid_scroll.setFrameShape(QFrame.Shape.NoFrame)
+        self.grid_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        self.grid_scroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         self._grid_container = QWidget()
+        self._grid_container.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self._grid_lay = QGridLayout(self._grid_container)
-        self._grid_lay.setContentsMargins(2, 2, 2, 2)
+        self._grid_lay.setContentsMargins(4, 4, 4, 8)
         self._grid_lay.setSpacing(10)
         self._grid_lay.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
         self.grid_scroll.setWidget(self._grid_container)
@@ -787,6 +803,8 @@ class MayhemExplorerPage(QWidget):
             card.clicked.connect(self.select_champion_by_id)
             self._request_champ_icon(cid, card.lbl_avatar, 64)
             self._grid_lay.addWidget(card, idx // cols, idx % cols)
+        rows = (len(filtered) + cols - 1) // cols if filtered else 1
+        self._grid_container.setFixedHeight(max(160, rows * (132 + 10) + 12))
 
     # ---- 图标异步缓存加载 ----
     def _request_champ_icon(self, cid: str, lbl: QLabel, size: int) -> None:
