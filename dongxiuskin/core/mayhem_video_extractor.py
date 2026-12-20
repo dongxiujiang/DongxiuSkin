@@ -225,6 +225,7 @@ class VideoExtractionResult:
     video_id: str = ""
     title: str = ""
     author: str = ""
+    creator_fans: int = 0
     views: int = 0
     duration_sec: int = 0
     transcript_source: str = ""  # "subtitle" | "asr" | "metadata_only"
@@ -451,6 +452,64 @@ class DongxiuSkinMayhemVideoExtractor:
         is_bili = "bilibili.com" in url.lower() or "b23.tv" in url.lower()
         is_douyin = "douyin.com" in url.lower() or "iesdouyin.com" in url.lower()
         bili_authed = bool(get_auth_status(self.store.data_dir).get("bilibili_logged_in"))
+        if is_bili or is_douyin:
+            # 国内 B站/抖音 直连，避免经过本地代理触发 30s 超时或限速
+            common_opts["proxy"] = ""
+            common_opts["socket_timeout"] = 18
+            common_opts["retries"] = 2
+
+        # 0.5) B站已登录直连官方/AI 字幕极速通道（~0.7s/条，绕开 yt-dlp 启动与代理延迟）
+        if is_bili and bili_authed:
+            m_bv = _BVID_RE.search(url)
+            if m_bv:
+                bvid = m_bv.group(0)
+                try:
+                    bili_ck = build_cookie_header_for_domain(self.store.data_dir, "bilibili.com")
+                    direct_opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+                    hdr = {
+                        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+                        "Referer": "https://www.bilibili.com/",
+                        "Cookie": bili_ck,
+                    }
+                    v_req = urllib.request.Request(f"https://api.bilibili.com/x/web-interface/view?bvid={bvid}", headers=hdr)
+                    with direct_opener.open(v_req, timeout=8) as vr:
+                        v_obj = json.loads(vr.read().decode("utf-8", "replace"))
+                    v_data = v_obj.get("data") or {}
+                    v_cid = v_data.get("cid")
+                    if v_cid:
+                        p_req = urllib.request.Request(
+                            f"https://api.bilibili.com/x/player/wbi/v2?bvid={bvid}&cid={v_cid}", headers=hdr
+                        )
+                        with direct_opener.open(p_req, timeout=8) as pr:
+                            p_obj = json.loads(pr.read().decode("utf-8", "replace"))
+                        subs = ((p_obj.get("data") or {}).get("subtitle") or {}).get("subtitles") or []
+                        if subs:
+                            surl = str(subs[0].get("subtitle_url") or "")
+                            if surl.startswith("//"):
+                                surl = "https:" + surl
+                            if surl.startswith("http"):
+                                with direct_opener.open(urllib.request.Request(surl, headers=hdr), timeout=8) as sr:
+                                    s_obj = json.loads(sr.read().decode("utf-8", "replace"))
+                                sub_fast = "。".join(
+                                    str(it.get("content") or "").strip()
+                                    for it in (s_obj.get("body") or [])
+                                    if str(it.get("content") or "").strip()
+                                )
+                                if len(sub_fast) >= 60:
+                                    return (
+                                        {
+                                            "title": str(v_data.get("title") or ""),
+                                            "description": str(v_data.get("desc") or ""),
+                                            "uploader": str((v_data.get("owner") or {}).get("name") or ""),
+                                            "view_count": int((v_data.get("stat") or {}).get("view") or 0),
+                                            "duration": int(v_data.get("duration") or 0),
+                                            "id": bvid,
+                                        },
+                                        sub_fast,
+                                        None,
+                                    )
+                except Exception:
+                    pass
 
         # 0) 抖音直连快速路径：通过 iesdouyin 移动端分享页直拿 MP4 流，彻底绕开 yt-dlp "Fresh cookies" 限制
         if is_douyin:
@@ -1139,8 +1198,10 @@ class DongxiuSkinMayhemVideoExtractor:
         self,
         champion_id: int | str,
         limit: int = 3,
+        min_followers: int = 30000,
+        min_play: int = 20000,
     ) -> list[dict[str, Any]]:
-        """在 B 站精准检索指定英雄的海克斯大乱斗教学向高播视频（优先出装/攻略/焚诀/教程，过滤纯云顶/无关视频）。"""
+        """在 B 站精准检索指定英雄的海克斯大乱斗头部高播教学视频（硬卡粉丝数 >= min_followers 且播放量 >= min_play）。"""
         cid = str(champion_id)
         champ = self.store.champions.get(cid) or {}
         cname = str(champ.get("name") or "")
@@ -1150,33 +1211,57 @@ class DongxiuSkinMayhemVideoExtractor:
         # 查找国服常用简称（如 泰达米尔 -> 蛮王，普朗克 -> 船长）
         nick = next((k for k, v in _CN_CHAMP_NICKNAMES.items() if v == cname and not k.isascii()), cname)
         queries = [
-            f"海克斯大乱斗 {nick} 教学 出装",
-            f"海克斯大乱斗 {nick} 黑科技 套路",
+            f"海克斯大乱斗 {nick} 出装 教学",
+            f"海克斯大乱斗 {nick}",
         ]
-        ctx = ssl.create_default_context()
         bili_cookie_hdr = build_cookie_header_for_domain(self.store.data_dir, "bilibili.com")
         headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
             "Referer": "https://search.bilibili.com/",
             "Cookie": bili_cookie_hdr or "buvid3=00000000-0000-0000-0000-000000000000infoc;",
         }
         seen_bv: set[str] = set()
         candidates: list[dict[str, Any]] = []
         exclude_re = re.compile(r"(云顶|金铲铲|铲子|羁绊|手游|吃鸡|三星四费|三星五费|小程序|盘点|全英雄|全位置)")
-        teach_re = re.compile(r"(教学|攻略|焚诀|出装|路线|原理|套路|黑科技|玩法|大法师|居家办公|无限|踢踏舞|心之钢|珠光)")
+        teach_re = re.compile(r"(教学|攻略|焚诀|焚决|出装|路线|原理|套路|黑科技|玩法|大法师|居家办公|无限|踢踏舞|心之钢|珠光)")
 
         import time as _time
 
+        fans_cache: dict[str, int] = getattr(self, "_bili_fans_cache", {})
+        self._bili_fans_cache = fans_cache
+        direct_opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+        def _get_fans(mid_s: str) -> int:
+            if not mid_s:
+                return 0
+            if mid_s in fans_cache:
+                return fans_cache[mid_s]
+            try:
+                f_req = urllib.request.Request(f"https://api.bilibili.com/x/relation/stat?vmid={mid_s}", headers=headers)
+                with direct_opener.open(f_req, timeout=6) as fr:
+                    fd = json.loads(fr.read().decode("utf-8", "replace"))
+                val = int((fd.get("data") or {}).get("follower") or 0)
+                fans_cache[mid_s] = val
+                return val
+            except Exception:
+                return 0
+
         for q_idx, kw in enumerate(queries):
             if q_idx > 0:
-                _time.sleep(1.2)
-            url = "https://api.bilibili.com/x/web-interface/search/type?search_type=video&page=1&page_size=10&keyword=" + urllib.parse.quote(kw)
+                if len(candidates) >= limit:
+                    break
+                _time.sleep(0.4)
+            url = (
+                "https://api.bilibili.com/x/web-interface/search/type"
+                "?search_type=video&order=click&page=1&page_size=20&keyword="
+                + urllib.parse.quote(kw)
+            )
             try:
                 req = urllib.request.Request(url, headers=headers)
-                with urllib.request.urlopen(req, timeout=12, context=ctx) as resp:
+                with direct_opener.open(req, timeout=10) as resp:
                     data = json.loads(resp.read().decode("utf-8", "replace"))
                 if int(data.get("code") or 0) != 0:
-                    _time.sleep(2.5)
+                    _time.sleep(2.0)
                     continue
                 for it in ((data.get("data") or {}).get("result") or []):
                     bvid = str(it.get("bvid") or "").strip()
@@ -1191,7 +1276,17 @@ class DongxiuSkinMayhemVideoExtractor:
                     if not any(k in (title + desc) for k in ("海克斯大乱斗", "海斗", "符文大乱斗", "大乱斗")):
                         continue
                     play = int(it.get("play") or 0)
-                    if play < 800:
+                    if play < 2000:
+                        continue
+                    mid_s = str(it.get("mid") or "").strip()
+                    fans = _get_fans(mid_s) if min_followers > 0 else 0
+                    if min_followers > 0:
+                        # 真头部双档门槛：20W+大粉博主播放>=2000即采纳；3W+中头部需播放>=min_play(默认2万)
+                        is_super_head = fans >= 200000 and play >= 2000
+                        is_normal_head = fans >= min_followers and play >= min_play
+                        if not (is_super_head or is_normal_head):
+                            continue
+                    elif play < min_play:
                         continue
                     dur_str = str(it.get("duration") or "0:0")
                     dur_sec = 0
@@ -1200,11 +1295,14 @@ class DongxiuSkinMayhemVideoExtractor:
                         dur_sec = p[0] * 60 + p[1] if len(p) == 2 else (p[0] * 3600 + p[1] * 60 + p[2] if len(p) == 3 else 0)
                     except Exception:
                         dur_sec = 0
-                    # 教学视频优先（1~12分钟、标题含教学/出装/套路词加权）
-                    score = play * (2.2 if teach_re.search(title) else 1.0) * (1.5 if 45 <= dur_sec <= 720 else 0.7)
+                    # 头部大粉 + 教学视频加权
+                    fans_boost = 1.6 if fans >= 100000 else 1.2
+                    score = play * fans_boost * (2.0 if teach_re.search(title) else 1.0) * (1.4 if 45 <= dur_sec <= 780 else 0.7)
                     seen_bv.add(bvid)
                     candidates.append({
                         "bvid": bvid,
+                        "mid": mid_s,
+                        "fans": fans,
                         "url": f"https://www.bilibili.com/video/{bvid}",
                         "title": title,
                         "author": str(it.get("author") or ""),
@@ -1374,9 +1472,12 @@ def build_creator_playstyle_entries(
         entry["creator"] = author
         entry["creators"] = [author]
         entry["creatorCount"] = 1
+        fans_val = int(getattr(r, "creator_fans", 0) or 0)
+        entry["creatorFans"] = fans_val
         entry["prerequisiteTags"] = prereqs
         entry["sourceUrls"] = [surl] if surl else []
-        entry["hotTag"] = f"{'🎵' if is_dy else '📺'} {author}"
+        fans_txt = f" · {fans_val / 10000:.1f}万粉" if fans_val >= 10000 else ""
+        entry["hotTag"] = f"{'🎵' if is_dy else '📺'} {author}{fans_txt}"
         entries.append(entry)
 
     return entries

@@ -298,10 +298,14 @@ class TestMayhemEngine(unittest.TestCase):
             "不应再刷屏生成 dynamic_aug_ 单符文路线",
         )
 
-        # 3) 验证全部 238 个国服海克斯在无真实套路直接命中时仍可由引擎给出有效 6 件套
+        # 3) 验证全部 238 个国服海克斯均能给出有效推荐（视频实证保持原件数不乱补装，统计方案满 5~6 件）
         for aid in list(self.store.augments.keys())[:40]:
             st = self.engine.recommend_playstyles(54, picked_ids=[aid])
-            self.assertTrue(st and len(st[0].items) >= 5)
+            self.assertTrue(st)
+            if st[0].source_url:
+                self.assertGreaterEqual(len(st[0].items), 2)
+            else:
+                self.assertGreaterEqual(len(st[0].items), 5)
 
         # 4) 验证 AD 英雄（易 11）选珠光护手不再被错推法师之靴/影焰
         yi_adv = self.engine.recommend_build(11, picked_ids=[jewel.augment_id])
