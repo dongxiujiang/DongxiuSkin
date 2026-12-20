@@ -114,7 +114,7 @@ def build_qss(name: str) -> str:
         background-color: transparent;
         border: none;
     }}
-    QLabel {{
+    QLabel, QCheckBox {{
         color: {t["text1"]};
         background-color: transparent;
     }}
