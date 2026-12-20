@@ -39,10 +39,10 @@
   },
   "live_patch": "26.24",
   "cn_patch": "16.24",
-  "cn_sync_at": "2026-12-19T11:45:57Z",
-  "bili_sync_at": "2026-12-19T11:45:57Z",
+  "cn_sync_at": "2026-12-20T10:01:21Z",
+  "bili_sync_at": "2026-12-20T09:39:54Z",
   "live_sig": "26.24:305:415:201",
-  "live_sync_at": "2026-12-19T11:45:57Z",
+  "live_sync_at": "2026-12-20T10:01:21Z",
   "augments_count": 311,
-  "trending_count": 542
+  "trending_count": 0
 }

@@ -544,77 +544,10 @@ def sync_live_mayhem_data(data_dir: Path, force: bool = False) -> LiveSyncSummar
             cleaned_list.append(p)
         tp_map[cid] = cleaned_list
 
+    # 4a/4b/4c) 不再向 trending_playstyles.json 注入未经过视频实证的 arammayhem.com 猜测套路或纯标题猜测条目；
+    # 全部英雄套路由 B站 + 抖音头部教学主播池（creator_pool.json）经字幕/本地ASR逐字稿交叉对比提取后写入。
     builds_added = 0
-    # 4a) 合并 search-index combos
-    for c in online_combos:
-        ckey = re.sub(r"[^a-zA-Z0-9]+", "", str(c.get("championId") or "")).lower()
-        cid = en_to_cid.get(ckey)
-        if not cid or cid not in champs_map:
-            continue
-        aug_names = [aug_slug_to_zh.get(aid, "") for aid in (c.get("augmentIds") or [])]
-        aug_names = [a for a in aug_names if a in valid_aug_names]
-        desc = _clean_desc(str((c.get("desc") or {}).get("zh-CN") or ""))
-        if not aug_names or not desc:
-            continue
-        plist = tp_map.setdefault(cid, [])
-        primary = aug_names[0]
-        if any(primary in (p.get("coreAugments") or []) or primary in str(p.get("name") or "") for p in plist):
-            continue
-        cname = str(champs_map[cid].get("name") or cid)
-        tier = str(c.get("tier") or "S")
-        plist.append({
-            "id": f"am_combo_{cid}_{c.get('slug', builds_added)}",
-            "name": f"{primary}·{cname}热门流",
-            "platform": "抖音·B站热门",
-            "hotTag": "T0上分" if tier in ("S+", "S") else "黑科技",
-            "summary": desc,
-            "coreAugments": aug_names[:3],
-            "optionalAugments": [],
-            "coreItemIds": _pick_coherent_core_items(champs_map[cid], aug_names, desc, valid_item_ids),
-            "whenToUse": f"抽到【{' / '.join(aug_names[:2])}】即可直接成型",
-            "whenNotToUse": "",
-        })
-        builds_added += 1
-
-    # 4b) 合并 combo-index-data.json 社区最新黑科技卡片
-    for card in combo_cards:
-        ckey = re.sub(r"[^a-zA-Z0-9]+", "", str(card.get("championId") or "")).lower()
-        cid = en_to_cid.get(ckey)
-        if not cid or cid not in champs_map:
-            continue
-        aug_slug = str(card.get("augmentId") or "")
-        primary = aug_slug_to_zh.get(aug_slug, "")
-        if not primary or primary not in valid_aug_names:
-            continue
-        title = str(card.get("title") or "").strip()
-        desc = _clean_desc(str(card.get("description") or card.get("summary") or ""))
-        if not title or not desc:
-            continue
-        plist = tp_map.setdefault(cid, [])
-        if any(p.get("name") == title or primary in (p.get("coreAugments") or []) for p in plist):
-            continue
-        plist.append({
-            "id": f"am_card_{cid}_{card.get('id', builds_added)}",
-            "name": title,
-            "platform": "抖音·B站热门",
-            "hotTag": "黑科技",
-            "summary": desc,
-            "coreAugments": [primary],
-            "optionalAugments": [],
-            "coreItemIds": _pick_coherent_core_items(champs_map[cid], [primary], f"{title} {desc}", valid_item_ids),
-            "whenToUse": f"抽到【{primary}】即可直接成型",
-            "whenNotToUse": "",
-        })
-        builds_added += 1
-
-    # 4c) 同步 B站公开搜索海克斯大乱斗热门套路（国内免代理直连）
     bili_ok = False
-    bili_added = 0
-    if bili_due:
-        bili_ok, bili_added = sync_bilibili_playstyles(
-            champs_map, aug_map, items_map, tp_map, _pick_coherent_core_items, timeout=10.0
-        )
-        builds_added += bili_added
 
     # 5) 原子写回全部数据文件 + 更新 manifest.json（保留上游 patch 供增量比对，live_patch 展示最新实时版本，cn_patch 记录国服官方版本）
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

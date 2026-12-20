@@ -44,6 +44,13 @@ ITEM_SLANG_TO_NAME: dict[str, str] = {
     "纳时之牙": "纳什之牙",
     "纳什": "纳什之牙",
     "那时": "纳什之牙",
+    "纳士之亚": "纳什之牙",
+    "纳士": "纳什之牙",
+    "电刀": "斯塔缇克电刃",
+    "大面": "兰德里的折磨",
+    "黄昏与黎明": "黄昏与黎明",
+    "皇后的黎明": "黄昏与黎明",
+    "黄昏与另一名": "黄昏与黎明",
     "无邀": "巫妖之祸",
     "无腰": "巫妖之祸",
     "巫妖": "巫妖之祸",
@@ -120,6 +127,8 @@ ITEM_SLANG_TO_NAME: dict[str, str] = {
     "证分": "振奋盔甲",
     "猎魔人": "猎魔人弩箭",
     "界弓": "界弓",
+    "借弓": "界弓",
+    "巨峰": "卢安娜的飓风",
     "智慧末刃": "智慧末刃",
     "收集者": "收集者",
     # 坦克 / 鞋子
@@ -132,6 +141,7 @@ ITEM_SLANG_TO_NAME: dict[str, str] = {
     "无终": "无终恨意",
     "无尽绝望": "无终恨意",
     "贾修": "千变者贾修",
+    "假修": "千变者贾修",
     "反甲": "荆棘之甲",
     "日炎": "日炎圣盾",
     "冰拳": "冰脉护手",
@@ -163,6 +173,9 @@ AUGMENT_SLANG_TO_NAME: dict[str, str] = {
     "大腕": "大腕",
     "大碗": "大腕",
     "尖端": "尖端发明家",
+    "油力卡": "尤里卡",
+    "虚后武器": "虚幻武器",
+    "徐旺五七": "虚幻武器",
     "发明家": "尖端发明家",
     "无限循环": "无限循环往复",
     "基本功": "回归基本功",
@@ -436,7 +449,36 @@ class DongxiuSkinMayhemVideoExtractor:
             common_opts["cookiesfrombrowser"] = (self.cookies_from_browser,)
 
         is_bili = "bilibili.com" in url.lower() or "b23.tv" in url.lower()
+        is_douyin = "douyin.com" in url.lower() or "iesdouyin.com" in url.lower()
         bili_authed = bool(get_auth_status(self.store.data_dir).get("bilibili_logged_in"))
+
+        # 0) 抖音直连快速路径：通过 iesdouyin 移动端分享页直拿 MP4 流，彻底绕开 yt-dlp "Fresh cookies" 限制
+        if is_douyin:
+            try:
+                from .mayhem_douyin_helper import download_douyin_media, fetch_douyin_video_info
+
+                if on_progress:
+                    on_progress("正在解析抖音视频直链...")
+                dy_info = fetch_douyin_video_info(url, timeout=14.0)
+                if dy_info and dy_info.get("media_url"):
+                    mp4_path = work_dir / "media.mp4"
+                    if on_progress:
+                        on_progress("正在下载抖音音频流用于本地转写...")
+                    if download_douyin_media(dy_info["media_url"], mp4_path, timeout=35.0):
+                        return (
+                            {
+                                "title": dy_info.get("title", ""),
+                                "description": dy_info.get("description", ""),
+                                "uploader": dy_info.get("uploader", ""),
+                                "view_count": int(dy_info.get("view_count") or 0),
+                                "duration": int(dy_info.get("duration") or 0),
+                                "id": dy_info.get("id", ""),
+                            },
+                            "",
+                            mp4_path,
+                        )
+            except Exception:
+                pass
 
         # 1) 非 B 站链接或 B 站已登录时先探测现成字幕（已登录可解锁 B 站官方/AI 字幕，秒级免 ASR！）
         if (not is_bili) or bili_authed:
@@ -665,6 +707,8 @@ class DongxiuSkinMayhemVideoExtractor:
     def _detect_champion(self, title: str, transcript: str) -> str:
         for text in (title, transcript[:600]):
             low = (text or "").lower()
+            for aug_noise in ("虚幻武器", "命运之武器"):
+                low = low.replace(aug_noise, " ")
             best_cid = ""
             best_pos = 10**9
             for kw, cid in self._champ_matcher:
@@ -763,6 +807,8 @@ class DongxiuSkinMayhemVideoExtractor:
             hits_in_sent.sort(key=lambda x: x[0])
             added = 0
             for _, std_name, iid in hits_in_sent:
+                if iid == "1001" or std_name == "鞋子":
+                    continue
                 if std_name not in seen_names:
                     seen_names.add(std_name)
                     found_ids.append(iid)
@@ -1099,26 +1145,34 @@ class DongxiuSkinMayhemVideoExtractor:
         ch_url = str(creator.get("channel_url") or "").strip()
         if not ch_url:
             return []
-        opts: dict[str, Any] = {
-            "quiet": True,
-            "no_warnings": True,
-            "extract_flat": True,
-            "playlistend": max_videos,
-            "socket_timeout": 20,
-        }
-        cookie_file = get_auth_cookie_path(self.store.data_dir)
-        if cookie_file.exists() and cookie_file.stat().st_size > 20:
-            opts["cookiefile"] = str(cookie_file)
-        elif self.cookies_from_browser:
-            opts["cookiesfrombrowser"] = (self.cookies_from_browser,)
 
         raw_entries: list[dict[str, Any]] = []
-        try:
-            with yt_dlp.YoutubeDL(opts) as ydl:
-                info = ydl.extract_info(ch_url, download=False) or {}
-                raw_entries = list(info.get("entries") or [])
-        except Exception:
-            return []
+        if "douyin.com" in ch_url.lower():
+            from .mayhem_douyin_helper import fetch_douyin_user_videos_subprocess
+
+            raw_entries = fetch_douyin_user_videos_subprocess(
+                ch_url, self.store.data_dir, max_videos=max_videos
+            )
+        else:
+            opts: dict[str, Any] = {
+                "quiet": True,
+                "no_warnings": True,
+                "extract_flat": True,
+                "playlistend": max_videos,
+                "socket_timeout": 20,
+            }
+            cookie_file = get_auth_cookie_path(self.store.data_dir)
+            if cookie_file.exists() and cookie_file.stat().st_size > 20:
+                opts["cookiefile"] = str(cookie_file)
+            elif self.cookies_from_browser:
+                opts["cookiesfrombrowser"] = (self.cookies_from_browser,)
+
+            try:
+                with yt_dlp.YoutubeDL(opts) as ydl:
+                    info = ydl.extract_info(ch_url, download=False) or {}
+                    raw_entries = list(info.get("entries") or [])
+            except Exception:
+                return []
 
         exclude_re = re.compile(r"(云顶|金铲铲|铲子|羁绊|手游|吃鸡|三星四费|三星五费|小程序|合集|盘点|全英雄|全位置|更新公告|热补丁)")
         out: list[dict[str, Any]] = []
@@ -1309,12 +1363,34 @@ def sync_creators_video_incremental(
     )
 
     transcribed_now = 0
+    transcribed_by_plat: dict[str, int] = {"bili": 0, "douyin": 0}
+    per_plat_cap = max(2, (max_transcribe + 1) // 2)
     hero_raw_results: dict[str, list[VideoExtractionResult]] = defaultdict(list)
 
+    # 先按平台均衡挑出待转写候选，确保 B站 与 抖音 两大平台都能稳定产出实证套路
+    bili_heroes = [cid for cid in hero_rank if any("抖音" != str(v.get("platform") or "") for v in by_hero[cid])]
+    dy_heroes = [cid for cid in hero_rank if any(str(v.get("platform") or "") == "抖音" for v in by_hero[cid])]
+    interleaved_heroes: list[str] = []
+    seen_h: set[str] = set()
+    max_len = max(len(bili_heroes), len(dy_heroes))
+    for i in range(max_len):
+        if i < len(dy_heroes) and dy_heroes[i] not in seen_h:
+            interleaved_heroes.append(dy_heroes[i])
+            seen_h.add(dy_heroes[i])
+        if i < len(bili_heroes) and bili_heroes[i] not in seen_h:
+            interleaved_heroes.append(bili_heroes[i])
+            seen_h.add(bili_heroes[i])
     for cid in hero_rank:
+        if cid not in seen_h:
+            interleaved_heroes.append(cid)
+            seen_h.add(cid)
+
+    _teach_kw_re = re.compile(r"(出装|教学|玩法|焚诀|焚决|一图流|攻略|思路|蓝本)")
+    for cid in interleaved_heroes:
         vids = sorted(
             by_hero[cid],
             key=lambda v: (
+                -(1 if _teach_kw_re.search(str(v.get("title") or "")) else 0),
                 -(1 if 45 <= int(v.get("duration_sec") or 0) <= 600 else 0),
                 -int(v.get("priority") or 0),
                 -int(v.get("views") or 0),
@@ -1333,11 +1409,15 @@ def sync_creators_video_incremental(
                 continue
             if transcribed_now >= max_transcribe:
                 continue
+            plat_bucket = "douyin" if str(v.get("platform") or "") == "抖音" else "bili"
+            if dy_heroes and bili_heroes and transcribed_by_plat[plat_bucket] >= per_plat_cap:
+                continue
 
             if on_progress:
-                on_progress(f"提取视频({transcribed_now + 1}/{max_transcribe}) {v['champion_name']}")
+                on_progress(f"提取视频({transcribed_now + 1}/{max_transcribe}) [{v['platform']}] {v['champion_name']}")
             res = extractor.extract_from_url(v["url"], champion_id_hint=cid)
             transcribed_now += 1
+            transcribed_by_plat[plat_bucket] += 1
             if res.ok:
                 cached_videos[vid_key] = {
                     "ok": res.ok,

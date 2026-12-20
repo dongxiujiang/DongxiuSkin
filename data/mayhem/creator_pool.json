@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "description": "海克斯大乱斗多平台头部教学主播池（B站 + 抖音），用于定向抓取与多主播交叉对比验真。",
+  "schema_version": 2,
+  "description": "海克斯大乱斗多平台头部教学主播池（B站 10 位 + 抖音 10 位），全部经过实测主页验证，用于定向抓取与多主播交叉对比验真。",
   "creators": [
     {
       "id": "bili_kele",
@@ -53,8 +53,28 @@
       "enabled": true
     },
     {
+      "id": "bili_tanpige",
+      "platform": "B站",
+      "name": "谭皮革打游戏",
+      "uid": "22786722",
+      "channel_url": "https://space.bilibili.com/22786722/video",
+      "role": "海克斯大乱斗高播装备与符文套路实测",
+      "priority": 9,
+      "enabled": true
+    },
+    {
+      "id": "bili_pbelianmeng",
+      "platform": "B站",
+      "name": "PBE联盟",
+      "uid": "153337678",
+      "channel_url": "https://space.bilibili.com/153337678/video",
+      "role": "公式化出装解析与版本新海克斯教学",
+      "priority": 9,
+      "enabled": true
+    },
+    {
       "id": "bili_luxiangting",
-      "platform": "B站·抖音同步",
+      "platform": "B站",
       "name": "大乱斗录像厅(乱斗教授/小傅)",
       "uid": "35736064",
       "channel_url": "https://space.bilibili.com/35736064/video",
@@ -64,7 +84,7 @@
     },
     {
       "id": "bili_fangyingyuan",
-      "platform": "B站·抖音同步",
+      "platform": "B站",
       "name": "海克斯放映员(乱斗摆渡人-青珂)",
       "uid": "356289713",
       "channel_url": "https://space.bilibili.com/356289713/video",
@@ -78,39 +98,109 @@
       "name": "年少有为治颈椎(乱斗副教授)",
       "uid": "21225681",
       "channel_url": "https://space.bilibili.com/21225681/video",
-      "role": "海斗4.0高播实况",
+      "role": "海斗4.0高播实况与黑科技展示",
       "priority": 7,
       "enabled": true
     },
     {
-      "id": "dy_wangwenjian",
-      "platform": "抖音",
-      "name": "王稳健233",
-      "uid": "",
-      "channel_url": "",
-      "role": "抖音海斗头部整活/联动套路主播（填入主页URL并开启浏览器Cookie后自动抓取）",
-      "priority": 9,
-      "enabled": false
-    },
-    {
-      "id": "dy_awei",
-      "platform": "抖音",
-      "name": "乱斗阿伟",
-      "uid": "",
-      "channel_url": "",
-      "role": "抖音大乱斗/海克斯硬核套路主播（填入主页URL并开启浏览器Cookie后自动抓取）",
-      "priority": 9,
-      "enabled": false
-    },
-    {
       "id": "dy_jinjing",
       "platform": "抖音",
-      "name": "今井jzg",
-      "uid": "",
-      "channel_url": "",
-      "role": "抖音技术流/陀螺王细节教学主播（填入主页URL并开启浏览器Cookie后自动抓取）",
+      "name": "今井jzg（符文乱斗版）",
+      "uid": "MS4wLjABAAAAU_FegZpsSIP_n1Oi0DT4fmJ42naSiTGPeGebwqVaseD-pbNYhAHqKzZIeOX_4PtB",
+      "channel_url": "https://www.douyin.com/user/MS4wLjABAAAAU_FegZpsSIP_n1Oi0DT4fmJ42naSiTGPeGebwqVaseD-pbNYhAHqKzZIeOX_4PtB",
+      "role": "抖音头部高赞海克斯大乱斗套路与教学",
+      "priority": 10,
+      "enabled": true
+    },
+    {
+      "id": "dy_lezi",
+      "platform": "抖音",
+      "name": "乐子（爽飞边子了）",
+      "uid": "MS4wLjABAAAArPPbFiVGd6afobNoh_NtFh_9CQ30YvRJsut1T93KLrg",
+      "channel_url": "https://www.douyin.com/user/MS4wLjABAAAArPPbFiVGd6afobNoh_NtFh_9CQ30YvRJsut1T93KLrg",
+      "role": "抖音高密度海斗出装玩法/焚诀教学",
+      "priority": 10,
+      "enabled": true
+    },
+    {
+      "id": "dy_tuoluowang",
+      "platform": "抖音",
+      "name": "陀螺王（海克斯大乱斗）",
+      "uid": "MS4wLjABAAAAX1Y7yH0Rfw1POgVtXNoRJD0csVOV02s9u_lapnx1h_Q-4TbiPmNqf9c5HynSdfg8",
+      "channel_url": "https://www.douyin.com/user/MS4wLjABAAAAX1Y7yH0Rfw1POgVtXNoRJD0csVOV02s9u_lapnx1h_Q-4TbiPmNqf9c5HynSdfg8",
+      "role": "抖音海克斯大乱斗黑科技与英雄套路实测",
       "priority": 9,
-      "enabled": false
+      "enabled": true
+    },
+    {
+      "id": "dy_laotoule",
+      "platform": "抖音",
+      "name": "乱斗老头乐",
+      "uid": "MS4wLjABAAAAaDPGyexaLgwtnLlMaLveWWrWN2IoBKlasLKK2CXMqs2awfaq4SjLK3yCMyLTomBs",
+      "channel_url": "https://www.douyin.com/user/MS4wLjABAAAAaDPGyexaLgwtnLlMaLveWWrWN2IoBKlasLKK2CXMqs2awfaq4SjLK3yCMyLTomBs",
+      "role": "海克斯大乱斗一图流与公式出装蓝本",
+      "priority": 9,
+      "enabled": true
+    },
+    {
+      "id": "dy_canhuaruxue",
+      "platform": "抖音",
+      "name": "残花如雪",
+      "uid": "MS4wLjABAAAAGIBc97OYgYAapFdQ__57pVYNQupU7wywt-tkx-BT3GaYdhikKSBWUWr5ZvS4gt1y",
+      "channel_url": "https://www.douyin.com/user/MS4wLjABAAAAGIBc97OYgYAapFdQ__57pVYNQupU7wywt-tkx-BT3GaYdhikKSBWUWr5ZvS4gt1y",
+      "role": "海克斯乱斗焚诀3.0与强势英雄套路",
+      "priority": 9,
+      "enabled": true
+    },
+    {
+      "id": "dy_along",
+      "platform": "抖音",
+      "name": "阿龙海斗",
+      "uid": "MS4wLjABAAAAsc3B7mfGkmV5KMPxznaibf-UCynERg3_oaOcwTG3_mU",
+      "channel_url": "https://www.douyin.com/user/MS4wLjABAAAAsc3B7mfGkmV5KMPxznaibf-UCynERg3_oaOcwTG3_mU",
+      "role": "海克斯大乱斗LOL专项玩法教学",
+      "priority": 9,
+      "enabled": true
+    },
+    {
+      "id": "dy_zhangsan",
+      "platform": "抖音",
+      "name": "联盟张三",
+      "uid": "MS4wLjABAAAApT5jC-eH3KdaQtwljQG1E08YorJTGSCmjQ2B9hUydPl6719jHwRPiZqFEHsHNoUG",
+      "channel_url": "https://www.douyin.com/user/MS4wLjABAAAApT5jC-eH3KdaQtwljQG1E08YorJTGSCmjQ2B9hUydPl6719jHwRPiZqFEHsHNoUG",
+      "role": "海克斯大乱斗邪修玩法与新版本出装",
+      "priority": 8,
+      "enabled": true
+    },
+    {
+      "id": "dy_laowang",
+      "platform": "抖音",
+      "name": "乱斗老王",
+      "uid": "MS4wLjABAAAAj5tp1gc6MzrFud6fu_F_HzQ5iqbxvODkW6WOyylsjog",
+      "channel_url": "https://www.douyin.com/user/MS4wLjABAAAAj5tp1gc6MzrFud6fu_F_HzQ5iqbxvODkW6WOyylsjog",
+      "role": "大乱斗骚套路与海克斯黑科技",
+      "priority": 8,
+      "enabled": true
+    },
+    {
+      "id": "dy_xiaozhuge",
+      "platform": "抖音",
+      "name": "乱斗小诸葛",
+      "uid": "MS4wLjABAAAA-2o8oSX335XVLk-GhurJU7zEdiu6oU3HxjkwU5ceOX1ZSAEfQ3-zASKWu4OB8DnW",
+      "channel_url": "https://www.douyin.com/user/MS4wLjABAAAA-2o8oSX335XVLk-GhurJU7zEdiu6oU3HxjkwU5ceOX1ZSAEfQ3-zASKWu4OB8DnW",
+      "role": "海克斯大乱斗英雄出装思路教学",
+      "priority": 8,
+      "enabled": true
+    },
+    {
+      "id": "dy_yanjiusuo",
+      "platform": "抖音",
+      "name": "乱斗研究所",
+      "uid": "MS4wLjABAAAAdrZlznxSwmAc4RNVJyJsCUIJO-iSaZZHX9lCzvRKPIw",
+      "channel_url": "https://www.douyin.com/user/MS4wLjABAAAAdrZlznxSwmAc4RNVJyJsCUIJO-iSaZZHX9lCzvRKPIw",
+      "role": "海克斯大乱斗机制解析与版本指南",
+      "priority": 8,
+      "enabled": true
     }
   ]
 }

@@ -263,10 +263,10 @@ class DongxiuSkinMayhemDataStore:
 
                 vid_res = sync_creators_video_incremental(
                     self,
-                    per_creator=12,
-                    max_transcribe=6,
+                    per_creator=8,
+                    max_transcribe=8,
                     whisper_model="base",
-                    rate_limit_sec=1.0,
+                    rate_limit_sec=0.8,
                     on_progress=on_progress,
                 )
                 if vid_res.get("ok"):
