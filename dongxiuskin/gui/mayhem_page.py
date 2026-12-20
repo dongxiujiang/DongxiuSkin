@@ -359,6 +359,10 @@ class MayhemExplorerPage(QWidget):
         self._hero_search_timer.setSingleShot(True)
         self._hero_search_timer.setInterval(120)
         self._hero_search_timer.timeout.connect(self._render_hero_grid)
+        self._aug_search_timer = QTimer(self)
+        self._aug_search_timer.setSingleShot(True)
+        self._aug_search_timer.setInterval(80)
+        self._aug_search_timer.timeout.connect(self._render_augment_table)
 
         self._sig_item_icon.connect(self._on_item_icon_loaded)
         self._sig_champ_icon.connect(self._on_champ_icon_loaded)
@@ -369,6 +373,7 @@ class MayhemExplorerPage(QWidget):
     def shutdown(self) -> None:
         """关闭页面后台图标加载线程池，防止退出时线程泄漏。"""
         self._hero_search_timer.stop()
+        self._aug_search_timer.stop()
         try:
             self._pool.shutdown(wait=False, cancel_futures=True)
         except Exception:
@@ -570,9 +575,9 @@ class MayhemExplorerPage(QWidget):
         a_lay.addWidget(lbl_a)
 
         self.ed_aug_search = QLineEdit(aug_card)
-        self.ed_aug_search.setPlaceholderText("搜索海克斯名称...")
+        self.ed_aug_search.setPlaceholderText("搜索海克斯名称（Ctrl+F 聚焦）...")
         self.ed_aug_search.setClearButtonEnabled(True)
-        self.ed_aug_search.textChanged.connect(self._render_augment_table)
+        self.ed_aug_search.textChanged.connect(lambda _=None: self._aug_search_timer.start())
         a_lay.addWidget(self.ed_aug_search)
 
         filter_row = QHBoxLayout()
@@ -608,7 +613,7 @@ class MayhemExplorerPage(QWidget):
             "QTableWidget { background: transparent; border: 1px solid rgba(148,163,184,55); border-radius: 8px; }"
             "QTableWidget::item { padding: 2px 2px; border-bottom: 1px solid rgba(148,163,184,28); }"
             "QTableWidget::item:hover { background: rgba(2,132,199,18); }"
-            "QHeaderView::section { background: rgba(241,245,249,220); color: #475569; border: none; "
+            "QHeaderView::section { background: rgba(148,163,184,28); border: none; "
             "border-bottom: 1px solid rgba(148,163,184,60); padding: 4px 2px; font-size: 11px; font-weight: 700; }"
         )
         hdr_tbl = self.tbl_augs.horizontalHeader()

@@ -92,6 +92,8 @@ class TestDongxiuSkinOptimizations(unittest.TestCase):
 
                 # 4. 海克斯英雄网格防抖与零纵向挤压校验
                 self.assertEqual(win.mayhem_page._hero_search_timer.interval(), 120)
+                self.assertEqual(win.mayhem_page._aug_search_timer.interval(), 80)
+                self.assertNotIn("rgba(241,245,249,220)", win.mayhem_page.tbl_augs.styleSheet())
                 win._switch_page(2)
                 self._app.processEvents()
                 cards = win.mayhem_page._grid_container.findChildren(_HeroCard)
@@ -99,8 +101,18 @@ class TestDongxiuSkinOptimizations(unittest.TestCase):
                 for card in cards[:14]:
                     self.assertEqual(card.height(), 132)
                     self.assertEqual(card.width(), 112)
-                # 确认容器高度足以容纳所有行不发生重叠挤压
                 self.assertGreaterEqual(win.mayhem_page._grid_container.height(), 160)
+
+                # 5. 运行记录页 deque 有界队列、过滤按钮高亮、搜索清除与防抖、Ctrl+F 聚焦
+                self.assertEqual(win._log_entries.maxlen, 1000)
+                self.assertTrue(win.edt_log_kw.isClearButtonEnabled())
+                self.assertEqual(win._log_search_timer.interval(), 80)
+                win._switch_page(3)
+                win._set_log_filter("err")
+                self.assertEqual(win._log_filter_btns["err"].property("active"), "true")
+                self.assertEqual(win._log_filter_btns["all"].property("active"), "false")
+                win._focus_active_search()
+                self.assertEqual(win.stack.currentIndex(), 3)
             finally:
                 win.close()
 

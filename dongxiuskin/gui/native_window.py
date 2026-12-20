@@ -1,6 +1,7 @@
 """dongxiuskin 原生 Windows 高性能界面（默认清爽亮白配色 + 新手 3 步引导）。"""
 from __future__ import annotations
 
+import collections
 import re
 import shutil
 import subprocess
@@ -77,9 +78,14 @@ class DongxiuSkinNativeWindow(QMainWindow):
         self.app = app
         self.theme_name = "dark" if app.config.theme == "dark" else "light"
         self._workers: list[WorkerThread] = []
-        self._log_entries: list[tuple[str, str, str]] = []
+        self._log_entries: collections.deque[tuple[str, str, str]] = collections.deque(maxlen=1000)
         self._log_filter = "all"
         self._log_paused = False
+        self._log_filter_btns: dict[str, QPushButton] = {}
+        self._log_search_timer = QTimer(self)
+        self._log_search_timer.setSingleShot(True)
+        self._log_search_timer.setInterval(80)
+        self._log_search_timer.timeout.connect(self._rerender_logs)
         self._clean_targets: list[tuple[Path, float]] = []
         self._diag_rows: list[tuple[str, str, str]] = []
 
@@ -629,15 +635,20 @@ class DongxiuSkinNativeWindow(QMainWindow):
 
         bar = QHBoxLayout()
         bar.setSpacing(6)
+        self._log_filter_btns.clear()
         for key, label in (("all", "全部记录"), ("lock", "换肤生效"), ("bridge", "插件通信"), ("err", "异常提示")):
             b = QPushButton(label, page)
             b.setCursor(Qt.CursorShape.PointingHandCursor)
+            b.setProperty("nav", "true")
+            b.setProperty("active", "true" if key == self._log_filter else "false")
             b.clicked.connect(lambda _c=False, k=key: self._set_log_filter(k))
+            self._log_filter_btns[key] = b
             bar.addWidget(b)
 
         self.edt_log_kw = QLineEdit(page)
-        self.edt_log_kw.setPlaceholderText("搜索记录内容...")
-        self.edt_log_kw.textChanged.connect(lambda _: self._rerender_logs())
+        self.edt_log_kw.setClearButtonEnabled(True)
+        self.edt_log_kw.setPlaceholderText("搜索记录内容（Ctrl+F 聚焦）...")
+        self.edt_log_kw.textChanged.connect(lambda _: self._log_search_timer.start())
 
         self.btn_log_pause = QPushButton("暂停滚动", page)
         self.btn_log_pause.clicked.connect(self._toggle_log_pause)
@@ -1233,6 +1244,7 @@ class DongxiuSkinNativeWindow(QMainWindow):
                     self.cmb_champ.setCurrentIndex(idx)
                 self.cmb_champ.blockSignals(False)
                 self.btn_nav_skins.setText(f"  皮肤列表 ({total:,})")
+                self._populate_patch_combo()
                 self._apply_skin_filter()
                 self._append_log("ok", f"[同步皮肤] 索引已刷新，共 {total:,} 款皮肤")
             self._run_bg(_rebuild_idx, _after_idx)
@@ -1272,8 +1284,6 @@ class DongxiuSkinNativeWindow(QMainWindow):
     def _append_log(self, tag: str, msg: str) -> None:
         ts = time.strftime("%H:%M:%S")
         self._log_entries.append((ts, tag, msg))
-        if len(self._log_entries) > 1000:
-            self._log_entries.pop(0)
         self.btn_nav_logs.setText(f"  运行记录 ({len(self._log_entries)})")
         if self._matches_log_filter(tag, msg):
             self._insert_log_line(ts, tag, msg)
@@ -1291,7 +1301,7 @@ class DongxiuSkinNativeWindow(QMainWindow):
             return False
         return True
 
-    def _insert_log_line(self, ts: str, tag: str, msg: str) -> None:
+    def _insert_log_line(self, ts: str, tag: str, msg: str, *, auto_scroll: bool = True) -> None:
         is_light = self.theme_name == "light"
         colors = {
             "lock": "#0284c7" if is_light else "#38bdf8",
@@ -1313,20 +1323,30 @@ class DongxiuSkinNativeWindow(QMainWindow):
         fmt_msg = QTextCharFormat()
         fmt_msg.setForeground(QColor("#1e293b" if is_light else "#e2e8f0"))
         cur.insertText(msg + "\n", fmt_msg)
-        if not self._log_paused:
+        if auto_scroll and not self._log_paused:
             self.txt_logs.verticalScrollBar().setValue(self.txt_logs.verticalScrollBar().maximum())
 
     def _set_log_filter(self, key: str) -> None:
         self._log_filter = key
+        for k, btn in self._log_filter_btns.items():
+            btn.setProperty("active", "true" if k == key else "false")
+            btn.style().unpolish(btn)
+            btn.style().polish(btn)
         self._rerender_logs()
 
     def _rerender_logs(self) -> None:
         if not hasattr(self, "txt_logs"):
             return
-        self.txt_logs.clear()
-        for ts, tag, msg in self._log_entries:
-            if self._matches_log_filter(tag, msg):
-                self._insert_log_line(ts, tag, msg)
+        self.txt_logs.setUpdatesEnabled(False)
+        try:
+            self.txt_logs.clear()
+            for ts, tag, msg in self._log_entries:
+                if self._matches_log_filter(tag, msg):
+                    self._insert_log_line(ts, tag, msg, auto_scroll=False)
+        finally:
+            self.txt_logs.setUpdatesEnabled(True)
+        if not self._log_paused:
+            self.txt_logs.verticalScrollBar().setValue(self.txt_logs.verticalScrollBar().maximum())
 
     def _toggle_log_pause(self) -> None:
         self._log_paused = not self._log_paused
@@ -1637,6 +1657,10 @@ class DongxiuSkinNativeWindow(QMainWindow):
                 self.mayhem_page.ed_aug_search.setFocus()
                 self.mayhem_page.ed_aug_search.selectAll()
             return
+        if idx == 3:
+            self.edt_log_kw.setFocus()
+            self.edt_log_kw.selectAll()
+            return
         if idx != 1:
             self._switch_page(1)
         self.edt_search.setFocus()
@@ -1648,9 +1672,14 @@ class DongxiuSkinNativeWindow(QMainWindow):
             self.edt_search.clear()
         elif idx == 2:
             if self.mayhem_page.inner_stack.currentIndex() == 1:
-                self.mayhem_page.inner_stack.setCurrentIndex(0)
+                if self.mayhem_page.ed_aug_search.text():
+                    self.mayhem_page.ed_aug_search.clear()
+                else:
+                    self.mayhem_page.inner_stack.setCurrentIndex(0)
             elif self.mayhem_page.ed_champ_search.text():
                 self.mayhem_page.ed_champ_search.clear()
+        elif idx == 3 and self.edt_log_kw.text():
+            self.edt_log_kw.clear()
 
     def _reset_skin_filters(self) -> None:
         self.edt_search.blockSignals(True)
