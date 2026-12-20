@@ -448,6 +448,187 @@
       ]
     }
   ],
+  "235": [
+    {
+      "id": "bili_ext_BV1dA1YzEEb2",
+      "name": "迷人蝴蝶·赛娜视频套路",
+      "platform": "B站实证",
+      "hotTag": "📺 以小冬 · 3.8万粉",
+      "summary": "[平台字幕] 以小冬(23.0万播)：迷人蝴蝶·赛娜视频套路",
+      "coreAugments": [
+        "迷人蝴蝶",
+        "小蜜蜂！！！"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3177",
+        "3087",
+        "3009",
+        "6617",
+        "6621",
+        "3071"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【迷人蝴蝶 / 小蜜蜂！！！】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1dA1YzEEb2",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "海克斯出门装依旧强调守护者之刃加短剑",
+        "后续一般是按电刀",
+        "像迷人蝴蝶",
+        "小蜜蜂"
+      ],
+      "creator": "以小冬",
+      "creators": [
+        "以小冬"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 37893,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1dA1YzEEb2"
+      ]
+    },
+    {
+      "id": "bili_ext_BV14s12zrE9k",
+      "name": "海斗巴雷特！居家办公赛娜，超远程满血狙杀",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(3.0万播)：海斗巴雷特！居家办公赛娜，超远程满血狙杀",
+      "coreAugments": [
+        "大腕",
+        "踢踏舞",
+        "作弊：我能回城！",
+        "珠光手镯"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "126697",
+        "2517"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【大腕 / 踢踏舞 / 作弊：我能回城！】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV14s12zrE9k",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "其实直接出纯攻击力的塞纳狂妄第一人啊",
+        "因为我有那个无穷饥渴",
+        "呃我现在需要珠光手镯",
+        "这把就珠光手镯哎"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🏠 居家办公",
+        "💃 踢踏舞"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV14s12zrE9k"
+      ]
+    }
+  ],
+  "76": [
+    {
+      "id": "bili_ext_BV1g9jP66EUF",
+      "name": "T0 海克斯 牙仙子！豹女拿到枪枪标中大动脉",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(2.6万播)：T0 海克斯 牙仙子！豹女拿到枪枪标中大动脉",
+      "coreAugments": [
+        "牙仙子",
+        "冰寒",
+        "全凭身法",
+        "大地苏醒"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6655",
+        "4645",
+        "3089",
+        "3135",
+        "3157",
+        "3020"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【牙仙子 / 冰寒 / 全凭身法】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1g9jP66EUF",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "那我们直接出个卢登来标就完了",
+        "还是先影焰合适一点",
+        "牙仙子",
+        "这这豹女牙仙子能行"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1g9jP66EUF"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1LhquBCEVM",
+      "name": "尤里卡AP卡莎，3秒一个W2000伤害，直接化身超…",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(5.4万播)：尤里卡AP卡莎，3秒一个W2000伤害，直接化身超…",
+      "coreAugments": [
+        "尤里卡",
+        "感受燃烧",
+        "循环往复",
+        "一板一眼"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6655",
+        "3004",
+        "3083"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【尤里卡 / 感受燃烧 / 循环往复】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1LhquBCEVM",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "我要攒一个卢登",
+        "准备出魔宗",
+        "这循环往复吧",
+        "尤里卡shut down"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1LhquBCEVM"
+      ]
+    }
+  ],
   "875": [
     {
       "id": "bili_ext_BV1Hs6aBoEkN",
@@ -535,6 +716,49 @@
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1Q8QjBtETA"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1ns3c6NE1H",
+      "name": "一秒三R！无限抱摔腕豪!对面根本落不了地",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(20.8万播)：一秒三R！无限抱摔腕豪!对面根本落不了地",
+      "coreAugments": [
+        "牙仙子",
+        "不动如山",
+        "终极刷新",
+        "坦克引擎"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "126697",
+        "4629",
+        "6676"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【牙仙子 / 不动如山 / 终极刷新】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1ns3c6NE1H",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "直接狂妄加孤立圆弧吧",
+        "星界躯体",
+        "牙仙子啊",
+        "我们是有牙仙子的"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1ns3c6NE1H"
       ]
     }
   ],
@@ -628,6 +852,51 @@
       ]
     }
   ],
+  "55": [
+    {
+      "id": "bili_ext_BV1w8AGzAEQD",
+      "name": "当卡特拿到虚空裂隙！大招一秒触发10段裂隙！😎",
+      "platform": "B站实证",
+      "hotTag": "📺 许小年Aink · 6.9万粉",
+      "summary": "[平台字幕] 许小年Aink(16.5万播)：当卡特拿到虚空裂隙！大招一秒触发10段裂隙！😎",
+      "coreAugments": [
+        "虚空裂隙",
+        "唯快不破",
+        "裁决使",
+        "吸血习性"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "4633",
+        "3020",
+        "3116"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【虚空裂隙 / 唯快不破 / 裁决使】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1w8AGzAEQD",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "当卡特拿到虚空裂隙",
+        "出门装穿上法穿鞋开始屠杀",
+        "卡特拿到虚空裂隙",
+        "咱们老虎唯快不破"
+      ],
+      "creator": "许小年Aink",
+      "creators": [
+        "许小年Aink"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 69212,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1w8AGzAEQD"
+      ]
+    }
+  ],
   "157": [
     {
       "id": "bili_ext_BV1NJTh6jENe",
@@ -675,9 +944,144 @@
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1NJTh6jENe"
       ]
+    },
+    {
+      "id": "bili_ext_BV1sSnC6nE8h",
+      "name": "装甲冲击·亚索视频套路",
+      "platform": "B站实证",
+      "hotTag": "📺 驻韩研究员 · 29.3万粉",
+      "summary": "[平台字幕] 驻韩研究员(14.9万播)：装甲冲击·亚索视频套路",
+      "coreAugments": [
+        "装甲冲击",
+        "秘术冲拳",
+        "灵魂虹吸",
+        "逃跑计划"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3072",
+        "3006",
+        "6333",
+        "3068",
+        "6662"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【装甲冲击 / 秘术冲拳 / 灵魂虹吸】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1sSnC6nE8h",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "剩下的装备看得出饮血智慧",
+        "攻速鞋幻影剑盾",
+        "肯定就是秘术冲拳了",
+        "秘术冲拳无限Q就意味着无限额外伤害"
+      ],
+      "creator": "驻韩研究员",
+      "creators": [
+        "驻韩研究员"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 292524,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1sSnC6nE8h"
+      ]
+    },
+    {
+      "id": "bili_ext_BV15yjm6iEzd",
+      "name": "第一胜率！秘术冲拳 亚索！一秒击飞20次",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(42.9万播)：第一胜率！秘术冲拳 亚索！一秒击飞20次",
+      "coreAugments": [
+        "秘术冲拳",
+        "双刀流",
+        "虚幻武器",
+        "终极唤醒"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3046",
+        "4645"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【秘术冲拳 / 双刀流 / 虚幻武器】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV15yjm6iEzd",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "直接绿叉吧",
+        "那个暴击书也出",
+        "终极唤醒我",
+        "你给哥们来一个那个秘术冲拳呗"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🗡️ 虚幻武器"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV15yjm6iEzd"
+      ]
     }
   ],
   "89": [
+    {
+      "id": "bili_ext_BV1L3h96WEcs",
+      "name": "AP日女指谁谁死！这才是真正的太阳女神",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(9.3万播)：AP日女指谁谁死！这才是真正的太阳女神",
+      "coreAugments": [
+        "残忍",
+        "珠光护手",
+        "坦克引擎",
+        "大法师"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3031",
+        "447109",
+        "226668",
+        "3152",
+        "3089",
+        "4645"
+      ],
+      "skillOrder": "主E副Q · 有R点R",
+      "skillTip": "主E主E副QOK了",
+      "whenToUse": "抽到【残忍 / 珠光护手 / 坦克引擎】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1L3h96WEcs",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "主E主E副QOK了",
+        "我甚至这把可以补个无尽出来",
+        "来残忍",
+        "珠光护手看起来就好"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🧙 大法师体系"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1L3h96WEcs"
+      ]
+    },
     {
       "id": "bili_ext_BV1qzxE6UETq",
       "name": "装甲冲击·蕾欧娜视频套路",
@@ -719,6 +1123,97 @@
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1qzxE6UETq"
+      ]
+    }
+  ],
+  "22": [
+    {
+      "id": "bili_ext_BV1TRUQB7EPH",
+      "name": "JKL大乱斗寒冰选到踢踏舞+万用瞄准镜直接开爽！打…",
+      "platform": "B站实证",
+      "hotTag": "📺 borlsese · 14.0万粉",
+      "summary": "[平台字幕] borlsese(20.8万播)：JKL大乱斗寒冰选到踢踏舞+万用瞄准镜直接开爽！打…",
+      "coreAugments": [
+        "踢踏舞",
+        "万用瞄准镜",
+        "双刀流",
+        "坦克引擎"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3042",
+        "3124"
+      ],
+      "skillOrder": "主Q · 有R点R",
+      "skillTip": "这不是主Q吗",
+      "whenToUse": "抽到【踢踏舞 / 万用瞄准镜 / 双刀流】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1TRUQB7EPH",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "这不是主Q吗",
+        "没办法就出魔切什么",
+        "出羊刀好像出点",
+        "我们要怎样进双双刀流",
+        "双刀流是这AD最的海克斯吗"
+      ],
+      "creator": "borlsese",
+      "creators": [
+        "borlsese"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 139670,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "💃 踢踏舞"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1TRUQB7EPH"
+      ]
+    }
+  ],
+  "30": [
+    {
+      "id": "bili_ext_BV1HdjD6REFJ",
+      "name": "牙仙子 死歌！无限大招！隔着屏幕听见了笑声，这也太…",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(8.4万播)：牙仙子 死歌！无限大招！隔着屏幕听见了笑声，这也太…",
+      "coreAugments": [
+        "超凡邪恶",
+        "牙仙子",
+        "尤里卡",
+        "终极刷新"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "4645",
+        "3089",
+        "3135"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【超凡邪恶 / 牙仙子 / 尤里卡】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1HdjD6REFJ",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "影焰我不我不出我不出那个什么了啊",
+        "影焰帽子圆弧吧",
+        "来超凡邪恶有哎",
+        "哈哈超凡邪恶"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1HdjD6REFJ"
       ]
     }
   ],
@@ -816,6 +1311,89 @@
       ]
     }
   ],
+  "238": [
+    {
+      "id": "bili_ext_BV1Hxby6NEL5",
+      "name": "多重射击劫！一抬手万镖归宗！这才是真正的影流之主",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(2.6万播)：多重射击劫！一抬手万镖归宗！这才是真正的影流之主",
+      "coreAugments": [
+        "牙仙子",
+        "循环往复",
+        "多重射击",
+        "珠光护手"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6610",
+        "6676"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【牙仙子 / 循环往复 / 多重射击】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Hxby6NEL5",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "我去四个标升级焚天屁用没有",
+        "收集者",
+        "来个牙仙子",
+        "或者有始有终循环往复走"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Hxby6NEL5"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1cmJy6mEZA",
+      "name": "新版海斗陀螺劫！无限旋转活活把人转死",
+      "platform": "B站实证",
+      "hotTag": "📺 照赜 · 5.1万粉",
+      "summary": "[平台字幕] 照赜(3.3万播)：新版海斗陀螺劫！无限旋转活活把人转死",
+      "coreAugments": [
+        "虚幻武器",
+        "多重射击",
+        "巨人杀手",
+        "有始有终"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [],
+      "skillOrder": "主E · 有R点R",
+      "skillTip": "我们直接改变策略选择主E",
+      "whenToUse": "抽到【虚幻武器 / 多重射击 / 巨人杀手】参考本视频路线（原视频未口播完整装备，请点链接核对画面）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1cmJy6mEZA",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "我们直接改变策略选择主E",
+        "新版本开局选到多重射击",
+        "开局拿下多重射击"
+      ],
+      "creator": "照赜",
+      "creators": [
+        "照赜"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 51429,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🗡️ 虚幻武器"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1cmJy6mEZA"
+      ]
+    }
+  ],
   "202": [
     {
       "id": "bili_ext_BV1R2YX64EgH",
@@ -866,6 +1444,51 @@
   ],
   "64": [
     {
+      "id": "bili_ext_BV1rVUeBHELa",
+      "name": "JKL和XDD小明开黑大乱斗！JKL老练狙神梅尔狂…",
+      "platform": "B站实证",
+      "hotTag": "📺 borlsese · 14.0万粉",
+      "summary": "[平台字幕] borlsese(3.1万播)：JKL和XDD小明开黑大乱斗！JKL老练狙神梅尔狂…",
+      "coreAugments": [
+        "老练狙神",
+        "罪恶快感",
+        "坦克引擎",
+        "罪恶快感！"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3116",
+        "4629",
+        "2503",
+        "6653"
+      ],
+      "skillOrder": "主Q · 有R点R",
+      "skillTip": "我应该要主Q吧",
+      "whenToUse": "抽到【老练狙神 / 罪恶快感 / 坦克引擎】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1rVUeBHELa",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "我应该要主Q吧",
+        "出个冰杖",
+        "我星界驱体白绝",
+        "我罪恶快感",
+        "跟坦克引擎玩不了"
+      ],
+      "creator": "borlsese",
+      "creators": [
+        "borlsese"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 139670,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1rVUeBHELa"
+      ]
+    },
+    {
       "id": "bili_ext_BV1qEWA6cEAv",
       "name": "珠光护手·李青视频套路",
       "platform": "B站实证",
@@ -906,6 +1529,50 @@
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1qEWA6cEAv"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1qhWF6sEmX",
+      "name": "心之钢叠满了！10万血盲僧一脚7000多，蒙多都扛…",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(2.3万播)：心之钢叠满了！10万血盲僧一脚7000多，蒙多都扛…",
+      "coreAugments": [
+        "钢化你心",
+        "虚幻武器",
+        "星界躯体",
+        "坦克引擎"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3084",
+        "4629",
+        "3083"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【钢化你心 / 虚幻武器 / 星界躯体】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1qhWF6sEmX",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "【海克斯大乱斗3.0】心之钢叠满了",
+        "星界躯体",
+        "钢化你能高吗",
+        "嗯瞎子都有钢化你的心"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🗡️ 虚幻武器"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1qhWF6sEmX"
       ]
     }
   ],
@@ -1000,6 +1667,48 @@
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1VMN36NE9C"
       ]
+    },
+    {
+      "id": "bili_ext_BV14hYV6NEYw",
+      "name": "开局炽燃利息女枪，偷钱偷到笑出声！可到最后怎么笑不…",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(11.3万播)：开局炽燃利息女枪，偷钱偷到笑出声！可到最后怎么笑不…",
+      "coreAugments": [
+        "炽燃利息",
+        "大法师",
+        "纯粹主义者 - 术师",
+        "侵蚀"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "2503",
+        "6653"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【炽燃利息 / 大法师 / 纯粹主义者 - 术师】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV14hYV6NEYw",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "这把直接火炬面具加密地灰烬",
+        "七级来白阴间纯粹主义者",
+        "纯粹主义者速死"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "⚡ 需纯粹主义者 - 术师",
+        "🧙 大法师体系"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV14hYV6NEYw"
+      ]
     }
   ],
   "223": [
@@ -1089,9 +1798,90 @@
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1a5t264Emr"
       ]
+    },
+    {
+      "id": "bili_ext_BV1RyNwzZEFK",
+      "name": "关键暴击·格雷福斯视频套路",
+      "platform": "B站实证",
+      "hotTag": "📺 许小年Aink · 6.9万粉",
+      "summary": "[平台字幕] 许小年Aink(16.9万播)：关键暴击·格雷福斯视频套路",
+      "coreAugments": [
+        "关键暴击"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3100",
+        "3089",
+        "3031"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【关键暴击】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1RyNwzZEFK",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "主包的出装思路是巫妖大帽后转大穿无尽",
+        "关键暴击啊"
+      ],
+      "creator": "许小年Aink",
+      "creators": [
+        "许小年Aink"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 69212,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1RyNwzZEFK"
+      ]
     }
   ],
   "63": [
+    {
+      "id": "bili_ext_BV1aWwczCE9r",
+      "name": "250%治疗量的升级：花晓之剑塞纳，义父级治疗硬刚…",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(25.6万播)：250%治疗量的升级：花晓之剑塞纳，义父级治疗硬刚…",
+      "coreAugments": [
+        "升级：花晓之剑",
+        "双刀流",
+        "灵巧",
+        "帽上加帽"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "4011",
+        "6617",
+        "3124"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【升级：花晓之剑 / 双刀流 / 灵巧】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1aWwczCE9r",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "【海克斯大乱斗】250%治疗量的升级：花晓之剑塞纳，义父级治疗硬刚导管火男",
+        "我就可以出那个月石了",
+        "帽上加帽灵巧全能吸血",
+        "彗星防御不要灵巧了吧"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1aWwczCE9r"
+      ]
+    },
     {
       "id": "bili_ext_BV1c96xBCEYP",
       "name": "裂隙火男，你摸不到BUG，海克斯大乱斗信息差",
@@ -1136,6 +1926,52 @@
     }
   ],
   "11": [
+    {
+      "id": "bili_ext_BV1Hkeh6yE4u",
+      "name": "秘术冲拳·易视频套路",
+      "platform": "B站实证",
+      "hotTag": "📺 以小冬 · 3.8万粉",
+      "summary": "[平台字幕] 以小冬(14.9万播)：秘术冲拳·易视频套路",
+      "coreAugments": [
+        "秘术冲拳",
+        "灵魂虹吸",
+        "狂热者",
+        "虹吸"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6672",
+        "6676",
+        "3074",
+        "3177",
+        "3086",
+        "3077"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【秘术冲拳 / 灵魂虹吸 / 狂热者】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Hkeh6yE4u",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "第一件装备在海妖收集者荒野剑三选一",
+        "最后一件合成贪欲从第二件开始就非常灵活了",
+        "建议在开局狂热者或者利刃华尔兹时",
+        "开局关键暴击灵魂虹吸双发快射时选择荒野剑"
+      ],
+      "creator": "以小冬",
+      "creators": [
+        "以小冬"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 37893,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Hkeh6yE4u"
+      ]
+    },
     {
       "id": "bili_ext_BV1WcaX6NEFm",
       "name": "AP剑圣念经就能杀人！W100%减伤、瞬回5000…",
@@ -1354,6 +2190,55 @@
       ]
     }
   ],
+  "5": [
+    {
+      "id": "bili_ext_BV1RbH469Esc",
+      "name": "秘术冲拳·赵信视频套路",
+      "platform": "B站实证",
+      "hotTag": "📺 以小冬 · 3.8万粉",
+      "summary": "[平台字幕] 以小冬(23.9万播)：秘术冲拳·赵信视频套路",
+      "coreAugments": [
+        "秘术冲拳",
+        "循环往复",
+        "终极唤醒",
+        "灵巧"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3065",
+        "4633",
+        "6333",
+        "3087",
+        "3177",
+        "3302"
+      ],
+      "skillOrder": "主W副Q · 有R点R",
+      "skillTip": "技能加点建议主W副Q",
+      "whenToUse": "抽到【秘术冲拳 / 循环往复 / 终极唤醒】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1RbH469Esc",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "技能加点建议主W副Q",
+        "第五件一般在蓝盾绿甲裂隙15里四选一",
+        "就出个死舞",
+        "彩色的终极唤醒利刃",
+        "华尔兹秘术冲拳"
+      ],
+      "creator": "以小冬",
+      "creators": [
+        "以小冬"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 37893,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1RbH469Esc"
+      ]
+    }
+  ],
   "67": [
     {
       "id": "bili_ext_BV11P7F6HEps",
@@ -1442,6 +2327,177 @@
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1jWuU6WEGb"
+      ]
+    }
+  ],
+  "126": [
+    {
+      "id": "bili_ext_BV1gwvkBRE1e",
+      "name": "一板一眼 + 巨人杀手 + 老练狙神 + 对面不服…",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(32.4万播)：一板一眼 + 巨人杀手 + 老练狙神 + 对面不服…",
+      "coreAugments": [
+        "老练狙神",
+        "一板一眼",
+        "珠光护手",
+        "巨人杀手"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3814",
+        "3089"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【老练狙神 / 一板一眼 / 珠光护手】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1gwvkBRE1e",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "我准备出个夜之锋刃啊",
+        "把鞋卖是不是可以出个帽子",
+        "给我来个珠光护手好吗",
+        "呃珠光护手有没有"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1gwvkBRE1e"
+      ]
+    }
+  ],
+  "777": [
+    {
+      "id": "bili_ext_BV1noRTBfEy6",
+      "name": "当秘书冲拳永恩拿到扇巴掌！😎",
+      "platform": "B站实证",
+      "hotTag": "📺 许小年Aink · 6.9万粉",
+      "summary": "[平台字幕] 许小年Aink(13.1万播)：当秘书冲拳永恩拿到扇巴掌！😎",
+      "coreAugments": [
+        "秘术冲拳",
+        "扇巴掌",
+        "拯救"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6333",
+        "3046",
+        "3006"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【秘术冲拳 / 扇巴掌 / 拯救】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1noRTBfEy6",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "输死舞",
+        "幻影之舞攻速鞋一出就可以无限击飞了",
+        "冲拳和扇巴掌",
+        "这两兄弟拿到秘书冲拳"
+      ],
+      "creator": "许小年Aink",
+      "creators": [
+        "许小年Aink"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 69212,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1noRTBfEy6"
+      ]
+    },
+    {
+      "id": "bili_ext_BV12dN3zGE1n",
+      "name": "JKL海斗永恩选到秘术冲拳+吸血习性，哥哥直接开始…",
+      "platform": "B站实证",
+      "hotTag": "📺 borlsese · 14.0万粉",
+      "summary": "[平台字幕] borlsese(6.9万播)：JKL海斗永恩选到秘术冲拳+吸血习性，哥哥直接开始…",
+      "coreAugments": [
+        "秘术冲拳",
+        "吸血习性",
+        "逃跑计划",
+        "尤里卡"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3153",
+        "3031",
+        "6673"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【秘术冲拳 / 吸血习性 / 逃跑计划】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV12dN3zGE1n",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "不是应该破败无尽吗",
+        "破败无尽加盾弓吗",
+        "把尤里卡了",
+        "逃跑计划"
+      ],
+      "creator": "borlsese",
+      "creators": [
+        "borlsese"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 139670,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV12dN3zGE1n"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1wWVP6nExE",
+      "name": "永恩拿到蛋白粉奶昔+一板一眼记得出花晓之剑！双抗→…",
+      "platform": "B站实证",
+      "hotTag": "📺 许小年Aink · 6.9万粉",
+      "summary": "[平台字幕] 许小年Aink(13.4万播)：永恩拿到蛋白粉奶昔+一板一眼记得出花晓之剑！双抗→…",
+      "coreAugments": [
+        "一板一眼",
+        "蛋白粉奶昔",
+        "会心治疗"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "4011",
+        "6695"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【一板一眼 / 蛋白粉奶昔 / 会心治疗】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1wWVP6nExE",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "永恩拿到蛋白粉奶昔+一板一眼记得出花晓之剑",
+        "铁男还掏了个巨蛇之牙",
+        "一眼加会心治疗"
+      ],
+      "creator": "许小年Aink",
+      "creators": [
+        "许小年Aink"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 69212,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1wWVP6nExE"
       ]
     }
   ],
@@ -1626,6 +2682,48 @@
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1HR3Q62EQc"
       ]
+    },
+    {
+      "id": "bili_ext_BV1ibYH6zEvJ",
+      "name": "咒语裂变大树，一下扔出仨儿子！满地的儿子，太搞笑了…",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(16.2万播)：咒语裂变大树，一下扔出仨儿子！满地的儿子，太搞笑了…",
+      "coreAugments": [
+        "咒语裂变",
+        "尤里卡",
+        "循环往复",
+        "缩小引擎"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6664",
+        "4645"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【咒语裂变 / 尤里卡 / 循环往复】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1ibYH6zEvJ",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "看情况要不要转转一点那个璀璨回响那一套",
+        "五秒法强影法穿影焰",
+        "四方循环往复",
+        "没有尤里卡"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1ibYH6zEvJ"
+      ]
     }
   ],
   "59": [
@@ -1667,6 +2765,52 @@
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV14GKV6PEyU"
+      ]
+    }
+  ],
+  "31": [
+    {
+      "id": "bili_ext_BV1pSPQzCEPb",
+      "name": "当大虫子把飞身踢叠到106%，满血就是斩杀线",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(8.0万播)：当大虫子把飞身踢叠到106%，满血就是斩杀线",
+      "coreAugments": [
+        "飞身踢",
+        "坦克引擎",
+        "秘术冲拳",
+        "歌利亚巨人"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3084",
+        "6676",
+        "126697",
+        "2501"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【飞身踢 / 坦克引擎 / 秘术冲拳】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1pSPQzCEPb",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "出个心之钢啊",
+        "喜欢还玩收集者凯隐啊",
+        "砍杀歌利亚",
+        "歌利亚来"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1pSPQzCEPb"
       ]
     }
   ],
@@ -1751,6 +2895,95 @@
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1kSEb6TE6F"
+      ]
+    }
+  ],
+  "8": [
+    {
+      "id": "bili_ext_BV1bizKB8EAC",
+      "name": "慢炖 + 炼狱导管 + 尤里卡 + 面包W 吸血鬼…",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(13.2万播)：慢炖 + 炼狱导管 + 尤里卡 + 面包W 吸血鬼…",
+      "coreAugments": [
+        "尤里卡",
+        "炼狱导管",
+        "慢炖",
+        "循环往复"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3084",
+        "3083",
+        "3116"
+      ],
+      "skillOrder": "主W · 有R点R",
+      "skillTip": "啊那我们主W啊啊啊",
+      "whenToUse": "抽到【尤里卡 / 炼狱导管 / 慢炖】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1bizKB8EAC",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "啊那我们主W啊啊啊",
+        "所以我就出个心之刚",
+        "哎你们说我出个狂徒",
+        "或者等下来个循环往复",
+        "尤里卡呀"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1bizKB8EAC"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1iA8p6eEdm",
+      "name": "吸血鬼必拿海克斯！无限W成型率接近100%",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(9.1万播)：吸血鬼必拿海克斯！无限W成型率接近100%",
+      "coreAugments": [
+        "虚幻武器",
+        "炼狱导管",
+        "钢化你心",
+        "尤里卡"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3084",
+        "3100"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【虚幻武器 / 炼狱导管 / 钢化你心】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1iA8p6eEdm",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "其实其实出那个出心之钢很蠢啊",
+        "待会我先买巫妖啊",
+        "其中之一一个叫炼狱导管",
+        "就我选的这个炼狱导管的话"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "⚡ 需纯粹主义者",
+        "🗡️ 虚幻武器"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1iA8p6eEdm"
       ]
     }
   ],
@@ -1887,6 +3120,52 @@
       ]
     }
   ],
+  "141": [
+    {
+      "id": "bili_ext_BV1Rg7v6PET5",
+      "name": "血泉也救不了你！无限大招 牙仙子 凯隐！！！爽到飞起",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(4.9万播)：血泉也救不了你！无限大招 牙仙子 凯隐！！！爽到飞起",
+      "coreAugments": [
+        "牙仙子",
+        "舞会女王",
+        "易损",
+        "终极刷新"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "126697",
+        "3075",
+        "6333",
+        "6676"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【牙仙子 / 舞会女王 / 易损】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Rg7v6PET5",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "第一件装备依旧是出咱们的狂妄",
+        "反甲组到没到",
+        "易损夜夜幕刃",
+        "我直接刷舞会女王"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Rg7v6PET5"
+      ]
+    }
+  ],
   "115": [
     {
       "id": "bili_ext_BV1rzm7BiEV3",
@@ -1932,6 +3211,49 @@
   ],
   "101": [
     {
+      "id": "bili_ext_BV1MQM56VEE3",
+      "name": "无限大招 泽拉斯！移动炮台究极翻盘",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(2.2万播)：无限大招 泽拉斯！移动炮台究极翻盘",
+      "coreAugments": [
+        "牙仙子",
+        "尤里卡",
+        "超凡邪恶",
+        "老练狙神"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3157",
+        "4645",
+        "4646"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【牙仙子 / 尤里卡 / 超凡邪恶】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1MQM56VEE3",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "我后面可以出个中亚防一手",
+        "影焰好",
+        "我希望第二海克斯来个牙仙子",
+        "牙仙子尤里卡"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1MQM56VEE3"
+      ]
+    },
+    {
       "id": "bili_ext_BV1PbPTzHEcG",
       "name": "开局拿到老练狙神泽拉斯，爽丢一整局，LOL变穿越火…",
       "platform": "B站实证",
@@ -1974,6 +3296,141 @@
       ]
     }
   ],
+  "18": [
+    {
+      "id": "bili_ext_BV1ozNwzwET2",
+      "name": "JKL海斗双刀流闪电打击小炮！“这把18分钟感觉像…",
+      "platform": "B站实证",
+      "hotTag": "📺 borlsese · 14.0万粉",
+      "summary": "[平台字幕] borlsese(5.4万播)：JKL海斗双刀流闪电打击小炮！“这把18分钟感觉像…",
+      "coreAugments": [
+        "双刀流",
+        "闪电打击"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3111",
+        "4401",
+        "6672"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【双刀流 / 闪电打击】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1ozNwzwET2",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "这把必须得出水银鞋",
+        "又在最自然之力跟脉搏哪个肉一点",
+        "双刀流厉害吗"
+      ],
+      "creator": "borlsese",
+      "creators": [
+        "borlsese"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 139670,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1ozNwzwET2"
+      ]
+    }
+  ],
+  "266": [
+    {
+      "id": "bili_ext_BV1cgsC6XE4w",
+      "name": "单曲红人剑魔Q增伤385%！一Q破万，没玩过一定要…",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(5.0万播)：单曲红人剑魔Q增伤385%！一Q破万，没玩过一定要…",
+      "coreAugments": [
+        "单曲红人",
+        "缩小引擎",
+        "捐赠",
+        "反冲"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3161",
+        "126697",
+        "6333",
+        "3158",
+        "3057"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【单曲红人 / 缩小引擎 / 捐赠】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1cgsC6XE4w",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "青龙刀是25",
+        "狂妄青龙刀无穷即可",
+        "剑魔这个单曲红人太强了",
+        "耀光坚决捐赠"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1cgsC6XE4w"
+      ]
+    }
+  ],
+  "103": [
+    {
+      "id": "bili_ext_BV1sysF6zEU7",
+      "name": "旋转至胜·阿狸视频套路",
+      "platform": "B站实证",
+      "hotTag": "📺 以小冬 · 3.8万粉",
+      "summary": "[平台字幕] 以小冬(14.8万播)：旋转至胜·阿狸视频套路",
+      "coreAugments": [
+        "旋转至胜",
+        "超凡邪恶",
+        "科学狂人",
+        "有始有终"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3089",
+        "3157",
+        "4645",
+        "3020"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【旋转至胜 / 超凡邪恶 / 科学狂人】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1sysF6zEU7",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "退生帽子沙漏顺序和出装一件都不用变",
+        "残翼影焰法穿鞋",
+        "科学狂人巨鲨",
+        "有始有终"
+      ],
+      "creator": "以小冬",
+      "creators": [
+        "以小冬"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 37893,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1sysF6zEU7"
+      ]
+    }
+  ],
   "82": [
     {
       "id": "bili_ext_BV1c51wBDEPz",
@@ -2013,6 +3470,50 @@
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1c51wBDEPz"
+      ]
+    }
+  ],
+  "107": [
+    {
+      "id": "bili_ext_BV1uBZWBZEMo",
+      "name": "猴哥：10000 真实伤害！大乱斗「炸弹流」狮子狗…",
+      "platform": "B站实证",
+      "hotTag": "📺 兰林汉的粉丝 · 48.5万粉",
+      "summary": "[平台字幕] 兰林汉的粉丝(8.8万播)：猴哥：10000 真实伤害！大乱斗「炸弹流」狮子狗…",
+      "coreAugments": [
+        "小丑学院",
+        "缩小引擎",
+        "红包"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "4645",
+        "6672",
+        "3124"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【小丑学院 / 缩小引擎 / 红包】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1uBZWBZEMo",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "这把我出个影焰",
+        "哎呦我出海妖不是出羊刀",
+        "小丑学院吧",
+        "小丑学院加浮冲轰炸"
+      ],
+      "creator": "兰林汉的粉丝",
+      "creators": [
+        "兰林汉的粉丝"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 485363,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1uBZWBZEMo"
       ]
     }
   ],
@@ -2066,6 +3567,97 @@
     }
   ],
   "62": [
+    {
+      "id": "bili_ext_BV1dMxR61EdU",
+      "name": "AP猴子真成窜天猴了！1.5秒一个E，团战根本停不…",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(3.6万播)：AP猴子真成窜天猴了！1.5秒一个E，团战根本停不…",
+      "coreAugments": [
+        "回归基本功",
+        "终极九头蛇",
+        "虚幻武器",
+        "秘术冲拳"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6653",
+        "1058",
+        "226668",
+        "447109",
+        "4645",
+        "3089"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【回归基本功 / 终极九头蛇 / 虚幻武器】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1dMxR61EdU",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "下装备的话我都不想出面具了",
+        "这个装备先买无用大棒",
+        "回归基本功是AP猴子",
+        "命定终极九头蛇是不厉害的"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🚫 回归基本功(禁R)",
+        "🗡️ 虚幻武器"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1dMxR61EdU"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1rfbQ6REVL",
+      "name": "无限分身真假美猴王！满屏全是猴子，这咋玩",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(4.7万播)：无限分身真假美猴王！满屏全是猴子，这咋玩",
+      "coreAugments": [
+        "？？？",
+        "秘术冲拳",
+        "无尽大杀四方",
+        "飞升仪式"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "126697",
+        "6610",
+        "6333"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【？？？ / 秘术冲拳 / 无尽大杀四方】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1rfbQ6REVL",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "其实狂妄那个装备啊",
+        "能不能给我来个那个什么升级升级焚天什么的",
+        "来个无尽大杀四方吧",
+        "现在我第一个海斯拿的是这个无尽大杀四方"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1rfbQ6REVL"
+      ]
+    },
     {
       "id": "bili_ext_BV1k2sozyEfH",
       "name": "AP猴子!!S+评分MVP",
@@ -2154,6 +3746,51 @@
   ],
   "27": [
     {
+      "id": "bili_ext_BV1HHbk6FEFH",
+      "name": "炽燃利息炼金有多爽？对面全是打工仔，追得越凶赚得越多",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(5.1万播)：炽燃利息炼金有多爽？对面全是打工仔，追得越凶赚得越多",
+      "coreAugments": [
+        "扇巴掌",
+        "火狐",
+        "炽燃利息",
+        "轻拍背部"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3116",
+        "3084",
+        "6610",
+        "6653",
+        "6676"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【扇巴掌 / 火狐 / 炽燃利息】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1HHbk6FEFH",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "这把可以出个冰杖",
+        "这把我好叠心之钢吗",
+        "能不能来个那个扇巴掌",
+        "能不能来个扇巴掌"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1HHbk6FEFH"
+      ]
+    },
+    {
       "id": "bili_ext_BV1gUCEByEo8",
       "name": "玩一把开心一天",
       "platform": "B站实证",
@@ -2189,6 +3826,50 @@
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1gUCEByEo8"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1vbAfzEE1v",
+      "name": "当炼金拿到你肩上的恶魔，血包吃到撑，游戏变成吃豆人啦",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(10.0万播)：当炼金拿到你肩上的恶魔，血包吃到撑，游戏变成吃豆人啦",
+      "coreAugments": [
+        "你肩上的恶魔",
+        "飞身踢",
+        "超凡邪恶",
+        "星界躯体"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3065",
+        "6653",
+        "3116",
+        "4629"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【你肩上的恶魔 / 飞身踢 / 超凡邪恶】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1vbAfzEE1v",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "绿甲鞋子",
+        "有我这把直接把那个面具那一套做出来了",
+        "你肩上的恶魔完毕",
+        "人马飞身踢趴个DER"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1vbAfzEE1v"
       ]
     }
   ],
@@ -2285,6 +3966,103 @@
       ]
     }
   ],
+  "800": [
+    {
+      "id": "bili_ext_BV1sbUvBcEyv",
+      "name": "JKL大乱斗老练狙神+裁决使梅尔，无限放技能狂砍2…",
+      "platform": "B站实证",
+      "hotTag": "📺 火播君 · 67.5万粉",
+      "summary": "[平台字幕] 火播君(1.7万播)：JKL大乱斗老练狙神+裁决使梅尔，无限放技能狂砍2…",
+      "coreAugments": [
+        "老练狙神",
+        "裁决使",
+        "坦克引擎",
+        "缩小射线"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3116",
+        "4629",
+        "2503",
+        "6653"
+      ],
+      "skillOrder": "主Q · 有R点R",
+      "skillTip": "我应该要主Q吧",
+      "whenToUse": "抽到【老练狙神 / 裁决使 / 坦克引擎】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1sbUvBcEyv",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "我应该要主Q吧",
+        "出个冰杖",
+        "兄弟我星界驱体裁决继续东归",
+        "跟坦克引擎玩不了",
+        "缩小射线"
+      ],
+      "creator": "火播君",
+      "creators": [
+        "火播君"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 674649,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1sbUvBcEyv"
+      ]
+    }
+  ],
+  "887": [
+    {
+      "id": "bili_ext_BV16NSwBaEd3",
+      "name": "水晶哥大乱斗回归基本功+虚幻武器+神射法师格温。一…",
+      "platform": "B站实证",
+      "hotTag": "📺 切片小子 · 5.3万粉",
+      "summary": "[平台字幕] 切片小子(3.2万播)：水晶哥大乱斗回归基本功+虚幻武器+神射法师格温。一…",
+      "coreAugments": [
+        "回归基本功",
+        "虚幻武器",
+        "老练狙神",
+        "神射法师"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3100",
+        "3153",
+        "6653",
+        "3020",
+        "3115",
+        "3057"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【回归基本功 / 虚幻武器 / 老练狙神】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV16NSwBaEd3",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "出完巫妖出不出破败",
+        "破败大面具峡谷",
+        "这个老练狙神啊",
+        "这老练狙神太他妈烦了"
+      ],
+      "creator": "切片小子",
+      "creators": [
+        "切片小子"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 53265,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🚫 回归基本功(禁R)",
+        "🗡️ 虚幻武器"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV16NSwBaEd3"
+      ]
+    }
+  ],
   "79": [
     {
       "id": "bili_ext_BV1HwhG6EEW8",
@@ -2330,6 +4108,323 @@
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1HwhG6EEW8"
+      ]
+    }
+  ],
+  "37": [
+    {
+      "id": "bili_ext_BV1BuS1BmEqf",
+      "name": "虚幻武器 + 秘术冲拳琴女，脸滚键盘很强很奶很暴力",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(2.5万播)：虚幻武器 + 秘术冲拳琴女，脸滚键盘很强很奶很暴力",
+      "coreAugments": [
+        "虚幻武器",
+        "秘术冲拳",
+        "物理转魔法",
+        "重量级打击手"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3042",
+        "3084",
+        "3508",
+        "6676",
+        "3161",
+        "3100"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【虚幻武器 / 秘术冲拳 / 物理转魔法】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1BuS1BmEqf",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "嗯这把应该是魔切",
+        "然后其实心之钢也不错啊",
+        "重量级打击手",
+        "物理转魔法哎不对"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🗡️ 虚幻武器"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1BuS1BmEqf"
+      ]
+    }
+  ],
+  "77": [
+    {
+      "id": "bili_ext_BV1pa8o6kEb1",
+      "name": "钱花不完，牙捡不完！牙仙子理财乌迪尔7分钟赚到无敌",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(4.2万播)：钱花不完，牙捡不完！牙仙子理财乌迪尔7分钟赚到无敌",
+      "coreAugments": [
+        "牙仙子",
+        "最终形态",
+        "踢踏舞",
+        "残忍"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3116",
+        "3089",
+        "447109"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【牙仙子 / 最终形态 / 踢踏舞】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1pa8o6kEb1",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "出个冰杖吧",
+        "我去出出大出大帽",
+        "有没有有没有牙仙子",
+        "搞个牙仙子也可以"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "💃 踢踏舞"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1pa8o6kEb1"
+      ]
+    }
+  ],
+  "58": [
+    {
+      "id": "bili_ext_BV1jr6wBeEAT",
+      "name": "最终形态无限大招流鳄鱼，大招接大招对面全部被打服",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(4.5万播)：最终形态无限大招流鳄鱼，大招接大招对面全部被打服",
+      "coreAugments": [
+        "最终形态",
+        "珠光护手",
+        "终极刷新",
+        "逃跑计划"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3161",
+        "2517",
+        "6333"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【最终形态 / 珠光护手 / 终极刷新】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1jr6wBeEAT",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "青龙刀",
+        "唉来个无穷饥渴是不是无穷饥渴是不是无敌了",
+        "珠光护手",
+        "感觉我可以选珠光护手"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1jr6wBeEAT"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1pHW36cEtP",
+      "name": "2860魔抗鳄鱼无限窜！鼠标EQ都按烂了，对面法师…",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(4.5万播)：2860魔抗鳄鱼无限窜！鼠标EQ都按烂了，对面法师…",
+      "coreAugments": [
+        "缩小引擎",
+        "大法师",
+        "保持坚定",
+        "豪猪"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3083",
+        "2501",
+        "6665"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【缩小引擎 / 大法师 / 保持坚定】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1pHW36cEtP",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "狂徒来一个敌人的双杀",
+        "霸王血铠无穷",
+        "保持坚定",
+        "干了五个豪猪缩小引擎唉这个是好的"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🧙 大法师体系"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1pHW36cEtP"
+      ]
+    }
+  ],
+  "143": [
+    {
+      "id": "bili_ext_BV146FmzhE24",
+      "name": "超凡邪恶 + 尤里卡，膀胱局爽叠塞拉斯，大战真吸血…",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(8.7万播)：超凡邪恶 + 尤里卡，膀胱局爽叠塞拉斯，大战真吸血…",
+      "coreAugments": [
+        "超凡邪恶",
+        "尤里卡",
+        "叠角龙",
+        "缩小引擎"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3084",
+        "4633",
+        "3083"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【超凡邪恶 / 尤里卡 / 叠角龙】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV146FmzhE24",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "直接心之刚加那个小虎裂隙吧",
+        "我们狂徒可以等下走啊",
+        "开刚来就超凡邪恶了",
+        "我要拿五杀尤里卡"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV146FmzhE24"
+      ]
+    },
+    {
+      "id": "bili_ext_BV11Q8x6tE9w",
+      "name": "无限Q剑圣也有今天？当掷骰狂人遇上婕拉，根本砍不动…",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(3.4万播)：无限Q剑圣也有今天？当掷骰狂人遇上婕拉，根本砍不动…",
+      "coreAugments": [
+        "秘术冲拳",
+        "暴击飞弹",
+        "掷骰狂人",
+        "大力"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6676",
+        "6675",
+        "3086"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【秘术冲拳 / 暴击飞弹 / 掷骰狂人】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV11Q8x6tE9w",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "先来个收集者",
+        "我这把分裂弓跟那个什么都出迅刃",
+        "掷骰狂人哎这其实可以拿啊",
+        "剑圣秘术冲拳了吗"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV11Q8x6tE9w"
+      ]
+    }
+  ],
+  "516": [
+    {
+      "id": "bili_ext_BV1Q9RBBwE7E",
+      "name": "好爽！姿态海斗玩奥恩 坦克引擎+飞身踢 还不用回家…",
+      "platform": "B站实证",
+      "hotTag": "📺 刘大弟弟 · 6.0万粉",
+      "summary": "[平台字幕] 刘大弟弟(3.9万播)：好爽！姿态海斗玩奥恩 坦克引擎+飞身踢 还不用回家…",
+      "coreAugments": [
+        "坦克引擎",
+        "飞身踢",
+        "火上浇油",
+        "踢踏舞"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3047",
+        "3075"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【坦克引擎 / 飞身踢 / 火上浇油】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Q9RBBwE7E",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "这把直接护甲鞋加无中恨意",
+        "加反甲加蓝盾",
+        "你就一点这波飞身踢下播坦克引擎",
+        "记住当泰森一个飞身踢把他直接做掉的时候"
+      ],
+      "creator": "刘大弟弟",
+      "creators": [
+        "刘大弟弟"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 59743,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "💃 踢踏舞"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Q9RBBwE7E"
       ]
     }
   ],
@@ -2867,6 +4962,50 @@
       ]
     }
   ],
+  "72": [
+    {
+      "id": "bili_ext_BV1GDjB66Er1",
+      "name": "百分之五十斩杀！钢心+坦克引擎+飞身踢 洞主海斗究…",
+      "platform": "B站实证",
+      "hotTag": "📺 想想凯菇会怎么发瘟 · 9.0万粉",
+      "summary": "[平台字幕] 想想凯菇会怎么发瘟(2.6万播)：百分之五十斩杀！钢心+坦克引擎+飞身踢 洞主海斗究…",
+      "coreAugments": [
+        "坦克引擎",
+        "飞身踢",
+        "大力"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3083",
+        "3748",
+        "3068"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【坦克引擎 / 飞身踢 / 大力】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1GDjB66Er1",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "我想回去出个狂徒啊",
+        "要不要再补个巨九",
+        "大力没用",
+        "嘿嘿操enemy double kill坦克引擎"
+      ],
+      "creator": "想想凯菇会怎么发瘟",
+      "creators": [
+        "想想凯菇会怎么发瘟"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 90086,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1GDjB66Er1"
+      ]
+    }
+  ],
   "268": [
     {
       "id": "bili_ext_BV1DYa16FEWu",
@@ -3033,6 +5172,50 @@
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1VHaX6DEMM"
+      ]
+    }
+  ],
+  "154": [
+    {
+      "id": "bili_ext_BV1SbjW6bEwr",
+      "name": "【炫神】试玩新版海斗！高压锅尖端扎克！这太变态了",
+      "platform": "B站实证",
+      "hotTag": "📺 丶岁月z · 3.7万粉",
+      "summary": "[平台字幕] 丶岁月z(3.0万播)：【炫神】试玩新版海斗！高压锅尖端扎克！这太变态了",
+      "coreAugments": [
+        "高压锅",
+        "尖端发明家",
+        "虚幻武器"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3084",
+        "3068"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【高压锅 / 尖端发明家 / 虚幻武器】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1SbjW6bEwr",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "心之刚好买什么",
+        "哎呀日炎我知道可以烧",
+        "我没玩过高压锅诶",
+        "想玩高压锅"
+      ],
+      "creator": "丶岁月z",
+      "creators": [
+        "丶岁月z"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 37237,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🗡️ 虚幻武器"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1SbjW6bEwr"
       ]
     }
   ],
@@ -3243,6 +5426,132 @@
       ],
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1PyKU6FEWN"
+      ]
+    }
+  ],
+  "98": [
+    {
+      "id": "bili_ext_BV1Gyk9zcEW1",
+      "name": "一个Q接A三下秒了",
+      "platform": "B站实证",
+      "hotTag": "📺 安逸天晴 · 6.2万粉",
+      "summary": "[本地ASR转写] 安逸天晴(6.1万播)：一个Q接A三下秒了",
+      "coreAugments": [
+        "神射法师"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "2510",
+        "3089"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【神射法师】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Gyk9zcEW1",
+      "transcriptSource": "asr",
+      "evidenceQuotes": [
+        "无换武器、神射法师等等,是的,没错,圣的海克斯池子非常杂,物理魔法、辅助坦克、射手类的海克斯全都有,我们要挑选提升法强类的那,在装备方面,推荐黄昏与黎明、隐宴、大帽子、法穿帐、纳池之牙、行,那么认可AP圣的弹幕打认可,不"
+      ],
+      "creator": "安逸天晴",
+      "creators": [
+        "安逸天晴"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 62111,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Gyk9zcEW1"
+      ]
+    }
+  ],
+  "350": [
+    {
+      "id": "bili_ext_BV1Bmpi6xEAK",
+      "name": "【小超梦海斗】近期最爽一把！开局亮剑下一个就是瞄准…",
+      "platform": "B站实证",
+      "hotTag": "📺 空白的心丶z · 38.5万粉",
+      "summary": "[平台字幕] 空白的心丶z(5.6万播)：【小超梦海斗】近期最爽一把！开局亮剑下一个就是瞄准…",
+      "coreAugments": [
+        "回归基本功",
+        "双刀流",
+        "点亮他们！",
+        "唯快不破"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3031",
+        "6676"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【回归基本功 / 双刀流 / 点亮他们！】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Bmpi6xEAK",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "我现在补个无尽",
+        "明日的三杀升级收集者点亮他们",
+        "唯快不破"
+      ],
+      "creator": "空白的心丶z",
+      "creators": [
+        "空白的心丶z"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 385000,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🚫 回归基本功(禁R)"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Bmpi6xEAK"
+      ]
+    }
+  ],
+  "134": [
+    {
+      "id": "bili_ext_BV1pFwdzmEYf",
+      "name": "辛德拉残忍QE两段触发+裁决使，简直太残暴了",
+      "platform": "B站实证",
+      "hotTag": "📺 大乱斗录像厅 · 3.5万粉",
+      "summary": "[平台字幕] 大乱斗录像厅(2.2万播)：辛德拉残忍QE两段触发+裁决使，简直太残暴了",
+      "coreAugments": [
+        "残忍",
+        "裁决使",
+        "尤里卡",
+        "魔法转物理"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "447109",
+        "4633"
+      ],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【残忍 / 裁决使 / 尤里卡】参考本视频路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1pFwdzmEYf",
+      "transcriptSource": "subtitle",
+      "evidenceQuotes": [
+        "【海克斯大乱斗】辛德拉残忍QE两段触发+裁决使，简直太残暴了",
+        "虚空裂隙不选残忍的黑子",
+        "残忍我的刀的",
+        "我的残忍才"
+      ],
+      "creator": "大乱斗录像厅",
+      "creators": [
+        "大乱斗录像厅"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 34764,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1pFwdzmEYf"
       ]
     }
   ]

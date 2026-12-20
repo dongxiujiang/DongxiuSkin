@@ -1211,8 +1211,8 @@ class DongxiuSkinMayhemVideoExtractor:
         # 查找国服常用简称（如 泰达米尔 -> 蛮王，普朗克 -> 船长）
         nick = next((k for k, v in _CN_CHAMP_NICKNAMES.items() if v == cname and not k.isascii()), cname)
         queries = [
-            f"海克斯大乱斗 {nick} 套路 黑科技",
-            f"海克斯大乱斗 {nick} 符文 流派",
+            f"海克斯大乱斗 {nick}",
+            f"海斗 {nick}",
         ]
         bili_cookie_hdr = build_cookie_header_for_domain(self.store.data_dir, "bilibili.com")
         headers = {
@@ -1257,7 +1257,7 @@ class DongxiuSkinMayhemVideoExtractor:
                 _time.sleep(0.4)
             url = (
                 "https://api.bilibili.com/x/web-interface/search/type"
-                "?search_type=video&order=click&page=1&page_size=20&keyword="
+                "?search_type=video&order=click&page=1&page_size=40&keyword="
                 + urllib.parse.quote(kw)
             )
             try:

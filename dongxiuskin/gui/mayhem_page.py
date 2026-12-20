@@ -658,8 +658,8 @@ class MayhemExplorerPage(QWidget):
         src_filter_row.setSpacing(6)
         self._src_filter_btns: dict[str, QPushButton] = {}
         for key, label in (
-            ("trending", "🔥 抖音·B站实证"),
-            ("stats", "数据统计(AramHex)"),
+            ("trending", "🔥 实证"),
+            ("stats", "数据统计"),
             ("all", "全部"),
         ):
             fb = QPushButton(label, builds_card)
@@ -671,29 +671,29 @@ class MayhemExplorerPage(QWidget):
             self._src_filter_btns[key] = fb
         src_filter_row.addStretch(1)
 
-        self.btn_hero_sync = QPushButton("🔍 搜本英雄套路", builds_card)
+        self.btn_hero_sync = QPushButton("🔍 搜本英雄", builds_card)
         self.btn_hero_sync.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_hero_sync.setToolTip("针对当前英雄一键定向搜索多套最新 B站/抖音 教学视频并提取入库")
         self.btn_hero_sync.setStyleSheet(
             "QPushButton { background: rgba(245,158,11,22); color: #b45309; border: 1px solid rgba(245,158,11,130); "
-            "border-radius: 6px; padding: 3px 9px; font-size: 11px; font-weight: 700; }"
+            "border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 700; }"
             "QPushButton:hover { background: rgba(245,158,11,42); }"
         )
         self.btn_hero_sync.clicked.connect(self._sync_current_hero_videos)
         src_filter_row.addWidget(self.btn_hero_sync)
 
-        self.btn_video_extract = QPushButton("📹 视频提取", builds_card)
+        self.btn_video_extract = QPushButton("📹 提取", builds_card)
         self.btn_video_extract.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_video_extract.setToolTip("粘贴单条 B 站 / 抖音视频链接，转文本分析出装与加点")
         self.btn_video_extract.setStyleSheet(
             "QPushButton { background: rgba(14,165,233,20); color: #0369a1; border: 1px solid rgba(14,165,233,120); "
-            "border-radius: 6px; padding: 3px 9px; font-size: 11px; font-weight: 700; }"
+            "border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 700; }"
             "QPushButton:hover { background: rgba(14,165,233,38); }"
         )
         self.btn_video_extract.clicked.connect(self._open_video_extract_dialog)
         src_filter_row.addWidget(self.btn_video_extract)
 
-        self.btn_add_custom = QPushButton("+ 我的套路", builds_card)
+        self.btn_add_custom = QPushButton("+ 自建", builds_card)
         self.btn_add_custom.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_add_custom.setStyleSheet(
             "QPushButton { background: rgba(16,185,129,22); color: #047857; border: 1px solid rgba(16,185,129,120); "
@@ -1178,9 +1178,7 @@ class MayhemExplorerPage(QWidget):
 
         trending_count = sum(1 for ps in all_styles if _is_trending(ps))
         if "trending" in getattr(self, "_src_filter_btns", {}):
-            self._src_filter_btns["trending"].setText(
-                f"🔥 抖音·B站实证 ({trending_count})" if trending_count else "🔥 抖音·B站实证 (0)"
-            )
+            self._src_filter_btns["trending"].setText(f"🔥 实证 ({trending_count})")
 
         if self._source_filter == "trending":
             filtered_styles = [ps for ps in all_styles if _is_trending(ps)]
