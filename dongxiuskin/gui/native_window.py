@@ -74,6 +74,7 @@ class DongxiuSkinNativeWindow(QMainWindow):
     _sig_lcu_probed = Signal(bool, int)
     _sig_mayhem_updated = Signal(bool, bool, str, bool)  # ok, updated, message, is_manual
     _sig_mayhem_progress = Signal(str)
+    _sig_mayhem_auth_checked = Signal(object)
 
     def __init__(self, app: DongxiuSkinApp) -> None:
         super().__init__()
@@ -101,6 +102,7 @@ class DongxiuSkinNativeWindow(QMainWindow):
         self._sig_lcu_probed.connect(self._on_lcu_probed)
         self._sig_mayhem_updated.connect(self._on_mayhem_updated)
         self._sig_mayhem_progress.connect(self._on_mayhem_progress)
+        self._sig_mayhem_auth_checked.connect(self._on_mayhem_auth_checked)
 
         self.mayhem_store = DongxiuSkinMayhemDataStore(
             data_dir=app.config.resolve("data/mayhem"),
@@ -161,6 +163,8 @@ class DongxiuSkinNativeWindow(QMainWindow):
             on_done=lambda res: self._sig_mayhem_updated.emit(res.ok, res.updated, res.message, False),
             force=False,
         )
+        # 启动后后台异步验活 B站 / 抖音 登录态，若已过期或 24h 内即将过期主动提醒
+        QTimer.singleShot(1200, self._check_mayhem_auth_async)
 
     def _build_ui(self) -> None:
         root = QWidget(self)
@@ -1554,11 +1558,42 @@ class DongxiuSkinNativeWindow(QMainWindow):
             self.mayhem_ctrl.stop()
             self.toast.show_message("海克斯局内推荐浮层已关闭", "info")
 
+    def _check_mayhem_auth_async(self) -> None:
+        from ..core.mayhem_auth import verify_auth_online
+
+        def _bg() -> None:
+            st = verify_auth_online(self.mayhem_store.data_dir, timeout=6.0)
+            try:
+                self._sig_mayhem_auth_checked.emit(st)
+            except RuntimeError:
+                pass
+
+        threading.Thread(target=_bg, daemon=True, name="StartupAuthVerify").start()
+
+    def _on_mayhem_auth_checked(self, st: object) -> None:
+        if not isinstance(st, dict):
+            return
+        self.mayhem_page._apply_platform_auth_status(st)
+        level = str(st.get("alert_level") or "")
+        msg = str(st.get("alert_message") or "")
+        if level == "expired" and msg:
+            self.toast.show_message(f"❌ {msg}", "err")
+            self._append_log("warn", f"平台登录过期提醒：{msg}")
+        elif level == "expiring_soon" and msg:
+            self.toast.show_message(f"⏰ {msg}", "info")
+            self._append_log("info", f"平台登录即将过期：{msg}")
+
     def _on_mayhem_progress(self, msg: str) -> None:
         if msg:
             self.mayhem_page.btn_update.setText(msg[:14])
 
     def _on_mayhem_check_update(self) -> None:
+        auth_st = self.mayhem_page.check_auth_expiration_banner(force_show=True)
+        if auth_st.get("alert_level") == "expired":
+            self.toast.show_message(f"⚠️ {auth_st.get('alert_message')}", "err")
+            self._append_log("warn", f"海克斯登录态过期：{auth_st.get('alert_message')}")
+        elif auth_st.get("alert_level") == "expiring_soon":
+            self.toast.show_message(f"⏰ {auth_st.get('alert_message')}", "info")
         self.mayhem_page.btn_update.setEnabled(False)
         self.mayhem_page.btn_update.setText("手动更新中...")
         self.mayhem_store.check_and_update_async(

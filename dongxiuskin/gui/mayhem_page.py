@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Callable
 
@@ -316,6 +317,7 @@ class MayhemExplorerPage(QWidget):
     _sig_champ_icon = Signal(str, str)  # champ_id, path
     _sig_hero_sync_progress = Signal(str)
     _sig_hero_sync_done = Signal(str, bool, str)  # champ_id, ok, msg
+    _sig_auth_checked = Signal(object)  # auth_status dict
 
     def __init__(
         self,
@@ -357,6 +359,9 @@ class MayhemExplorerPage(QWidget):
         self._fetching_items: set[str] = set()
         self._fetching_champs: set[str] = set()
         self._grid_rendered: bool = False
+        self._auth_alert_dismissed: bool = False
+        self._auth_online_checked: bool = False
+        self._auth_alert_platform: str = "bilibili"
         self._pool = ThreadPoolExecutor(max_workers=2, thread_name_prefix="MayhemIcon")
         self._hero_search_timer = QTimer(self)
         self._hero_search_timer.setSingleShot(True)
@@ -371,6 +376,7 @@ class MayhemExplorerPage(QWidget):
         self._sig_champ_icon.connect(self._on_champ_icon_loaded)
         self._sig_hero_sync_progress.connect(self._on_hero_sync_progress)
         self._sig_hero_sync_done.connect(self._on_hero_sync_done)
+        self._sig_auth_checked.connect(self._apply_platform_auth_status)
 
         self._build_ui(initial_enabled)
         self.reload_data(defer_grid=True)
@@ -389,6 +395,9 @@ class MayhemExplorerPage(QWidget):
         if not self._grid_rendered:
             self._grid_rendered = True
             self._render_hero_grid()
+        if not self._auth_online_checked:
+            self._auth_online_checked = True
+            self._refresh_platform_auth_btn(verify_online=True)
 
     def _build_ui(self, initial_enabled: bool) -> None:
         root = QVBoxLayout(self)
@@ -441,7 +450,35 @@ class MayhemExplorerPage(QWidget):
         b_lay.addWidget(self.btn_preview)
         b_lay.addWidget(self.btn_sync_champ)
         root.addWidget(bar)
-        self._refresh_platform_auth_btn()
+
+        # ---- 1.5 登录态过期/即将过期非侵入式警示条（正常状态隐藏） ----
+        self.auth_alert_bar = QFrame(self)
+        self.auth_alert_bar.setObjectName("AuthAlertBar")
+        aa_lay = QHBoxLayout(self.auth_alert_bar)
+        aa_lay.setContentsMargins(12, 6, 10, 6)
+        aa_lay.setSpacing(8)
+        self.lbl_auth_alert = QLabel("", self.auth_alert_bar)
+        self.lbl_auth_alert.setWordWrap(True)
+        self.lbl_auth_alert.setStyleSheet("border: none; background: transparent; font-size: 11.5px; font-weight: 700;")
+        self.btn_auth_quick_qr = QPushButton("📱 立即扫码续期", self.auth_alert_bar)
+        self.btn_auth_quick_qr.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_auth_quick_qr.clicked.connect(self._open_quick_qr_renew)
+        btn_auth_dismiss = QPushButton("×", self.auth_alert_bar)
+        btn_auth_dismiss.setFixedSize(22, 22)
+        btn_auth_dismiss.setCursor(Qt.CursorShape.PointingHandCursor)
+        btn_auth_dismiss.setToolTip("暂时关闭提示")
+        btn_auth_dismiss.setStyleSheet(
+            "QPushButton { border: none; background: transparent; font-size: 14px; font-weight: 700; color: #64748b; }"
+            "QPushButton:hover { color: #0f172a; }"
+        )
+        btn_auth_dismiss.clicked.connect(self._dismiss_auth_alert)
+        aa_lay.addWidget(self.lbl_auth_alert, 1)
+        aa_lay.addWidget(self.btn_auth_quick_qr)
+        aa_lay.addWidget(btn_auth_dismiss)
+        self.auth_alert_bar.hide()
+        root.addWidget(self.auth_alert_bar)
+
+        self._refresh_platform_auth_btn(verify_online=False)
 
         # ---- 2. 主视图栈：0 = 英雄选择网格，1 = 英雄整合详情（出装+海克斯）----
         self.inner_stack = QStackedWidget(self)
@@ -964,14 +1001,64 @@ class MayhemExplorerPage(QWidget):
         if self.store.delete_custom_playstyle(self._selected_champ_id, style_id):
             self._render_current_champion()
 
-    def _refresh_platform_auth_btn(self) -> None:
+    def _dismiss_auth_alert(self) -> None:
+        self._auth_alert_dismissed = True
+        self.auth_alert_bar.hide()
+
+    def _open_quick_qr_renew(self) -> None:
+        from .mayhem_auth_dialog import MayhemQrLoginDialog
+
+        plat = self._auth_alert_platform if self._auth_alert_platform in ("bilibili", "douyin") else "bilibili"
+        dlg = MayhemQrLoginDialog(self.store.data_dir, plat, parent=self)
+        if dlg.exec() == QDialog.DialogCode.Accepted:
+            self._auth_alert_dismissed = False
+        self._refresh_platform_auth_btn(verify_online=True)
+
+    def check_auth_expiration_banner(self, force_show: bool = False) -> dict[str, Any]:
+        """立即刷新登录态与过期警示条（手动更新数据前调用可重新唤起提示）。"""
+        if force_show:
+            self._auth_alert_dismissed = False
         from ..core.mayhem_auth import get_auth_status
 
         st = get_auth_status(self.store.data_dir)
+        self._apply_platform_auth_status(st)
+        return st
+
+    def _apply_platform_auth_status(self, st: dict[str, Any]) -> None:
         b_ok = bool(st.get("bilibili_logged_in"))
         d_ok = bool(st.get("douyin_logged_in"))
-        if b_ok and d_ok:
+        b_exp = bool(st.get("bilibili_expired"))
+        d_exp = bool(st.get("douyin_expired"))
+        b_soon = bool(st.get("bilibili_expiring_soon"))
+        d_soon = bool(st.get("douyin_expiring_soon"))
+        alert_level = str(st.get("alert_level") or "")
+        alert_msg = str(st.get("alert_message") or "")
+        self._auth_alert_platform = str(st.get("alert_platform") or "bilibili")
+
+        if b_exp or d_exp:
+            if b_exp and d_exp:
+                btn_txt = "⚠️ 登录已过期"
+            elif b_exp:
+                btn_txt = "⚠️ B站已过期"
+            else:
+                btn_txt = "⚠️ 抖音已过期"
+            self.btn_platform_auth.setText(btn_txt)
+            self.btn_platform_auth.setToolTip(alert_msg or "登录态已过期，请点击重新扫码登录")
+            self.btn_platform_auth.setStyleSheet(
+                "QPushButton { background: rgba(239,68,68,22); color: #b91c1c; border: 1px solid rgba(239,68,68,140); "
+                "border-radius: 6px; padding: 4px 10px; font-weight: 700; }"
+            )
+        elif b_soon or d_soon:
+            btn_txt = "⏰ B站即将过期" if b_soon else "⏰ 抖音即将过期"
+            self.btn_platform_auth.setText(btn_txt)
+            self.btn_platform_auth.setToolTip(alert_msg or "登录态即将过期，建议提前扫码续期")
+            self.btn_platform_auth.setStyleSheet(
+                "QPushButton { background: rgba(245,158,11,24); color: #b45309; border: 1px solid rgba(245,158,11,145); "
+                "border-radius: 6px; padding: 4px 10px; font-weight: 700; }"
+            )
+        elif b_ok and d_ok:
             self.btn_platform_auth.setText("🔑 B站✓ · 抖音✓")
+            self.btn_platform_auth.setToolTip("B站与抖音登录态有效（点击可管理或重新扫码）")
             self.btn_platform_auth.setStyleSheet(
                 "QPushButton { background: rgba(16,185,129,20); color: #047857; border: 1px solid rgba(16,185,129,110); "
                 "border-radius: 6px; padding: 4px 10px; font-weight: 700; }"
@@ -980,23 +1067,69 @@ class MayhemExplorerPage(QWidget):
             b_s = "B站✓" if b_ok else "B站未登"
             d_s = "抖音✓" if d_ok else "抖音未登"
             self.btn_platform_auth.setText(f"🔑 {b_s} · {d_s}")
+            self.btn_platform_auth.setToolTip("点击管理 B站 / 抖音 纯二维码扫码登录")
             self.btn_platform_auth.setStyleSheet(
                 "QPushButton { background: rgba(14,165,233,18); color: #0369a1; border: 1px solid rgba(14,165,233,110); "
                 "border-radius: 6px; padding: 4px 10px; font-weight: 700; }"
             )
         else:
             self.btn_platform_auth.setText("🔑 B站/抖音登录")
+            self.btn_platform_auth.setToolTip("一键手机扫码登录 B站 / 抖音（仅展示二维码）")
             self.btn_platform_auth.setStyleSheet(
                 "QPushButton { background: rgba(124,58,237,16); color: #6d28d9; border: 1px solid rgba(124,58,237,100); "
                 "border-radius: 6px; padding: 4px 10px; font-weight: 700; }"
             )
+
+        if alert_level in ("expired", "expiring_soon") and alert_msg and not self._auth_alert_dismissed:
+            plat_cn = "B站" if self._auth_alert_platform == "bilibili" else "抖音"
+            if alert_level == "expired":
+                self.auth_alert_bar.setStyleSheet(
+                    "QFrame#AuthAlertBar { background: rgba(239,68,68,18); border: 1px solid rgba(239,68,68,125); border-radius: 8px; }"
+                )
+                self.lbl_auth_alert.setStyleSheet("border: none; background: transparent; color: #b91c1c; font-size: 11.5px; font-weight: 700;")
+                self.lbl_auth_alert.setText(f"❌ {alert_msg}")
+                self.btn_auth_quick_qr.setText(f"📱 重新扫码登录{plat_cn}")
+                self.btn_auth_quick_qr.setStyleSheet(
+                    "QPushButton { background: #dc2626; color: #ffffff; border: 1px solid #dc2626; "
+                    "border-radius: 6px; padding: 3px 10px; font-size: 11px; font-weight: 700; }"
+                )
+            else:
+                self.auth_alert_bar.setStyleSheet(
+                    "QFrame#AuthAlertBar { background: rgba(245,158,11,22); border: 1px solid rgba(245,158,11,130); border-radius: 8px; }"
+                )
+                self.lbl_auth_alert.setStyleSheet("border: none; background: transparent; color: #b45309; font-size: 11.5px; font-weight: 700;")
+                self.lbl_auth_alert.setText(f"⏰ {alert_msg}")
+                self.btn_auth_quick_qr.setText(f"📱 扫码续期{plat_cn}")
+                self.btn_auth_quick_qr.setStyleSheet(
+                    "QPushButton { background: #d97706; color: #ffffff; border: 1px solid #d97706; "
+                    "border-radius: 6px; padding: 3px 10px; font-size: 11px; font-weight: 700; }"
+                )
+            self.auth_alert_bar.show()
+        else:
+            self.auth_alert_bar.hide()
+
+    def _refresh_platform_auth_btn(self, verify_online: bool = False) -> None:
+        from ..core.mayhem_auth import get_auth_status, verify_auth_online
+
+        st = get_auth_status(self.store.data_dir)
+        self._apply_platform_auth_status(st)
+        if verify_online:
+            def _bg() -> None:
+                live_st = verify_auth_online(self.store.data_dir, timeout=6.0)
+                try:
+                    self._sig_auth_checked.emit(live_st)
+                except RuntimeError:
+                    pass
+
+            threading.Thread(target=_bg, daemon=True, name="MayhemAuthVerify").start()
 
     def _open_platform_auth_dialog(self) -> None:
         from .mayhem_auth_dialog import MayhemAuthManagerDialog
 
         dlg = MayhemAuthManagerDialog(self.store.data_dir, parent=self)
         dlg.exec()
-        self._refresh_platform_auth_btn()
+        self._auth_alert_dismissed = False
+        self._refresh_platform_auth_btn(verify_online=True)
 
     def _open_video_extract_dialog(self) -> None:
         cid = self._selected_champ_id
