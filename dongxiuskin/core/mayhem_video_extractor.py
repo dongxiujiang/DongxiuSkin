@@ -296,7 +296,8 @@ def discover_local_gemini_config() -> dict[str, str] | None:
         "provider": "gemini",
         "api_url": base_url or "https://generativelanguage.googleapis.com",
         "api_key": api_key,
-        "model": os.environ.get("DXSKIN_GEMINI_MODEL") or "gemini-3.5-flash",
+        # 最低使用 Neon 档模型（gemini-3.8-flash / gemini-3.1-pro），绝不降级到 3.5/lite
+        "model": os.environ.get("DXSKIN_GEMINI_MODEL") or "gemini-3.8-flash",
     }
     return dict(_LOCAL_GEMINI_CFG_CACHE)
 
@@ -311,6 +312,8 @@ _WHISPER_INITIAL_PROMPT = (
 )
 
 _MODEL_LOCK = threading.Lock()
+_OCR_WORKER_SEM = threading.Semaphore(6)
+_GEMINI_API_SEM = threading.Semaphore(3)
 _CACHED_WHISPER_MODEL: Any = None
 _CACHED_WHISPER_NAME: str = ""
 
@@ -339,6 +342,9 @@ class VideoExtractionResult:
     evidence_quotes: list[str] = field(default_factory=list)
     summary: str = ""
     error: str = ""
+    burned_in_ocr: str = ""
+    pasted_item_names: list[str] = field(default_factory=list)
+    hud_item_names: list[str] = field(default_factory=list)
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "VideoExtractionResult":
@@ -372,6 +378,9 @@ class VideoExtractionResult:
             "evidence_quotes": list(self.evidence_quotes),
             "summary": self.summary,
             "error": self.error,
+            "burned_in_ocr": (self.burned_in_ocr or "")[:3200],
+            "pasted_item_names": list(self.pasted_item_names[:6]),
+            "hud_item_names": list(self.hud_item_names[:6]),
         }
 
     def to_playstyle_entry(self) -> dict[str, Any]:
@@ -909,12 +918,18 @@ class DongxiuSkinMayhemVideoExtractor:
 
         worker = None
         rapid_ocr = None
+        ocr_sem_acquired = False
         try:
             from .mayhem_ocr import _WinRtOcrWorker, has_winrt_ocr_runtime
 
             if has_winrt_ocr_runtime():
+                _OCR_WORKER_SEM.acquire()
+                ocr_sem_acquired = True
                 worker = _WinRtOcrWorker()
         except Exception:
+            if ocr_sem_acquired:
+                _OCR_WORKER_SEM.release()
+                ocr_sem_acquired = False
             worker = None
         if worker is None:
             try:
@@ -937,8 +952,10 @@ class DongxiuSkinMayhemVideoExtractor:
         prev_sub_gray: np.ndarray | None = None
         best_icon_cluster: list[tuple[str, str, float]] = []
         best_cluster_score = 0.0
-        hud_item_scores: dict[str, tuple[str, float, int]] = {}
+        # hud_item_scores[item_id] = (name, best_score, hit_count, first_frame_idx, last_frame_idx)
+        hud_item_scores: dict[str, tuple[str, float, int, int, int]] = {}
 
+        mid_start_idx = max(0, len(frame_files) // 3)
         late_start_idx = max(0, len(frame_files) - 4)
         pasted_stride = max(2, len(frame_files) // 5)
 
@@ -1003,16 +1020,22 @@ class DongxiuSkinMayhemVideoExtractor:
                     except Exception:
                         pass
 
-                # 3) 对局后段（最后 4 帧）底部玩家自身 HUD 3x2 实穿成装检测
-                if icon_matcher is not None and f_idx >= late_start_idx:
+                # 3) 对局中后期（>=33% 进度）底部玩家自身 HUD 3x2 实穿成装检测，同时记录首次出现帧序以还原合成先后顺序
+                if icon_matcher is not None and f_idx >= mid_start_idx:
                     try:
                         hud_boxes = icon_matcher.match_hud_inventory(rgb, act_y0=act_y0, act_y1=act_y1)
                         for hb in hud_boxes:
                             prev = hud_item_scores.get(hb.item_id)
                             if prev is None:
-                                hud_item_scores[hb.item_id] = (hb.name, hb.score, 1)
+                                hud_item_scores[hb.item_id] = (hb.name, hb.score, 1, f_idx, f_idx)
                             else:
-                                hud_item_scores[hb.item_id] = (hb.name, max(prev[1], hb.score), prev[2] + 1)
+                                hud_item_scores[hb.item_id] = (
+                                    hb.name,
+                                    max(prev[1], hb.score),
+                                    prev[2] + 1,
+                                    min(prev[3], f_idx),
+                                    max(prev[4], f_idx),
+                                )
                     except Exception:
                         pass
         finally:
@@ -1021,12 +1044,18 @@ class DongxiuSkinMayhemVideoExtractor:
                     worker.close()
                 except Exception:
                     pass
+            if ocr_sem_acquired:
+                _OCR_WORKER_SEM.release()
 
         vis_ids = [x[0] for x in best_icon_cluster[:6]]
         vis_names = [x[1] for x in best_icon_cluster[:6]]
-        # HUD 实穿成装要求至少在 >=2 帧命中或单帧超高置信 (>=0.82)，彻底杜绝层数数字遮挡导致的偶发单帧误判
-        hud_filtered = [kv for kv in hud_item_scores.items() if kv[1][2] >= 2 or kv[1][1] >= 0.82]
-        hud_ranked = sorted(hud_filtered, key=lambda kv: (-kv[1][2], -kv[1][1]))[:6]
+        # HUD 实穿成装要求：① 后期仍在装备栏内（排除前期卖掉的过渡装）且 ② 至少在 >=2 帧命中或单帧超高置信 (>=0.82)；
+        # 最终按「首次出现帧序」升序排列，还原真实合成时间轴顺序！
+        hud_filtered = [
+            kv for kv in hud_item_scores.items()
+            if kv[1][4] >= late_start_idx and (kv[1][2] >= 2 or kv[1][1] >= 0.82)
+        ]
+        hud_ranked = sorted(hud_filtered, key=lambda kv: (kv[1][3], -kv[1][2], -kv[1][1]))[:6]
         hud_ids = [kv[0] for kv in hud_ranked]
         hud_names = [kv[1][0] for kv in hud_ranked]
         return "。".join(out_lines)[:3200], vis_ids, vis_names, hud_ids, hud_names
@@ -1242,6 +1271,9 @@ class DongxiuSkinMayhemVideoExtractor:
             skill_tip=skill_tip,
             evidence_quotes=quotes,
             summary=summary,
+            burned_in_ocr=(burned_in_ocr or "")[:3200],
+            pasted_item_names=list(pasted_names[:6]),
+            hud_item_names=list(hud_names[:6]),
         )
 
     _SINGLE_CHAR_CHAMP_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
@@ -1476,7 +1508,23 @@ class DongxiuSkinMayhemVideoExtractor:
         item_ctx_re = re.compile(
             r"(出装|初装|装备|第一件|第二件|第三件|第四件|第五件|第六件|六神|两件|三件|神装|裸|合|出个|补个|换成|必出|鞋子|成型|一套|先出|再出|最后)"
         )
-        sentences = self._split_sentences(f"{title}。{transcript}")
+        # 正文优先于标题扫描（避免标题倒叙词如“大帽秒杀流”把后期装顶到第 1 格），再补充标题兜底
+        body_sents = self._split_sentences(transcript)
+        title_sents = self._split_sentences(title)
+        sentences = body_sents + title_sents
+
+        ordinal_patterns: tuple[tuple[int, re.Pattern[str]], ...] = (
+            (1, re.compile(r"(?:第一件|第1件|一件|先出|起手出?|首件|裸出?|出门(?:直接)?(?:出|合))")),
+            (2, re.compile(r"(?:第二件|第2件|二件|接着出?|随后出?|再出|次件)")),
+            (3, re.compile(r"(?:第三件|第3件|三件)")),
+            (4, re.compile(r"(?:第四件|第4件|四件)")),
+            (5, re.compile(r"(?:第五件|第5件|五件)")),
+            (6, re.compile(r"(?:第六件|第6件|六件|最后(?:一件)?(?:补|出|合))")),
+        )
+        late_capstone_names = {
+            "灭世者的死亡之帽", "虚空之杖", "莫雷洛秘典", "多米尼克领主的致意",
+            "凡性的提醒", "守护天使", "中娅沙漏", "千变者贾修",
+        }
 
         def _match_items_in_span(span_text: str, require_not_ambiguous: bool) -> list[tuple[int, str, str]]:
             low_s = span_text.lower()
@@ -1532,7 +1580,14 @@ class DongxiuSkinMayhemVideoExtractor:
         found_ids: list[str] = []
         found_names: list[str] = []
         seen_names: set[str] = set()
+        ordinal_rank: dict[str, int] = {}
         quotes: list[str] = []
+
+        def _detect_clause_ordinal(cl_text: str) -> int:
+            for rank_i, pat in ordinal_patterns:
+                if pat.search(cl_text):
+                    return rank_i
+            return 0
 
         def _scan_positive_sentence(sent: str, require_not_ambiguous: bool) -> int:
             if self._ENEMY_ITEM_SENT_RE.search(sent):
@@ -1541,11 +1596,21 @@ class DongxiuSkinMayhemVideoExtractor:
             cleaned_sent = self._SELL_OLD_RE.sub("换成", self._ABANDONED_PLAN_RE.sub("", sent))
             clauses = [c.strip() for c in self._CONTRAST_SPLIT_RE.split(cleaned_sent) if c.strip()]
             added = 0
+            cur_ord = 0
             for cl in clauses:
                 if self._NEG_ITEM_CLAUSE_RE.search(cl):
                     continue
+                cl_ord = _detect_clause_ordinal(cl)
+                if cl_ord > 0:
+                    cur_ord = cl_ord
                 for _, std_name, iid in _match_items_in_span(cl, require_not_ambiguous=require_not_ambiguous):
-                    if std_name in negated_names or std_name in seen_names:
+                    if std_name in negated_names:
+                        continue
+                    if cl_ord > 0 and (std_name not in ordinal_rank or cl_ord < ordinal_rank[std_name]):
+                        ordinal_rank[std_name] = cl_ord
+                    elif cur_ord > 0 and std_name not in ordinal_rank:
+                        ordinal_rank[std_name] = cur_ord
+                    if std_name in seen_names:
                         continue
                     seen_names.add(std_name)
                     found_ids.append(iid)
@@ -1582,6 +1647,21 @@ class DongxiuSkinMayhemVideoExtractor:
                 req_unambig = len(probe_hits) < 2
                 if _scan_positive_sentence(sent, require_not_ambiguous=req_unambig) > 0 and sent[:110] not in quotes:
                     quotes.append(sent[:110])
+
+        # 按显式合成顺序（第一件→第六件）+ 后期大件后置保护 + 正文先后顺序重排
+        paired = list(zip(found_ids[:6], found_names[:6]))
+        if len(paired) >= 2:
+            def _order_key(idx_pair: tuple[int, tuple[str, str]]) -> tuple[int, int, int]:
+                orig_idx, (iid, sname) = idx_pair
+                ord_v = ordinal_rank.get(sname, 0)
+                if ord_v > 0:
+                    return (0, ord_v, orig_idx)
+                is_late = 1 if sname in late_capstone_names else 0
+                return (1 + is_late, orig_idx, orig_idx)
+
+            paired = [p for _, p in sorted(enumerate(paired), key=_order_key)]
+            found_ids = [x[0] for x in paired]
+            found_names = [x[1] for x in paired]
 
         return found_ids[:6], found_names[:6], quotes[:2], negated_names
 
@@ -1672,25 +1752,29 @@ class DongxiuSkinMayhemVideoExtractor:
         api_url = str(llm_config.get("api_url") or "").strip().rstrip("/")
         api_key = str(llm_config.get("api_key") or "").strip()
         provider = str(llm_config.get("provider") or "").strip().lower()
-        model = str(llm_config.get("model") or ("gemini-3.5-flash" if provider == "gemini" else "deepseek-chat")).strip()
+        model = str(llm_config.get("model") or ("gemini-3.8-flash" if provider == "gemini" else "deepseek-chat")).strip()
         if not api_url or not api_key:
             return None
 
         valid_augs_list = sorted(a for a in self._valid_aug_names if a not in self._RANDOMIZER_AUGS)
         valid_items_list = sorted(self._name_to_item_id.keys())
         vis_pasted_s = "、".join(pasted_items or []) or "无"
-        vis_hud_s = "、".join(hud_items or []) or "无"
+        vis_hud_s = " → ".join(hud_items or []) or "无"
 
         prompt = (
             "你是英雄联盟【国服海克斯大乱斗(符文大乱斗)】专职出装攻略结构化提取专家。\n"
             "请综合下方【视频标题】、【画面烧录硬字幕OCR(无同音错字，最权威)】、【语音转写字幕(补充漏句，注意修正同音错字)】"
-            "以及【OpenCV 画面贴图/对局底部主播自身HUD装备栏实穿识别结果】，100%忠实提取该视频真正推荐/实穿的单英雄套路。\n\n"
+            "以及【OpenCV 画面贴图/对局中后期底部HUD装备栏时间轴出现顺序】，100%忠实提取该视频真正推荐/实穿的单英雄套路。\n\n"
             "【铁律红线】：\n"
             "1. 只允许从下方【合法海克斯白名单】和【合法海斗装备白名单】中选择标准全称，严禁编造不在白名单中的名称。\n"
             "2. 海克斯(1~4个)：绝不输出“质变/潘多拉”等随机变形器，绝不混入主播顺口对比的其他流派海克斯，绝不把片头口头禅（如“拯救你的大乱斗”的“拯救”、“大力出奇迹”的“大力”）当成海克斯。\n"
-            "3. 装备(2~6个)：\n"
+            "3. 装备(2~6个)与【严格出装顺序铁律】：\n"
             "   - 严禁提取：①前期想出但中途换掉/卖掉放弃的过渡装（如“本来想出狂妄…换掉直接全AP”绝不能提狂妄）；②敌方英雄出的装备（如“对面派克出了夜刃”）；③主播警告“千万不要学/陷阱/别出”的反例装；④“最后看情况补”的非核心装不要挤掉固定核心装。\n"
-            "   - 综合字幕明确推荐与底部主播HUD实穿装备，有几件核心成装就按核心优先级输出几件，少于6件保持原样绝不凑数补满6件；若HUD结果中出现与整套流派属性明显矛盾且字幕未提及的单件孤立装（如纯AP流派混入死亡之舞），属于图标误识别，必须丢弃。\n"
+            "   - **必须严格按照局内真实购买/合成先后顺序（第1件 → 第2件 → 第3件 → 第4件 → 第5件 → 第6件）输出 `core_items`**：\n"
+            "     (a) 最高优先级遵循字幕/口播明确提到的出装顺序（“第一件/先出/起手/裸”→“第二件/接着出/再出”→“第三件”→“第四件”→“最后补”）；\n"
+            "     (b) 若字幕未明说顺序，参考对局时间轴HUD先后出现顺序以及国服海斗真实出装节奏：先出功能/启动/叠层核心装（如残疫、黯炎火炬、心之钢、魔宗、大天使之杖、斯塔缇克电刃、纳什之牙、帝国指令、公理圆弧、海克斯科技火箭腰带、毁坏仪式、狂妄等）→ 鞋子（一般在第2或第3件，除非视频明确要求先裸鞋或后期补鞋，绝不要莫名把鞋子塞到第6格）→ 中期输出/急速装（兰德里的折磨、影焰、巫妖之祸、星界驱驰、纳沃利烁刃、视界专注等）→ 后期倍率/穿透/功能大件（灭世者的死亡之帽、虚空之杖、莫雷洛秘典、多米尼克领主的致意、凡性的提醒、中娅沙漏、振奋盔甲等）；\n"
+            "     (c) **除非主播明确说明“第一件裸大帽/第一件裸法穿”，否则绝不允许把灭世者的死亡之帽、虚空之杖等后期倍率/穿透装排在核心启动装之前！**\n"
+            "   - 有几件真实核心装就按正确顺序输出几件，少于6件保持原样绝不凑数补满6件；若HUD结果中出现与整套流派属性明显矛盾且字幕未提及的单件孤立装（如纯AP流派混入死亡之舞），属于图标误识别，必须丢弃。\n"
             "4. 常见黑话对照：大老婆/大脑和=大法师，推推棒=海克斯科技火箭腰带，帽子/大帽=灭世者的死亡之帽，法穿/法穿棒=虚空之杖，暴击书=影焰，减治疗(法系)=莫雷洛秘典，青龙刀=朔极之矛，黑火/火炬=黯炎火炬，面具=兰德里的折磨，钢=心之钢，迅刃=纳沃利烁刃，公理/公园胡=公理圆弧，居家办公=作弊：我能回城！。\n"
             "5. 技能加点：仅当原文明确提到加点要求（如“一级E满级Q”->“只学1级E · 主Q”，“11级前不学W，主Q副E”）时提取简洁格式；若原文完全未提加点，skill_order 必须为空字符串 \"\"。\n"
             "6. 质量准入：若该视频不是单英雄海克斯大乱斗出装/流派玩法（例如：多英雄盘点/一图流、人品局多英雄混剪、纯BUG演示无出装、皮肤鉴赏、搞笑切片、峡谷排位），必须设 is_valid_single_hero_build 为 false。\n\n"
@@ -1699,53 +1783,57 @@ class DongxiuSkinMayhemVideoExtractor:
             f"画面烧录硬字幕OCR：{burned_in_ocr or '无'}\n"
             f"语音自动字幕/ASR：{transcript or '无'}\n"
             f"画面贴图识别装备：{vis_pasted_s}\n"
-            f"对局后期底部主播HUD实穿识别装备：{vis_hud_s}\n\n"
+            f"对局时间轴HUD先后出现装备：{vis_hud_s}\n\n"
             f"【合法海克斯白名单】：{', '.join(valid_augs_list)}\n"
             f"【合法海斗装备白名单】：{', '.join(valid_items_list)}\n\n"
             '严格输出纯 JSON（不要 markdown）：'
             '{"is_valid_single_hero_build":true,"reject_reason":"","champion_name":"标准英雄名",'
-            '"style_title":"简明流派标题(14字内)","core_augments":["海克斯1"],"core_items":["装备1"],'
+            '"style_title":"简明流派标题(14字内)","core_augments":["海克斯1"],"core_items":["第1件装备","第2件装备"],'
             '"skill_order":"明确加点或空字符串","skill_tip":"一句话核心要点(原文有才写)",'
-            '"evidence_summary":"一句话说明原视频真实海克斯与装备核验依据"}'
+            '"evidence_summary":"一句话说明原视频真实海克斯、出装先后顺序与核验依据"}'
         )
 
         content = ""
         is_gemini = (provider == "gemini") or ("127.0.0.1" in api_url and "/chat/completions" not in api_url) or ("generativelanguage.googleapis.com" in api_url)
         direct_opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         if is_gemini:
-            models_to_try = list(dict.fromkeys([model, "gemini-3.5-flash", "gemini-3.8-flash", "gemini-2.0-flash"]))
-            for mdl in models_to_try:
-                endpoint = f"{api_url}/v1beta/models/{mdl}:generateContent"
-                payload = json.dumps(
-                    {
-                        "contents": [{"parts": [{"text": prompt}]}],
-                        "generationConfig": {
-                            "temperature": 0.0,
-                            "responseMimeType": "application/json",
+            # 最低使用 Neon 档模型（gemini-3.8-flash / gemini-3.1-pro / gemini-3.5-flash-thinking），不降级到旧 3.5-flash/lite
+            min_neon_models = {"gemini-3.8-flash", "gemini-3.1-pro", "gemini-3.1-pro-enhanced", "gemini-3.5-flash-thinking"}
+            first_mdl = model if model in min_neon_models else "gemini-3.8-flash"
+            models_to_try = list(dict.fromkeys([first_mdl, "gemini-3.8-flash", "gemini-3.1-pro", "gemini-3.5-flash-thinking"]))
+            with _GEMINI_API_SEM:
+                for mdl in models_to_try:
+                    endpoint = f"{api_url}/v1beta/models/{mdl}:generateContent"
+                    payload = json.dumps(
+                        {
+                            "contents": [{"parts": [{"text": prompt}]}],
+                            "generationConfig": {
+                                "temperature": 0.0,
+                                "responseMimeType": "application/json",
+                            },
+                        }
+                    ).encode("utf-8")
+                    req = urllib.request.Request(
+                        endpoint,
+                        data=payload,
+                        headers={
+                            "Content-Type": "application/json",
+                            "x-goog-api-key": api_key,
+                            "Authorization": f"Bearer {api_key}",
                         },
-                    }
-                ).encode("utf-8")
-                req = urllib.request.Request(
-                    endpoint,
-                    data=payload,
-                    headers={
-                        "Content-Type": "application/json",
-                        "x-goog-api-key": api_key,
-                        "Authorization": f"Bearer {api_key}",
-                    },
-                    method="POST",
-                )
-                try:
-                    with direct_opener.open(req, timeout=22) as resp:
-                        body = json.loads(resp.read().decode("utf-8", "replace"))
-                    content = str(
-                        ((((body.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [{}])[0].get("text"))
-                        or ""
+                        method="POST",
                     )
-                    if content.strip():
-                        break
-                except Exception:
-                    continue
+                    try:
+                        with direct_opener.open(req, timeout=28) as resp:
+                            body = json.loads(resp.read().decode("utf-8", "replace"))
+                        content = str(
+                            ((((body.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [{}])[0].get("text"))
+                            or ""
+                        )
+                        if content.strip():
+                            break
+                    except Exception:
+                        continue
         else:
             endpoint = api_url if api_url.endswith("/chat/completions") else f"{api_url}/chat/completions"
             payload = json.dumps(
@@ -1789,6 +1877,112 @@ class DongxiuSkinMayhemVideoExtractor:
             return obj
         except Exception:
             return None
+
+    def refine_batch_with_gemini(
+        self,
+        llm_config: dict[str, str],
+        batch_rows: list[dict[str, Any]],
+    ) -> dict[str, dict[str, Any]]:
+        """批量合并 6~8 条视频为单次 Neon(gemini-3.8-flash/3.1-pro) 语义核验请求，吞吐提升 8x 且避免高频限流。"""
+        api_url = str(llm_config.get("api_url") or "").strip().rstrip("/")
+        api_key = str(llm_config.get("api_key") or "").strip()
+        if not api_url or not api_key or not batch_rows:
+            return {}
+        valid_augs_list = sorted(a for a in self._valid_aug_names if a not in self._RANDOMIZER_AUGS)
+        valid_items_list = sorted(self._name_to_item_id.keys())
+
+        items_blocks: list[str] = []
+        for idx, b in enumerate(batch_rows):
+            vid_k = str(b.get("key") or f"v{idx}")
+            cname = str(b.get("champion_name") or "未知")
+            title = str(b.get("title") or "")[:120]
+            ocr_s = str(b.get("burned_in_ocr") or "")[:650]
+            tr_s = str(b.get("transcript_text") or "")[:950]
+            pasted_s = "、".join(b.get("pasted_item_names") or []) or "无"
+            hud_s = " → ".join(b.get("hud_item_names") or []) or "无"
+            items_blocks.append(
+                f"### 视频 {vid_k}\n"
+                f"- 参考英雄：{cname}\n- 标题：{title}\n"
+                f"- 画面硬字幕OCR：{ocr_s or '无'}\n- 语音转写：{tr_s or '无'}\n"
+                f"- 贴图装：{pasted_s}\n- 时间轴HUD装：{hud_s}"
+            )
+
+        prompt = (
+            "你是英雄联盟【国服海克斯大乱斗】专职出装攻略批量语义核验专家。请逐条核验下方多条视频，输出 JSON 数组（每条对应一个 key）。\n"
+            "【铁律】：\n"
+            "1. 只能从下方白名单选取标准全称，严禁编造。\n"
+            "2. 海克斯(1~4个)：不含质变/潘多拉等随机变形器，不含片头口癖（拯救/大力/残忍），不混入旁提流派。\n"
+            "3. 装备(2~6个)：剔除换掉/卖掉的过渡装、敌方装备、反例陷阱装、与属性明显矛盾的孤立HUD误识别装；\n"
+            "   **必须严格按照真实购买/合成先后顺序（第1件→第2件→第3件→第4件→第5件→第6件）排列 `core_items`**，\n"
+            "   先出启动/叠层核心装→鞋子(若提及)→中期输出装→后期倍率/穿透装（除非主播明说第一件裸大帽/法穿，绝不把灭世者的死亡之帽/虚空之杖排在启动装之前），少于6件保持原样绝不补满。\n"
+            "4. 加点：仅原文明确提到加点规则时填写 `skill_order`（如“只学1级E · 主Q”），未提及必须为 \"\"。\n"
+            "5. 非单英雄海斗出装教学（盘点/一图流/多英雄混剪/无出装BUG演示/皮肤/峡谷排位）设 `is_valid_single_hero_build: false`。\n\n"
+            f"【合法海克斯白名单】：{', '.join(valid_augs_list)}\n"
+            f"【合法海斗装备白名单】：{', '.join(valid_items_list)}\n\n"
+            + "\n\n".join(items_blocks)
+            + '\n\n严格输出纯 JSON 数组（不要 markdown）：'
+            '[{"key":"视频key","is_valid_single_hero_build":true,"reject_reason":"","champion_name":"标准英雄名",'
+            '"style_title":"14字内流派名","core_augments":["海克斯1"],"core_items":["第1件","第2件"],'
+            '"skill_order":"","skill_tip":"","evidence_summary":"一句话核验依据"}]'
+        )
+
+        direct_opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        model = str(llm_config.get("model") or "gemini-3.8-flash").strip()
+        min_neon = {"gemini-3.8-flash", "gemini-3.1-pro", "gemini-3.1-pro-enhanced", "gemini-3.5-flash-thinking"}
+        first_mdl = model if model in min_neon else "gemini-3.8-flash"
+        models_to_try = list(dict.fromkeys([first_mdl, "gemini-3.8-flash", "gemini-3.1-pro"]))
+
+        content = ""
+        with _GEMINI_API_SEM:
+            for mdl in models_to_try:
+                endpoint = f"{api_url}/v1beta/models/{mdl}:generateContent"
+                payload = json.dumps({
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": {"temperature": 0.0, "responseMimeType": "application/json"},
+                }).encode("utf-8")
+                req = urllib.request.Request(
+                    endpoint,
+                    data=payload,
+                    headers={"Content-Type": "application/json", "x-goog-api-key": api_key, "Authorization": f"Bearer {api_key}"},
+                    method="POST",
+                )
+                try:
+                    with direct_opener.open(req, timeout=60) as resp:
+                        body = json.loads(resp.read().decode("utf-8", "replace"))
+                    content = str(
+                        ((((body.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [{}])[0].get("text"))
+                        or ""
+                    )
+                    if content.strip():
+                        break
+                except Exception:
+                    continue
+        if not content:
+            return {}
+        try:
+            m = re.search(r"\[.*\]", content, flags=re.S)
+            if not m:
+                return {}
+            arr = json.loads(m.group(0))
+            out: dict[str, dict[str, Any]] = {}
+            for obj in (arr if isinstance(arr, list) else []):
+                if not isinstance(obj, dict):
+                    continue
+                k = str(obj.get("key") or "").strip()
+                if not k:
+                    continue
+                iids: list[str] = []
+                for iname in (obj.get("core_items") or []):
+                    raw_n = str(iname).strip()
+                    std = ITEM_SLANG_TO_NAME.get(raw_n, raw_n)
+                    iid = self._name_to_item_id.get(std)
+                    if iid and iid not in iids:
+                        iids.append(iid)
+                obj["core_item_ids"] = iids
+                out[k] = obj
+            return out
+        except Exception:
+            return {}
 
     def _download_bili_lowres_video_for_visual(self, url: str, work_dir: Path) -> Path | None:
         """拉取紧凑 720p B站视频流（同时兼容 16:9 横屏与 9:16 竖屏）用于画面烧录硬字幕 OCR 与 HUD 装备栏识别。"""
@@ -2014,11 +2208,12 @@ class DongxiuSkinMayhemVideoExtractor:
     def search_hero_teaching_videos(
         self,
         champion_id: int | str,
-        limit: int = 4,
+        limit: int = 8,
         min_followers: int = 45000,
         min_play: int = 15000,
+        relaxed_for_niche: bool = False,
     ) -> list[dict[str, Any]]:
-        """在 B 站精准检索指定英雄【专门讲出装】的头部教学视频（剔除泛娱乐/集锦/切片/多英雄一图流，支持招牌多流派定向检索）。"""
+        """在 B 站精准检索指定英雄【专门讲出装】的头部教学视频（剔除泛娱乐/集锦/切片/多英雄一图流，支持多页与同符文多博主全收录）。"""
         cid = str(champion_id)
         champ = self.store.champions.get(cid) or {}
         cname = str(champ.get("name") or "")
@@ -2031,9 +2226,12 @@ class DongxiuSkinMayhemVideoExtractor:
             *sig_queries,
             f"海克斯大乱斗 {nick} 出装",
             f"海克斯大乱斗 {nick} 教学",
+            f"海克斯大乱斗 {nick} 焚诀",
             f"海克斯大乱斗 {nick}",
             f"海斗 {nick} 出装",
         ]
+        if cname != nick:
+            queries.append(f"海克斯大乱斗 {cname} 出装")
         bili_cookie_hdr = build_cookie_header_for_domain(self.store.data_dir, "bilibili.com")
         headers = {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
@@ -2069,87 +2267,101 @@ class DongxiuSkinMayhemVideoExtractor:
             except Exception:
                 return 0
 
+        pages_to_scan = (1, 2) if limit >= 10 else (1,)
+        order_modes = ("totalrank", "click") if relaxed_for_niche else ("click",)
         for q_idx, kw in enumerate(queries):
             if q_idx > 0:
-                if q_idx >= len(sig_queries) and len(candidates) >= limit + 2:
+                if q_idx >= len(sig_queries) + 2 and len(candidates) >= limit + 4:
                     break
-                _time.sleep(0.35)
-            url = (
-                "https://api.bilibili.com/x/web-interface/search/type"
-                "?search_type=video&order=click&page=1&page_size=40&keyword="
-                + urllib.parse.quote(kw)
-            )
-            try:
-                req = urllib.request.Request(url, headers=headers)
-                with direct_opener.open(req, timeout=10) as resp:
-                    data = json.loads(resp.read().decode("utf-8", "replace"))
-                if int(data.get("code") or 0) != 0:
-                    _time.sleep(1.5)
+                _time.sleep(0.25)
+            for ord_mode in order_modes:
+                if ord_mode == "click" and len(candidates) >= limit + 2 and q_idx >= len(sig_queries):
                     continue
-                for it in ((data.get("data") or {}).get("result") or []):
-                    bvid = str(it.get("bvid") or "").strip()
-                    if not bvid or bvid in seen_bv:
-                        continue
-                    author_name = str(it.get("author") or "").strip()
-                    if author_name in _BANNED_NON_TEACH_AUTHORS or _ENTERTAINMENT_AUTHOR_BAN_RE.search(author_name):
-                        continue
-                    title = re.sub(r"<[^>]+>", "", str(it.get("title") or "")).strip()
-                    desc = re.sub(r"<[^>]+>", "", str(it.get("description") or "")).strip()
-                    if _MULTI_OVERVIEW_BAN_RE.search(title) or _PRO_CLIP_TITLE_BAN_RE.search(title):
-                        continue
-                    title_cids = self._count_distinct_champions_in_title(title)
-                    if len(title_cids) >= 2:
-                        continue
-                    # 严禁串英雄：标题必须真实指向当前目标英雄 cid（绝不靠搜索词把别的英雄视频塞给冷门英雄）
-                    if title_cids and cid not in title_cids:
-                        continue
-                    if (not title_cids) and (nick not in title and cname not in title):
-                        continue
-                    if not any(k in (title + desc) for k in ("海克斯大乱斗", "海斗", "符文大乱斗", "大乱斗")):
-                        continue
-                    mid_s = str(it.get("mid") or "").strip()
-                    is_pool_teacher = (mid_s in verified_mids) or (author_name in verified_names)
-                    if not is_pool_teacher and not aug_or_teach_re.search(title + " " + desc):
-                        continue
-                    play = int(it.get("play") or 0)
-                    if play < 2000:
-                        continue
-                    fans = _get_fans(mid_s) if (min_followers > 0 or is_pool_teacher) else 0
-                    if min_followers > 0 and not is_pool_teacher:
-                        # 专职出装博主门槛：20W+大粉播放>=2000；4.5W+垂直教学博主播放>=1.5万；3.5W+专职爆款教学播放>=10万
-                        is_super_head = fans >= 200000 and play >= 2000 and bool(_BUILD_TEACH_CUE_RE.search(title + " " + desc))
-                        is_vertical_teacher = fans >= min_followers and play >= min_play
-                        is_viral_teacher = fans >= 35000 and play >= 100000 and bool(_BUILD_TEACH_CUE_RE.search(title))
-                        if not (is_super_head or is_vertical_teacher or is_viral_teacher):
-                            continue
-                    elif not is_pool_teacher and play < min_play:
-                        continue
-                    dur_str = str(it.get("duration") or "0:0")
-                    dur_sec = 0
+                for pg_no in pages_to_scan:
+                    if pg_no > 1 and (ord_mode != "totalrank" or q_idx >= len(sig_queries) + 1 or len(candidates) >= limit + 4):
+                        break
+                    url = (
+                        "https://api.bilibili.com/x/web-interface/search/type"
+                        f"?search_type=video&order={ord_mode}&page={pg_no}&page_size=40&keyword="
+                        + urllib.parse.quote(kw)
+                    )
                     try:
-                        p = [int(x) for x in dur_str.split(":")]
-                        dur_sec = p[0] * 60 + p[1] if len(p) == 2 else (p[0] * 3600 + p[1] * 60 + p[2] if len(p) == 3 else 0)
+                        req = urllib.request.Request(url, headers=headers)
+                        with direct_opener.open(req, timeout=10) as resp:
+                            data = json.loads(resp.read().decode("utf-8", "replace"))
+                        if int(data.get("code") or 0) != 0:
+                            _time.sleep(1.2)
+                            continue
+                        for it in ((data.get("data") or {}).get("result") or []):
+                            bvid = str(it.get("bvid") or "").strip()
+                            if not bvid or bvid in seen_bv:
+                                continue
+                            author_name = str(it.get("author") or "").strip()
+                            if author_name in _BANNED_NON_TEACH_AUTHORS or _ENTERTAINMENT_AUTHOR_BAN_RE.search(author_name):
+                                continue
+                            title = re.sub(r"<[^>]+>", "", str(it.get("title") or "")).strip()
+                            desc = re.sub(r"<[^>]+>", "", str(it.get("description") or "")).strip()
+                            if _MULTI_OVERVIEW_BAN_RE.search(title) or _PRO_CLIP_TITLE_BAN_RE.search(title):
+                                continue
+                            title_cids = self._count_distinct_champions_in_title(title)
+                            if len(title_cids) >= 2:
+                                continue
+                            # 严禁串英雄：标题必须真实指向当前目标英雄 cid（绝不靠搜索词把别的英雄视频塞给冷门英雄）
+                            if title_cids and cid not in title_cids:
+                                continue
+                            if (not title_cids) and (nick not in title and cname not in title):
+                                continue
+                            if not any(k in (title + desc) for k in ("海克斯大乱斗", "海斗", "符文大乱斗", "大乱斗")):
+                                continue
+                            mid_s = str(it.get("mid") or "").strip()
+                            is_pool_teacher = (mid_s in verified_mids) or (author_name in verified_names)
+                            if not is_pool_teacher and not aug_or_teach_re.search(title + " " + desc):
+                                continue
+                            play = int(it.get("play") or 0)
+                            if play < 2000:
+                                continue
+                            fans = _get_fans(mid_s) if (min_followers > 0 or is_pool_teacher) else 0
+                            if min_followers > 0 and not is_pool_teacher:
+                                # 专职出装博主门槛：20W+大粉播放>=2000；4.5W+垂直教学博主播放>=1.5万；3.5W+专职爆款教学播放>=8万；
+                                # 冷门/补量模式阶梯放宽至 1.5W+垂直教学(播>=3000) 或 专职出装标题(播>=1万)，同符文不同博主全部收录
+                                is_super_head = fans >= 200000 and play >= 2000 and bool(_BUILD_TEACH_CUE_RE.search(title + " " + desc))
+                                is_vertical_teacher = fans >= min_followers and play >= min_play
+                                is_viral_teacher = fans >= 35000 and play >= 80000 and bool(_BUILD_TEACH_CUE_RE.search(title))
+                                is_niche_teacher = (
+                                    relaxed_for_niche
+                                    and bool(_BUILD_TEACH_CUE_RE.search(title) or aug_or_teach_re.search(title))
+                                    and ((fans >= 15000 and play >= 3000) or (play >= 10000 and fans >= 5000))
+                                )
+                                if not (is_super_head or is_vertical_teacher or is_viral_teacher or is_niche_teacher):
+                                    continue
+                            elif not is_pool_teacher and play < min_play:
+                                continue
+                            dur_str = str(it.get("duration") or "0:0")
+                            dur_sec = 0
+                            try:
+                                p = [int(x) for x in dur_str.split(":")]
+                                dur_sec = p[0] * 60 + p[1] if len(p) == 2 else (p[0] * 3600 + p[1] * 60 + p[2] if len(p) == 3 else 0)
+                            except Exception:
+                                dur_sec = 0
+                            if dur_sec > 900:
+                                continue
+                            pool_boost = 2.6 if is_pool_teacher else (1.9 if fans >= 200000 else (1.5 if fans >= 100000 else 1.2))
+                            teach_boost = 2.2 if _BUILD_TEACH_CUE_RE.search(title) else 1.2
+                            score = play * pool_boost * teach_boost * (1.4 if 35 <= dur_sec <= 600 else 0.75)
+                            seen_bv.add(bvid)
+                            candidates.append({
+                                "bvid": bvid,
+                                "mid": mid_s,
+                                "fans": fans,
+                                "url": f"https://www.bilibili.com/video/{bvid}",
+                                "title": title,
+                                "author": author_name,
+                                "play": play,
+                                "duration_sec": dur_sec,
+                                "score": score,
+                            })
                     except Exception:
-                        dur_sec = 0
-                    if dur_sec > 900:
                         continue
-                    pool_boost = 2.6 if is_pool_teacher else (1.9 if fans >= 200000 else (1.5 if fans >= 100000 else 1.2))
-                    teach_boost = 2.2 if _BUILD_TEACH_CUE_RE.search(title) else 1.2
-                    score = play * pool_boost * teach_boost * (1.4 if 35 <= dur_sec <= 600 else 0.75)
-                    seen_bv.add(bvid)
-                    candidates.append({
-                        "bvid": bvid,
-                        "mid": mid_s,
-                        "fans": fans,
-                        "url": f"https://www.bilibili.com/video/{bvid}",
-                        "title": title,
-                        "author": author_name,
-                        "play": play,
-                        "duration_sec": dur_sec,
-                        "score": score,
-                    })
-            except Exception:
-                continue
 
         candidates.sort(key=lambda x: -x["score"])
         return candidates[:limit]
@@ -2405,6 +2617,15 @@ def build_creator_playstyle_entries(
         )
         if len(clean_iids) < 2:
             continue
+        # 出装顺序兜底保护：除非正文明确说「第一件/先出/裸大帽或法穿」，否则不让灭世者的死亡之帽(3089)/虚空之杖(3135)排在启动核心装之前
+        tr_all = f"{title_s}。{r.transcript_text or ''}"
+        rush_cap = bool(re.search(r"(?:第一件|先出|裸出?|起手)[^，,。；;]{0,8}(?:帽子|大帽|死亡之帽|法穿|虚空之杖)", tr_all))
+        if not rush_cap and clean_iids and clean_iids[0] in ("3089", "3135"):
+            non_cap = [x for x in clean_iids if x not in ("3089", "3135")]
+            caps = [x for x in clean_iids if x in ("3089", "3135")]
+            # 只有两件大帽+法穿时也保持 大帽(3089) 在 法穿(3135) 之前
+            caps.sort(key=lambda x: 0 if x == "3089" else 1)
+            clean_iids = non_cap + caps
 
         seen_video_keys.add(vkey)
         if surl:

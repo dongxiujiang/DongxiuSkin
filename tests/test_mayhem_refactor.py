@@ -257,6 +257,25 @@ class TestRefactor(unittest.TestCase):
         finally:
             page.close()
 
+    def test_item_order_respects_chronological_ordinals_over_title_clickbait(self) -> None:
+        from dongxiuskin.core.mayhem_video_extractor import DongxiuSkinMayhemVideoExtractor
+
+        ext = DongxiuSkinMayhemVideoExtractor(self.store)
+        res = ext.analyze_text(
+            title="大帽秒杀流！大法师船长一桶核爆",
+            transcript="这套船长海克斯大乱斗核心出装顺序：第一件先出残疫，第二件接着出兰德里的折磨，第三件出影焰，第四件补灭世者的死亡之帽，最后补虚空之杖。",
+            champion_id_hint="41",
+            source_url="https://www.bilibili.com/video/BV1order00001",
+            platform="B站实证",
+            video_id="BV1order00001",
+            author="安逸天晴",
+        )
+        self.assertTrue(res.ok)
+        self.assertEqual(
+            res.core_item_names,
+            ["残疫", "兰德里的折磨", "影焰", "灭世者的死亡之帽", "虚空之杖"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

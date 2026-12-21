@@ -383,6 +383,9 @@ class MayhemQrLoginDialog(QDialog):
             from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineProfile
             from PySide6.QtWebEngineWidgets import QWebEngineView
 
+            from PySide6.QtNetwork import QNetworkProxyFactory
+
+            QNetworkProxyFactory.setUseSystemConfiguration(False)
             self._profile = QWebEngineProfile(f"dxskin_qr_dy_{int(time.time())}", self)
             self._profile.setHttpUserAgent(
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "

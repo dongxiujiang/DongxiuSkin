@@ -178,18 +178,21 @@ def fetch_douyin_creators_batch_subprocess(
     channel_urls: list[str],
     data_dir: Path | str,
     max_videos: int = 12,
-    timeout_sec: float = 160.0,
+    timeout_sec: float = 240.0,
+    interactive_verify: bool = False,
 ) -> dict[str, list[dict[str, Any]]]:
-    """在单次无头 QWebEngine 会话中批量扫描多位抖音主播主页（显著降低多进程启动开销）。"""
+    """在单次持久化 QWebEngine 会话中批量扫描多位抖音主播主页（显著降低多进程启动开销，支持首次安全验证可见弹窗由用户手动完成）。"""
     import tempfile
 
     urls = [u for u in channel_urls if u and "douyin.com" in u]
     if not urls:
         return {}
-    cookie_path = get_auth_cookie_path(data_dir)
+    data_path = Path(data_dir)
+    cookie_path = get_auth_cookie_path(data_path)
+    profile_dir = data_path / "dy_web_profile"
     repo_root = Path(__file__).resolve().parents[2]
-    creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-    eff_timeout = max(timeout_sec, len(urls) * 15.0 + 25.0)
+    creationflags = 0 if interactive_verify else getattr(subprocess, "CREATE_NO_WINDOW", 0)
+    eff_timeout = max(timeout_sec, len(urls) * 24.0 + (110.0 if interactive_verify else 30.0))
     with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8", delete=False) as tf:
         json.dump(urls, tf, ensure_ascii=False)
         batch_path = Path(tf.name)
@@ -202,9 +205,13 @@ def fetch_douyin_creators_batch_subprocess(
             str(batch_path),
             "--cookies",
             str(cookie_path),
+            "--profile-dir",
+            str(profile_dir),
             "--limit",
             str(max_videos),
         ]
+        if interactive_verify:
+            cmd.append("--interactive-verify")
         proc = subprocess.run(
             cmd,
             cwd=str(repo_root),
@@ -243,13 +250,23 @@ def fetch_douyin_creators_batch_subprocess(
             pass
 
 
-def _run_webengine_batch_probe(user_urls: list[str], cookie_path: Path, limit: int = 12) -> dict[str, list[dict[str, Any]]]:
-    from PySide6.QtCore import QEventLoop, QTimer, QUrl
-    from PySide6.QtNetwork import QNetworkCookie
+def _run_webengine_batch_probe(
+    user_urls: list[str],
+    cookie_path: Path,
+    limit: int = 12,
+    profile_dir: Path | None = None,
+    interactive_verify: bool = False,
+) -> dict[str, list[dict[str, Any]]]:
+    from PySide6.QtCore import QEventLoop, Qt, QTimer, QUrl
+    from PySide6.QtNetwork import QNetworkCookie, QNetworkProxyFactory
     from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineProfile
+    from PySide6.QtWebEngineWidgets import QWebEngineView
     from PySide6.QtWidgets import QApplication
 
+    # 强制国内直连抖音（绕开海外系统代理节点，避免加载卡死与海外 IP 风控）
+    QNetworkProxyFactory.setUseSystemConfiguration(False)
     app = QApplication.instance() or QApplication([])
+    # 单次批量会话内全部 10 位博主共用同一个 QWebEngineProfile（避免 Windows 持久化目录锁死 loadFinished）
     profile = QWebEngineProfile("dxskin_dy_batch")
     profile.setHttpUserAgent(_DESKTOP_UA)
     store = profile.cookieStore()
@@ -263,19 +280,30 @@ def _run_webengine_batch_probe(user_urls: list[str], cookie_path: Path, limit: i
             qc.setSecure(c.secure)
             store.setCookie(qc, QUrl("https://www.douyin.com/"))
 
-    page = QWebEnginePage(profile)
-    # 首次等待 350ms 确保 Cookie 异步写入完成
+    view = QWebEngineView()
+    view.setWindowTitle("抖音安全验证 — 请手动滑动完成一次验证，通过后自动关闭并继续抓取")
+    view.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen, True)
+    view.resize(1200, 780)
+    page = QWebEnginePage(profile, view)
+    page.setAudioMuted(True)
+    view.setPage(page)
+    view.show()
+
+    # 首次等待 450ms 确保 Cookie 异步写入完成
     settle = QEventLoop()
-    QTimer.singleShot(350, settle.quit)
+    QTimer.singleShot(450, settle.quit)
     settle.exec()
 
     js = r"""
     (() => {
+      const title = document.title || '';
+      const isVerify = title.includes('验证码') || !!document.querySelector('#captcha_container, .captcha_verify_container, [class*="secsdk-captcha"]');
       const container =
         document.querySelector('[data-e2e="user-post-list"]') ||
-        document.querySelector('[data-e2e="scroll-list"]');
-      if (!container) return '[]';
-      const links = Array.from(container.querySelectorAll('a[href*="/video/"]'));
+        document.querySelector('[data-e2e="scroll-list"]') ||
+        document.querySelector('#search-content-area') ||
+        document.body;
+      const links = container ? Array.from(container.querySelectorAll('a[href*="/video/"]')) : [];
       const seen = new Set();
       const out = [];
       for (const a of links) {
@@ -286,30 +314,65 @@ def _run_webengine_batch_probe(user_urls: list[str], cookie_path: Path, limit: i
         const txt = (a.innerText || a.getAttribute('title') || '').replace(/\s+/g, ' ').trim();
         const img = a.querySelector('img');
         const alt = img ? (img.getAttribute('alt') || '') : '';
-        out.push({ id: m[1], url: 'https://www.douyin.com/video/' + m[1], raw: (txt || alt).slice(0, 160) });
+        out.push({ id: m[1], url: 'https://www.douyin.com/video/' + m[1], raw: (txt || alt).slice(0, 180) });
       }
-      return JSON.stringify(out);
+      return JSON.stringify({ is_verify: isVerify && out.length === 0, title: title, items: out });
     })()
     """
 
     results: dict[str, list[dict[str, Any]]] = {}
-    scroll_rounds = 0 if limit <= 18 else min(8, (limit // 12) + 1)
-    per_url_timeout_ms = 9500 + scroll_rounds * 1600
+    scroll_rounds = 0 if limit <= 18 else min(14, (limit // 12) + 2)
+    base_timeout_ms = 12000 + scroll_rounds * 1500
+    shown_for_verify = False
+
+    def _set_visible_for_user(visible: bool) -> None:
+        nonlocal shown_for_verify
+        if visible == shown_for_verify:
+            return
+        shown_for_verify = visible
+        view.hide()
+        view.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen, not visible)
+        view.show()
+        if visible:
+            view.raise_()
+            view.activateWindow()
+
     for user_url in user_urls:
         box: list[Any] = [None]
-        scroll_state = {"done_scrolls": 0, "last_cnt": 0, "stale": 0}
+        scroll_state = {"done_scrolls": 0, "last_cnt": 0, "stale": 0, "verify_notified": False}
         loop = QEventLoop()
         poll_timer = QTimer()
-        poll_timer.setInterval(750)
+        poll_timer.setInterval(850)
+        deadline_timer = QTimer()
+        deadline_timer.setSingleShot(True)
+        deadline_timer.timeout.connect(lambda pt=poll_timer, lp=loop: (pt.stop(), lp.quit() if lp.isRunning() else None))
 
-        def _check_dom(b=box, pt=poll_timer, lp=loop, st=scroll_state) -> None:
+        def _check_dom(b=box, pt=poll_timer, lp=loop, st=scroll_state, dt=deadline_timer) -> None:
             def _on_js(res: Any) -> None:
-                if res and res != "[]":
-                    b[0] = res
-                    try:
-                        cur_cnt = len(json.loads(res))
-                    except Exception:
-                        cur_cnt = 0
+                if not res:
+                    return
+                try:
+                    parsed = json.loads(res)
+                except Exception:
+                    return
+                if parsed.get("is_verify"):
+                    if interactive_verify and not st["verify_notified"]:
+                        st["verify_notified"] = True
+                        _set_visible_for_user(True)
+                        print("DX_DY_VERIFY_REQUIRED:" + user_url, flush=True)
+                        # 给用户 90 秒手动完成一次安全验证
+                        dt.start(90000)
+                    elif not interactive_verify:
+                        pt.stop()
+                        if lp.isRunning():
+                            lp.quit()
+                    return
+                items_list = parsed.get("items") or []
+                if items_list:
+                    if shown_for_verify:
+                        _set_visible_for_user(False)
+                    b[0] = items_list
+                    cur_cnt = len(items_list)
                     if cur_cnt >= limit or st["done_scrolls"] >= scroll_rounds:
                         pt.stop()
                         if lp.isRunning():
@@ -326,16 +389,17 @@ def _run_webengine_batch_probe(user_urls: list[str], cookie_path: Path, limit: i
                             lp.quit()
                         return
                     st["done_scrolls"] += 1
-                    page.runJavaScript("window.scrollBy(0, 2400);")
+                    page.runJavaScript("window.scrollBy(0, 2600);")
             page.runJavaScript(js, _on_js)
 
         poll_timer.timeout.connect(_check_dom)
         on_fin = lambda _ok, pt=poll_timer: pt.start()
         page.loadFinished.connect(on_fin)
-        QTimer.singleShot(per_url_timeout_ms, lambda pt=poll_timer, lp=loop: (pt.stop(), lp.quit() if lp.isRunning() else None))
+        deadline_timer.start(base_timeout_ms)
         page.load(QUrl(user_url))
         loop.exec()
         poll_timer.stop()
+        deadline_timer.stop()
         try:
             page.loadFinished.disconnect(on_fin)
         except Exception:
@@ -344,8 +408,7 @@ def _run_webengine_batch_probe(user_urls: list[str], cookie_path: Path, limit: i
         out: list[dict[str, Any]] = []
         if box[0]:
             try:
-                raw_list = json.loads(box[0])
-                for item in raw_list[:limit]:
+                for item in box[0][:limit]:
                     raw_txt = str(item.get("raw") or "")
                     out.append({
                         "id": str(item.get("id") or ""),
@@ -359,13 +422,24 @@ def _run_webengine_batch_probe(user_urls: list[str], cookie_path: Path, limit: i
         results[user_url] = out
         print("DX_DY_ITEM:" + json.dumps({"url": user_url, "videos": out}, ensure_ascii=False), flush=True)
 
+    _set_visible_for_user(False)
+    view.close()
     page.deleteLater()
+    view.deleteLater()
     profile.deleteLater()
     return results
 
 
-def _run_webengine_user_probe(user_url: str, cookie_path: Path, limit: int = 12) -> list[dict[str, Any]]:
-    return _run_webengine_batch_probe([user_url], cookie_path, limit=limit).get(user_url, [])
+def _run_webengine_user_probe(
+    user_url: str,
+    cookie_path: Path,
+    limit: int = 12,
+    profile_dir: Path | None = None,
+    interactive_verify: bool = False,
+) -> list[dict[str, Any]]:
+    return _run_webengine_batch_probe(
+        [user_url], cookie_path, limit=limit, profile_dir=profile_dir, interactive_verify=interactive_verify
+    ).get(user_url, [])
 
 
 if __name__ == "__main__":
@@ -375,12 +449,19 @@ if __name__ == "__main__":
     ap.add_argument("--user-url", default="")
     ap.add_argument("--batch-file", default="")
     ap.add_argument("--cookies", default="")
+    ap.add_argument("--profile-dir", default="")
     ap.add_argument("--limit", type=int, default=12)
+    ap.add_argument("--interactive-verify", action="store_true")
     args = ap.parse_args()
+    pdir = Path(args.profile_dir) if args.profile_dir else (Path(args.cookies).parent / "dy_web_profile" if args.cookies else None)
     if args.batch_file:
         urls = json.loads(Path(args.batch_file).read_text(encoding="utf-8"))
-        batch = _run_webengine_batch_probe(urls, Path(args.cookies), limit=args.limit)
+        batch = _run_webengine_batch_probe(
+            urls, Path(args.cookies), limit=args.limit, profile_dir=pdir, interactive_verify=args.interactive_verify
+        )
         print("DX_DY_BATCH_JSON:" + json.dumps(batch, ensure_ascii=False), flush=True)
     elif args.user_url:
-        rows = _run_webengine_user_probe(args.user_url, Path(args.cookies), limit=args.limit)
+        rows = _run_webengine_user_probe(
+            args.user_url, Path(args.cookies), limit=args.limit, profile_dir=pdir, interactive_verify=args.interactive_verify
+        )
         print("DX_DY_JSON:" + json.dumps(rows, ensure_ascii=False), flush=True)

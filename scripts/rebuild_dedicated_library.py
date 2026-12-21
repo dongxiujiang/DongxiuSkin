@@ -35,12 +35,17 @@ def log(msg: str) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--wipe", action="store_true")
-    ap.add_argument("--per-creator", type=int, default=60)
-    ap.add_argument("--per-hero", type=int, default=5)
+    ap.add_argument("--per-creator", type=int, default=180)
+    ap.add_argument("--per-hero", type=int, default=12)
     ap.add_argument("--bili-workers", type=int, default=10)
-    ap.add_argument("--dy-workers", type=int, default=3)
+    ap.add_argument("--dy-workers", type=int, default=4)
     ap.add_argument("--skip-search", action="store_true")
     ap.add_argument("--refresh-candidates", action="store_true")
+    ap.add_argument("--reverify-order", action="store_true")
+    ap.add_argument("--interactive-dy-verify", action="store_true")
+    ap.add_argument("--local-only", action="store_true")
+    ap.add_argument("--batch-llm-verify", action="store_true")
+    ap.add_argument("--batch-size", type=int, default=8)
     args = ap.parse_args()
 
     data_dir = ROOT / "data" / "mayhem"
@@ -120,6 +125,64 @@ def main() -> None:
             log(f"[{tag}] 已落盘：{len(tp)}/{len(store.champions)} 英雄，{total_entries} 套方案，{dict(plats)}")
         return len(tp), total_entries, dict(plats)
 
+    if cache and args.reverify_order:
+        from dongxiuskin.core.mayhem_video_extractor import discover_local_gemini_config
+
+        llm_cfg = discover_local_gemini_config()
+        if llm_cfg:
+            re_targets = [
+                (k, row) for k, row in list(cache.items())
+                if row.get("ok") and not row.get("order_v2_verified")
+            ]
+            log(f"使用本机 Gemini({llm_cfg.get('model')}) 重校存量 {len(re_targets)} 条方案的出装先后顺序...")
+
+            def _reverify_one(pair):
+                k_one, row_one = pair
+                r_old = VideoExtractionResult.from_dict(row_one)
+                # 将原有已核验的装备作为参考提示，交由 Neon(gemini-3.8-flash) 严格按第1件→第6件合成先后顺序重排
+                prev_items_names = [
+                    str((store.items.get(str(i)) or {}).get("name") or "")
+                    for i in (r_old.core_item_ids or [])
+                    if str(i) in store.items
+                ]
+                refined = ext._refine_with_optional_llm(
+                    llm_cfg,
+                    cname=r_old.champion_name,
+                    title=r_old.title,
+                    transcript=(r_old.transcript_text or "")[:3600],
+                    burned_in_ocr="",
+                    pasted_items=prev_items_names,
+                    hud_items=[],
+                )
+                return k_one, r_old, refined
+
+            re_done = 0
+            with ThreadPoolExecutor(max_workers=6) as ex:
+                for fut in as_completed([ex.submit(_reverify_one, it) for it in re_targets]):
+                    try:
+                        k_one, r_old, refined = fut.result()
+                    except Exception:
+                        continue
+                    with LOCK:
+                        re_done += 1
+                        if refined and refined.get("core_item_ids"):
+                            valid_iids = [
+                                str(i) for i in refined["core_item_ids"]
+                                if str(i) in store.items
+                                and str(store.items[str(i)].get("name") or "") not in ext._ARENA_ONLY_ITEM_NAMES
+                            ][:6]
+                            if len(valid_iids) >= 2:
+                                r_old.core_item_ids = valid_iids
+                                r_old.core_item_names = [str(store.items[i].get("name") or i) for i in valid_iids]
+                        row_new = r_old.to_cache_dict()
+                        row_new["order_v2_verified"] = True
+                        cache[k_one] = row_new
+                        if re_done % 40 == 0:
+                            atomic_write_json(ckpt_path, ckpt, ensure_ascii=False, indent=2)
+                            log(f"存量出装顺序重校进度 {re_done}/{len(re_targets)}")
+            atomic_write_json(ckpt_path, ckpt, ensure_ascii=False, indent=2)
+            flush_trending("存量出装顺序重校完成")
+
     if cache:
         flush_trending("断点预写")
 
@@ -155,6 +218,7 @@ def main() -> None:
             [str(c.get("channel_url") or "") for c in dy_cs],
             data_dir,
             max_videos=args.per_creator,
+            interactive_verify=args.interactive_dy_verify,
         )
         for c in dy_cs:
             raw_list = dy_batch.get(str(c.get("channel_url") or ""), [])
@@ -164,10 +228,10 @@ def main() -> None:
                 v["fans"] = int(c.get("fans") or 0)
                 cand.setdefault(v["video_id"] or v["url"], v)
 
-        # 2) 逐英雄 B站 定向搜索
+        # 2) 逐英雄 B站 定向搜索（含同符文多博主不同理解与冷门英雄阶梯补量）
         if not args.skip_search:
             def search(cid):
-                return cid, ext.search_hero_teaching_videos(cid, limit=args.per_hero)
+                return cid, ext.search_hero_teaching_videos(cid, limit=args.per_hero, relaxed_for_niche=True)
 
             with ThreadPoolExecutor(max_workers=3) as ex:
                 futs = [ex.submit(search, cid) for cid in store.champions]
@@ -196,7 +260,11 @@ def main() -> None:
     def work(item):
         k, v = item
         try:
-            res = ext.extract_from_url(v["url"], champion_id_hint=v["champion_id"])
+            res = ext.extract_from_url(
+                v["url"],
+                champion_id_hint=v["champion_id"],
+                use_local_llm=(not args.local_only),
+            )
         except Exception as e:  # noqa: BLE001
             return k, None, str(e)
         if not res.ok:
@@ -238,6 +306,86 @@ def main() -> None:
     t2 = threading.Thread(target=run, args=(dy_todo, args.dy_workers, "抖音"))
     t1.start(); t2.start(); t1.join(); t2.join()
     atomic_write_json(ckpt_path, ckpt, ensure_ascii=False, indent=2)
+
+    # 3.5) 批量 Neon 语义核验（8条合1请求，把 450 次请求压成 ~55 次，避免上游 503 限流）
+    if args.batch_llm_verify:
+        import re as _re
+        from dongxiuskin.core.mayhem_video_extractor import AUGMENT_SLANG_TO_NAME, discover_local_gemini_config
+
+        llm_cfg = discover_local_gemini_config()
+        if llm_cfg:
+            pending_keys = [
+                k for k, row in list(cache.items())
+                if row.get("ok") and ("llm" not in str(row.get("transcript_source") or ""))
+            ]
+            bsz = max(2, min(12, int(args.batch_size or 8)))
+            log(f"开始批量 Neon({llm_cfg.get('model')}) 语义核验：共 {len(pending_keys)} 条，每批 {bsz} 条（共 {(len(pending_keys)+bsz-1)//bsz} 次请求）...")
+            done_b = 0
+            for start_i in range(0, len(pending_keys), bsz):
+                chunk_keys = pending_keys[start_i : start_i + bsz]
+                batch_rows = []
+                for k_one in chunk_keys:
+                    rw = cache[k_one]
+                    batch_rows.append({
+                        "key": k_one,
+                        "champion_name": rw.get("champion_name") or "",
+                        "title": rw.get("title") or "",
+                        "burned_in_ocr": rw.get("burned_in_ocr") or "",
+                        "transcript_text": rw.get("transcript_text") or "",
+                        "pasted_item_names": rw.get("pasted_item_names") or rw.get("core_item_names") or [],
+                        "hud_item_names": rw.get("hud_item_names") or [],
+                    })
+                res_map = ext.refine_batch_with_gemini(llm_cfg, batch_rows)
+                for k_one in chunk_keys:
+                    done_b += 1
+                    obj = res_map.get(k_one)
+                    if not obj:
+                        continue
+                    r_old = VideoExtractionResult.from_dict(cache[k_one])
+                    if obj.get("is_valid_single_hero_build") is False:
+                        bad[k_one] = f"已过滤非单英雄出装视频：{str(obj.get('reject_reason') or '')[:80]}"
+                        cache.pop(k_one, None)
+                        continue
+                    llm_c = str(obj.get("champion_name") or "").strip()
+                    if llm_c:
+                        rcid = ext._detect_champion(llm_c, "")
+                        if rcid and rcid in store.champions:
+                            r_old.champion_id = rcid
+                            r_old.champion_name = str(store.champions[rcid].get("name") or rcid)
+                    if obj.get("core_augments"):
+                        c_augs = []
+                        for a in obj["core_augments"]:
+                            a_s = AUGMENT_SLANG_TO_NAME.get(str(a).strip(), str(a).strip())
+                            if a_s in ext._valid_aug_names and a_s not in ext._RANDOMIZER_AUGS and a_s not in c_augs:
+                                c_augs.append(a_s)
+                        if c_augs:
+                            r_old.core_augments = c_augs[:4]
+                    if obj.get("core_item_ids"):
+                        v_iids = [
+                            str(i) for i in obj["core_item_ids"]
+                            if str(i) in store.items
+                            and str(store.items[str(i)].get("name") or "") not in ext._ARENA_ONLY_ITEM_NAMES
+                        ][:6]
+                        if v_iids:
+                            r_old.core_item_ids = v_iids
+                            r_old.core_item_names = [str(store.items[i].get("name") or i) for i in v_iids]
+                    sk = str(obj.get("skill_order") or "").strip()
+                    if sk and _re.search(r"(?:一级|1级|主\s*[QWEqwe]|副\s*[QWEqwe]|不学|不点|点满|满级\s*[QWEqwe]|加点)", f"{r_old.title}。{r_old.transcript_text}"):
+                        r_old.skill_order = sk
+                    if obj.get("skill_tip"):
+                        r_old.skill_tip = str(obj["skill_tip"]).strip()
+                    if obj.get("style_title") and (len(r_old.style_name) < 4 or len(r_old.style_name) > 22):
+                        r_old.style_name = str(obj["style_title"]).strip()
+                    if "llm" not in (r_old.transcript_source or ""):
+                        r_old.transcript_source = f"{r_old.transcript_source}+llm" if r_old.transcript_source else "llm"
+                    row_n = r_old.to_cache_dict()
+                    row_n["order_v2_verified"] = True
+                    cache[k_one] = row_n
+                atomic_write_json(ckpt_path, ckpt, ensure_ascii=False, indent=2)
+                log(f"批量 Neon 核验进度 {done_b}/{len(pending_keys)}（本批命中 {len(res_map)}/{len(chunk_keys)}）")
+                if done_b % 32 == 0:
+                    flush_trending(f"批量核验 {done_b}/{len(pending_keys)}")
+                time.sleep(1.5)
 
     # 4) 最终入库
     flush_trending("全部完成")
