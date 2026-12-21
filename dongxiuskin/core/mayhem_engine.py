@@ -205,8 +205,12 @@ class DynamicBuildAdvice:
     skill_tip: str = ""
     situational_items: list[BuildItemAdvice] = field(default_factory=list)
     locked_style_id: str = ""
-
-
+    creator_name: str = ""
+    platform: str = ""
+    prerequisite_tags: list[str] = field(default_factory=list)
+    source_url: str = ""
+    is_verified: bool = False
+    is_stat_fallback: bool = False
 class DongxiuSkinMayhemEngine:
     """海克斯大乱斗核心推荐引擎（完全由社区统计与海斗大师流派库驱动）。"""
 
@@ -938,15 +942,21 @@ class DongxiuSkinMayhemEngine:
                     explicit_prereqs.append("🏠 居家办公")
                 if "大法师" in aug_joined:
                     explicit_prereqs.append("🧙 大法师体系")
+                if any(k in aug_joined or k in style_obj.title for k in ("法转物", "物转法", "魔法转物理", "物理转法术", "魔转物")):
+                    explicit_prereqs.append("🔮 需法转物/物转法")
             style_obj.prerequisite_tags = explicit_prereqs
             explicit_sit = [str(x) for x in ((raw_combo or {}).get("situationalItemIds") or [])]
-            style_obj.situational_items = self._build_situational_items(
-                arch,
-                item_ids,
-                owned_set,
-                excluded_items,
-                explicit_ids=explicit_sit,
-            )
+            # 严守零造假：博主原视频实证卡未明示情境替换装时绝不自动套模板生成公式替换装
+            if style_obj.source_url and not explicit_sit:
+                style_obj.situational_items = []
+            else:
+                style_obj.situational_items = self._build_situational_items(
+                    arch,
+                    item_ids,
+                    owned_set,
+                    excluded_items,
+                    explicit_ids=explicit_sit,
+                )
             return style_obj
 
         # -1) 最高优先级载入用户自定义/收藏套路 (custom_playstyles.json)
@@ -1349,18 +1359,23 @@ class DongxiuSkinMayhemEngine:
                 s.match_score = round(score, 3)
                 exact_counts[id(s)] = exact_n
 
+            def _is_verified(s: PlaystyleBuild) -> bool:
+                return bool(s.source_url) or s.platform in ("B站实证", "抖音实证", "我的套路")
+
             def _sort_bucket(s: PlaystyleBuild) -> int:
                 ex = exact_counts.get(id(s), 0)
+                if _is_verified(s):
+                    if ex > 0:
+                        return 0
+                    return 1 if s.matched_augments else 2
                 if s.source == "我的收藏" and ex > 0:
                     return 0
                 if ex > 0 and s.source in ("抖音·B站热门", "社区套路", "海斗大师"):
-                    return 1
-                if s.style_id == "dynamic_picked_synergy":
-                    return 2
-                if ex > 0:
                     return 3
-                if s.matched_augments:
-                    return 4
+                if s.style_id == "dynamic_picked_synergy":
+                    return 8 if any(_is_verified(x) for x in styles) else 4
+                if s.style_id.startswith("core_") or s.source in ("AramHex",):
+                    return 9
                 return 5
 
             styles.sort(
@@ -1378,6 +1393,10 @@ class DongxiuSkinMayhemEngine:
         sig_index: dict[tuple[str, ...], int] = {}
         for s in styles:
             sig = tuple(sorted(it.item_id for it in s.items))
+            # 博主实证卡绝不跨博主/跨视频合并（仅统计类卡片之间去重）
+            if s.source_url or s.platform in ("B站实证", "抖音实证", "我的套路"):
+                deduped.append(s)
+                continue
             if sig in sig_index:
                 existing = deduped[sig_index[sig]]
                 if s.source and s.source not in existing.source:
@@ -1398,6 +1417,18 @@ class DongxiuSkinMayhemEngine:
                 sig_index[sig] = len(deduped)
                 deduped.append(s)
 
+        # 各英雄实证卡标题去重（同名自动追加博主名）
+        used_titles: set[str] = set()
+        for s in deduped:
+            if s.title in used_titles and (s.source_url or s.platform == "我的套路"):
+                tag = (s.creator_name or "博主")[:8]
+                new_t = f"{s.title}（{tag}）"
+                n = 2
+                while new_t in used_titles:
+                    new_t = f"{s.title}（{tag}·#{n}）"
+                    n += 1
+                s.title = new_t
+            used_titles.add(s.title)
         return deduped
 
     def recommend_build(
@@ -1425,7 +1456,12 @@ class DongxiuSkinMayhemEngine:
         ]
 
         playstyles = self.recommend_playstyles(cid, picked_ids=picked, owned_item_ids=owned_item_ids)
-        active_style = playstyles[0]
+
+        def _verified(ps: PlaystyleBuild) -> bool:
+            return bool(ps.source_url) or ps.platform in ("B站实证", "抖音实证", "我的套路")
+
+        has_verified = any(_verified(p) for p in playstyles)
+        active_style = next((p for p in playstyles if _verified(p)), playstyles[0])
         locked_id = ""
         if preferred_style_id:
             for ps in playstyles:
@@ -1434,6 +1470,8 @@ class DongxiuSkinMayhemEngine:
                     if lock_style:
                         locked_id = ps.style_id
                     break
+        active_verified = _verified(active_style)
+        is_stat_fallback = (not has_verified) and not active_verified
 
         reason_map: dict[str, str] = {}
         promoted: list[tuple[float, str, str]] = []
@@ -1520,19 +1558,37 @@ class DongxiuSkinMayhemEngine:
                 merged_core.append(iid)
 
         boot_from_style = next((it.item_id for it in active_style.items if it.is_boot), "")
-        final_items = self._assemble_six_items(
-            champ,
-            merged_core,
-            active_style.tags,
-            owned_set,
-            preferred_boot=boot_from_style,
-            reason_map=reason_map,
-        )
+        if active_verified:
+            # 零补装：博主实证方案原样展示视频里的装备，不足 6 件保持缺少，由玩家局内自行决定
+            final_items = []
+            next_marked = False
+            for it in active_style.items:
+                owned = it.item_id in owned_set
+                is_next = (not owned) and (not next_marked)
+                if is_next:
+                    next_marked = True
+                final_items.append(
+                    BuildItemAdvice(
+                        item_id=it.item_id, name=it.name, icon_url=it.icon_url,
+                        is_boot=it.is_boot, owned=owned, is_next=is_next, synergy_reason="",
+                    )
+                )
+        else:
+            final_items = self._assemble_six_items(
+                champ,
+                merged_core,
+                active_style.tags,
+                owned_set,
+                preferred_boot=boot_from_style,
+                reason_map=reason_map,
+            )
+        if is_stat_fallback:
+            notes.insert(0, "📊 当前英雄暂无博主实证，临时展示统计参考")
 
         return DynamicBuildAdvice(
             champion_id=cid,
             champion_name=cname,
-            archetype_label=active_style.title,
+            archetype_label=(f"📊统计·{active_style.title}" if is_stat_fallback else active_style.title),
             picked_augments=picked_infos,
             items=final_items,
             notes=notes[:3],
@@ -1542,4 +1598,10 @@ class DongxiuSkinMayhemEngine:
             skill_tip=active_style.skill_tip,
             situational_items=list(active_style.situational_items),
             locked_style_id=locked_id,
+            creator_name=active_style.creator_name,
+            platform=active_style.platform,
+            prerequisite_tags=list(active_style.prerequisite_tags),
+            source_url=active_style.source_url,
+            is_verified=active_verified,
+            is_stat_fallback=is_stat_fallback,
         )

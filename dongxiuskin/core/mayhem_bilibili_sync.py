@@ -49,6 +49,7 @@ _COMPARE_PREFIX_RE = re.compile(r"(比|打|吊打|暴打|克制|秒杀|爆杀|�
 
 # 国服玩家高频英雄外号 -> 对应官方中文名（或别名）
 _CN_CHAMP_NICKNAMES: dict[str, str] = {
+    "狼母": "安蓓萨",
     "女警": "凯特琳",
     "金克斯": "金克丝",
     "人马": "赫卡里姆",
@@ -188,10 +189,13 @@ def _strip_html(text: str) -> str:
 
 def _clean_build_title(title: str) -> str:
     s = _strip_html(title)
+    # 剥离抖音/B站标题尾部的 #话题标签 与 @提及
+    s = re.sub(r"\s*#[^\s#]+", "", s)
+    s = re.sub(r"\s*@[^\s@#]+", "", s)
     # 去除常见前缀标签【海克斯大乱斗4.0】/「最新科研」等
     s = re.sub(r"^[\s【\[\(「]*(海克斯大乱斗|符文大乱斗|海斗)[^】\]\)」]*[】\]\)」\|｜:\-—\s]*", "", s)
     s = re.sub(r"[｜\|]\s*(海克斯大乱斗|符文大乱斗|海斗).*$", "", s)
-    s = s.strip(" ！!？?·|-—")
+    s = s.strip(" ！!？?·|-—#")
     if len(s) > 26:
         s = s[:25].rstrip(" ，,！!？?·|-—") + "…"
     return s

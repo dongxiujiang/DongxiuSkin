@@ -328,6 +328,15 @@ class DynamicBuildBarOverlay(QWidget):
         self.aug_chips_wrap.hide()
         p_lay.addWidget(self.aug_chips_wrap)
 
+        # 关键前提标签行（⚡ 需纯粹主义者 / ✓ 无纯粹主义可用 / 🚫 回归基本功 / 🏠 居家办公 / 🔮 需法转物）
+        self.prereq_wrap = QWidget(self._panel)
+        self.prereq_wrap.setStyleSheet("background: transparent;")
+        self.prereq_lay = QHBoxLayout(self.prereq_wrap)
+        self.prereq_lay.setContentsMargins(0, 0, 0, 0)
+        self.prereq_lay.setSpacing(4)
+        self.prereq_wrap.hide()
+        p_lay.addWidget(self.prereq_wrap)
+
         # 左侧 4 海克斯悬停扫描实时进度条（平时隐藏，强制自动换行绝不撑宽浮层）
         self.lbl_scan_status = QLabel("", self._panel)
         self.lbl_scan_status.setWordWrap(True)
@@ -469,6 +478,9 @@ class DynamicBuildBarOverlay(QWidget):
         self.aug_chips_lay.invalidate()
         self.aug_chips_lay.activate()
         self.aug_chips_wrap.updateGeometry()
+        self.prereq_lay.invalidate()
+        self.prereq_lay.activate()
+        self.prereq_wrap.updateGeometry()
         if self._panel.layout() is not None:
             self._panel.layout().invalidate()
             self._panel.layout().activate()
@@ -540,12 +552,17 @@ class DynamicBuildBarOverlay(QWidget):
         self._fit_size_keep_anchor()
 
     def update_build(self, advice: DynamicBuildAdvice, style_idx: int = 0, style_total: int = 1) -> None:
+        prereq_tags = tuple(str(x).strip() for x in (getattr(advice, "prerequisite_tags", None) or ()) if str(x).strip())
         sig = (
             advice.champion_id,
             advice.champion_name,
             advice.archetype_label,
             advice.skill_order,
             advice.locked_style_id,
+            advice.creator_name,
+            advice.platform,
+            advice.is_stat_fallback,
+            prereq_tags,
             style_idx,
             style_total,
             tuple(str(a.get("id") or "") for a in advice.picked_augments),
@@ -567,38 +584,78 @@ class DynamicBuildBarOverlay(QWidget):
         else:
             self.btn_next_style.hide()
 
-        # 更新技能加点 + 情境替换 + 锁定赌套路开关
-        if advice.skill_order or advice.situational_items or advice.locked_style_id:
-            if advice.skill_order:
-                self.lbl_skill_order.setText(f"加点:{advice.skill_order}")
-                self.lbl_skill_order.setToolTip(advice.skill_tip or advice.skill_order)
-                self.lbl_skill_order.show()
-            else:
-                self.lbl_skill_order.hide()
-            if advice.situational_items:
-                sit_txt = "备:" + "/".join(x.name[:2] for x in advice.situational_items[:3])
-                sit_tip = "情境替换装：\n" + "\n".join(
-                    f"• {x.name}（{x.synergy_reason or '情境'}）" for x in advice.situational_items
-                )
-                self.lbl_situational.setText(sit_txt)
-                self.lbl_situational.setToolTip(sit_tip)
-            else:
-                self.lbl_situational.setText("")
-            is_locked = bool(advice.locked_style_id)
-            self.btn_lock_style.setText("🔒 赌套路" if is_locked else "🔓 随缘")
-            if is_locked:
-                self.btn_lock_style.setStyleSheet(
-                    "QPushButton { color: #fef3c7; background: rgba(217,119,6,185); border: 1px solid #fbbf24; "
-                    "border-radius: 5px; padding: 1px 6px; font-size: 9.5px; font-weight: 700; }"
-                )
-            else:
-                self.btn_lock_style.setStyleSheet(
-                    "QPushButton { color: #cbd5e1; background: rgba(51,65,85,170); border: 1px solid rgba(148,163,184,90); "
-                    "border-radius: 5px; padding: 1px 6px; font-size: 9.5px; font-weight: 600; }"
-                )
-            self.meta_row_wrap.show()
+        # 更新技能加点 + 博主来源/情境替换 + 锁定赌套路开关（始终显示 meta_row，保证玩家随时可切赌套路/随缘）
+        if advice.skill_order:
+            self.lbl_skill_order.setText(f"加点:{advice.skill_order}")
+            self.lbl_skill_order.setToolTip(advice.skill_tip or advice.skill_order)
+            self.lbl_skill_order.show()
         else:
-            self.meta_row_wrap.hide()
+            self.lbl_skill_order.hide()
+
+        if advice.is_verified and advice.creator_name:
+            plat_ico = "🎵" if "抖音" in (advice.platform or "") else "📺"
+            short_cr = advice.creator_name[:10] + ("…" if len(advice.creator_name) > 10 else "")
+            extra_slot = f" · 剩{6 - len(advice.items)}格自选" if (0 < len(advice.items) < 6 and not advice.skill_order) else ""
+            self.lbl_situational.setText(f"{plat_ico}{short_cr}{extra_slot}")
+            self.lbl_situational.setToolTip(
+                f"{advice.platform or '博主实证'} · {advice.creator_name}\n"
+                + (f"原视频：{advice.source_url}" if advice.source_url else "")
+            )
+        elif advice.situational_items:
+            sit_txt = "备:" + "/".join(x.name[:2] for x in advice.situational_items[:3])
+            sit_tip = "情境替换装：\n" + "\n".join(
+                f"• {x.name}（{x.synergy_reason or '情境'}）" for x in advice.situational_items
+            )
+            self.lbl_situational.setText(sit_txt)
+            self.lbl_situational.setToolTip(sit_tip)
+        elif advice.is_stat_fallback:
+            self.lbl_situational.setText("📊 暂无实证·统计参考")
+            self.lbl_situational.setToolTip("当前英雄暂无专职博主实证，临时展示 AramHex 统计参考")
+        else:
+            self.lbl_situational.setText("")
+            self.lbl_situational.setToolTip("")
+
+        is_locked = bool(advice.locked_style_id)
+        self.btn_lock_style.setText("🔒 赌套路" if is_locked else "🔓 随缘")
+        if is_locked:
+            self.btn_lock_style.setStyleSheet(
+                "QPushButton { color: #fef3c7; background: rgba(217,119,6,185); border: 1px solid #fbbf24; "
+                "border-radius: 5px; padding: 1px 6px; font-size: 9.5px; font-weight: 700; }"
+            )
+        else:
+            self.btn_lock_style.setStyleSheet(
+                "QPushButton { color: #cbd5e1; background: rgba(51,65,85,170); border: 1px solid rgba(148,163,184,90); "
+                "border-radius: 5px; padding: 1px 6px; font-size: 9.5px; font-weight: 600; }"
+            )
+        self.meta_row_wrap.show()
+
+        # 更新关键前提标签行（最多展示 3 个紧凑徽章，严控在 404px 宽度内不换行撑爆）
+        self._clear_layout(self.prereq_lay)
+        if prereq_tags:
+            for tag in prereq_tags[:3]:
+                if "需纯粹主义" in tag or "⚡" in tag:
+                    fg, bg, bd = "#fde68a", "rgba(217,119,6,48)", "rgba(251,191,36,150)"
+                elif "禁R" in tag or "回归基本功" in tag or "🚫" in tag:
+                    fg, bg, bd = "#fda4af", "rgba(225,29,72,44)", "rgba(251,113,133,150)"
+                elif "法转物" in tag or "物转法" in tag or "🔮" in tag:
+                    fg, bg, bd = "#e9d5ff", "rgba(147,51,234,44)", "rgba(192,132,252,150)"
+                elif "居家办公" in tag or "🏠" in tag:
+                    fg, bg, bd = "#bae6fd", "rgba(2,132,199,44)", "rgba(56,189,248,150)"
+                elif "无纯粹主义" in tag or "✓" in tag:
+                    fg, bg, bd = "#a7f3d0", "rgba(5,150,105,36)", "rgba(52,211,153,130)"
+                else:
+                    fg, bg, bd = "#cbd5e1", "rgba(51,65,85,120)", "rgba(148,163,184,110)"
+                lbl = QLabel(tag[:10] + ("…" if len(tag) > 10 else ""), self.prereq_wrap)
+                lbl.setToolTip(tag)
+                lbl.setStyleSheet(
+                    f"color: {fg}; background: {bg}; border: 1px solid {bd}; "
+                    f"border-radius: 5px; padding: 1px 5px; font-size: 9.5px; font-weight: 600;"
+                )
+                self.prereq_lay.addWidget(lbl)
+            self.prereq_lay.addStretch(1)
+            self.prereq_wrap.show()
+        else:
+            self.prereq_wrap.hide()
 
         # 独立换行已选海克斯行：按 384px 内容宽度自动折行，绝不横向撑宽遮挡游戏 HUD
         self._clear_layout(self.aug_chips_lay)
@@ -879,8 +936,10 @@ class MayhemOverlayController(QObject):
 
     def _sync_style_pool(self, advice: DynamicBuildAdvice) -> tuple[int, int]:
         """提取当前可按 F7 循环切换的流派列表（优先全部匹配流派，否则全部流派）。"""
-        matched = [ps.style_id for ps in advice.playstyles if ps.matched_augments]
-        pool = matched if len(matched) >= 2 else [ps.style_id for ps in advice.playstyles]
+        verified = [ps for ps in advice.playstyles if ps.source_url or ps.platform in ("B站实证", "抖音实证", "我的套路")]
+        base = verified if verified else list(advice.playstyles)
+        matched = [ps.style_id for ps in base if ps.matched_augments]
+        pool = matched if len(matched) >= 2 else [ps.style_id for ps in base]
         if pool != self._style_cycle_ids:
             self._style_cycle_ids = pool
             self._style_cycle_idx = 0
