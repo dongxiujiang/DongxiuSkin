@@ -493,15 +493,24 @@ class _WinRtOcrWorker:
                 return None
             assert self._proc is not None
             try:
-                # 纯内存低压缩 PNG 编码（~10-30KB，0 磁盘文件，彻底杜绝文件锁死与管道超长）
+                # 优先 JPEG 编码（~8-25KB，避免大图 PNG Base64 超过 Windows 匿名管道缓冲区引发阻塞）
                 raw_bytes: bytes | None = None
                 try:
                     import cv2  # type: ignore[import-not-found]
-                    ok, encoded = cv2.imencode(
-                        ".png",
-                        rgb[:, :, ::-1],
-                        [int(cv2.IMWRITE_PNG_COMPRESSION), 1],
-                    )
+                    h_im, w_im = rgb.shape[:2]
+                    use_jpg = (h_im * w_im) > 90000
+                    if use_jpg:
+                        ok, encoded = cv2.imencode(
+                            ".jpg",
+                            rgb[:, :, ::-1],
+                            [int(cv2.IMWRITE_JPEG_QUALITY), 88],
+                        )
+                    else:
+                        ok, encoded = cv2.imencode(
+                            ".png",
+                            rgb[:, :, ::-1],
+                            [int(cv2.IMWRITE_PNG_COMPRESSION), 3],
+                        )
                     if ok:
                         raw_bytes = encoded.tobytes()
                 except Exception:

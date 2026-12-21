@@ -80,22 +80,32 @@ def main() -> None:
                 r.champion_id = redetected
                 r.champion_name = str((store.champions.get(redetected) or {}).get("name") or redetected)
             if r.champion_id:
-                # 同步按最新否定剔除 + 新黑话词典重算文本装备/海克斯，并保留原视觉匹配到的合法图标
-                re_res = ext.analyze_text(
-                    title=r.title,
-                    transcript=r.transcript_text,
-                    champion_id_hint=r.champion_id,
-                    source_url=r.source_url,
-                    platform=r.platform,
-                    video_id=r.video_id,
-                    author=r.author,
-                    creator_fans=r.creator_fans,
-                    views=r.views,
-                    duration_sec=r.duration_sec,
-                    transcript_source=r.transcript_source,
-                    visual_item_ids=r.core_item_ids if "icon" in (r.transcript_source or "") else None,
-                )
-                by_hero[re_res.champion_id].append(re_res)
+                # 已经过本机 Gemini 闭集语义核验的结果原样保留（仅过滤掉非法斗魂装），避免被离线正则回退覆盖！
+                if "llm" in (r.transcript_source or ""):
+                    valid_iids = [
+                        iid for iid in (r.core_item_ids or [])
+                        if iid in store.items
+                        and str(store.items[iid].get("name") or "") not in ext._ARENA_ONLY_ITEM_NAMES
+                    ]
+                    r.core_item_ids = valid_iids[:6]
+                    r.core_item_names = [str(store.items[i].get("name") or i) for i in r.core_item_ids]
+                    by_hero[r.champion_id].append(r)
+                else:
+                    re_res = ext.analyze_text(
+                        title=r.title,
+                        transcript=r.transcript_text,
+                        champion_id_hint=r.champion_id,
+                        source_url=r.source_url,
+                        platform=r.platform,
+                        video_id=r.video_id,
+                        author=r.author,
+                        creator_fans=r.creator_fans,
+                        views=r.views,
+                        duration_sec=r.duration_sec,
+                        transcript_source=r.transcript_source,
+                        visual_item_ids=r.core_item_ids if "icon" in (r.transcript_source or "") else None,
+                    )
+                    by_hero[re_res.champion_id].append(re_res)
         tp: dict[str, list[dict]] = {}
         plats: Counter = Counter()
         for cid, rs in by_hero.items():
@@ -139,20 +149,20 @@ def main() -> None:
                     v["fans"] = int(c.get("fans") or 0)
                     cand.setdefault(v["video_id"] or v["url"], v)
 
-        def scan_dy(c):
-            return c, ext.fetch_creator_channel_videos(c, max_videos=args.per_creator)
+        from dongxiuskin.core.mayhem_douyin_helper import fetch_douyin_creators_batch_subprocess
 
-        with ThreadPoolExecutor(max_workers=args.dy_workers) as ex:
-            for fut in as_completed([ex.submit(scan_dy, c) for c in dy_cs]):
-                try:
-                    c, vids = fut.result()
-                except Exception as e:  # noqa: BLE001
-                    log(f"抖音主页扫描失败 {e}")
-                    continue
-                log(f"抖音 {c['name']}: {len(vids)} 条候选")
-                for v in vids:
-                    v["fans"] = 0
-                    cand.setdefault(v["video_id"] or v["url"], v)
+        dy_batch = fetch_douyin_creators_batch_subprocess(
+            [str(c.get("channel_url") or "") for c in dy_cs],
+            data_dir,
+            max_videos=args.per_creator,
+        )
+        for c in dy_cs:
+            raw_list = dy_batch.get(str(c.get("channel_url") or ""), [])
+            vids = ext.fetch_creator_channel_videos(c, max_videos=args.per_creator, prefetched_raw_entries=raw_list)
+            log(f"抖音 {c['name']}: {len(vids)} 条候选")
+            for v in vids:
+                v["fans"] = int(c.get("fans") or 0)
+                cand.setdefault(v["video_id"] or v["url"], v)
 
         # 2) 逐英雄 B站 定向搜索
         if not args.skip_search:
@@ -195,8 +205,10 @@ def main() -> None:
         res.platform = v["platform"]
         res.creator_fans = int(v.get("creator_fans") or v.get("fans") or 0)
         res.views = res.views or int(v.get("views") or 0)
-        res.champion_id = v["champion_id"]
-        res.champion_name = v["champion_name"]
+        # 尊重视频真实主角英雄，绝不把别的英雄视频强行覆写到搜索提示英雄上
+        if not res.champion_id or res.champion_id not in store.champions:
+            res.champion_id = v["champion_id"]
+        res.champion_name = str((store.champions.get(res.champion_id) or {}).get("name") or v["champion_name"])
         return k, res, ""
 
     bili_todo = [t for t in todo if t[1]["platform"] != "抖音"]

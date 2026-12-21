@@ -43,6 +43,7 @@ class MayhemItemIconMatcher:
     _COARSE_OUTER = 11  # 金字塔缩放后完整方形图标尺寸 11x11，内部 [1:9, 1:9] 恰好为 8x8 核心 (~10%..82% 去边框)
     _COARSE_INNER = 8
     _PATCH_SIZE = 32
+    _HUD_SLOT_SIZE = 20
     _CROP_LO = 0.12
     _CROP_HI = 0.88
 
@@ -56,6 +57,7 @@ class MayhemItemIconMatcher:
         self._rgb_mat: np.ndarray | None = None     # (M, 3072) float32 L2-normalized zero-mean
         self._grad_mat: np.ndarray | None = None    # (M, 1024) float32 L2-normalized zero-mean
         self._hsv_mat: np.ndarray | None = None     # (M, 288)  float32 L2-normalized zero-mean
+        self._hud_mat: np.ndarray | None = None     # (M, 1842) float32 L2-normalized stack-digit-masked RGB+LAB
 
     def _select_unique_mayhem_items(self) -> list[tuple[str, str, str]]:
         """筛选海克斯大乱斗真实可出成装/鞋子/守护者装，按中文名去重（彻底排除 22xxxx/44xxxx 斗魂专属装）。"""
@@ -207,6 +209,34 @@ class MayhemItemIconMatcher:
 
         return rgb_vec, grad_vec, hsv_vec
 
+    @classmethod
+    def _extract_hud_slot_vec(cls, rgb_patch: np.ndarray) -> np.ndarray | None:
+        """提取底部 HUD 装备栏单格特征（自动掩码右下角层数/充能白字如 328 / 8，适配低分辨率视频压缩）。"""
+        h, w = rgb_patch.shape[:2]
+        if h < 16 or w < 16:
+            return None
+        y0 = int(round(h * cls._CROP_LO))
+        y1 = max(y0 + 8, int(round(h * cls._CROP_HI)))
+        x0 = int(round(w * cls._CROP_LO))
+        x1 = max(x0 + 8, int(round(w * cls._CROP_HI)))
+        core = rgb_patch[y0:y1, x0:x1]
+        if core.size == 0:
+            return None
+        sz = cls._HUD_SLOT_SIZE
+        low = cv2.resize(core, (sz, sz), interpolation=cv2.INTER_AREA)
+        low_f = low.astype(np.float32)
+        if float(low_f.std()) < 11.5:
+            return None
+        lab_f = cv2.cvtColor(low, cv2.COLOR_RGB2LAB).astype(np.float32)
+        mask = np.ones((sz, sz), dtype=bool)
+        mask[int(sz * 0.55):, int(sz * 0.45):] = False
+        feat = np.concatenate([low_f[mask].reshape(-1), lab_f[mask].reshape(-1)])
+        feat = feat - feat.mean()
+        norm = float(np.linalg.norm(feat))
+        if norm < 1e-5:
+            return None
+        return feat / norm
+
     def ensure_ready(self) -> bool:
         if self._ready:
             return self._rgb_mat is not None and len(self._item_ids) > 0
@@ -222,6 +252,7 @@ class MayhemItemIconMatcher:
             rgb_list: list[np.ndarray] = []
             grad_list: list[np.ndarray] = []
             hsv_list: list[np.ndarray] = []
+            hud_list: list[np.ndarray] = []
 
             for iid, name, _url in cands:
                 p = icon_paths.get(iid)
@@ -235,7 +266,8 @@ class MayhemItemIconMatcher:
                     rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
                     cvec = self._extract_coarse_vec(rgb)
                     feats = self._extract_patch_features(rgb)
-                    if cvec is None or feats is None:
+                    hvec = self._extract_hud_slot_vec(rgb)
+                    if cvec is None or feats is None or hvec is None:
                         continue
                     ids.append(iid)
                     names.append(name)
@@ -243,6 +275,7 @@ class MayhemItemIconMatcher:
                     rgb_list.append(feats[0])
                     grad_list.append(feats[1])
                     hsv_list.append(feats[2])
+                    hud_list.append(hvec)
                 except Exception:
                     continue
 
@@ -253,6 +286,7 @@ class MayhemItemIconMatcher:
                 self._rgb_mat = np.vstack(rgb_list).astype(np.float32)
                 self._grad_mat = np.vstack(grad_list).astype(np.float32)
                 self._hsv_mat = np.vstack(hsv_list).astype(np.float32)
+                self._hud_mat = np.vstack(hud_list).astype(np.float32)
             self._ready = True
             return self._rgb_mat is not None and len(self._item_ids) > 0
 
@@ -526,6 +560,102 @@ class MayhemItemIconMatcher:
             if len(deduped) >= 6:
                 break
         return deduped
+
+    def match_hud_inventory(
+        self,
+        rgb_frame: np.ndarray,
+        act_y0: int | None = None,
+        act_y1: int | None = None,
+    ) -> list[MatchedIconBox]:
+        """定位并识别对局画面底部主播自身 HUD 3x2 装备栏实穿成装（天然排除敌方装备与前期已卖过渡装）。"""
+        if rgb_frame is None or rgb_frame.ndim != 3 or not self.ensure_ready() or self._hud_mat is None:
+            return []
+        fh, fw = rgb_frame.shape[:2]
+        if fh < 200 or fw < 200:
+            return []
+
+        if act_y0 is None or act_y1 is None or act_y1 - act_y0 < 120:
+            row_b = rgb_frame.mean(axis=(1, 2))
+            non_black = np.flatnonzero(row_b > 12.0)
+            y0_eff = int(non_black[0]) if non_black.size else 0
+            y1_eff = int(non_black[-1]) + 1 if non_black.size else fh
+        else:
+            y0_eff, y1_eff = max(0, act_y0), min(fh, act_y1)
+        act_h = y1_eff - y0_eff
+        if act_h < 140:
+            return []
+
+        hy0 = max(y0_eff, y0_eff + int(act_h * 0.80))
+        hx0 = int(fw * 0.35)
+        hx1 = int(fw * 0.96)
+        hud_crop = rgb_frame[hy0:y1_eff, hx0:hx1]
+        if hud_crop.size == 0 or hud_crop.shape[0] < 24 or hud_crop.shape[1] < 80:
+            return []
+
+        scale = max(1, min(4, int(round(3000.0 / float(max(act_h, 360))))))
+        if scale > 1:
+            hud_up = cv2.resize(
+                hud_crop,
+                (hud_crop.shape[1] * scale, hud_crop.shape[0] * scale),
+                interpolation=cv2.INTER_CUBIC,
+            )
+        else:
+            hud_up = hud_crop
+
+        uh, uw = hud_up.shape[:2]
+        peaks = self._propose_pyramid_peaks(hud_up, max_peaks=50)
+        anchors = [(ox, oy, s, sc) for ox, oy, s, sc in peaks if 32 <= s <= 105 and sc >= 0.82]
+        if not anchors:
+            return []
+
+        best_grid_hits: list[MatchedIconBox] = []
+        best_grid_total = 0.0
+
+        for ax, ay, s, _sc in anchors[:14]:
+            px = max(s + 2, int(round(s * 1.135)))
+            py = max(s + 2, int(round(s * 1.105)))
+            for r_anc in (0, 1):
+                for c_anc in (0, 1, 2):
+                    gx0 = ax - c_anc * px
+                    gy0 = ay - r_anc * py
+                    if gx0 < -4 or gy0 < -4 or gx0 + 2 * px + s > uw + 4 or gy0 + py + s > uh + 4:
+                        continue
+                    grid_hits: list[MatchedIconBox] = []
+                    seen_g: set[str] = set()
+                    for gr in (0, 1):
+                        for gc in (0, 1, 2):
+                            sx = max(0, min(uw - s, gx0 + gc * px))
+                            sy = max(0, min(uh - s, gy0 + gr * py))
+                            patch = hud_up[sy : sy + s, sx : sx + s]
+                            vec = self._extract_hud_slot_vec(patch)
+                            if vec is None:
+                                continue
+                            scores = self._hud_mat @ vec
+                            top2 = np.argpartition(scores, -2)[-2:]
+                            j1, j2 = (int(top2[0]), int(top2[1])) if scores[top2[0]] >= scores[top2[1]] else (int(top2[1]), int(top2[0]))
+                            sc1 = float(scores[j1])
+                            margin = sc1 - float(scores[j2])
+                            if sc1 >= 0.75 and margin >= 0.20:
+                                iid = self._item_ids[j1]
+                                if iid not in seen_g:
+                                    seen_g.add(iid)
+                                    grid_hits.append(
+                                        MatchedIconBox(
+                                            item_id=iid,
+                                            name=self._item_names[j1],
+                                            x=hx0 + sx // scale,
+                                            y=hy0 + sy // scale,
+                                            size=max(16, s // scale),
+                                            score=sc1,
+                                        )
+                                    )
+                    if len(grid_hits) >= 2:
+                        tot = sum(h.score for h in grid_hits)
+                        if tot > best_grid_total:
+                            best_grid_total = tot
+                            best_grid_hits = grid_hits
+
+        return best_grid_hits[:6]
 
 
 _MATCHER_LOCK = threading.Lock()

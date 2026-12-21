@@ -747,6 +747,7 @@ class MayhemExplorerPage(QWidget):
         self.builds_scroll.setFrameShape(QFrame.Shape.NoFrame)
         self.builds_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         b_inner = QWidget()
+        b_inner.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
         self.builds_list_lay = QVBoxLayout(b_inner)
         self.builds_list_lay.setContentsMargins(0, 0, 6, 4)
         self.builds_list_lay.setSpacing(10)
@@ -965,17 +966,18 @@ class MayhemExplorerPage(QWidget):
         for k, btn in getattr(self, "_src_filter_btns", {}).items():
             active = (k == self._source_filter)
             btn.setChecked(active)
+            btn.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
             if active:
                 bg = "#e11d48" if k == "trending" else "#0284c7"
                 btn.setStyleSheet(
                     f"QPushButton {{ background: {bg}; color: #ffffff; border: 1px solid {bg}; "
-                    f"border-radius: 6px; padding: 3px 10px; font-size: 11px; font-weight: 700; }}"
+                    f"border-radius: 6px; padding: 3px 9px; font-size: 11px; font-weight: 700; }}"
                 )
             else:
                 btn.setStyleSheet(
                     "QPushButton { background: rgba(148,163,184,26); "
                     "border: 1px solid rgba(148,163,184,75); border-radius: 6px; "
-                    "padding: 3px 10px; font-size: 11px; font-weight: 600; }"
+                    "padding: 3px 9px; font-size: 11px; font-weight: 600; }"
                 )
 
     def _select_playstyle(self, style_id: str) -> None:
@@ -1301,6 +1303,9 @@ class MayhemExplorerPage(QWidget):
                 self.sim_chips_lay.addWidget(btn)
 
         # 平铺多站整合流派与出装卡片（多匹配流派全部筛选展示）
+        b_container = self.builds_scroll.widget() if hasattr(self, "builds_scroll") else None
+        if b_container is not None:
+            b_container.setUpdatesEnabled(False)
         self._clear_layout(self.builds_list_lay)
         self._item_icon_targets.clear()
 
@@ -1343,8 +1348,9 @@ class MayhemExplorerPage(QWidget):
                     else f"国服海克斯大乱斗出装方案（共 {len(playstyles)} 套 · 左侧点选符文或局内按 F6 自动重排）"
                 )
 
+        card_parent = b_container or self
         if self._source_filter == "trending" and not playstyles:
-            empty_card = QFrame(self)
+            empty_card = QFrame(card_parent)
             empty_card.setObjectName("SubCard")
             el = QVBoxLayout(empty_card)
             el.setContentsMargins(16, 18, 16, 18)
@@ -1373,10 +1379,12 @@ class MayhemExplorerPage(QWidget):
             erow.addStretch(1)
             el.addLayout(erow)
             self.builds_list_lay.addWidget(empty_card)
+            empty_card.show()
 
         for ps in playstyles:
-            card = QFrame(self)
+            card = QFrame(card_parent)
             card.setObjectName("SubCard")
+            card.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
             is_tr = _is_trending(ps)
             if ps.matched_augments:
                 card.setStyleSheet("QFrame#SubCard { border: 1.5px solid #059669; border-radius: 10px; }")
@@ -1532,12 +1540,14 @@ class MayhemExplorerPage(QWidget):
                 lbl_info.setWordWrap(True)
                 cl.addWidget(lbl_info)
 
-            # 自适应等宽 6 件套网格（完整展示中文名，永不横向溢出）
+            # 自适应等宽 6 件套网格（完整展示中文名，永不横向溢出，且锁定最小高度杜绝多卡切换时被挤压）
             i_row = QHBoxLayout()
             i_row.setSpacing(6)
             for it in ps.items:
                 cell = QFrame(card)
                 cell.setMinimumWidth(68)
+                cell.setMinimumHeight(86)
+                cell.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
                 if len(ps.items) < 6:
                     cell.setMaximumWidth(114)
                 if it.synergy_reason:
@@ -1594,8 +1604,25 @@ class MayhemExplorerPage(QWidget):
                 cl.addWidget(lbl_foot)
 
             self.builds_list_lay.addWidget(card)
+            card.show()
 
+        self.builds_list_lay.addStretch(1)
         if hasattr(self, "builds_scroll"):
+            # 立即激活并同步滚动区容器真实高度，避免切换英雄时出现首帧纵向挤压与滚动条归零闪烁
+            self.builds_list_lay.invalidate()
+            self.builds_list_lay.activate()
+            if b_container is not None:
+                vp = self.builds_scroll.viewport()
+                sb_w = self.builds_scroll.verticalScrollBar().sizeHint().width() if len(playstyles) >= 2 else 0
+                vp_w = max(320, vp.width() - (sb_w if not self.builds_scroll.verticalScrollBar().isVisible() else 0))
+                b_container.setMinimumHeight(0)
+                hfw = self.builds_list_lay.heightForWidth(vp_w) if self.builds_list_lay.hasHeightForWidth() else 0
+                min_cards_h = max(hfw, b_container.minimumSizeHint().height())
+                target_h = max(vp.height(), min_cards_h)
+                b_container.setMinimumHeight(min_cards_h)
+                b_container.resize(vp_w, target_h)
+                b_container.updateGeometry()
+                b_container.setUpdatesEnabled(True)
             self.builds_scroll.verticalScrollBar().setValue(0)
         self._render_augment_table()
 

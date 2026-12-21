@@ -288,7 +288,12 @@ class MayhemVideoExtractDialog(QDialog):
             self.lbl_status.setText(f"❌ 提取失败：{res.error}")
             return
 
-        src_label = {"subtitle": "平台字幕", "asr": "本地中文ASR转写", "metadata_only": "仅简介"}.get(res.transcript_source, res.transcript_source)
+        if "llm" in res.transcript_source and ("ocr" in res.transcript_source or "hud" in res.transcript_source):
+            src_label = "画面OCR+HUD+AI闭集核验"
+        elif "llm" in res.transcript_source:
+            src_label = "字幕/ASR+AI闭集核验"
+        else:
+            src_label = {"subtitle": "平台字幕", "asr": "本地中文ASR转写", "metadata_only": "仅简介"}.get(res.transcript_source, res.transcript_source)
         self.lbl_status.setText(
             f"✅ 提取完成（来源：{src_label} · 命中 {len(res.core_augments)} 海克斯 / {len(res.core_item_ids)} 装备"
             + (f" / 加点：{res.skill_order}" if res.skill_order else " / 原文未提加点")

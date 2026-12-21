@@ -41,6 +41,63 @@ class TestRefactor(unittest.TestCase):
         sk, _, _ = self.ext._extract_skill_order_with_quotes("加点上可以不用无脑主Q副E")
         self.assertEqual(sk, "")
 
+    def test_arena_items_and_catchphrase_augments_blocked(self) -> None:
+        # 1) 斗魂竞技场专属装（残忍/金铲铲/困惑/暴食胫甲）严禁混入海斗词库或提取结果
+        for arena_item in ("残忍", "金铲铲", "困惑", "暴食胫甲"):
+            self.assertNotIn(arena_item, self.ext._name_to_item_id)
+        res = self.ext.analyze_text(
+            title="大乱斗「冰与火之鳄」3分钟教你成为鳄鱼高手",
+            transcript="小打小闹就此结束，拯救你的大乱斗！这伤害太残忍了，大力出奇迹，第一件青龙刀，第二件振奋盔甲，第三件反甲。",
+            champion_id_hint="58",
+            transcript_source="subtitle",
+        )
+        self.assertNotIn("拯救", res.core_augments)
+        self.assertNotIn("大力", res.core_augments)
+        self.assertNotIn("残忍", res.core_augments)
+        self.assertNotIn("残忍", res.core_item_names)
+        self.assertEqual(res.core_item_names, ["朔极之矛", "振奋盔甲", "荆棘之甲"])
+
+        # 2) 长词掩码：无限循环往复不重复抽出循环往复，灵魂虹吸不重复抽出虹吸
+        augs, _ = self.ext._extract_augments_with_quotes(
+            "无限循环往复+灵魂虹吸",
+            "拿到无限循环往复和灵魂虹吸，除此之外还有暴击飞弹易损流。",
+        )
+        self.assertIn("无限循环往复", augs)
+        self.assertNotIn("循环往复", augs)
+        self.assertIn("灵魂虹吸", augs)
+        self.assertNotIn("虹吸", augs)
+        self.assertNotIn("暴击飞弹", augs)
+
+    def test_narrative_reversal_enemy_item_and_lvl1_skill(self) -> None:
+        # 1) 还原 BV1onC6zAEnJ：大老婆=大法师、狂妄换掉放弃不提、毁坏仪式+帽子+推推棒+法穿、一级E满级Q
+        res1 = self.ext.analyze_text(
+            title="究极完全体陀螺蛮",
+            transcript="开局大老婆刷脸，一级E满级Q冷却12秒。本来想出狂妄加无穷饥渴，结果第二个海克斯拿到尤里卡，狂妄换掉直接全AP，核心必备毁坏仪式加帽子，直接出影焰推推棒法穿。",
+            champion_id_hint="23",
+            transcript_source="subtitle+ocr",
+        )
+        self.assertIn("大法师", res1.core_augments)
+        self.assertIn("尤里卡", res1.core_augments)
+        self.assertNotIn("狂妄", res1.core_item_names)
+        self.assertIn("毁坏仪式", res1.core_item_names)
+        self.assertIn("灭世者的死亡之帽", res1.core_item_names)
+        self.assertIn("影焰", res1.core_item_names)
+        self.assertIn("海克斯科技火箭腰带", res1.core_item_names)
+        self.assertIn("虚空之杖", res1.core_item_names)
+        self.assertIn("只学1级E", res1.skill_order)
+        self.assertIn("主Q", res1.skill_order)
+
+        # 2) 还原 BV1XtCbzZEAD：反例“帝国指令千万不要学”与敌方装备“对面出了夜刃”必须剔除
+        res2 = self.ext.analyze_text(
+            title="秘术冲拳寒冰出装",
+            transcript="视频里的帝国指令属于硬赌大法师，千万不要学。对面火男派克出了女妖夜刃。第一件电刀，第二件飓风。",
+            champion_id_hint="22",
+            transcript_source="subtitle",
+        )
+        self.assertNotIn("帝国指令", res2.core_item_names)
+        self.assertNotIn("夜之锋刃", res2.core_item_names)
+        self.assertEqual(res2.core_item_names, ["斯塔缇克电刃", "卢安娜的飓风"])
+
     def test_multi_hero_title_detected(self) -> None:
         self.assertGreaterEqual(len(self.ext._count_distinct_champions_in_title("永恩亚索一图流")), 2)
         self.assertEqual(len(self.ext._count_distinct_champions_in_title("虚幻武器提莫出装")), 1)
@@ -95,6 +152,9 @@ class TestRefactor(unittest.TestCase):
         self.assertEqual(build_creator_playstyle_entries([self._res("布锅锅", "BV1ccccccccc", "大法师出装教学")]), [])
         self.assertEqual(build_creator_playstyle_entries([self._res("甲", "BV1ddddddddd", "大法师一图流")]), [])
         self.assertEqual(build_creator_playstyle_entries([self._res("兰林汉的粉丝", "BV1fffffffff", "猴哥：AP纳尔一A秒人")]), [])
+        self.assertEqual(build_creator_playstyle_entries([self._res("空白的心丶z", "BV1ggggggggg", "【小超梦海斗】开局亮剑")]), [])
+        self.assertEqual(build_creator_playstyle_entries([self._res("想想凯菇会怎么发瘟", "BV1hhhhhhhhh", "驴酱海克斯大乱斗")]), [])
+        self.assertEqual(build_creator_playstyle_entries([self._res("化学催化剂i", "BV1iiiiiiiii", "海克斯人品局鉴赏：抓抓乐机器人")]), [])
 
     def test_verified_build_not_padded_and_no_fake_situational(self) -> None:
         cid = "223"
@@ -154,6 +214,48 @@ class TestRefactor(unittest.TestCase):
                 self.store.trending_playstyles.pop(cid, None)
             else:
                 self.store.trending_playstyles[cid] = orig
+
+    def test_explorer_page_hero_switch_never_squishes_cards(self) -> None:
+        import os
+        os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+        from PySide6.QtWidgets import QApplication
+        from dongxiuskin.gui.mayhem_page import MayhemExplorerPage
+
+        app = QApplication.instance() or QApplication([])
+        page = MayhemExplorerPage(
+            store=self.store,
+            initial_enabled=True,
+            on_toggle_overlay=lambda _: None,
+            on_check_update=lambda: None,
+            on_install_ocr=lambda: None,
+            on_preview_overlay=lambda _: None,
+            get_current_champion_id=lambda: 23,
+            on_apply_playstyle=lambda *_: None,
+        )
+        try:
+            page.resize(980, 680)
+            page.reload_data(defer_grid=False)
+            page.show()
+            app.processEvents()
+            for cid in ("23", "22", "41"):
+                page.select_champion_by_id(cid)
+                app.processEvents()
+                cards = []
+                for i in range(page.builds_list_lay.count()):
+                    w = page.builds_list_lay.itemAt(i).widget()
+                    if w is not None and w.objectName() == "SubCard":
+                        cards.append(w)
+                self.assertGreaterEqual(len(cards), 2, f"Expected >=2 verified cards on cid={cid}")
+                for idx, w in enumerate(cards, 1):
+                    req_h = w.heightForWidth(w.width()) if w.hasHeightForWidth() else w.sizeHint().height()
+                    self.assertGreaterEqual(
+                        w.height() + 4,
+                        req_h,
+                        f"Card #{idx} on cid={cid} squished: h={w.height()} < req={req_h}",
+                    )
+                    self.assertGreaterEqual(w.height(), 165)
+        finally:
+            page.close()
 
 
 if __name__ == "__main__":
