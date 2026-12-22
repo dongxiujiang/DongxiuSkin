@@ -1867,6 +1867,100 @@ class TestMayhemV2GoldenBenchmark(unittest.TestCase):
         self.assertEqual(s6_res["llm_audit"]["flagged_route_ids"], [])
         self.assertTrue(s6_res["llm_audit"]["audit_pass"])
 
+    def test_staged_wild_rift_rejection_and_casual_mention_counterexample(self):
+        """英雄联盟手游（含符文大乱斗）拒收规则与反例测试：
+        1. 标题含“符文大乱斗”或“英雄联盟手游”-> 必须拒收 (`wrong_game_mode`)；
+        2. 全片无端游海克斯大乱斗上下文且多次指向手游/符文大乱斗 -> 必须拒收；
+        3. 端游海克斯大乱斗教学里只是顺口提到手游/符文大乱斗 -> 绝不能拒收。
+        """
+        from unittest.mock import patch
+
+        from dongxiuskin.core.mayhem_staged_extractor import (
+            StagedMayhemVideoPipeline,
+            _is_tft_or_wrong_mode_video,
+        )
+
+        # 正例1：标题明确指向符文大乱斗（英雄联盟手游模式）
+        hit1, reason1 = _is_tft_or_wrong_mode_video(
+            title="符文大乱斗五飞剑女枪！顶级剑修出山！甚至还是不死流！",
+            description="英雄联盟手游符文大乱斗出装攻略",
+            spoken_transcript="[00:05] 今天教大家手游符文大乱斗女枪怎么出装。",
+            burned_in_ocr="",
+        )
+        self.assertTrue(hit1)
+        self.assertIn("手游", reason1)
+
+        # 正例2：标题未写手游，但正文多次指向英雄联盟手游/符文大乱斗且无端游上下文
+        hit2, reason2 = _is_tft_or_wrong_mode_video(
+            title="女枪最新出装攻略",
+            description="LOL手游上分",
+            spoken_transcript="[00:05] 英雄联盟手游里鞋子直接买推推棒附魔，符文乱斗非常强。",
+            burned_in_ocr="",
+        )
+        self.assertTrue(hit2)
+        self.assertIn("手游", reason2)
+
+        # 反例：端游海克斯大乱斗教学顺口提到手游/符文大乱斗 -> 绝不能拦截
+        hit3, _ = _is_tft_or_wrong_mode_video(
+            title="海克斯大乱斗：伊泽瑞尔出装教学",
+            description="端游嚎哭深渊 5v5",
+            spoken_transcript=(
+                "[00:05] 大家好今天讲海克斯大乱斗伊泽瑞尔，"
+                "这套海克斯机制跟英雄联盟手游的符文大乱斗里有点像，"
+                "咱们端游第一件魔宗，第二件视界专注，第三件虚空之杖，第四件灭世者的死亡之帽。"
+            ),
+            burned_in_ocr="",
+        )
+        self.assertFalse(hit3)
+
+        # 端到端 Stage 2 检查：符文大乱斗直接拦截为 wrong_game_mode
+        pipe = StagedMayhemVideoPipeline(
+            self.store,
+            llm_config={"provider": "gemini", "api_key": "dummy"},
+            creator_whitelist={"夜陨zz"},
+        )
+        s2_wr = pipe.run_stage2_admission(
+            {
+                "title": "符文大乱斗女枪出装教学",
+                "author": "夜陨zz",
+                "creator_fans": 50000,
+                "description": "英雄联盟手游",
+                "author_notes": "",
+                "publish_date": "2026-12-20",
+                "champion_name": "厄运小姐",
+                "spoken_transcript": "[00:05] 符文大乱斗第一件收集者，第二件无尽之刃，第三件多米尼克领主的致意。",
+                "burned_in_ocr": "",
+            }
+        )
+        self.assertFalse(s2_wr["admitted"])
+        self.assertEqual(s2_wr["category"], "wrong_game_mode")
+
+        # 端到端 Stage 2 反例：端游海克斯大乱斗顺口提到手游，正常收录
+        with patch(
+            "dongxiuskin.core.mayhem_staged_extractor._call_llm_json",
+            return_value={
+                "admitted": True,
+                "category": "build_guide",
+                "reason": "主体为端游海克斯大乱斗伊泽瑞尔出装教学，顺口提及手游不影响收录。",
+                "evidence_quotes": ["[00:05] 咱们端游第一件魔宗"],
+            },
+        ):
+            s2_pc = pipe.run_stage2_admission(
+                {
+                    "title": "海克斯大乱斗：伊泽瑞尔出装教学",
+                    "author": "夜陨zz",
+                    "creator_fans": 50000,
+                    "description": "",
+                    "author_notes": "",
+                    "publish_date": "2026-12-20",
+                    "champion_name": "伊泽瑞尔",
+                    "spoken_transcript": "[00:05] 这个海克斯跟英雄联盟手游的符文大乱斗很像，但咱们端游第一件魔宗，第二件视界专注，第三件虚空之杖，第四件灭世者的死亡之帽。",
+                    "burned_in_ocr": "",
+                }
+            )
+        self.assertTrue(s2_pc["admitted"])
+        self.assertEqual(s2_pc["category"], "build_guide")
+
 
 if __name__ == "__main__":
     unittest.main()
