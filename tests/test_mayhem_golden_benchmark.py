@@ -1622,6 +1622,91 @@ class TestMayhemV2GoldenBenchmark(unittest.TestCase):
         )
         self.assertEqual(StagedMayhemVideoPipeline.detect_duplicate_routes([r_aug_a, r_aug_b]), [])
 
+    def test_staged_tft_rejection_and_casual_mention_counterexample(self):
+        """云顶之弈/金铲铲拒收规则与反例测试：
+        1. 标题或全片主体为云顶之弈/金铲铲（TFT）-> 必须拒收 (`wrong_game_mode`)；
+        2. 海克斯大乱斗（嚎哭深渊 5v5）出装教学里只是顺口提到云顶/金铲铲/TFT -> 绝不能拒收。
+        """
+        from unittest.mock import patch
+
+        from dongxiuskin.core.mayhem_staged_extractor import (
+            StagedMayhemVideoPipeline,
+            _is_tft_or_wrong_mode_video,
+        )
+
+        # 正例1：标题明确指向云顶之弈/金铲铲
+        hit1, reason1 = _is_tft_or_wrong_mode_video(
+            title="云顶之弈S14赌狗阵容：三星五费卡莎出装教学",
+            description="金铲铲通用上分攻略",
+            spoken_transcript="[00:05] 今天教大家8人口D牌追三星卡莎，羁绊拉满。",
+            burned_in_ocr="",
+        )
+        self.assertTrue(hit1)
+        self.assertIn("云顶", reason1)
+
+        # 正例2：标题未写云顶，但全片无海克斯大乱斗上下文且高频出现云顶术语
+        hit2, reason2 = _is_tft_or_wrong_mode_video(
+            title="卡莎最新上分阵容教学",
+            description="",
+            spoken_transcript="[00:05] 3-2拉人口开羁绊，4-2上8人口D牌搜4费卡，追三直接吃鸡。",
+            burned_in_ocr="[00:10] 羁绊搭配 / 选秀抢装",
+        )
+        self.assertTrue(hit2)
+        self.assertIn("云顶", reason2)
+
+        # 反例：海克斯大乱斗视频里顺口提到云顶/金铲铲 -> 绝不能拦截
+        hit3, _ = _is_tft_or_wrong_mode_video(
+            title="海克斯大乱斗：珠光伊泽瑞尔出装教学",
+            description="嚎哭深渊 5v5 出装攻略",
+            spoken_transcript=(
+                "[00:05] 大家好今天讲海克斯大乱斗伊泽瑞尔，"
+                "珠光护手这个名字玩过云顶之弈和金铲铲的兄弟肯定很熟，"
+                "但咱们嚎哭深渊里第一件出魔宗，第二件视界专注，第三件虚空之杖，第四件灭世者的死亡之帽。"
+            ),
+            burned_in_ocr="",
+        )
+        self.assertFalse(hit3)
+
+        # 端到端 Stage 2 检查：云顶视频直接拦截为 wrong_game_mode，不放行
+        pipe = StagedMayhemVideoPipeline(self.store, llm_config={"provider": "gemini", "api_key": "dummy"})
+        s1_tft = {
+            "title": "金铲铲之战：三星伊泽瑞尔出装攻略",
+            "description": "云顶之弈S14",
+            "author_notes": "",
+            "publish_date": "2026-12-20",
+            "champion_name": "伊泽瑞尔",
+            "spoken_transcript": "[00:05] 8人口D牌追三，给魔宗、视界专注、灭世者的死亡之帽。",
+            "burned_in_ocr": "",
+        }
+        s2_tft = pipe.run_stage2_admission(s1_tft)
+        self.assertFalse(s2_tft["admitted"])
+        self.assertEqual(s2_tft["category"], "wrong_game_mode")
+
+        # 端到端 Stage 2 反例：海克斯大乱斗顺口提云顶，走 LLM 判定 build_guide 正常收录
+        s1_hex_casual = {
+            "title": "海克斯大乱斗：伊泽瑞尔出装教学",
+            "description": "",
+            "author_notes": "",
+            "publish_date": "2026-12-20",
+            "champion_name": "伊泽瑞尔",
+            "spoken_transcript": (
+                "[00:05] 这海克斯跟云顶之弈里叫法一样，但咱们大乱斗出装第一件魔宗，第二件视界专注，第三件虚空之杖，第四件灭世者的死亡之帽。"
+            ),
+            "burned_in_ocr": "",
+        }
+        with patch(
+            "dongxiuskin.core.mayhem_staged_extractor._call_llm_json",
+            return_value={
+                "admitted": True,
+                "category": "build_guide",
+                "reason": "主体为海克斯大乱斗伊泽瑞尔出装教学，顺口提及云顶之弈不影响收录。",
+                "evidence_quotes": ["[00:05] 咱们大乱斗出装第一件魔宗"],
+            },
+        ):
+            s2_hex = pipe.run_stage2_admission(s1_hex_casual)
+        self.assertTrue(s2_hex["admitted"])
+        self.assertEqual(s2_hex["category"], "build_guide")
+
 
 if __name__ == "__main__":
     unittest.main()

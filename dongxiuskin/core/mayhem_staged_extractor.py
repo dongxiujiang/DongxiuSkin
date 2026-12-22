@@ -26,6 +26,43 @@ _TS_LINE_RE = re.compile(r"^\[(\d{1,2}):(\d{2})\]\s*(.*)$")
 _TS_INLINE_RE = re.compile(r"\[(\d{1,2}):(\d{2})\]")
 _RANGE_RE = re.compile(r"(\d{1,2}):(\d{2})\s*[-~至到]\s*(\d{1,2}):(\d{2})")
 
+_HEX_ARAM_SCOPE_RE = re.compile(
+    r"海克斯大乱斗|海斗|大乱斗|嚎哭深渊|极地大乱斗|乱斗小课堂|乱斗骚套路|海斗小课堂|海斗骚套路",
+    re.I,
+)
+_TFT_TITLE_SCOPE_RE = re.compile(
+    r"云顶之弈|金铲铲之战|金铲铲|\bTFT\b|弈士|福星临门|双城之战|巨龙之巢|赛博之城|天选福星",
+    re.I,
+)
+_TFT_BODY_SCOPE_RE = re.compile(
+    r"云顶之弈|金铲铲之战|金铲铲|\bTFT\b|羁绊|[1-5一二三四五]费卡|三星五费|三星四费|追三|D牌|搜牌|拉人口|[789]人口|选秀|野怪回合|弈子|小小英雄|城邦",
+    re.I,
+)
+
+
+def _is_tft_or_wrong_mode_video(
+    title: str,
+    description: str,
+    spoken_transcript: str,
+    burned_in_ocr: str,
+) -> tuple[bool, str]:
+    """按视频整体内容判断是否为云顶之弈/金铲铲（TFT）视频。
+    重要约束：海克斯大乱斗（嚎哭深渊 5v5）视频里只是顺口提到“云顶/金铲铲/TFT”的，绝不能拒收。
+    """
+    t = str(title or "")
+    body = f"{description or ''}\n{spoken_transcript or ''}\n{burned_in_ocr or ''}"
+    title_has_hex = bool(_HEX_ARAM_SCOPE_RE.search(t))
+    title_has_tft = bool(_TFT_TITLE_SCOPE_RE.search(t))
+    if title_has_tft and not title_has_hex:
+        return True, "标题整体指向云顶之弈/金铲铲（TFT），非英雄联盟国服海克斯大乱斗（嚎哭深渊 5v5）"
+
+    hex_hits = len(_HEX_ARAM_SCOPE_RE.findall(f"{t}\n{body}"))
+    tft_matches = [m.group(0).lower() for m in _TFT_BODY_SCOPE_RE.finditer(f"{t}\n{body}")]
+    if hex_hits == 0 and len(tft_matches) >= 3 and len(set(tft_matches)) >= 2:
+        sample = "、".join(sorted(set(tft_matches))[:4])
+        return True, f"全片无海克斯大乱斗上下文且高频出现云顶/金铲铲术语（{sample}），判定为非本模式视频"
+    return False, ""
+
 
 def _ts_to_sec(mm_ss: str) -> int:
     m = re.search(r"(\d{1,2}):(\d{2})", str(mm_ss or ""))
@@ -273,6 +310,9 @@ class StagedMayhemVideoPipeline:
     # ------------------------------------------------------------------
     def run_stage2_admission(self, s1: dict[str, Any]) -> dict[str, Any]:
         fresh = evaluate_video_freshness(s1.get("publish_date") or None)
+        is_wrong_mode, wrong_mode_reason = _is_tft_or_wrong_mode_video(
+            s1["title"], s1["description"], s1["spoken_transcript"], s1["burned_in_ocr"]
+        )
         is_mech, mech_reason = _is_mechanism_or_trivia_video(
             s1["title"], s1["spoken_transcript"], s1["burned_in_ocr"]
         )
@@ -284,6 +324,7 @@ class StagedMayhemVideoPipeline:
         )
         gates = {
             "freshness": fresh,
+            "wrong_game_mode_rule": {"triggered": is_wrong_mode, "reason": wrong_mode_reason},
             "mechanism_or_trivia_rule": {"triggered": is_mech, "reason": mech_reason},
             "single_match_rule": {"triggered": is_single, "reason": single_reason},
             "verbal_item_count": len(verbal_ids),
@@ -294,6 +335,15 @@ class StagedMayhemVideoPipeline:
                 "admitted": False,
                 "category": fresh["status"],
                 "reason": fresh["reason"],
+                "evidence_quotes": [],
+                "gates": gates,
+                "llm_judgment": None,
+            }
+        if is_wrong_mode:
+            return {
+                "admitted": False,
+                "category": "wrong_game_mode",
+                "reason": f"规则拦截：{wrong_mode_reason}",
                 "evidence_quotes": [],
                 "gates": gates,
                 "llm_judgment": None,
@@ -327,20 +377,23 @@ class StagedMayhemVideoPipeline:
             }
 
         prompt = (
-            "你是英雄联盟【海克斯大乱斗】视频收录审核员。请仅判断该视频是否属于**值得收录的单英雄海克斯搭配出装教学推荐**。\n"
+            "你是英雄联盟国服【海克斯大乱斗（嚎哭深渊 5v5）】视频收录审核员。"
+            "本项目**只做英雄联盟国服海克斯大乱斗（嚎哭深渊 5v5）**，与云顶之弈、金铲铲之战（TFT）、召唤师峡谷排位、2v2v2v2 斗魂竞技场等其他模式无关。"
+            "请仅判断该视频是否属于**值得收录的英雄联盟海克斯大乱斗单英雄海克斯搭配出装教学推荐**。\n"
             "【收录标准（通用规则）】：\n"
-            "- 收录 (`admitted: true`, `category: \"build_guide\"`)：围绕单个英雄，讲解英雄与海克斯符文搭配形成玩法的结构化出装教学/攻略（给出了具体成装出装顺序）。\n"
+            "- 收录 (`admitted: true`, `category: \"build_guide\"`)：围绕单个英雄在英雄联盟海克斯大乱斗（嚎哭深渊 5v5）中的玩法，讲解英雄与海克斯符文搭配形成玩法的结构化出装教学/攻略（给出了具体成装出装顺序）。\n"
             "- 拒收 (`admitted: false`)：\n"
-            "  1. `mechanism_or_trivia`：机制原理讲解、伤害/数值测试、冷知识科普、技能触发原理/科研演示（核心目的是讲机制/科普/测伤害，而非系统教完整出装顺序）。\n"
-            "  2. `single_match_commentary`：单局实况录像、针对某一局随机抽到的海克斯做的第一人称局内解说/爽局复盘。\n"
-            "  3. `multi_hero_overview`：多英雄合集/盘点/榜单。\n"
-            "  4. `non_build_other`：未讲具体成装出装顺序、纯整活/娱乐。\n\n"
+            "  1. `wrong_game_mode`：视频整体主体不是英雄联盟海克斯大乱斗（例如云顶之弈、金铲铲之战/TFT、召唤师峡谷排位、2v2v2v2 斗魂竞技场等）。**重要反例**：必须按视频整体内容判断——如果视频主体是海克斯大乱斗（嚎哭深渊 5v5）出装教学，只是顺口提到「云顶」「金铲铲」「TFT」（如类比海克斯名称或顺口调侃），**绝不能拒收**！\n"
+            "  2. `mechanism_or_trivia`：机制原理讲解、伤害/数值测试、冷知识科普、技能触发原理/科研演示（核心目的是讲机制/科普/测伤害，而非系统教完整出装顺序）。\n"
+            "  3. `single_match_commentary`：单局实况录像、针对某一局随机抽到的海克斯做的第一人称局内解说/爽局复盘。\n"
+            "  4. `multi_hero_overview`：多英雄合集/盘点/榜单。\n"
+            "  5. `non_build_other`：未讲具体成装出装顺序、纯整活/娱乐。\n\n"
             f"视频标题：{s1['title']}\n"
             f"参考英雄：{s1['champion_name'] or '未知'}\n"
             f"视频简介/置顶：{s1['description'] or '无'} {s1['author_notes'] or ''}\n"
             f"全片口播转写：\n{s1['spoken_transcript'][:8000]}\n"
             f"画面硬字幕OCR：\n{s1['burned_in_ocr'][:2500] or '无'}\n\n"
-            '严格输出纯 JSON：{"admitted":true,"category":"build_guide|mechanism_or_trivia|single_match_commentary|multi_hero_overview|non_build_other",'
+            '严格输出纯 JSON：{"admitted":true,"category":"build_guide|wrong_game_mode|mechanism_or_trivia|single_match_commentary|multi_hero_overview|non_build_other",'
             '"reason":"一句话说明判断依据","evidence_quotes":["[MM:SS] 关键原句1","[MM:SS] 关键原句2"]}'
         )
         llm_j = _call_llm_json(self.llm_config, prompt)
