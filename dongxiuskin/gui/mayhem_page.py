@@ -1614,21 +1614,27 @@ class MayhemExplorerPage(QWidget):
                     ico.setStyleSheet("border: none; background: transparent; font-weight: 700; font-size: 11px;")
                     self._request_item_icon(it_obj.item_id, ico)
 
-                    lbl_n = QLabel(it_obj.name, cell)
+                    disp_name = f"{it_obj.name} / {it_obj.alt_name}" if getattr(it_obj, "alt_name", "") else it_obj.name
+                    lbl_n = QLabel(disp_name, cell)
                     lbl_n.setAlignment(Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
                     lbl_n.setWordWrap(True)
                     lbl_n.setMinimumHeight(26)
                     lbl_n.setStyleSheet("border: none; background: transparent; font-size: 10px; font-weight: 600; color: #1e293b;")
 
                     if kind == "core":
+                        is_ord_inc = bool(getattr(ps, "order_incomplete", False))
                         if it_obj.synergy_reason:
                             cell.setStyleSheet("QFrame { border: 1.5px solid #a855f7; border-radius: 7px; background: rgba(168,85,247,14); }")
-                        elif idx_in_kind == 0 and not it_obj.is_boot:
+                        elif idx_in_kind == 0 and not it_obj.is_boot and not is_ord_inc:
                             cell.setStyleSheet("QFrame { border: 1.5px solid rgba(217,119,6,145); border-radius: 7px; background: rgba(254,243,199,68); }")
                         else:
                             cell.setStyleSheet("QFrame { border: 1px solid rgba(148,163,184,80); border-radius: 7px; background: rgba(248,250,252,175); }")
                         ord_s = _ord_syms[idx_in_kind] if idx_in_kind < len(_ord_syms) else f"#{idx_in_kind + 1}"
-                        if it_obj.synergy_reason:
+                        if is_ord_inc:
+                            tag_t, tag_c = "核心·序未全", "#64748b"
+                        elif getattr(it_obj, "alt_name", ""):
+                            tag_t, tag_c = f"{ord_s} 二选一", "#b45309"
+                        elif it_obj.synergy_reason:
                             tag_t, tag_c = f"{ord_s} ★联动", "#9333ea"
                         elif it_obj.is_boot:
                             tag_t, tag_c = f"{ord_s} 鞋", "#0284c7"

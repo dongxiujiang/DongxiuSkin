@@ -209,6 +209,8 @@ class BuildItemAdvice:
     owned: bool = False
     is_next: bool = False
     synergy_reason: str = ""
+    alt_item_id: str = ""
+    alt_name: str = ""
 
 
 @dataclass
@@ -236,6 +238,11 @@ class PlaystyleBuild:
     creator_name: str = ""
     prerequisite_tags: list[str] = field(default_factory=list)
     core_stage_note: str = ""
+    optional_augments: list[str] = field(default_factory=list)
+    time_range: str = ""
+    risk_flags: list[str] = field(default_factory=list)
+    core_slot_choices: list[dict[str, Any]] = field(default_factory=list)
+    order_incomplete: bool = False
 
 
 @dataclass
@@ -1044,7 +1051,8 @@ class DongxiuSkinMayhemEngine:
         for combo in (self.store.custom_playstyles.get(cid) or []):
             c_id = str(combo.get("id") or f"custom_{len(styles)}")
             c_name = str(combo.get("name") or "我的套路")
-            key_augs = list(combo.get("coreAugments") or []) + list(combo.get("optionalAugments") or [])
+            key_augs = list(combo.get("coreAugments") or [])
+            opt_augs = list(combo.get("optionalAugments") or [])
             core_item_ids = [
                 str(x) for x in (combo.get("coreItemIds") or [])
                 if str(x) in self.store.items
@@ -1067,7 +1075,12 @@ class DongxiuSkinMayhemEngine:
                         title=c_name,
                         badge="我的套路",
                         summary=str(combo.get("summary") or ""),
-                        key_augments=key_augs[:5],
+                        key_augments=key_augs,
+                        optional_augments=opt_augs,
+                        time_range=str(combo.get("timeRange") or ""),
+                        risk_flags=list(combo.get("riskFlags") or []),
+                        core_slot_choices=list(combo.get("coreSlotChoices") or []),
+                        order_incomplete=bool(combo.get("orderIncomplete")),
                         items=built_items,
                         tags=inferred_tags,
                         when_to_use=str(combo.get("whenToUse") or ""),
@@ -1086,7 +1099,8 @@ class DongxiuSkinMayhemEngine:
             c_name = str(combo.get("name") or "抖音·B站热门")
             platform = str(combo.get("platform") or "抖音·B站热门")
             hot_tag = str(combo.get("hotTag") or "热门套路")
-            key_augs = list(combo.get("coreAugments") or []) + list(combo.get("optionalAugments") or [])
+            key_augs = list(combo.get("coreAugments") or [])
+            opt_augs = list(combo.get("optionalAugments") or [])
             core_item_ids = [
                 str(x) for x in (combo.get("coreItemIds") or [])
                 if str(x) in self.store.items
@@ -1103,14 +1117,22 @@ class DongxiuSkinMayhemEngine:
             # 视频提取出几件就原样展示几件，保证点开「原视频验真」100% 与主播一致！
             has_video_src = bool(str(combo.get("sourceUrl") or "").strip())
             if has_video_src and core_item_ids:
+                slot_choice_map: dict[int, dict[str, Any]] = {}
+                for sc in (combo.get("coreSlotChoices") or []):
+                    if isinstance(sc, dict):
+                        try:
+                            slot_choice_map[int(sc.get("slotIndex", -1))] = sc
+                        except Exception:
+                            pass
                 built_items = []
                 next_marked = False
-                for iid in core_item_ids[:6]:
+                for s_idx, iid in enumerate(core_item_ids[:6]):
                     info = self.store.items.get(iid) or {}
                     owned = iid in owned_set
                     is_next = (not owned) and (not next_marked)
                     if is_next:
                         next_marked = True
+                    sc_info = slot_choice_map.get(s_idx) or {}
                     built_items.append(
                         BuildItemAdvice(
                             item_id=iid,
@@ -1120,6 +1142,8 @@ class DongxiuSkinMayhemEngine:
                             owned=owned,
                             is_next=is_next,
                             synergy_reason="",
+                            alt_item_id=str(sc_info.get("altItemId") or ""),
+                            alt_name=str(sc_info.get("altName") or ""),
                         )
                     )
             else:
@@ -1134,7 +1158,12 @@ class DongxiuSkinMayhemEngine:
                         title=c_name,
                         badge=hot_tag,
                         summary=str(combo.get("summary") or ""),
-                        key_augments=key_augs[:5],
+                        key_augments=key_augs,
+                        optional_augments=opt_augs,
+                        time_range=str(combo.get("timeRange") or ""),
+                        risk_flags=list(combo.get("riskFlags") or []),
+                        core_slot_choices=list(combo.get("coreSlotChoices") or []),
+                        order_incomplete=bool(combo.get("orderIncomplete")),
                         items=built_items,
                         tags=inferred_tags,
                         when_to_use=str(combo.get("whenToUse") or ""),
@@ -1153,7 +1182,8 @@ class DongxiuSkinMayhemEngine:
             c_name = str(combo.get("name") or "社区套路")
             c_type = str(combo.get("type") or "playstyle")
             badge = "社区套路" if c_type == "playstyle" else "社区流派"
-            key_augs = list(combo.get("coreAugments") or []) + list(combo.get("optionalAugments") or [])
+            key_augs = list(combo.get("coreAugments") or [])
+            opt_augs = list(combo.get("optionalAugments") or [])
             core_item_ids = self._resolve_item_ids_from_names(list(combo.get("coreItems") or []))
 
             # 若社区套路未硬指定具体装备，则从该英雄最契合的统计 core_builds 补全
@@ -1166,14 +1196,22 @@ class DongxiuSkinMayhemEngine:
             # 视频提取出几件就原样展示几件，保证点开「原视频验真」100% 与主播一致！
             has_video_src = bool(str(combo.get("sourceUrl") or "").strip())
             if has_video_src and core_item_ids:
+                slot_choice_map: dict[int, dict[str, Any]] = {}
+                for sc in (combo.get("coreSlotChoices") or []):
+                    if isinstance(sc, dict):
+                        try:
+                            slot_choice_map[int(sc.get("slotIndex", -1))] = sc
+                        except Exception:
+                            pass
                 built_items = []
                 next_marked = False
-                for iid in core_item_ids[:6]:
+                for s_idx, iid in enumerate(core_item_ids[:6]):
                     info = self.store.items.get(iid) or {}
                     owned = iid in owned_set
                     is_next = (not owned) and (not next_marked)
                     if is_next:
                         next_marked = True
+                    sc_info = slot_choice_map.get(s_idx) or {}
                     built_items.append(
                         BuildItemAdvice(
                             item_id=iid,
@@ -1183,6 +1221,8 @@ class DongxiuSkinMayhemEngine:
                             owned=owned,
                             is_next=is_next,
                             synergy_reason="",
+                            alt_item_id=str(sc_info.get("altItemId") or ""),
+                            alt_name=str(sc_info.get("altName") or ""),
                         )
                     )
             else:
@@ -1197,7 +1237,12 @@ class DongxiuSkinMayhemEngine:
                         title=c_name,
                         badge=badge,
                         summary=str(combo.get("summary") or ""),
-                        key_augments=key_augs[:5],
+                        key_augments=key_augs,
+                        optional_augments=opt_augs,
+                        time_range=str(combo.get("timeRange") or ""),
+                        risk_flags=list(combo.get("riskFlags") or []),
+                        core_slot_choices=list(combo.get("coreSlotChoices") or []),
+                        order_incomplete=bool(combo.get("orderIncomplete")),
                         items=built_items,
                         tags=inferred_tags,
                         when_to_use=str(combo.get("whenToUse") or ""),
@@ -1412,7 +1457,19 @@ class DongxiuSkinMayhemEngine:
                 for pid, pn, ptags in picked_pairs:
                     if not pn:
                         continue
-                    exact = any(pn in ka or ka in pn for ka in s.key_augments)
+                    def _norm_aug(s_nm: str) -> str:
+                        return re.sub(r"[\s！!]+", "", str(s_nm or "").strip())
+
+                    pn_norm = _norm_aug(pn)
+                    pid_str = str(pid or "").strip()
+                    exact_req = any(
+                        (pn_norm and _norm_aug(ka) == pn_norm) or (pid_str and str(ka).strip() == pid_str)
+                        for ka in s.key_augments
+                    )
+                    exact_opt = (not exact_req) and any(
+                        (pn_norm and _norm_aug(oa) == pn_norm) or (pid_str and str(oa).strip() == pid_str)
+                        for oa in (getattr(s, "optional_augments", None) or [])
+                    )
                     tag_overlap = len(s_tag_set & ptags)
                     stat_item_hit = any(
                         str(e.get("item") or "") in s_item_set and float(e.get("delta") or 0.0) >= 0.005
@@ -1423,10 +1480,13 @@ class DongxiuSkinMayhemEngine:
                         and any(str(iid) in s_item_set for iid in (r.get("recommended_items") or []))
                         for r in self.store.synergy_rules
                     )
-                    if exact:
+                    if exact_req:
                         matched_names.append(pn)
                         exact_n += 1
                         score += 3.0
+                    elif exact_opt:
+                        matched_names.append(pn)
+                        score += 1.5
                     elif stat_item_hit:
                         matched_names.append(pn)
                         score += 1.8
@@ -1689,3 +1749,125 @@ class DongxiuSkinMayhemEngine:
             is_stat_fallback=is_stat_fallback,
             core_stage_note=active_style.core_stage_note,
         )
+
+
+def _normalize_augment_exact_key(name: str) -> str:
+    """规范化海克斯全名用于精确匹配（去除空白与尾部感叹号，杜绝“虹吸”误命中“灵魂虹吸”）。"""
+    return re.sub(r"[\s！!]+", "", str(name or "").strip())
+
+
+def compute_hero_augment_coverage(
+    store: DongxiuSkinMayhemDataStore,
+    trending_data: dict[str, Any] | None = None,
+    top_n: int = 12,
+) -> dict[str, Any]:
+    """双维度、双口径覆盖率算法（全名/ID 精确匹配，严禁子串误命中）：
+    1) 英雄维度：有多少英雄拥有至少 1 套实证套路；
+    2) 热门海克斯维度（Top N S+A 级）：分别统计「仅必需符文(coreAugments)」与「含可选符文(coreAugments + optionalAugments)」的匹配率。
+    """
+    lib = trending_data if isinstance(trending_data, dict) else (store.trending_playstyles or {})
+    total_heroes = len(store.champions)
+    heroes_with_cards = 0
+    per_hero: dict[str, dict[str, Any]] = {}
+    all_req_ratios: list[float] = []
+    all_opt_ratios: list[float] = []
+    cov_req_ratios: list[float] = []
+    cov_opt_ratios: list[float] = []
+
+    for cid, cinfo in store.champions.items():
+        cards = [c for c in (lib.get(cid) or []) if isinstance(c, dict)]
+        if cards:
+            heroes_with_cards += 1
+        raw_augs = cinfo.get("augments")
+        aug_rows: list[tuple[str, str, float]] = []
+        if isinstance(raw_augs, dict):
+            for aid, ainfo in raw_augs.items():
+                if not isinstance(ainfo, dict):
+                    continue
+                tier = str(ainfo.get("t") or ainfo.get("tier") or "").upper()
+                wr = float(ainfo.get("wr") or ainfo.get("win_rate") or ainfo.get("winRate") or 0.0)
+                aug_rows.append((str(aid), tier, wr))
+        elif isinstance(raw_augs, list):
+            for ainfo in raw_augs:
+                if not isinstance(ainfo, dict):
+                    continue
+                aid = str(ainfo.get("id") or ainfo.get("augment_id") or "")
+                tier = str(ainfo.get("t") or ainfo.get("tier") or "").upper()
+                wr = float(ainfo.get("wr") or ainfo.get("win_rate") or ainfo.get("winRate") or 0.0)
+                aug_rows.append((aid, tier, wr))
+
+        hot_pool = [r for r in aug_rows if r[1] in ("S", "A")]
+        if not hot_pool:
+            hot_pool = aug_rows
+        hot_pool.sort(key=lambda x: -x[2])
+        top_pairs: list[tuple[str, str]] = []
+        seen_top: set[str] = set()
+        for aid, _tier, _wr in hot_pool[:top_n]:
+            nm = str((store.augments.get(aid) or {}).get("name") or "").strip()
+            nk = _normalize_augment_exact_key(nm)
+            if nm and nk not in seen_top:
+                seen_top.add(nk)
+                top_pairs.append((aid, nm))
+
+        card_req_keys: set[str] = set()
+        card_opt_keys: set[str] = set()
+        for c in cards:
+            for a in (c.get("coreAugments") or []):
+                k = _normalize_augment_exact_key(str(a))
+                if k:
+                    card_req_keys.add(k)
+            for a in (c.get("optionalAugments") or []):
+                k = _normalize_augment_exact_key(str(a))
+                if k:
+                    card_opt_keys.add(k)
+        all_card_keys = card_req_keys | card_opt_keys
+
+        matched_req = [
+            nm for aid, nm in top_pairs
+            if _normalize_augment_exact_key(nm) in card_req_keys or aid in card_req_keys
+        ]
+        matched_with_opt = [
+            nm for aid, nm in top_pairs
+            if _normalize_augment_exact_key(nm) in all_card_keys or aid in all_card_keys
+        ]
+        denom = len(top_pairs)
+        req_ratio = (len(matched_req) / denom) if denom > 0 else 0.0
+        opt_ratio = (len(matched_with_opt) / denom) if denom > 0 else 0.0
+        all_req_ratios.append(req_ratio)
+        all_opt_ratios.append(opt_ratio)
+        if cards:
+            cov_req_ratios.append(req_ratio)
+            cov_opt_ratios.append(opt_ratio)
+        per_hero[cid] = {
+            "name": str(cinfo.get("name") or cid),
+            "card_count": len(cards),
+            "top_hot_count": denom,
+            "matched_hot_required_count": len(matched_req),
+            "matched_hot_required_augments": matched_req,
+            "hot_augment_coverage_required_only": round(req_ratio, 4),
+            "matched_hot_count": len(matched_with_opt),
+            "matched_hot_augments": matched_with_opt,
+            "unmatched_hot_augments": [nm for _aid, nm in top_pairs if nm not in matched_with_opt],
+            "hot_augment_coverage": round(opt_ratio, 4),
+            "hot_augment_coverage_with_optional": round(opt_ratio, 4),
+        }
+
+    return {
+        "top_n": top_n,
+        "total_heroes": total_heroes,
+        "heroes_with_cards": heroes_with_cards,
+        "hero_coverage_ratio": round(heroes_with_cards / total_heroes, 4) if total_heroes else 0.0,
+        "avg_hot_augment_coverage_required_only_all": round(sum(all_req_ratios) / len(all_req_ratios), 4) if all_req_ratios else 0.0,
+        "avg_hot_augment_coverage_with_optional_all": round(sum(all_opt_ratios) / len(all_opt_ratios), 4) if all_opt_ratios else 0.0,
+        "avg_hot_augment_coverage_required_only_covered": (
+            round(sum(cov_req_ratios) / len(cov_req_ratios), 4) if cov_req_ratios else 0.0
+        ),
+        "avg_hot_augment_coverage_with_optional_covered": (
+            round(sum(cov_opt_ratios) / len(cov_opt_ratios), 4) if cov_opt_ratios else 0.0
+        ),
+        "avg_hot_augment_coverage_all": round(sum(all_opt_ratios) / len(all_opt_ratios), 4) if all_opt_ratios else 0.0,
+        "avg_hot_augment_coverage_covered_heroes": (
+            round(sum(cov_opt_ratios) / len(cov_opt_ratios), 4) if cov_opt_ratios else 0.0
+        ),
+        "per_hero": per_hero,
+    }

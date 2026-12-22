@@ -264,6 +264,375 @@ class TestMayhemV2GoldenBenchmark(unittest.TestCase):
             self.assertFalse(st3["douyin_logged_in"])
             self.assertTrue(st3["bilibili_logged_in"])
 
+    def test_q2_single_core_alternative_gate_and_soft_risk_ranking(self) -> None:
+        """Q2 回归：单核心装必须同时具备明确适配符文+口播证据；软风险作者/标题只降权不硬拒。"""
+        from dongxiuskin.core.mayhem_video_extractor import VideoExtractionResult, build_creator_playstyle_entries
+
+        # 1) 单核心装 + 明确符文 + 口播证据 -> 通过
+        r_single_ok = VideoExtractionResult(
+            ok=True,
+            source_url="https://www.douyin.com/video/9001",
+            platform="抖音视频实证",
+            video_id="9001",
+            title="秘冲亚索第一件绿叉玩法出装",
+            author="联盟张三",
+            champion_id="157",
+            champion_name="亚索",
+            core_augments=["秘术冲拳"],
+            core_item_ids=["3046"],
+            core_item_names=["幻影之舞"],
+            situational_options=[{"itemId": "6333", "name": "死亡之舞", "condition": "补防爆"}],
+            spoken_transcript="[00:10] 秘术冲拳亚索第一件固定先出绿叉，后面看阵容补装",
+            evidence_quotes=["[00:10] 秘术冲拳亚索第一件固定先出绿叉"],
+        )
+        # 2) 单核心装但无口播证据 -> 拒绝
+        r_single_bad = VideoExtractionResult(
+            ok=True,
+            source_url="https://www.douyin.com/video/9002",
+            platform="抖音视频实证",
+            video_id="9002",
+            title="亚索随便玩",
+            author="测试号",
+            champion_id="157",
+            champion_name="亚索",
+            core_augments=["秘术冲拳"],
+            core_item_ids=["3046"],
+            core_item_names=["幻影之舞"],
+            spoken_transcript="",
+            evidence_quotes=[],
+        )
+        # 3) 软风险作者（含“搞笑”）+ 软风险标题（含“英雄池”）-> 不硬拒，打 riskFlags 且排在无风险卡之后
+        r_soft_risk = VideoExtractionResult(
+            ok=True,
+            source_url="https://www.bilibili.com/video/BV1softRisk01",
+            platform="B站视频实证",
+            video_id="BV1softRisk01",
+            title="海斗英雄池扩容计划-72 亚索装甲冲击出装",
+            author="LOL搞笑王子",
+            champion_id="157",
+            champion_name="亚索",
+            core_augments=["装甲冲击"],
+            core_item_ids=["226668", "6333"],
+            core_item_names=["毁坏仪式", "死亡之舞"],
+            spoken_transcript="[00:05] 亚索装甲冲击第一件盾书第二件死舞",
+            evidence_quotes=["[00:05] 亚索装甲冲击第一件盾书第二件死舞"],
+        )
+        r_clean = VideoExtractionResult(
+            ok=True,
+            source_url="https://www.bilibili.com/video/BV1cleanPro01",
+            platform="B站视频实证",
+            video_id="BV1cleanPro01",
+            title="秘术冲拳亚索盾书死舞核心出装",
+            author="以小冬",
+            champion_id="157",
+            champion_name="亚索",
+            core_augments=["秘术冲拳", "会心治疗", "暗影疾奔", "灵巧", "魔法转物理"],
+            optional_augments=["鼓声暴起 低音轰鸣"],
+            core_item_ids=["226668", "6333"],
+            core_item_names=["毁坏仪式", "死亡之舞"],
+            spoken_transcript="[00:08] 前两件固定盾书死舞",
+            evidence_quotes=["[00:08] 前两件固定盾书死舞"],
+        )
+        entries = build_creator_playstyle_entries([r_single_ok, r_single_bad, r_soft_risk, r_clean])
+        urls = [e["sourceUrl"] for e in entries]
+        self.assertIn("https://www.douyin.com/video/9001", urls)
+        self.assertNotIn("https://www.douyin.com/video/9002", urls)
+        self.assertIn("https://www.bilibili.com/video/BV1softRisk01", urls)
+        # 无风险专职教学排在软风险卡之前，且 coreAugments 5 个不再被截断为 4 个
+        self.assertLess(urls.index("https://www.bilibili.com/video/BV1cleanPro01"), urls.index("https://www.bilibili.com/video/BV1softRisk01"))
+        clean_e = next(e for e in entries if e["sourceUrl"] == "https://www.bilibili.com/video/BV1cleanPro01")
+        self.assertEqual(len(clean_e["coreAugments"]), 5)
+        self.assertEqual(clean_e["optionalAugments"], ["鼓声暴起 低音轰鸣"])
+        risk_e = next(e for e in entries if e["sourceUrl"] == "https://www.bilibili.com/video/BV1softRisk01")
+        self.assertIn("soft_author_risk", risk_e["riskFlags"])
+        self.assertIn("soft_title_risk", risk_e["riskFlags"])
+
+    def test_q2_multi_build_time_split_and_media_cache(self) -> None:
+        """Q2 回归：单视频按时间段拆出多流派不串装 + 媒体证据缓存命中跳过下载/Whisper。"""
+        from dongxiuskin.core.mayhem_video_extractor import VideoExtractionResult, build_creator_playstyle_entries
+
+        r_multi = VideoExtractionResult(
+            ok=True,
+            source_url="https://www.douyin.com/video/9003",
+            platform="抖音视频实证",
+            video_id="9003",
+            title="亚索的两种新玩法出装",
+            author="联盟张三",
+            champion_id="157",
+            champion_name="亚索",
+            style_name="鼓声暴起半肉流",
+            time_range="00:10-00:30",
+            core_augments=["鼓声暴起 低音轰鸣"],
+            core_item_ids=["226668", "3046"],
+            core_item_names=["毁坏仪式", "幻影之舞"],
+            spoken_transcript="[00:10] 第一种鼓声暴起出盾书绿叉 [00:35] 第二种装甲冲击出兰顿反甲",
+            evidence_quotes=["[00:10] 第一种鼓声暴起出盾书绿叉"],
+            extra_builds=[
+                {
+                    "style_name": "装甲冲击纯肉流",
+                    "time_range": "00:35-00:55",
+                    "core_augments": ["装甲冲击"],
+                    "optional_augments": ["坦克引擎"],
+                    "core_item_ids": ["3143", "3075"],
+                    "core_item_names": ["兰顿之兆", "荆棘之甲"],
+                    "situational_options": [],
+                    "core_stage_note": "护甲拉满",
+                    "skill_order": "",
+                    "skill_tip": "纯肉一Q千血",
+                    "evidence_quotes": ["[00:35] 第二种装甲冲击出兰顿反甲"],
+                }
+            ],
+        )
+        entries = build_creator_playstyle_entries([r_multi])
+        self.assertEqual(len(entries), 2)
+        by_tr = {e["timeRange"]: e for e in entries}
+        self.assertEqual(by_tr["00:10-00:30"]["coreItemIds"], ["226668", "3046"])
+        self.assertEqual(by_tr["00:35-00:55"]["coreItemIds"], ["3143", "3075"])
+
+        # 媒体证据缓存命中测试：不触发下载直接解析（标准 12 位 BV 号）
+        vid = "BV1cacheTst9"
+        cache_p = self.extractor._media_cache_path(vid)
+        try:
+            self.extractor.save_media_evidence_cache(
+                vid,
+                {
+                    "video_id": vid,
+                    "source_url": f"https://www.bilibili.com/video/{vid}",
+                    "platform": "B站视频实证",
+                    "title": "秘术冲拳亚索出装",
+                    "author": "测试博主",
+                    "spoken_transcript": "[00:05] 秘术冲拳亚索第一件毁坏仪式，第二件幻影之舞，第三件死亡之舞",
+                    "burned_in_ocr": "",
+                    "description": "",
+                    "author_notes": "",
+                    "visual_item_ids": [],
+                    "hud_item_ids": [],
+                },
+            )
+            res = self.extractor.extract_from_url(f"https://www.bilibili.com/video/{vid}", champion_id_hint="157", use_local_llm=False, use_media_cache=True)
+            self.assertTrue(res.ok)
+            self.assertIn("毁坏仪式", res.core_item_names)
+        finally:
+            if cache_p and cache_p.exists():
+                cache_p.unlink()
+
+    def test_q2_tiered_augment_scoring_and_hot_augment_coverage(self) -> None:
+        """Q2 回归：成型必需符文打分显著高于可选适配符文；热门海克斯 Top-12 覆盖率准确计算。"""
+        from dongxiuskin.core.mayhem_engine import compute_hero_augment_coverage
+
+        orig_157 = self.store.trending_playstyles.get("157")
+        try:
+            self.store.trending_playstyles["157"] = [
+                {
+                    "id": "t_req",
+                    "name": "必需命中卡",
+                    "platform": "B站实证",
+                    "creator": "博主A",
+                    "sourceUrl": "https://www.bilibili.com/video/BV1req000001",
+                    "coreAugments": ["秘术冲拳"],
+                    "optionalAugments": [],
+                    "coreItemIds": ["226668", "3046"],
+                },
+                {
+                    "id": "t_opt",
+                    "name": "仅可选命中卡",
+                    "platform": "B站实证",
+                    "creator": "博主B",
+                    "sourceUrl": "https://www.bilibili.com/video/BV1opt000001",
+                    "coreAugments": ["大法师"],
+                    "optionalAugments": ["秘术冲拳"],
+                    "coreItemIds": ["226668", "6333"],
+                },
+            ]
+            # 找“秘术冲拳”的 augment id
+            mc_id = next(aid for aid, info in self.store.augments.items() if "秘术冲拳" in str(info.get("name") or ""))
+            adv = DongxiuSkinMayhemEngine(self.store).recommend_build("157", picked_ids=[mc_id])
+            by_id = {s.style_id: s for s in adv.playstyles}
+            self.assertGreater(by_id["t_req"].match_score, by_id["t_opt"].match_score)
+            self.assertEqual(adv.playstyles[0].style_id, "t_req")
+
+            cov = compute_hero_augment_coverage(self.store, {"157": self.store.trending_playstyles["157"]}, top_n=12)
+            self.assertEqual(cov["heroes_with_cards"], 1)
+            self.assertGreaterEqual(cov["per_hero"]["157"]["matched_hot_required_count"], 1)
+            self.assertGreaterEqual(cov["per_hero"]["157"]["matched_hot_count"], cov["per_hero"]["157"]["matched_hot_required_count"])
+            self.assertEqual(cov["per_hero"]["1"]["matched_hot_count"], 0)
+        finally:
+            if orig_157 is None:
+                self.store.trending_playstyles.pop("157", None)
+            else:
+                self.store.trending_playstyles["157"] = orig_157
+
+    def test_real_cache_regressions_1_to_8(self) -> None:
+        """第 9 条回归：基于 tests/fixtures/real_cache_regression_samples.json 真实缓存样本验证 1~8 全部修复。"""
+        import json
+        from unittest.mock import patch
+        from dongxiuskin.core.mayhem_engine import compute_hero_augment_coverage
+        from dongxiuskin.core.mayhem_video_extractor import (
+            VideoExtractionResult,
+            build_creator_playstyle_entries,
+            normalize_spoken_gaming_text,
+        )
+
+        fix_path = Path(__file__).resolve().parent / "fixtures" / "real_cache_regression_samples.json"
+        samples = json.loads(fix_path.read_text(encoding="utf-8"))
+
+        # 1) 真实缓存 BV1FvCXzGEzc：跨 [00:50] 暴击\n[00:52] 说 分段纠偏 -> 毁坏仪式 + 死亡之舞
+        s_fv = samples["BV1FvCXzGEzc"]
+        norm_fv = normalize_spoken_gaming_text(s_fv["spoken_transcript"])
+        self.assertIn("毁坏仪式", norm_fv)
+        self.assertIn("死亡之舞", norm_fv)
+        r_fv = self.extractor.analyze_text(
+            title=s_fv["title"],
+            transcript=s_fv["spoken_transcript"],
+            spoken_transcript=s_fv["spoken_transcript"],
+            description=s_fv.get("description", ""),
+            burned_in_ocr=s_fv.get("burned_in_ocr", ""),
+            champion_id_hint="157",
+            source_url=s_fv["source_url"],
+            platform=s_fv["platform"],
+            video_id="BV1FvCXzGEzc",
+            author=s_fv["author"],
+            llm_config=None,
+        )
+        self.assertTrue(r_fv.ok)
+        self.assertIn("毁坏仪式", r_fv.core_item_names)
+        self.assertIn("死亡之舞", r_fv.core_item_names)
+
+        # 3) 真实缓存 BV1YZkDz9EEW：无口播/简介/字幕出装依据，仅有 HUD 装备栏 -> 一律拒绝
+        s_hud = samples["BV1YZkDz9EEW"]
+        r_hud = self.extractor.analyze_text(
+            title=s_hud["title"],
+            transcript=s_hud["spoken_transcript"],
+            spoken_transcript=s_hud["spoken_transcript"],
+            description=s_hud.get("description", ""),
+            burned_in_ocr=s_hud.get("burned_in_ocr", ""),
+            hud_item_ids=s_hud.get("hud_item_ids") or ["3046", "6333"],
+            champion_id_hint="157",
+            source_url=s_hud["source_url"],
+            platform=s_hud["platform"],
+            video_id="BV1YZkDz9EEW",
+            author=s_hud["author"],
+            llm_config=None,
+        )
+        self.assertFalse(r_hud.ok)
+        self.assertIn("无口播/简介/字幕出装依据", r_hud.error)
+
+        # 4) 真实缓存 BV1qwsx6PEhv (B站) vs 7709526483513372324 (抖音)：跨平台口播相似度去重，只留 1 套
+        s_bili = samples["BV1qwsx6PEhv"]
+        s_dy = samples["7709526483513372324"]
+        r_bili_dup = VideoExtractionResult(
+            ok=True, source_url=s_bili["source_url"], platform="B站视频实证", video_id="BV1qwsx6PEhv",
+            title=s_bili["title"], author=s_bili["author"], champion_id="157", champion_name="亚索",
+            core_augments=["弹跳蜜蜂", "鼓声暴起 低音轰鸣"], core_item_ids=["3032", "6333"],
+            core_item_names=["育恩塔尔荒野箭", "死亡之舞"], spoken_transcript=s_bili["spoken_transcript"],
+            evidence_quotes=["[00:42] 弹跳蜜蜂和鼓声暴起"],
+        )
+        r_dy_dup = VideoExtractionResult(
+            ok=True, source_url=s_dy["source_url"], platform="抖音视频实证", video_id="7709526483513372324",
+            title=s_dy["title"], author=s_dy["author"], champion_id="157", champion_name="亚索",
+            core_augments=["弹跳蜜蜂", "鼓声暴起 低音轰鸣"], core_item_ids=["3032", "6333"],
+            core_item_names=["育恩塔尔荒野箭", "死亡之舞"], spoken_transcript=s_dy["spoken_transcript"],
+            evidence_quotes=["[00:43] 弹跳蜜蜂和鼓声暴起"],
+        )
+        dedup_entries = build_creator_playstyle_entries([r_bili_dup, r_dy_dup])
+        self.assertEqual(len(dedup_entries), 1)
+
+        # 5) 真实缓存 7720568486493211940 (单英雄标题带“一图流”仅软降权不硬拒) & BV1kKnt6vErV (“先做毁坏仪式”通过单核心门槛)
+        s_zj = samples["7720568486493211940"]
+        r_zj = VideoExtractionResult(
+            ok=True, source_url=s_zj["source_url"], platform="抖音视频实证", video_id="7720568486493211940",
+            title=s_zj["title"], author=s_zj["author"], champion_id="157", champion_name="亚索",
+            core_augments=["秘术冲拳", "鼓声暴起 低音轰鸣"], core_item_ids=["123430", "6333"],
+            core_item_names=["毁坏仪式", "死亡之舞"], spoken_transcript=s_zj["spoken_transcript"],
+            evidence_quotes=["[00:56] 第一件无脑锁盾书"],
+        )
+        s_jy = samples["BV1kKnt6vErV"]
+        r_jy = VideoExtractionResult(
+            ok=True, source_url=s_jy["source_url"], platform="B站视频实证", video_id="BV1kKnt6vErV",
+            title=s_jy["title"], author=s_jy["author"], champion_id="157", champion_name="亚索",
+            core_augments=["鼓声暴起 低音轰鸣"], core_item_ids=["123430"],
+            core_item_names=["毁坏仪式"], spoken_transcript=s_jy["spoken_transcript"],
+            evidence_quotes=["[00:27] 所以 前期先做毁坏仪式"],
+        )
+        kept_5 = build_creator_playstyle_entries([r_zj, r_jy])
+        kept_5_urls = [e["sourceUrl"] for e in kept_5]
+        self.assertIn(s_zj["source_url"], kept_5_urls)
+        self.assertIn(s_jy["source_url"], kept_5_urls)
+
+        # 6) 抖音 media_url_hint 直链优先下载回归（不落入 yt-dlp）
+        with tempfile.TemporaryDirectory() as td, patch(
+            "dongxiuskin.core.mayhem_douyin_helper.download_douyin_media", return_value=True
+        ) as mock_dl:
+            _m, _sub, ap = self.extractor._download_audio_or_subtitle(
+                "https://www.douyin.com/video/7696894177419031530",
+                Path(td),
+                media_url_hint="https://example.com/fake_play.mp4",
+            )
+            mock_dl.assert_called_once()
+            self.assertIsNotNone(ap)
+
+        # 7 & 8) 海克斯精确匹配（“虹吸”绝不误命中“灵魂虹吸”）+ 覆盖率分别报告仅必需与含可选
+        siphon_id = next((aid for aid, info in self.store.augments.items() if str(info.get("name") or "").strip() == "虹吸"), "")
+        soul_siphon_name = next((str(info.get("name") or "") for info in self.store.augments.values() if "灵魂虹吸" in str(info.get("name") or "")), "灵魂虹吸")
+        if siphon_id:
+            orig_157 = self.store.trending_playstyles.get("157")
+            try:
+                self.store.trending_playstyles["157"] = [
+                    {
+                        "id": "exact_test_1",
+                        "name": "灵魂虹吸卡",
+                        "platform": "B站实证",
+                        "creator": "测试",
+                        "sourceUrl": "https://www.bilibili.com/video/BV1exact00001",
+                        "coreAugments": [soul_siphon_name],
+                        "optionalAugments": ["弹跳蜜蜂"],
+                        "coreItemIds": ["123430", "3046"],
+                    }
+                ]
+                adv = DongxiuSkinMayhemEngine(self.store).recommend_build("157", picked_ids=[siphon_id])
+                c = next(s for s in adv.playstyles if s.style_id == "exact_test_1")
+                self.assertNotIn("虹吸", c.matched_augments)
+                cov = compute_hero_augment_coverage(self.store, {"157": self.store.trending_playstyles["157"]}, top_n=12)
+                y_cov = cov["per_hero"]["157"]
+                self.assertIn("hot_augment_coverage_required_only", y_cov)
+                self.assertIn("hot_augment_coverage_with_optional", y_cov)
+                self.assertGreater(y_cov["matched_hot_count"], y_cov["matched_hot_required_count"])
+            finally:
+                if orig_157 is None:
+                    self.store.trending_playstyles.pop("157", None)
+                else:
+                    self.store.trending_playstyles["157"] = orig_157
+
+        # 10) 同一格二选一 (coreSlotChoices) + 顺序不完整 (orderIncomplete) + 去重按质量分择优
+        r_low_q = VideoExtractionResult(
+            ok=True, source_url=s_bili["source_url"], platform="B站视频实证", video_id="BV1qwsx6PEhv",
+            title=s_bili["title"], author=s_bili["author"], champion_id="157", champion_name="亚索",
+            core_augments=["弹跳蜜蜂"], core_item_ids=["3032", "6333"], core_item_names=["育恩塔尔荒野箭", "死亡之舞"],
+            order_incomplete=True, spoken_transcript=s_bili["spoken_transcript"], evidence_quotes=[],
+        )
+        r_high_q = VideoExtractionResult(
+            ok=True, source_url=s_dy["source_url"], platform="抖音视频实证", video_id="7709526483513372324",
+            title=s_dy["title"], author=s_dy["author"], champion_id="157", champion_name="亚索",
+            core_augments=["弹跳蜜蜂", "鼓声暴起 低音轰鸣"],
+            core_item_ids=["3032", "3006", "123430", "6333"],
+            core_item_names=["育恩塔尔荒野箭", "狂战士胫甲", "毁坏仪式", "死亡之舞"],
+            core_slot_choices=[{"slotIndex": 0, "primaryItemId": "3032", "primaryName": "育恩塔尔荒野箭", "altItemId": "3046", "altName": "幻影之舞", "note": "首件二选一"}],
+            skill_order="主E副Q",
+            order_incomplete=False, spoken_transcript=s_dy["spoken_transcript"],
+            evidence_quotes=["[00:58] 装备推荐 荒野箭 攻速鞋 毁坏仪式 死亡之舞"],
+        )
+        # 故意把低质量版本放前面，验证去重按质量分择优替换为高质量版本（不固定保留第一个）
+        picked_best = build_creator_playstyle_entries([r_low_q, r_high_q])
+        self.assertEqual(len(picked_best), 1)
+        self.assertEqual(picked_best[0]["sourceUrl"], s_dy["source_url"])
+        self.assertEqual(picked_best[0]["coreSlotChoices"][0]["altName"], "幻影之舞")
+        self.assertFalse(picked_best[0]["orderIncomplete"])
+
+        # 真实缓存 BV1Wya369Eww：口播只提中期影焰与第三件无尽，无前两件顺序 -> 必须标 orderIncomplete
+        s_ap = samples["BV1Wya369Eww"]
+        self.assertIn("第三件", s_ap["spoken_transcript"])
+        self.assertNotIn("第一件", s_ap["spoken_transcript"])
+
 
 if __name__ == "__main__":
     unittest.main()

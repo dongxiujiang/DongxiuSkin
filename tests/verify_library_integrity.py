@@ -150,6 +150,19 @@ def audit_library(tp_path: Path, strict_v2: bool = False) -> tuple[bool, dict[st
                 f"{' / '.join(sit_txts) or '-'} | {c.get('skillOrder') or '(未提)'} | {ev} |"
             )
 
+    from dongxiuskin.core.mayhem_engine import compute_hero_augment_coverage
+
+    cov = compute_hero_augment_coverage(store, tp, top_n=12)
+    yasuo_cov = (cov.get("per_hero") or {}).get("157") or {}
+    lines.extend([
+        "",
+        "## 热门海克斯实证覆盖率（Top-12 S/A 口径 · 精确匹配）",
+        f"- 英雄维度覆盖率：**{cov['heroes_with_cards']} / {cov['total_heroes']}**（{cov['hero_coverage_ratio']*100:.1f}%）",
+        f"- 全英雄平均 Top-12 匹配率：仅必需符文 **{cov['avg_hot_augment_coverage_required_only_all']*100:.1f}%** | 含可选符文 **{cov['avg_hot_augment_coverage_with_optional_all']*100:.1f}%**",
+        f"- 已有实证英雄平均 Top-12 匹配率：仅必需符文 **{cov['avg_hot_augment_coverage_required_only_covered']*100:.1f}%** | 含可选符文 **{cov['avg_hot_augment_coverage_with_optional_covered']*100:.1f}%**",
+        f"- 亚索(157) Top-12 匹配：仅必需符文 **{yasuo_cov.get('matched_hot_required_count', 0)} / {yasuo_cov.get('top_hot_count', 12)}**（{yasuo_cov.get('hot_augment_coverage_required_only', 0.0)*100:.1f}%：{', '.join(yasuo_cov.get('matched_hot_required_augments') or []) or '无'}） | 含可选符文 **{yasuo_cov.get('matched_hot_count', 0)} / {yasuo_cov.get('top_hot_count', 12)}**（{yasuo_cov.get('hot_augment_coverage_with_optional', 0.0)*100:.1f}%：{', '.join(yasuo_cov.get('matched_hot_augments') or []) or '无'}）",
+    ])
+
     ok = all(v == 0 for v in violations.values()) and total_cards > 0
     return ok, violations, "\n".join(lines)
 
