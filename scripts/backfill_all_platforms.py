@@ -118,10 +118,17 @@ def search_signature_bili(ext: DongxiuSkinMayhemVideoExtractor, cid: str, kw: st
 
 
 def main() -> None:
+    import argparse
+    from dongxiuskin.core.mayhem_video_extractor import resolve_playstyle_output_path
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--apply-to-live", action="store_true", help="显式确认写入主库 trending_playstyles.json（默认仅写候选文件，写主库前自动备份）")
+    args = ap.parse_args()
+
     data_dir = ROOT / "data" / "mayhem"
     store = DongxiuSkinMayhemDataStore(data_dir)
     ext = DongxiuSkinMayhemVideoExtractor(store, whisper_model_size="base", max_audio_seconds=160)
-    tp_path = data_dir / "trending_playstyles.json"
+    tp_path = resolve_playstyle_output_path(data_dir, "backfill_all_platforms", apply_to_live=args.apply_to_live)
     ckpt_path = data_dir / "dedicated_checkpoint.json"
     ckpt = json.loads(ckpt_path.read_text(encoding="utf-8")) if ckpt_path.exists() else {}
     cache: dict[str, dict] = ckpt.setdefault("videos", {})

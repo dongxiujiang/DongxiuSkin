@@ -40,6 +40,7 @@ def _flush_library(
     cached_videos: dict[str, dict],
     min_bili_fans: int,
     allowed_dy_names: set[str],
+    out_path: Path,
 ) -> tuple[int, int, dict[str, int]]:
     by_hero: dict[str, list[VideoExtractionResult]] = defaultdict(list)
     for vid, row in list(cached_videos.items()):
@@ -87,7 +88,7 @@ def _flush_library(
             for e in strong:
                 plats[str(e.get("platform") or "")] += 1
 
-    atomic_write_json(Path(store.data_dir) / "trending_playstyles.json", tp, ensure_ascii=False, indent=2)
+    atomic_write_json(out_path, tp, ensure_ascii=False, indent=2)
     return len(tp), sum(len(v) for v in tp.values()), dict(plats)
 
 
@@ -101,6 +102,7 @@ def main() -> None:
     ap.add_argument("--min-play", type=int, default=20000)
     ap.add_argument("--workers", type=int, default=default_workers)
     ap.add_argument("--whisper-model", default="base")
+    ap.add_argument("--apply-to-live", action="store_true", help="显式确认写入主库 trending_playstyles.json（默认仅写候选文件，写主库前自动备份）")
     args = ap.parse_args()
 
     data_dir = ROOT / "data" / "mayhem"
@@ -121,8 +123,12 @@ def main() -> None:
     cached_videos: dict[str, dict] = ckpt.setdefault("videos", {})
     tried_v3: dict[str, int] = ckpt.setdefault("head_sweep_v3_dual", {})
 
-    tp_path = data_dir / "trending_playstyles.json"
-    cur_tp = json.loads(tp_path.read_text(encoding="utf-8")) if tp_path.exists() else {}
+    from dongxiuskin.core.mayhem_video_extractor import resolve_playstyle_output_path
+
+    live_tp_path = data_dir / "trending_playstyles.json"
+    out_tp_path = resolve_playstyle_output_path(data_dir, "extract_all_173_champions", apply_to_live=args.apply_to_live)
+    seed_tp_path = out_tp_path if out_tp_path.exists() else live_tp_path
+    cur_tp = json.loads(seed_tp_path.read_text(encoding="utf-8")) if seed_tp_path.exists() else {}
 
     all_cids = list(store.champions.keys())
     prio_rank = {cid: i for i, cid in enumerate(PRIORITY_HEROES)}
@@ -243,14 +249,14 @@ def main() -> None:
                 with state_lock:
                     ckpt["updated_at"] = datetime.now().isoformat(timespec="seconds")
                     atomic_write_json(ckpt_path, ckpt, ensure_ascii=False, indent=2)
-                    h_cnt, b_cnt, plats = _flush_library(store, shared_ext, cached_videos, args.min_fans, allowed_dy_names)
+                    h_cnt, b_cnt, plats = _flush_library(store, shared_ext, cached_videos, args.min_fans, allowed_dy_names, out_tp_path)
                 print(
                     f"   >>> [落盘进度] 已覆盖 {h_cnt}/{len(all_cids)} 位英雄 | 共 {b_cnt} 套真头部实证 | {plats}",
                     flush=True,
                 )
 
     with state_lock:
-        h_cnt, b_cnt, plats = _flush_library(store, shared_ext, cached_videos, args.min_fans, allowed_dy_names)
+        h_cnt, b_cnt, plats = _flush_library(store, shared_ext, cached_videos, args.min_fans, allowed_dy_names, out_tp_path)
     print(
         f"\n=== 全量多线程真头部提取完成 ({time.time() - t0:.1f}s) ===\n"
         f"已覆盖英雄: {h_cnt}/{len(all_cids)} | 总实证方案: {b_cnt} | 平台分布: {plats} | 本轮新解析视频: {total_new_vids}",

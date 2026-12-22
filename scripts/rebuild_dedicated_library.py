@@ -63,7 +63,8 @@ def main() -> None:
     ap.add_argument("--batch-size", type=int, default=2)
     ap.add_argument("--v2-full-spoken", action="store_true", help="启用0:00~片尾全片语音(whisper-small)+简介置顶+高清RapidOCR+必出/可选二分")
     ap.add_argument("--gaming-safe", action="store_true", help="游戏护航静默模式：零弹窗、零GPU争抢、低优先级、限速600KB/s、<=3并发")
-    ap.add_argument("--staging", action="store_true", help="写入 trending_playstyles.v2_staging.json 双缓冲，不影响线上正在使用的库")
+    ap.add_argument("--staging", action="store_true", help="（兼容旧参数）写入候选目录，不影响主库")
+    ap.add_argument("--apply-to-live", action="store_true", help="显式确认写入主库 trending_playstyles.json（默认仅写候选文件，写主库前自动备份）")
     ap.add_argument("--seed-file", type=str, default="", help="预导入已完成的 V2.1 黄金基准提取结果 JSON，免重复下载")
     ap.add_argument("--upgrade-v1", action="store_true", help="将存量 videos 升级补齐 0:00~片尾全片口播+简介置顶+四源必出/可选二分")
     ap.add_argument("--limit", type=int, default=0, help="限制本轮最多提取条数（0为全量）")
@@ -85,7 +86,15 @@ def main() -> None:
     max_aud_sec = 0 if args.v2_full_spoken else 150
     ext = DongxiuSkinMayhemVideoExtractor(store, whisper_model_size=whisper_sz, max_audio_seconds=max_aud_sec)
 
-    tp_path = data_dir / ("trending_playstyles.v2_staging.json" if args.staging else "trending_playstyles.json")
+    from dongxiuskin.core.mayhem_video_extractor import resolve_playstyle_output_path
+
+    cand_name = "trending_playstyles.v2_staging.json" if args.staging else "rebuild_dedicated_library_candidate.json"
+    tp_path = resolve_playstyle_output_path(
+        data_dir,
+        "rebuild_dedicated_library",
+        apply_to_live=bool(args.apply_to_live and not args.staging),
+        candidate_filename=cand_name,
+    )
     ckpt_path = data_dir / "dedicated_checkpoint.json"
     if args.wipe:
         atomic_write_json(tp_path, {}, ensure_ascii=False, indent=2)

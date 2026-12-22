@@ -34,12 +34,23 @@ from dongxiuskin.core.mayhem_video_extractor import (
     DongxiuSkinMayhemVideoExtractor,
     VideoExtractionResult,
     cross_verify_hero_extractions,
+    resolve_playstyle_output_path,
 )
 
 
-def _apply_verified_to_store(data_dir: Path, hero_entries_map: dict[str, list[dict]]) -> int:
-    tp_path = data_dir / "trending_playstyles.json"
-    tp = json.loads(tp_path.read_text(encoding="utf-8"))
+def _apply_verified_to_store(
+    data_dir: Path,
+    hero_entries_map: dict[str, list[dict]],
+    apply_to_live: bool = False,
+) -> tuple[int, Path]:
+    live_tp_path = data_dir / "trending_playstyles.json"
+    tp_path = resolve_playstyle_output_path(
+        data_dir,
+        "sync_all_champions_video_pipeline",
+        apply_to_live=apply_to_live,
+    )
+    seed_path = tp_path if tp_path.exists() else live_tp_path
+    tp = json.loads(seed_path.read_text(encoding="utf-8")) if seed_path.exists() else {}
     added_total = 0
     for cid, entries in hero_entries_map.items():
         if not entries:
@@ -59,7 +70,7 @@ def _apply_verified_to_store(data_dir: Path, hero_entries_map: dict[str, list[di
             added_total += 1
         tp[cid] = cur
     atomic_write_json(tp_path, tp, ensure_ascii=False, indent=2)
-    return added_total
+    return added_total, tp_path
 
 
 def run_creators_pipeline(
@@ -230,9 +241,9 @@ def run_creators_pipeline(
     audit_path.write_text("\n".join(lines), encoding="utf-8")
     print(f"\n多主播对比验证报告已写入：{audit_path}", flush=True)
 
-    if apply_to_store and verified_by_hero:
-        added = _apply_verified_to_store(data_dir, verified_by_hero)
-        print(f"已合入 {added} 套多主播实证套路到 trending_playstyles.json。", flush=True)
+    if verified_by_hero:
+        added, out_tp = _apply_verified_to_store(data_dir, verified_by_hero, apply_to_live=apply_to_store)
+        print(f"已写入 {added} 套多主播实证套路到 {out_tp}。", flush=True)
 
     return {
         "creators_scanned": len(creators),
@@ -253,7 +264,7 @@ def main() -> None:
     parser.add_argument("--rate-limit", type=float, default=1.5, help="每次转写间隔秒数")
     parser.add_argument("--cookies-from-browser", type=str, default="", help="可选：edge/chrome，用于读取抖音等需登录Cookie频道")
     parser.add_argument("--resume", action="store_true", help="从 checkpoint 断点续跑")
-    parser.add_argument("--apply", action="store_true", help="将达标实证结果合入 trending_playstyles.json")
+    parser.add_argument("--apply-to-live", action="store_true", help="显式确认合入主库 trending_playstyles.json（默认仅写候选文件，写主库前自动备份）")
     args = parser.parse_args()
 
     if args.mode == "creators":
@@ -264,7 +275,7 @@ def main() -> None:
             rate_limit_sec=args.rate_limit,
             cookies_from_browser=args.cookies_from_browser,
             resume=args.resume,
-            apply_to_store=args.apply,
+            apply_to_store=args.apply_to_live,
         )
 
 

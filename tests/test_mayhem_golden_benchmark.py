@@ -870,6 +870,299 @@ class TestMayhemV2GoldenBenchmark(unittest.TestCase):
             finally:
                 self.store.data_dir = orig_dir
 
+    def test_q2_scripts_require_apply_to_live_and_backup(self) -> None:
+        """Q2 门禁：全部 6 个批处理脚本必须默认写 candidates/，仅传 --apply-to-live 才写主库且写前自动备份。"""
+        from dongxiuskin.core.mayhem_video_extractor import resolve_playstyle_output_path
+
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            live = d / "trending_playstyles.json"
+            live.write_text('{"157": []}', encoding="utf-8")
+            cand_p = resolve_playstyle_output_path(d, "demo_script", apply_to_live=False)
+            self.assertEqual(cand_p.parent.name, "candidates")
+            self.assertNotEqual(cand_p, live)
+            live_p = resolve_playstyle_output_path(d, "demo_script", apply_to_live=True)
+            self.assertEqual(live_p, live)
+            backups = list((d / "candidates").glob("trending_playstyles_live_backup_*.json"))
+            self.assertEqual(len(backups), 1)
+            self.assertEqual(backups[0].read_text(encoding="utf-8"), '{"157": []}')
+
+        root = Path(__file__).resolve().parents[1]
+        scripts = [
+            "scripts/q3_expand_hot_heroes.py",
+            "scripts/rebuild_dedicated_library.py",
+            "scripts/backfill_all_platforms.py",
+            "scripts/backfill_douyin_library.py",
+            "scripts/extract_all_173_champions.py",
+            "scripts/sync_all_champions_video_pipeline.py",
+        ]
+        for rel in scripts:
+            txt = (root / rel).read_text(encoding="utf-8")
+            self.assertIn("--apply-to-live", txt, f"{rel} 缺少 --apply-to-live 门禁")
+            self.assertIn("resolve_playstyle_output_path", txt, f"{rel} 未调用统一安全写库门禁")
+        sync_txt = (root / "scripts/sync_all_champions_video_pipeline.py").read_text(encoding="utf-8")
+        self.assertNotIn('add_argument("--apply",', sync_txt)
+
+    def test_q3a_slot_choice_rejects_order_swap_and_wrong_target(self) -> None:
+        """Q3-A：先后顺序互换与跨定位错配不得写入 coreSlotChoices，同定位互斥替换正常放行。"""
+        from unittest.mock import patch
+
+        spoken = (
+            "[00:01] 到底选荒野箭还是绿叉其实都是有原因的，拿了秘术冲拳先出绿叉，没拿秘术冲拳把绿叉换成荒野箭。"
+            "[01:54] 出守护者后可以直接毁坏仪式，想先伤害先出荒野箭再毁坏仪式，出完这两件再出死亡之舞和大穿。"
+        )
+        mock_llm = {
+            "is_valid_single_hero_build": True,
+            "champion_name": "亚索",
+            "builds": [
+                {
+                    "style_title": "秘术冲拳绿叉流",
+                    "required_augments": ["秘术冲拳"],
+                    "core_items": ["毁坏仪式", "幻影之舞", "死亡之舞", "多米尼克领主的致意"],
+                    "core_slot_choices": [
+                        # 错配到毁坏仪式 + 顺序调换措辞 -> 必须拦截
+                        {"slot_index": 0, "primary": "毁坏仪式", "alt": "育恩塔尔荒野箭", "note": "首件按喜好调换"},
+                        # 正确同定位二选一：绿叉(1) <-> 荒野箭 -> 正常放行
+                        {"slot_index": 1, "primary": "幻影之舞", "alt": "育恩塔尔荒野箭", "note": "同定位二选一"},
+                    ],
+                    "evidence_quotes": ["[00:01] 到底选荒野箭还是绿叉"],
+                }
+            ],
+        }
+        with patch.object(self.extractor, "_refine_with_optional_llm", return_value=mock_llm):
+            res = self.extractor.analyze_text(
+                title="亚索绿叉荒野箭教学",
+                transcript=spoken,
+                spoken_transcript=spoken,
+                champion_id_hint="157",
+                source_url="https://www.bilibili.com/video/BV1UTQ3ASLOT1",
+                platform="B站视频实证",
+                video_id="BV1UTQ3ASLOT1",
+                author="测试博主",
+                llm_config={"provider": "gemini", "api_key": "dummy", "api_url": "http://127.0.0.1:8081"},
+            )
+        self.assertTrue(res.ok)
+        self.assertEqual(len(res.core_slot_choices), 1)
+        self.assertEqual(res.core_slot_choices[0]["slotIndex"], 1)
+        self.assertEqual(res.core_slot_choices[0]["primaryName"], "幻影之舞")
+        self.assertEqual(res.core_slot_choices[0]["altName"], "育恩塔尔荒野箭")
+
+    def test_q3b_universal_route_positive_and_negative_cases(self) -> None:
+        """Q3-B：仅原文明确给出“没拿到某海克斯也能这么出”时放行，普通“常规/稳健”无声明反例必须拒收。"""
+        from unittest.mock import patch
+
+        pos_spoken = "[00:05] 别再只盯着秘术冲拳了，没拿到彩色海克斯也能玩，破败起手接无尽之刃。"
+        pos_llm = {
+            "is_valid_single_hero_build": True,
+            "champion_name": "亚索",
+            "builds": [{
+                "style_title": "破败无尽通用线",
+                "required_augments": [],
+                "is_universal_route": True,
+                "core_items": ["破败王者之刃", "无尽之刃"],
+                "evidence_quotes": ["[00:05] 没拿到彩色海克斯也能玩，破败起手接无尽之刃"],
+            }],
+        }
+        with patch.object(self.extractor, "_refine_with_optional_llm", return_value=pos_llm):
+            r_pos = self.extractor.analyze_text(
+                title="海斗亚索通用思路",
+                transcript=pos_spoken,
+                spoken_transcript=pos_spoken,
+                champion_id_hint="157",
+                source_url="https://www.bilibili.com/video/BV1UTQ3BPOS01",
+                platform="B站视频实证",
+                video_id="BV1UTQ3BPOS01",
+                author="测试博主",
+                llm_config={"provider": "gemini", "api_key": "dummy", "api_url": "http://127.0.0.1:8081"},
+            )
+        self.assertTrue(r_pos.ok)
+        self.assertTrue(r_pos.is_universal_route)
+
+        # 反例：只说“常规出装、打法稳健、没拿到人头、没有暴击率/没有CD”，未明确说明没拿到某海克斯也能这么出 -> 必须拒收
+        for idx, neg_spoken in enumerate([
+            "[00:05] 这局我们走常规出装，破败接无尽之刃，打法稳健一点就行。",
+            "[00:05] 前期没拿到人头也没关系，先出破败再补无尽之刃慢慢发育。",
+            "[00:05] 这件装备没有暴击率，第三件就补无尽之刃，破败起手就行。",
+            "[00:05] 这件装备没有CD还很贵不推荐，直接出破败和无尽之刃。",
+        ]):
+            neg_llm = {
+                "is_valid_single_hero_build": True,
+                "champion_name": "亚索",
+                "builds": [{
+                    "style_title": "破败无尽路线",
+                    "required_augments": [],
+                    "is_universal_route": True,
+                    "core_items": ["破败王者之刃", "无尽之刃"],
+                    "evidence_quotes": [neg_spoken],
+                }],
+            }
+            with patch.object(self.extractor, "_refine_with_optional_llm", return_value=neg_llm):
+                r_neg = self.extractor.analyze_text(
+                    title="亚索常规打法",
+                    transcript=neg_spoken,
+                    spoken_transcript=neg_spoken,
+                    champion_id_hint="157",
+                    source_url=f"https://www.bilibili.com/video/BV1UTQ3BNEG0{idx}",
+                    platform="B站视频实证",
+                    video_id=f"BV1UTQ3BNEG0{idx}",
+                    author="测试博主",
+                    llm_config={"provider": "gemini", "api_key": "dummy", "api_url": "http://127.0.0.1:8081"},
+                )
+            self.assertFalse(r_neg.ok, f"反例 {idx} 不应放行通用路线")
+
+    def test_q4_dedupe_merges_independent_but_not_repost_credibility(self) -> None:
+        """Q4：同英雄同装备同必需符文合并去重；同内容搬运不累加 creatorCount，独立博主才累加。"""
+        from dongxiuskin.core.mayhem_video_extractor import dedupe_playstyles_by_signature
+
+        # 搬运对（同名 + 括号后缀）
+        repost_pair = [
+            {
+                "name": "珠光手镯大招秒杀流",
+                "coreItemIds": ["6697", "6676", "3031"],
+                "coreAugments": ["珠光手镯", "珠光护手"],
+                "creator": "博主甲",
+                "creators": ["博主甲"],
+                "creatorCount": 1,
+                "sourceUrl": "https://www.bilibili.com/video/BV1AAAA",
+                "sourceUrls": ["https://www.bilibili.com/video/BV1AAAA"],
+                "evidenceQuotes": ["[00:10] 先出狂妄收集者无尽"],
+            },
+            {
+                "name": "珠光手镯大招秒杀流（抖音主播）",
+                "coreItemIds": ["6697", "6676", "3031"],
+                "coreAugments": ["珠光护手", "珠光手镯"],
+                "creator": "抖音搬运号",
+                "creators": ["抖音搬运号"],
+                "creatorCount": 1,
+                "sourceUrl": "https://www.douyin.com/video/7700000001",
+                "sourceUrls": ["https://www.douyin.com/video/7700000001"],
+                "evidenceQuotes": ["[00:10] 先出狂妄收集者无尽"],
+            },
+        ]
+        res_repost = dedupe_playstyles_by_signature(repost_pair)
+        self.assertEqual(len(res_repost), 1)
+        self.assertEqual(res_repost[0]["creatorCount"], 1)
+        self.assertEqual(len(res_repost[0]["sourceUrls"]), 2)
+
+        # 独立博主对（不同标题 + 不同口播文案 + 不同作者）
+        indep_pair = [
+            {
+                "name": "回响施放即时战力AP流",
+                "coreItemIds": ["6655", "4645", "3089"],
+                "coreAugments": ["回响施放"],
+                "creator": "博主甲",
+                "creators": ["博主甲"],
+                "creatorCount": 1,
+                "sourceUrl": "https://www.bilibili.com/video/BV1BBBB",
+                "sourceUrls": ["https://www.bilibili.com/video/BV1BBBB"],
+                "evidenceQuotes": ["[00:20] 拿回响直接卢登影焰帽子打爆发"],
+            },
+            {
+                "name": "回响Q丢子流",
+                "coreItemIds": ["6655", "4645", "3089"],
+                "coreAugments": ["回响施放"],
+                "creator": "博主乙",
+                "creators": ["博主乙"],
+                "creatorCount": 1,
+                "sourceUrl": "https://www.bilibili.com/video/BV1CCCC",
+                "sourceUrls": ["https://www.bilibili.com/video/BV1CCCC"],
+                "evidenceQuotes": ["[01:05] 远距离疯狂甩Q消耗前排非常舒服"],
+            },
+        ]
+        res_indep = dedupe_playstyles_by_signature(indep_pair)
+        self.assertEqual(len(res_indep), 1)
+        self.assertEqual(res_indep[0]["creatorCount"], 2)
+        self.assertEqual(res_indep[0]["creators"], ["博主甲", "博主乙"])
+
+    def test_invalid_required_augment_and_7_item_overflow_transparency(self) -> None:
+        """追加 1 & 2：非法必需符文（不在 augments.json）直接拒收；口播 7 件装备不静默截断，第 7 件显式顺延备选。"""
+        from unittest.mock import patch
+
+        # 1. 非法必需符文拒收
+        bad_aug_llm = {
+            "is_valid_single_hero_build": True,
+            "champion_name": "卡莎",
+            "builds": [{
+                "style_title": "虚假符文测试",
+                "required_augments": ["不存在的假海克斯"],
+                "core_items": ["影焰", "风暴狂涌"],
+                "evidence_quotes": ["[00:10] 不存在的假海克斯出影焰风暴狂涌"],
+            }],
+        }
+        with patch.object(self.extractor, "_refine_with_optional_llm", return_value=bad_aug_llm):
+            r_bad = self.extractor.analyze_text(
+                title="卡莎测试",
+                transcript="[00:10] 不存在的假海克斯出影焰风暴狂涌",
+                spoken_transcript="[00:10] 不存在的假海克斯出影焰风暴狂涌",
+                champion_id_hint="145",
+                source_url="https://www.bilibili.com/video/BV1UTBADAU01",
+                platform="B站视频实证",
+                video_id="BV1UTBADAU01",
+                author="测试博主",
+                llm_config={"provider": "gemini", "api_key": "dummy", "api_url": "http://127.0.0.1:8081"},
+            )
+        self.assertFalse(r_bad.ok)
+        self.assertIn("augments.json", r_bad.error)
+
+        # 2. 7 件成装显式顺延不静默截断
+        spoken_7 = "[00:14] 核心必拿小蜜蜂，出装选择影焰、风暴狂涌、虚空之杖、灭世者的死亡之帽、魔宗、视界专注和黯炎火炬。"
+        llm_7 = {
+            "is_valid_single_hero_build": True,
+            "champion_name": "卡莎",
+            "builds": [{
+                "style_title": "小蜜蜂范围特效流",
+                "required_augments": ["小蜜蜂！！！"],
+                "core_items": ["影焰", "风暴狂涌", "虚空之杖", "灭世者的死亡之帽", "魔宗", "视界专注", "黯炎火炬"],
+                "evidence_quotes": [spoken_7],
+            }],
+        }
+        with patch.object(self.extractor, "_refine_with_optional_llm", return_value=llm_7):
+            r_7 = self.extractor.analyze_text(
+                title="卡莎小蜜蜂教学",
+                transcript=spoken_7,
+                spoken_transcript=spoken_7,
+                champion_id_hint="145",
+                source_url="https://www.bilibili.com/video/BV1UTOVER07",
+                platform="B站视频实证",
+                video_id="BV1UTOVER07",
+                author="测试博主",
+                llm_config={"provider": "gemini", "api_key": "dummy", "api_url": "http://127.0.0.1:8081"},
+            )
+        self.assertTrue(r_7.ok)
+        self.assertEqual(len(r_7.core_item_ids), 6)
+        self.assertTrue(any(o["name"] == "黯炎火炬" and o.get("triggerType") == "overflow" for o in r_7.situational_options))
+        self.assertIn("黯炎火炬", r_7.core_stage_note)
+
+    def test_q2_llm_unavailable_rejects_without_regex_fallback_and_breaker(self) -> None:
+        """Q2：LLM 返回为空时直接拒收并标 retryable=True（严禁静默降级正则）；批处理连续失败触发熔断暂停。"""
+        from unittest.mock import patch
+        from dongxiuskin.core.mayhem_video_extractor import BatchLLMCircuitBreaker, VideoExtractionResult
+
+        with patch.object(self.extractor, "_refine_with_optional_llm", return_value=None):
+            r = self.extractor.analyze_text(
+                title="海斗亚索教学",
+                transcript="[00:05] 秘术冲拳亚索第一件破败第二件无尽第三件死亡之舞。",
+                spoken_transcript="[00:05] 秘术冲拳亚索第一件破败第二件无尽第三件死亡之舞。",
+                champion_id_hint="157",
+                source_url="https://www.bilibili.com/video/BV1UTLLMFAIL1",
+                platform="B站视频实证",
+                video_id="BV1UTLLMFAIL1",
+                author="测试博主",
+                llm_config={"provider": "gemini", "api_key": "dummy", "api_url": "http://127.0.0.1:8081"},
+            )
+        self.assertFalse(r.ok)
+        self.assertEqual(r.error_code, "llm_unavailable")
+        self.assertTrue(r.retryable)
+
+        br = BatchLLMCircuitBreaker(max_consecutive_failures=2)
+        self.assertFalse(br.record("BV_CONTENT", VideoExtractionResult(ok=False, source_url="u0", error="无口播")))
+        self.assertEqual(len(br.content_rejects), 1)
+        self.assertEqual(len(br.retryable_queue), 0)
+        self.assertFalse(br.record("BV_LLM1", r))
+        self.assertTrue(br.record("BV_LLM2", r))
+        self.assertTrue(br.paused)
+        self.assertEqual(len(br.retryable_queue), 2)
+
 
 if __name__ == "__main__":
     unittest.main()
