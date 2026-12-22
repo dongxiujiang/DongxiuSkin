@@ -255,9 +255,18 @@ def _sync_tencent_cn_official(
                 if icon_url.startswith("http://"):
                     icon_url = "https://" + icon_url[7:]
                 try:
-                    price = int(it.get("price") or 0)
+                    total_price = int(it.get("total") or it.get("price") or 0)
                 except (TypeError, ValueError):
-                    price = 0
+                    total_price = 0
+                maps_list = list(it.get("maps") or [])
+                types_list = list(it.get("types") or [])
+                into_list = list(it.get("into") or [])
+                is_boot = "Boots" in types_list or iname.endswith(("靴", "胫甲"))
+                new_cat = (
+                    "boots"
+                    if is_boot
+                    else ("complete_equipment" if (total_price >= 1500 and not into_list) or total_price >= 2000 else "component")
+                )
                 if iid in items_map:
                     cur = items_map[iid]
                     changed = False
@@ -267,6 +276,21 @@ def _sync_tencent_cn_official(
                     if icon_url and not str(cur.get("icon") or "").startswith("https://game.gtimg.cn/"):
                         cur["icon"] = icon_url
                         changed = True
+                    if total_price > 0 and cur.get("total") != total_price:
+                        cur["total"] = total_price
+                        changed = True
+                    if cur.get("category") != new_cat:
+                        cur["category"] = new_cat
+                        changed = True
+                    if maps_list and cur.get("maps") != maps_list:
+                        cur["maps"] = maps_list
+                        changed = True
+                    if types_list and cur.get("types") != types_list:
+                        cur["types"] = types_list
+                        changed = True
+                    if cur.get("into") != into_list:
+                        cur["into"] = into_list
+                        changed = True
                     if changed:
                         items_touched += 1
                 else:
@@ -274,9 +298,12 @@ def _sync_tencent_cn_official(
                         "id": iid,
                         "name": iname,
                         "icon": icon_url,
-                        "category": "complete_equipment" if price >= 1800 else "component",
-                        "total": price,
+                        "category": new_cat,
+                        "total": total_price,
                         "tags": [],
+                        "maps": maps_list,
+                        "types": types_list,
+                        "into": into_list,
                     }
                     items_touched += 1
             any_ok = True

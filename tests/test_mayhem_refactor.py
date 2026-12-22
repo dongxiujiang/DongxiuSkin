@@ -42,9 +42,11 @@ class TestRefactor(unittest.TestCase):
         self.assertEqual(sk, "")
 
     def test_arena_items_and_catchphrase_augments_blocked(self) -> None:
-        # 1) 斗魂竞技场专属装（残忍/金铲铲/困惑/暴食胫甲）严禁混入海斗词库或提取结果
-        for arena_item in ("残忍", "金铲铲", "困惑", "暴食胫甲"):
+        # 1) 依据游戏数据模式字段 (maps) 自动拦截斗魂竞技场专属装（残忍/困惑），放行嚎哭深渊合法装（暴食胫甲 3008）
+        for arena_item in ("残忍", "困惑"):
             self.assertNotIn(arena_item, self.ext._name_to_item_id)
+        self.assertIn("暴食胫甲", self.ext._name_to_item_id)
+        self.assertEqual(self.ext._name_to_item_id["暴食胫甲"], "3008")
         res = self.ext.analyze_text(
             title="大乱斗「冰与火之鳄」3分钟教你成为鳄鱼高手",
             transcript="小打小闹就此结束，拯救你的大乱斗！这伤害太残忍了，大力出奇迹，第一件青龙刀，第二件振奋盔甲，第三件反甲。",

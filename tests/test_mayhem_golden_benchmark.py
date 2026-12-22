@@ -633,6 +633,243 @@ class TestMayhemV2GoldenBenchmark(unittest.TestCase):
         self.assertIn("第三件", s_ap["spoken_transcript"])
         self.assertNotIn("第一件", s_ap["spoken_transcript"])
 
+    def test_v3_generic_architecture_gates(self) -> None:
+        """V3 通用架构回归：模式字段判定、pypinyin 仅找候选+歧义拒收、未识别词日志、单条套路独立拒收不连累同视频。"""
+        import json
+        from unittest.mock import patch
+        from dongxiuskin.core.mayhem_video_extractor import is_item_available_in_aram_mayhem
+
+        # 1) 模式字段判定（绝不手写黑白名单）
+        self.assertTrue(is_item_available_in_aram_mayhem(self.store.items.get("3008")))  # 暴食胫甲（嚎哭深渊可用）
+        self.assertFalse(is_item_available_in_aram_mayhem(self.store.items.get("447109")))  # 残忍（仅斗魂竞技场）
+        self.assertFalse(is_item_available_in_aram_mayhem(self.store.items.get("223008")))  # 竞技场版暴食胫甲
+
+        # 2) 外置别名 + pypinyin 唯一匹配 + 多候选歧义拒收 + 未识别词记录
+        iid_boot, nm_boot, st_boot = self.extractor.resolve_item_strict("吸血鞋", video_id="UT_V3")
+        self.assertEqual((nm_boot, st_boot), ("暴食胫甲", "alias"))
+        self.assertEqual(iid_boot, "3008")
+
+        iid_arc, nm_arc, st_arc = self.extractor.resolve_item_strict("元湖", video_id="UT_V3")
+        self.assertEqual((nm_arc, st_arc), ("公理圆弧", "pinyin_unique"))
+        self.assertTrue(bool(iid_arc))
+
+        # 模拟两个装备映射到同一拼音键 -> 必须返回 ambiguous 且拒绝
+        orig_py = self.extractor._pinyin_to_items.get("ceshiqiyi")
+        try:
+            self.extractor._pinyin_to_items["ceshiqiyi"] = {"收集者", "无尽之刃"}
+            iid_amb, nm_amb, st_amb = self.extractor.resolve_item_strict("测试歧义", video_id="UT_V3")
+            self.assertEqual(iid_amb, "")
+            self.assertEqual(st_amb, "ambiguous")
+            self.assertIn("歧义", nm_amb)
+        finally:
+            if orig_py is None:
+                self.extractor._pinyin_to_items.pop("ceshiqiyi", None)
+            else:
+                self.extractor._pinyin_to_items["ceshiqiyi"] = orig_py
+
+        # 3) 单条套路独立拒收隔离（同视频里 1 条造假被拒写日志，另 1 条核对通过仍正常收录）
+        with tempfile.TemporaryDirectory() as td:
+            orig_dir = self.store.data_dir
+            self.store.data_dir = Path(td)
+            try:
+                iid_unk, _nm_unk, st_unk = self.extractor.resolve_item_strict("神秘未收录装备XYZ", video_id="UT_V3")
+                self.assertEqual((iid_unk, st_unk), ("", "unrecognized"))
+                unk_log = Path(td) / "unrecognized_terms.jsonl"
+                self.assertTrue(unk_log.exists())
+                self.assertIn("神秘未收录装备XYZ", unk_log.read_text(encoding="utf-8"))
+
+                mock_llm_out = {
+                    "builds": [
+                        {
+                            "style_title": "幻觉错装路线",
+                            "core_augments": ["珠光护手"],
+                            "core_items": ["收集者", "毁坏仪式", "无尽之刃"],  # 毁坏仪式未在口播中出现 -> 必须拒收
+                            "evidence_quotes": ["[00:10] 第一件收集者"],
+                        },
+                        {
+                            "style_title": "正常实证路线",
+                            "core_augments": ["珠光护手"],
+                            "core_items": ["收集者", "公理圆弧", "暴食胫甲"],
+                            "situational_options": [
+                                {
+                                    "item": "夺萃之镰",
+                                    "trigger_type": "enemy",
+                                    "condition": "前排非常多",
+                                    "replace_item": "收集者",
+                                    "quote": "[00:50] 前排非常多把收集者换成吸蓝刀",
+                                },
+                                {
+                                    "item": "狂战士胫甲",
+                                    "trigger_type": "augment",
+                                    "condition": "有大腕",
+                                    "replace_item": "暴食胫甲",
+                                    "quote": "[00:55] 有大腕可以把吸血鞋换成攻速鞋",
+                                },
+                            ],
+                            "evidence_quotes": ["[00:20] 先做收集者，第二件圆湖，然后吸血鞋"],
+                        },
+                    ]
+                }
+                spoken = (
+                    "[00:20] 珠光护手卢锡安先做收集者，第二件圆湖，然后吸血鞋。"
+                    "[00:50] 对面前排非常多把收集者换成吸蓝刀。"
+                    "[00:55] 有大腕可以把吸血鞋换成攻速鞋。"
+                )
+                with patch.object(self.extractor, "_refine_with_optional_llm", return_value=mock_llm_out):
+                    res = self.extractor.analyze_text(
+                        title="珠光护手卢锡安出装教学",
+                        transcript=spoken,
+                        spoken_transcript=spoken,
+                        champion_id_hint="236",
+                        source_url="https://www.bilibili.com/video/BV1UTV3000001",
+                        platform="B站视频实证",
+                        video_id="BV1UTV3000001",
+                        author="测试博主",
+                        llm_config={"provider": "gemini", "api_key": "dummy", "api_url": "http://127.0.0.1:8081"},
+                    )
+                self.assertTrue(res.ok)
+                self.assertEqual(res.core_item_names, ["收集者", "公理圆弧", "暴食胫甲"])
+                self.assertEqual(res.extra_builds, [])
+                # 验证换装条件保留了 triggerType / replaceItem / quote
+                trig_types = {opt.get("triggerType") for opt in res.situational_options}
+                self.assertEqual(trig_types, {"enemy", "augment"})
+                # 验证被拒收的第 1 条已写入 extraction_reject_log.jsonl
+                rej_log = Path(td) / "extraction_reject_log.jsonl"
+                self.assertTrue(rej_log.exists())
+                rej_lines = [json.loads(x) for x in rej_log.read_text(encoding="utf-8").splitlines() if x.strip()]
+                self.assertTrue(any(r.get("style_title") == "幻觉错装路线" and r.get("reject_code") == "ungrounded_core_item" for r in rej_lines))
+            finally:
+                self.store.data_dir = orig_dir
+
+    def test_v3_q1_universal_gate_swap_role_check_and_id_norm(self) -> None:
+        """Q1 回归：通用路线必须有原文依据、换装装备严禁入固定格（卢锡安夺萃之镰）、狂妄总价2800、异构ID唯一映射否则隔离。"""
+        import json
+        from unittest.mock import patch
+        from dongxiuskin.core.mayhem_video_extractor import (
+            build_creator_playstyle_entries,
+            normalize_item_id_for_aram_mayhem,
+        )
+
+        # Q1-3: 狂妄 total=2800 且严格解析命中 6697
+        self.assertEqual(self.store.items["6697"]["total"], 2800)
+        self.assertEqual(self.store.items["6697"]["category"], "complete_equipment")
+        iid_hub, nm_hub, st_hub = self.extractor.resolve_item_strict("狂妄", video_id="UT_Q1")
+        self.assertEqual((iid_hub, nm_hub, st_hub), ("6697", "狂妄", "exact"))
+
+        # Q1-4: 异构 ID 唯一对应到嚎哭深渊才转换，否则隔离
+        self.assertEqual(normalize_item_id_for_aram_mayhem(self.store, "126697"), ("6697", "normalized"))
+        self.assertEqual(normalize_item_id_for_aram_mayhem(self.store, "447109"), ("", "isolated"))
+
+        with tempfile.TemporaryDirectory() as td:
+            orig_dir = self.store.data_dir
+            self.store.data_dir = Path(td)
+            try:
+                # Q1-1a: 原文明确声明“不挑海克斯/保底出装” -> 允许空必需符文并标“通用”
+                spoken_univ = "[00:10] 这套是不挑海克斯的保底出装，第一件收集者，第二件公理圆弧，第三件无尽之刃。"
+                mock_univ = {
+                    "builds": [{
+                        "style_title": "不挑海克斯保底暴击流",
+                        "required_augments": [],
+                        "optional_augments": [],
+                        "is_universal_route": True,
+                        "core_items": ["收集者", "公理圆弧", "无尽之刃"],
+                        "evidence_quotes": ["[00:10] 这套是不挑海克斯的保底出装，第一件收集者"],
+                    }]
+                }
+                with patch.object(self.extractor, "_refine_with_optional_llm", return_value=mock_univ):
+                    r_u = self.extractor.analyze_text(
+                        title="卢锡安保底出装",
+                        transcript=spoken_univ,
+                        spoken_transcript=spoken_univ,
+                        champion_id_hint="236",
+                        source_url="https://www.bilibili.com/video/BV1UTQ1UNIV01",
+                        platform="B站视频实证",
+                        video_id="BV1UTQ1UNIV01",
+                        author="测试博主",
+                        llm_config={"provider": "gemini", "api_key": "dummy", "api_url": "http://127.0.0.1:8081"},
+                    )
+                self.assertTrue(r_u.ok)
+                self.assertTrue(r_u.is_universal_route)
+                self.assertEqual(r_u.core_augments, [])
+                u_entries = build_creator_playstyle_entries([r_u])
+                self.assertEqual(len(u_entries), 1)
+                self.assertTrue(u_entries[0]["isUniversalRoute"])
+                self.assertIn("🌐 通用", u_entries[0]["prerequisiteTags"])
+                self.assertTrue(u_entries[0]["name"].startswith("【通用】"))
+
+                # Q1-1b: 原文未声明通用/保底，只是没识别出符文 -> 严禁当通用，必须拒收
+                spoken_no_aug = "[00:10] 第一件收集者，第二件公理圆弧，第三件无尽之刃。"
+                with patch.object(self.extractor, "_refine_with_optional_llm", return_value=mock_univ):
+                    r_no = self.extractor.analyze_text(
+                        title="卢锡安出装",
+                        transcript=spoken_no_aug,
+                        spoken_transcript=spoken_no_aug,
+                        champion_id_hint="236",
+                        source_url="https://www.bilibili.com/video/BV1UTQ1NOAUG1",
+                        platform="B站视频实证",
+                        video_id="BV1UTQ1NOAUG1",
+                        author="测试博主",
+                        llm_config={"provider": "gemini", "api_key": "dummy", "api_url": "http://127.0.0.1:8081"},
+                    )
+                self.assertFalse(r_no.ok)
+                self.assertIn("missing_required_augment", r_no.error)
+
+                # Q1-2: 角色校验（卢锡安夺萃之镰只出现在“前排非常多把收集者换成吸蓝刀”，误填固定格必须拒收！）
+                spoken_swap = (
+                    "[00:25] 珠光护手卢锡安先出收集者、公理圆弧、无尽、吸血鞋、大穿、无穷饥渴。"
+                    "\n[00:34] 如果对面前排非常多，把收集者换成吸蓝刀。"
+                )
+                mock_swap = {
+                    "builds": [
+                        {
+                            "style_title": "错误把换装塞固定格",
+                            "required_augments": ["珠光护手"],
+                            "core_items": ["收集者", "公理圆弧", "无尽之刃", "暴食胫甲", "多米尼克领主的致意", "夺萃之镰"],
+                            "evidence_quotes": ["[00:25] 先出收集者、公理圆弧、无尽、吸血鞋、大穿、无穷饥渴"],
+                        },
+                        {
+                            "style_title": "正确区分固定格与换装",
+                            "required_augments": ["珠光护手"],
+                            "core_items": ["收集者", "公理圆弧", "无尽之刃", "暴食胫甲", "多米尼克领主的致意", "无穷饥渴"],
+                            "situational_options": [
+                                {
+                                    "item": "夺萃之镰",
+                                    "trigger_type": "enemy",
+                                    "replace_item": "收集者",
+                                    "condition": "对面前排非常多",
+                                    "quote": "[00:34] 如果对面前排非常多，把收集者换成吸蓝刀",
+                                }
+                            ],
+                            "evidence_quotes": ["[00:25] 先出收集者、公理圆弧、无尽、吸血鞋、大穿、无穷饥渴"],
+                        },
+                    ]
+                }
+                with patch.object(self.extractor, "_refine_with_optional_llm", return_value=mock_swap):
+                    r_sw = self.extractor.analyze_text(
+                        title="珠光护手卢锡安教学",
+                        transcript=spoken_swap,
+                        spoken_transcript=spoken_swap,
+                        champion_id_hint="236",
+                        source_url="https://www.bilibili.com/video/BV1UTQ1SWAP01",
+                        platform="B站视频实证",
+                        video_id="BV1UTQ1SWAP01",
+                        author="测试博主",
+                        llm_config={"provider": "gemini", "api_key": "dummy", "api_url": "http://127.0.0.1:8081"},
+                    )
+                self.assertTrue(r_sw.ok)
+                self.assertEqual(
+                    r_sw.core_item_names,
+                    ["收集者", "公理圆弧", "无尽之刃", "暴食胫甲", "多米尼克领主的致意", "无穷饥渴"],
+                )
+                self.assertEqual(r_sw.extra_builds, [])
+                self.assertEqual(r_sw.situational_options[0]["name"], "夺萃之镰")
+                self.assertEqual(r_sw.situational_options[0]["replaceItem"], "收集者")
+                rej_log = Path(td) / "extraction_reject_log.jsonl"
+                rej_rows = [json.loads(x) for x in rej_log.read_text(encoding="utf-8").splitlines() if x.strip()]
+                self.assertTrue(any(r.get("reject_code") == "swap_item_in_core" and "夺萃之镰" in r.get("detail", "") for r in rej_rows))
+            finally:
+                self.store.data_dir = orig_dir
+
 
 if __name__ == "__main__":
     unittest.main()

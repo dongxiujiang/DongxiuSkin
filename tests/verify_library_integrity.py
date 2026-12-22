@@ -21,9 +21,9 @@ from dongxiuskin.core.mayhem_video_extractor import (  # noqa: E402
     _MULTI_OVERVIEW_BAN_RE,
     _PRO_CLIP_TITLE_BAN_RE,
     _STARTER_GUARDIAN_ITEMS,
+    is_item_available_in_aram_mayhem,
 )
 
-ARENA_ITEMS = {"残忍", "金铲铲", "困惑", "暴食胫甲", "棱彩铁砧", "强力铁砧"}
 RANDOMIZER_AUGS = {"质变：棱彩阶", "质变：黄金阶", "质变：混沌", "潘多拉的盒子"}
 AUDIT_HERO_IDS = ("157", "145", "23", "41", "22", "30", "222", "17", "81", "54")
 
@@ -81,9 +81,9 @@ def audit_library(tp_path: Path, strict_v2: bool = False) -> tuple[bool, dict[st
                     detail_errors.append(f"[invalid_item_id] cid={cid} iid={iid}")
                     continue
                 iname = str(store.items[iid].get("name") or "")
-                if iname in ARENA_ITEMS:
+                if not is_item_available_in_aram_mayhem(store.items[iid]):
                     violations["arena_items"] += 1
-                    detail_errors.append(f"[arena_items] cid={cid} item={iname}")
+                    detail_errors.append(f"[arena_items] cid={cid} item={iname}({iid})")
                 if iid in _STARTER_GUARDIAN_ITEMS:
                     violations["starter_in_core"] += 1
                     detail_errors.append(f"[starter_in_core] cid={cid} item={iname}")
