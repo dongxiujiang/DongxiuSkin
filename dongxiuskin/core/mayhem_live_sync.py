@@ -77,7 +77,7 @@ def _infer_augment_tags(name: str, desc: str) -> list[str]:
         tags.append("haste")
     if any(k in text for k in ("生命值", "护甲", "魔抗", "心之钢", "荆棘", "定身", "缚地", "击退", "坦", "回复")):
         tags.append("hp_stack")
-    if any(k in text for k in ("治疗", "护盾", "友军", "米凯尔", "圣火", "全能吸血")):
+    if any(k in text for k in ("治疗", "护盾", "护佑", "回血", "米凯尔", "圣火", "全能吸血")):
         tags.append("shield_heal")
     if any(k in text for k in ("灼烧", "持续伤害", "燃烧", "辣椒油", "慢炖", "折磨")):
         tags.append("burn_dot")
@@ -517,7 +517,12 @@ def sync_live_mayhem_data(data_dir: Path, force: bool = False) -> LiveSyncSummar
             kws = r.get("augment_keywords") or []
             r["augment_keywords"] = [k for k in kws if k not in removed_aug_names]
 
+    # 优先绑定单 tag 专属规则，再绑定多 tag 规则，避免 haste 等 tag 被排在前面的复合规则抢占
     tag_to_rule_idx: dict[str, int] = {}
+    for idx, r in enumerate(rules):
+        bts = list(r.get("boost_tags") or [])
+        if len(bts) == 1:
+            tag_to_rule_idx.setdefault(bts[0], idx)
     for idx, r in enumerate(rules):
         for bt in (r.get("boost_tags") or []):
             tag_to_rule_idx.setdefault(bt, idx)
@@ -528,8 +533,9 @@ def sync_live_mayhem_data(data_dir: Path, force: bool = False) -> LiveSyncSummar
             continue
         if any(any(kw in aname for kw in (r.get("augment_keywords") or [])) for r in rules):
             continue
-        t_idx = next((tag_to_rule_idx[t] for t in (v.get("tags") or []) if t in tag_to_rule_idx), len(rules) - 1)
-        if 0 <= t_idx < len(rules):
+        # 无匹配 boost_tags 的符文（如纯 tier_* / mobility / ad_burst）不再硬塞进最后一条规则（shield_heal）
+        t_idx = next((tag_to_rule_idx[t] for t in (v.get("tags") or []) if t in tag_to_rule_idx), None)
+        if t_idx is not None and 0 <= t_idx < len(rules):
             rules[t_idx].setdefault("augment_keywords", []).append(aname)
     rules_raw["rules"] = rules
 

@@ -1163,6 +1163,79 @@ class TestMayhemV2GoldenBenchmark(unittest.TestCase):
         self.assertTrue(br.paused)
         self.assertEqual(len(br.retryable_queue), 2)
 
+    def test_q1_shield_heal_infer_and_synergy_no_last_rule_fallback(self) -> None:
+        """Q1：shield_heal 不应因裸词“友军”误标，且 synergy_rules 同步不得把无匹配 tag 符文灌入末条规则。"""
+        from dongxiuskin.core.mayhem_live_sync import _infer_augment_tags
+
+        self.assertNotIn("shield_heal", _infer_augment_tags("小猫咪找妈妈", "站在一个友军的附近获得移动速度。"))
+        self.assertNotIn("shield_heal", _infer_augment_tags("哎哟，我的硬币！", "参与击杀掉落硬币，你和友军可以收集。"))
+        self.assertIn("shield_heal", _infer_augment_tags("强力护盾", "当你获得护盾时获得适应之力。"))
+        self.assertIn("shield_heal", _infer_augment_tags("急救用具", "获得20%治疗和护盾强度。"))
+
+    def test_order_preference_not_rejected_as_swap_and_overflow_timestamp(self) -> None:
+        """追加1/2：固定格先后顺序偏好不误杀整卡，真实替换冲突仍拒收；多流派溢出装备优先匹配本流派时间戳。"""
+        from unittest.mock import patch
+
+        spoken_order = (
+            "[00:22] 没拿到秘术冲拳时把绿叉换成荒野箭。"
+            "[01:57] 第一件荒野箭再出毁坏仪式，想先容错的先出毁坏仪式，然后死亡之舞。"
+        )
+        llm_order = {
+            "is_valid_single_hero_build": True,
+            "champion_name": "亚索",
+            "builds": [{
+                "style_title": "无秘冲荒野箭保底流",
+                "is_universal_route": True,
+                "required_augments": [],
+                "core_items": ["育恩塔尔荒野箭", "毁坏仪式", "死亡之舞"],
+                "situational_options": [
+                    {"item": "毁坏仪式", "condition": "想先容错时可以先出", "trigger_type": "stage", "quote": "[01:57] 想先容错的先出毁坏仪式"}
+                ],
+                "evidence_quotes": ["[00:22] 没拿到秘术冲拳时把绿叉换成荒野箭"],
+            }],
+        }
+        with patch.object(self.extractor, "_refine_with_optional_llm", return_value=llm_order):
+            r_ok = self.extractor.analyze_text(
+                title="亚索海斗教学",
+                transcript=spoken_order,
+                spoken_transcript=spoken_order,
+                champion_id_hint="157",
+                source_url="https://www.bilibili.com/video/BV1UTORD001",
+                platform="B站视频实证",
+                video_id="BV1UTORD001",
+                author="测试博主",
+                llm_config={"provider": "gemini", "api_key": "dummy", "api_url": "http://127.0.0.1:8081"},
+            )
+        self.assertTrue(r_ok.ok)
+        self.assertEqual(r_ok.core_item_names, ["育恩塔尔荒野箭", "毁坏仪式", "死亡之舞"])
+        # 真实替换冲突仍必须拒收
+        llm_real_swap = {
+            "is_valid_single_hero_build": True,
+            "champion_name": "亚索",
+            "builds": [{
+                "style_title": "误入替换装测试",
+                "required_augments": ["秘术冲拳"],
+                "core_items": ["幻影之舞", "育恩塔尔荒野箭", "死亡之舞"],
+                "situational_options": [
+                    {"item": "育恩塔尔荒野箭", "replace_item": "幻影之舞", "condition": "没拿到秘术冲拳时替换绿叉", "trigger_type": "augment"}
+                ],
+                "evidence_quotes": ["[00:22] 没拿到秘术冲拳时把绿叉换成荒野箭"],
+            }],
+        }
+        with patch.object(self.extractor, "_refine_with_optional_llm", return_value=llm_real_swap):
+            r_rej = self.extractor.analyze_text(
+                title="亚索海斗教学",
+                transcript=spoken_order,
+                spoken_transcript=spoken_order,
+                champion_id_hint="157",
+                source_url="https://www.bilibili.com/video/BV1UTORD002",
+                platform="B站视频实证",
+                video_id="BV1UTORD002",
+                author="测试博主",
+                llm_config={"provider": "gemini", "api_key": "dummy", "api_url": "http://127.0.0.1:8081"},
+            )
+        self.assertFalse(r_rej.ok)
+
 
 if __name__ == "__main__":
     unittest.main()

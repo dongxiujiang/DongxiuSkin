@@ -2170,14 +2170,44 @@ class DongxiuSkinMayhemVideoExtractor:
                                         other_matched_swap = True
                             if other_matched_swap and not primary_matched_swap:
                                 continue
-                            out_c.append({
+                            # 通用溯源：从口播原句中定位包含 (primary, alt) 替换关系的带时间戳原句，并避免笼统 note 丢失具体换装条件
+                            p_terms = self._item_search_terms(p_name)
+                            swap_quote = ""
+                            swap_cond_hit = ""
+                            for _ln in (norm_spoken or "").splitlines():
+                                _ln_s = _ln.strip()
+                                if not _ln_s:
+                                    continue
+                                has_p = any(t in _ln_s for t in p_terms)
+                                has_a = any(t in _ln_s for t in alt_terms)
+                                if has_p and has_a:
+                                    swap_quote = _ln_s[:160]
+                                    m_cond = re.search(
+                                        r"((?:没拿到|拿不到|没有|刷不到|如果没|如果拿|拿到|对阵|对面)[^，。；：:]{2,36}(?:换成|替换|改为)[^，。；：:]{1,20})",
+                                        _ln_s,
+                                    )
+                                    if m_cond:
+                                        swap_cond_hit = m_cond.group(1).strip()
+                                    break
+                            if not swap_quote:
+                                for _ln in (norm_spoken or "").splitlines():
+                                    _ln_s = _ln.strip()
+                                    if _ln_s and any(t in _ln_s for t in p_terms) and re.search(r"(?:换成|替换|改为)", _ln_s):
+                                        swap_quote = _ln_s[:160]
+                                        break
+                            if swap_cond_hit and not re.search(r"(?:没拿到|拿不到|拿到|对面|对阵|换成|替换)", note_s):
+                                note_s = swap_cond_hit[:48]
+                            slot_entry: dict[str, Any] = {
                                 "slotIndex": sidx,
                                 "primaryItemId": cur_iids[sidx],
                                 "primaryName": p_name,
                                 "altItemId": a_iid,
                                 "altName": a_std,
                                 "note": note_s,
-                            })
+                            }
+                            if swap_quote:
+                                slot_entry["quote"] = swap_quote
+                            out_c.append(slot_entry)
                     return out_c
 
                 def _verify_single_build(b_obj: dict[str, Any]) -> tuple[dict[str, Any] | None, str]:
@@ -2254,8 +2284,17 @@ class DongxiuSkinMayhemVideoExtractor:
                     b_choices = _parse_slot_choices(b_obj.get("core_slot_choices"), b_iids, b_inames)
                     slot_alt_set = {str(c.get("altItemId") or "") for c in b_choices}
                     # Q1-2 角色校验：换装条件里的装备不得填进固定核心格（检查 LLM 自相矛盾 + 原文纯换装句式）
+                    # 通用豁免：若 situational_options 中某条目只是固定格装备的“先后顺序偏好/晚点出说明”（非替换装），
+                    # 从 situational_options 剥离即可，不得误杀整张卡（例如“想先容错先出A，想先伤害先出B”）。
                     raw_sits_input = b_obj.get("situational_options") or (refined.get("situational_options") if b_obj is raw_builds[0] else [])
+                    filtered_sits_input: list[Any] = []
                     sit_conflict_names: list[str] = []
+                    _sit_order_only_re = re.compile(
+                        r"(?:先出|先做|先后|顺序|调换|互换|看喜好|晚点出|早点出|谁先出都|想先.{1,6}先)"
+                    )
+                    _sit_real_swap_re = re.compile(
+                        r"(?:换成|替换|改为|代替|取代|替代|换掉|对阵|对面|前排多|回血多|控制多|AP多|AD多|缺输出|缺容错|最后一件)"
+                    )
                     for s_raw in (raw_sits_input or []):
                         if not isinstance(s_raw, dict):
                             continue
@@ -2263,8 +2302,19 @@ class DongxiuSkinMayhemVideoExtractor:
                         if not s_nm:
                             continue
                         s_iid, s_std, s_st = self.resolve_item_strict(s_nm, video_id=video_id, context=b_title)
-                        if s_iid and s_iid in set(b_iids) and s_iid not in slot_alt_set and s_std not in sit_conflict_names:
-                            sit_conflict_names.append(s_std)
+                        if s_iid and s_iid in set(b_iids) and s_iid not in slot_alt_set:
+                            s_cond = str(s_raw.get("condition") or "").strip()
+                            s_rep = str(s_raw.get("replace_item") or s_raw.get("replacesItemName") or "").strip()
+                            is_order_only = (
+                                not s_rep
+                                and bool(_ORDER_SWAP_NOTE_RE.search(s_cond) or _sit_order_only_re.search(s_cond))
+                                and not bool(_sit_real_swap_re.search(s_cond))
+                            )
+                            if is_order_only:
+                                continue
+                            if s_std not in sit_conflict_names:
+                                sit_conflict_names.append(s_std)
+                        filtered_sits_input.append(s_raw)
                     if sit_conflict_names:
                         detail = f"换装条件装备误入固定格(与situational_options冲突): {','.join(sit_conflict_names)}"
                         self._log_build_rejection(video_id, b_title, "swap_item_in_core", detail)
@@ -2278,7 +2328,7 @@ class DongxiuSkinMayhemVideoExtractor:
                         self._log_build_rejection(video_id, b_title, "swap_item_in_core", detail)
                         return None, detail
                     raw_sits = self._parse_situational_options_from_llm(
-                        raw_sits_input,
+                        filtered_sits_input,
                         set(b_iids) | slot_alt_set,
                     )
                     # 换装条件逐条核验本视频原文依据（剔除无依据换装，且严禁跨视频串入）
@@ -2295,12 +2345,35 @@ class DongxiuSkinMayhemVideoExtractor:
                                 continue
                             ov_names.append(ov_nm)
                             if ov_iid not in existing_sit_ids:
+                                ov_quote = ""
+                                ov_terms = self._item_search_terms(ov_nm)
+                                # 优先从当前流派起始时间戳之后匹配，避免多流派视频串到前一套路的时间点
+                                _ts_re = re.compile(r"\[(\d{1,2}):(\d{2})\]")
+                                _min_sec = 0
+                                _tr_src = str(b_obj.get("time_range") or "") + " " + (b_ev[0] if b_ev else "")
+                                _m_tr = _ts_re.search(_tr_src)
+                                if _m_tr:
+                                    _min_sec = int(_m_tr.group(1)) * 60 + int(_m_tr.group(2))
+                                _fallback_quote = ""
+                                for _ln in (norm_spoken or "").splitlines():
+                                    _ln_s = _ln.strip()
+                                    if not _ln_s or not any(t in _ln_s for t in ov_terms):
+                                        continue
+                                    if not _fallback_quote:
+                                        _fallback_quote = _ln_s[:160]
+                                    _m_ln = _ts_re.search(_ln_s)
+                                    _ln_sec = (int(_m_ln.group(1)) * 60 + int(_m_ln.group(2))) if _m_ln else 0
+                                    if _ln_sec >= _min_sec:
+                                        ov_quote = _ln_s[:160]
+                                        break
+                                if not ov_quote:
+                                    ov_quote = _fallback_quote or (b_ev[0] if b_ev else "")
                                 b_sits.append({
                                     "itemId": ov_iid,
                                     "name": ov_nm,
-                                    "condition": f"原口播共列{total_spoken_core_n}件成装，超出6格上限，第{ov_idx}件顺延为备选",
+                                    "condition": f"原口播共列{total_spoken_core_n}件成装（原文未给换装条件），超出6格上限，第{ov_idx}件顺延为备选",
                                     "triggerType": "overflow",
-                                    "quote": b_ev[0] if b_ev else "",
+                                    "quote": ov_quote,
                                 })
                                 existing_sit_ids.add(ov_iid)
                         if ov_names:
@@ -3014,7 +3087,7 @@ class DongxiuSkinMayhemVideoExtractor:
             '"optional_augments":["拿到也不错的适配海克斯"],'
             '"core_stage_note":"出门装/卖鞋/前N件固定节奏说明(无则空字符串)",'
             '"core_items":["第1件必出成装","第2件必出成装"],'
-            '"core_slot_choices":[{"slot_index":0,"primary":"育恩塔尔荒野箭","alt":"幻影之舞","note":"首件二选一"}],'
+            '"core_slot_choices":[{"slot_index":0,"primary":"幻影之舞","alt":"育恩塔尔荒野箭","note":"没拿到某海克斯或特定条件时的具体替换说明(绝不写笼统的二选一)"}],'
             '"order_incomplete":false,'
             '"situational_options":[{"item":"换装/补装标准名","trigger_type":"augment或enemy或stage","replace_item":"替换哪件固定装(无则空串)","condition":"博主口播触发条件(如:有大腕/对面全丢子/前排多/AP多)","quote":"[MM:SS] 对应口播原句"}],'
             '"skill_order":"明确加点或空字符串","skill_tip":"一句话口播核心打法要点",'
