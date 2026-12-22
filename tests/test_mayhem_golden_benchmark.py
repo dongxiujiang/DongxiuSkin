@@ -951,7 +951,7 @@ class TestMayhemV2GoldenBenchmark(unittest.TestCase):
         """Q3-B：仅原文明确给出“没拿到某海克斯也能这么出”时放行，普通“常规/稳健”无声明反例必须拒收。"""
         from unittest.mock import patch
 
-        pos_spoken = "[00:05] 别再只盯着秘术冲拳了，没拿到彩色海克斯也能玩，破败起手接无尽之刃。"
+        pos_spoken = "[00:05] 别再只盯着秘术冲拳了，没拿到彩色海克斯也能玩，破败起手接无尽之刃，第三件死亡之舞。"
         pos_llm = {
             "is_valid_single_hero_build": True,
             "champion_name": "亚索",
@@ -959,8 +959,8 @@ class TestMayhemV2GoldenBenchmark(unittest.TestCase):
                 "style_title": "破败无尽通用线",
                 "required_augments": [],
                 "is_universal_route": True,
-                "core_items": ["破败王者之刃", "无尽之刃"],
-                "evidence_quotes": ["[00:05] 没拿到彩色海克斯也能玩，破败起手接无尽之刃"],
+                "core_items": ["破败王者之刃", "无尽之刃", "死亡之舞"],
+                "evidence_quotes": ["[00:05] 没拿到彩色海克斯也能玩，破败起手接无尽之刃，第三件死亡之舞"],
             }],
         }
         with patch.object(self.extractor, "_refine_with_optional_llm", return_value=pos_llm):
@@ -1269,14 +1269,14 @@ class TestMayhemV2GoldenBenchmark(unittest.TestCase):
         self.assertIsNone(fans)
 
         # Q3：situational_options 带 replace_item 指向第 1 格时，自动同步到 core_slot_choices[0]
-        spoken = "[00:10] 拿秘术冲拳先出绿叉快速成型压Q到1.33秒。[00:22] 没拿秘术冲拳把绿叉换成数值更高的荒野箭。[00:35] 第二件出死亡之舞。"
+        spoken = "[00:10] 拿秘术冲拳先出绿叉快速成型压Q到1.33秒。[00:22] 没拿秘术冲拳把绿叉换成数值更高的荒野箭。[00:35] 第二件出死亡之舞，第三件多米尼克领主的致意。"
         llm_mock = {
             "is_valid_single_hero_build": True,
             "champion_name": "亚索",
             "builds": [{
                 "style_title": "秘冲绿叉流",
                 "required_augments": ["秘术冲拳"],
-                "core_items": ["幻影之舞", "死亡之舞"],
+                "core_items": ["幻影之舞", "死亡之舞", "多米尼克领主的致意"],
                 "core_slot_choices": [],
                 "situational_options": [{
                     "item": "育恩塔尔荒野箭",
@@ -1433,6 +1433,194 @@ class TestMayhemV2GoldenBenchmark(unittest.TestCase):
         self.assertIn("没有CD类海克斯时", e0["name"])
         self.assertEqual(e0["publishDate"], "2026-12-01")
         self.assertEqual(len(e0["conditionalBuildOrders"]), 2)
+
+    def test_v5_outline_or_augment_trivia_and_short_build_isolation(self) -> None:
+        from unittest.mock import patch
+        from dongxiuskin.core.mayhem_video_extractor import (
+            _format_augment_groups_text,
+            _is_mechanism_or_trivia_video,
+            build_creator_playstyle_entries,
+            evaluate_extraction_stability,
+        )
+
+        # 1) OR vs AND augment condition formatting & stability gate
+        self.assertEqual(
+            _format_augment_groups_text([["珠光护手", "珠光手镯"]], ["珠光护手", "珠光手镯"]),
+            "珠光护手 或 珠光手镯",
+        )
+        self.assertEqual(
+            _format_augment_groups_text([["亮出你的剑"], ["牙仙子"]], ["亮出你的剑", "牙仙子"]),
+            "亮出你的剑 + 牙仙子",
+        )
+        c_or = {
+            "name": "珠光AP流",
+            "coreItemIds": ["123430", "3031", "4628"],
+            "coreItems": ["毁坏仪式", "无尽之刃", "视界专注"],
+            "coreAugments": ["珠光护手", "珠光手镯"],
+            "requiredAugmentGroups": [["珠光护手", "珠光手镯"]],
+        }
+        c_and = {
+            **c_or,
+            "requiredAugmentGroups": [["珠光护手"], ["珠光手镯"]],
+        }
+        st_diff = evaluate_extraction_stability([c_or], [c_and])
+        self.assertFalse(st_diff["stable"])
+        self.assertIn("逻辑(或/且)不一致", st_diff["reason"])
+
+        # 2) Mechanism / damage test / trivia video rejected, structured guide admitted
+        is_triv, _ = _is_mechanism_or_trivia_video(
+            "斯莫德Q技能机制原理与伤害测试，到底哪个伤害高？",
+            "[00:05] 今天在训练营测一下伤害，科普一下Q技能机制原理。",
+            "",
+        )
+        self.assertTrue(is_triv)
+        is_guide, _ = _is_mechanism_or_trivia_video(
+            "海斗2分钟：伊泽瑞尔出装顺序教学",
+            "[00:10] 第一件魔切，第二件视界专注，第三件法穿棒。",
+            "",
+        )
+        self.assertFalse(is_guide)
+
+        # 3) Two-step planned_routes + OR augment + <3 fixed items isolated with discrepancy log
+        spoken = (
+            "[01:15] 没拿到珠光护手或珠光手镯时，第一件魔切，第二件视界专注，第三件法穿棒，第四件大帽，第五件大天使或巫妖。\n"
+            "[02:10] 开局拿到珠光护手或者珠光手镯，AP出盾书、无尽、视界专注、法穿棒、大帽、巫妖。\n"
+            "[02:31] 珠光护手或者珠光手镯也可以走AD，出吸蓝刀、无尽。"
+        )
+        llm_mock = {
+            "is_valid_single_hero_build": True,
+            "champion_name": "伊泽瑞尔",
+            "planned_routes": [
+                {"route_id": 1, "title": "无珠光魔切AP流", "condition": "无珠光护手/珠光手镯时", "time_range": "01:15-01:55"},
+                {"route_id": 2, "title": "珠光AP法爆流", "condition": "珠光护手 或 珠光手镯，AP", "time_range": "02:10-03:16"},
+                {"route_id": 3, "title": "珠光AD暴击流", "condition": "珠光护手 或 珠光手镯，AD", "time_range": "02:31-02:41"},
+            ],
+            "builds": [
+                {
+                    "style_title": "魔切视界AP流",
+                    "time_range": "01:15-01:55",
+                    "required_augment_groups": [],
+                    "required_augments": [],
+                    "route_condition": "无珠光护手/珠光手镯时",
+                    "core_items": ["魔切", "视界专注", "虚空之杖", "灭世者的死亡之帽", "大天使之杖"],
+                    "core_slot_choices": [
+                        {"slot_index": 4, "primary": "大天使之杖", "alt": "巫妖之祸", "note": "第五件大天使或巫妖"}
+                    ],
+                    "evidence_quotes": ["[01:15] 没拿到珠光护手或珠光手镯时，第一件魔切，第二件视界专注，第三件法穿棒，第四件大帽，第五件大天使或巫妖"],
+                },
+                {
+                    "style_title": "珠光AP法爆流",
+                    "time_range": "02:10-03:16",
+                    "required_augment_groups": [["珠光护手", "珠光手镯"]],
+                    "required_augments": ["珠光护手", "珠光手镯"],
+                    "core_items": ["毁坏仪式", "无尽之刃", "视界专注", "虚空之杖", "灭世者的死亡之帽", "巫妖之祸"],
+                    "evidence_quotes": ["[02:10] 开局拿到珠光护手或者珠光手镯，AP出盾书、无尽、视界专注、法穿棒、大帽、巫妖"],
+                },
+                {
+                    "style_title": "珠光AD暴击流",
+                    "time_range": "02:31-02:41",
+                    "required_augment_groups": [["珠光护手", "珠光手镯"]],
+                    "required_augments": ["珠光护手", "珠光手镯"],
+                    "core_items": ["夺萃之镰", "无尽之刃"],
+                    "evidence_quotes": ["[02:31] 珠光护手或者珠光手镯也可以走AD，出吸蓝刀、无尽"],
+                },
+            ],
+        }
+        with patch.object(self.extractor, "_refine_with_optional_llm", return_value=llm_mock):
+            res = self.extractor.analyze_text(
+                title="海斗2分钟：伊泽瑞尔出装教学",
+                transcript=spoken,
+                spoken_transcript=spoken,
+                champion_id_hint="81",
+                source_url="https://www.bilibili.com/video/BV1UTV50001",
+                platform="B站视频实证",
+                video_id="BV1UTV50001",
+                author="夜陨zz",
+                published_date="2026-12-18",
+                llm_config={"provider": "gemini", "api_key": "dummy", "api_url": "http://127.0.0.1:8081"},
+            )
+        self.assertTrue(res.ok)
+        self.assertEqual(len(res.planned_routes), 3)
+        self.assertEqual(len(res.isolated_short_builds), 1)
+        self.assertEqual(res.isolated_short_builds[0]["core_item_names"], ["夺萃之镰", "无尽之刃"])
+        self.assertTrue(len(res.route_discrepancy_log) >= 1)
+        self.assertEqual(res.core_item_names[0], "魔宗")
+        entries = build_creator_playstyle_entries([res])
+        self.assertEqual(len(entries), 2)
+        ap_entry = [e for e in entries if e.get("requiredAugmentGroups")][0]
+        self.assertEqual(ap_entry["requiredAugmentGroups"], [["珠光护手", "珠光手镯"]])
+        self.assertEqual(ap_entry["augmentConditionText"], "珠光护手 或 珠光手镯")
+
+    def test_staged_duplicate_route_detection_and_counterexamples(self):
+        """反例与正例测试：
+        1. 仅单格尾件替换且已并入同格二选一的拆卡 -> 必须被重复卡检查命中；
+        2. 装备先后顺序不同的路线 -> 严禁误判为重复卡（必须分开）；
+        3. 核心符文前提不同的路线 -> 严禁误判为重复卡（必须分开）。
+        """
+        from dongxiuskin.core.mayhem_staged_extractor import StagedMayhemVideoPipeline
+
+        def _mk_route(rid, title, item_pairs, aug_groups=None, slot_choices=None):
+            return {
+                "route_id": rid,
+                "style_title": title,
+                "status": "passed",
+                "required_augment_groups_names": aug_groups or [],
+                "core_items": [
+                    {"slot": i + 1, "itemId": iid, "name": nm, "ts": "00:10"}
+                    for i, (iid, nm) in enumerate(item_pairs)
+                ],
+                "core_slot_choices": slot_choices or [],
+                "situational_options": [],
+            }
+
+        # 正例：路线2仅第6格把大天使换成魔宗，且路线1第6格已含大天使/魔宗二选一 -> 命中重复卡
+        r_base = _mk_route(
+            1,
+            "无虚幻纳什过渡AP卡莎",
+            [("3115", "纳什之牙"), ("3087", "斯塔缇克电刃"), ("2510", "黄昏与黎明"), ("3135", "虚空之杖"), ("3089", "灭世者的死亡之帽"), ("3003", "大天使之杖")],
+            aug_groups=[],
+            slot_choices=[{"slot": 6, "primaryItemId": "3003", "primaryName": "大天使之杖", "altItemId": "3004", "altName": "魔宗"}],
+        )
+        r_single_slot_dup = _mk_route(
+            2,
+            "物转法魔宗收尾AP卡莎",
+            [("3115", "纳什之牙"), ("3087", "斯塔缇克电刃"), ("2510", "黄昏与黎明"), ("3135", "虚空之杖"), ("3089", "灭世者的死亡之帽"), ("3004", "魔宗")],
+            aug_groups=[["物理转魔法"]],
+        )
+        dups = StagedMayhemVideoPipeline.detect_duplicate_routes([r_base, r_single_slot_dup])
+        self.assertEqual(len(dups), 1)
+        self.assertEqual(dups[0]["route_id"], 2)
+        self.assertEqual(dups[0]["duplicate_of_route_id"], 1)
+
+        # 反例1：装备先后顺序不同（黄昏先出 vs 纳什先出）-> 必须分开，不判重复
+        r_order_a = _mk_route(
+            1,
+            "有虚幻直做黄昏",
+            [("2510", "黄昏与黎明"), ("3087", "斯塔缇克电刃"), ("3115", "纳什之牙"), ("3135", "虚空之杖"), ("3089", "灭世者的死亡之帽"), ("3003", "大天使之杖")],
+            aug_groups=[["虚幻武器"]],
+        )
+        r_order_b = _mk_route(
+            2,
+            "无虚幻先出纳什",
+            [("3115", "纳什之牙"), ("3087", "斯塔缇克电刃"), ("2510", "黄昏与黎明"), ("3135", "虚空之杖"), ("3089", "灭世者的死亡之帽"), ("3003", "大天使之杖")],
+            aug_groups=[],
+        )
+        self.assertEqual(StagedMayhemVideoPipeline.detect_duplicate_routes([r_order_a, r_order_b]), [])
+
+        # 反例2：核心符文前提不同（无海克斯 vs 必需海克斯）且非单格同格替换 -> 必须分开，不判重复
+        r_aug_a = _mk_route(
+            1,
+            "常规路线",
+            [("3004", "魔宗"), ("4628", "视界专注"), ("3135", "虚空之杖"), ("3089", "灭世者的死亡之帽")],
+            aug_groups=[],
+        )
+        r_aug_b = _mk_route(
+            2,
+            "珠光路线",
+            [("3004", "魔宗"), ("4628", "视界专注"), ("3135", "虚空之杖"), ("3089", "灭世者的死亡之帽")],
+            aug_groups=[["珠光护手", "珠光手镯"]],
+        )
+        self.assertEqual(StagedMayhemVideoPipeline.detect_duplicate_routes([r_aug_a, r_aug_b]), [])
 
 
 if __name__ == "__main__":

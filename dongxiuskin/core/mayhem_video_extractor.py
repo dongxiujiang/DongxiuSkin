@@ -72,7 +72,10 @@ ITEM_SLANG_TO_NAME: dict[str, str] = {
     "影炎": "影焰",
     "科技枪": "海克斯科技枪刃",
     "大天使": "大天使之杖",
-    "炽天使": "炽天使之拥",
+    "炽天使": "大天使之杖",
+    "炽天使之拥": "大天使之杖",
+    "魔切": "魔宗",
+    "摩切": "魔宗",
     "冰心": "冰霜之心",
     "血铠": "霸王血铠",
     "霸王血凯": "霸王血铠",
@@ -481,6 +484,8 @@ class VideoExtractionResult:
     champion_name: str = ""
     style_name: str = ""
     core_augments: list[str] = field(default_factory=list)
+    required_augment_groups: list[list[str]] = field(default_factory=list)
+    augment_condition_text: str = ""
     core_item_ids: list[str] = field(default_factory=list)
     core_item_names: list[str] = field(default_factory=list)
     skill_order: str = ""
@@ -507,6 +512,9 @@ class VideoExtractionResult:
     is_universal_route: bool = False
     route_condition: str = ""
     published_date: str = ""
+    planned_routes: list[dict[str, Any]] = field(default_factory=list)
+    isolated_short_builds: list[dict[str, Any]] = field(default_factory=list)
+    route_discrepancy_log: list[str] = field(default_factory=list)
     error_code: str = ""
     retryable: bool = False
 
@@ -535,6 +543,8 @@ class VideoExtractionResult:
             "champion_name": self.champion_name,
             "style_name": self.style_name,
             "core_augments": list(self.core_augments),
+            "required_augment_groups": [list(g) for g in (self.required_augment_groups or [])],
+            "augment_condition_text": str(self.augment_condition_text or ""),
             "core_item_ids": list(self.core_item_ids),
             "core_item_names": list(self.core_item_names),
             "skill_order": self.skill_order,
@@ -561,6 +571,9 @@ class VideoExtractionResult:
             "is_universal_route": bool(self.is_universal_route),
             "route_condition": str(self.route_condition or ""),
             "published_date": str(self.published_date or ""),
+            "planned_routes": list(self.planned_routes),
+            "isolated_short_builds": list(self.isolated_short_builds),
+            "route_discrepancy_log": list(self.route_discrepancy_log),
             "error_code": str(self.error_code or ""),
             "retryable": bool(self.retryable),
         }
@@ -608,6 +621,8 @@ class VideoExtractionResult:
             "hotTag": view_txt,
             "summary": self.summary or f"{self.author or 'UP主'}({view_txt})：{self.title}",
             "coreAugments": list(self.core_augments),
+            "requiredAugmentGroups": [list(g) for g in (self.required_augment_groups or [])],
+            "augmentConditionText": str(self.augment_condition_text or _format_augment_groups_text(self.required_augment_groups, self.core_augments)),
             "optionalAugments": list(self.optional_augments),
             "coreItemIds": core_ids,
             "coreStageNote": self.core_stage_note,
@@ -1929,6 +1944,32 @@ class DongxiuSkinMayhemVideoExtractor:
                 error="已过滤自认低胜率娱乐测试/非出装教学视频",
             )
 
+        # v5 规则3：硬拦截机制原理、伤害测试、知识科普类视频（仅收完整出装教学）
+        is_mech_trivia, mech_reason = _is_mechanism_or_trivia_video(norm_title, norm_spoken, norm_ocr)
+        if is_mech_trivia:
+            self._log_build_rejection(video_id, norm_title, "mechanism_or_trivia", mech_reason)
+            return VideoExtractionResult(
+                ok=False,
+                source_url=source_url,
+                platform=platform,
+                video_id=video_id,
+                title=title,
+                author=author,
+                creator_fans=creator_fans,
+                views=views,
+                duration_sec=duration_sec,
+                transcript_source=transcript_source,
+                transcript_text=combined_text,
+                spoken_transcript=norm_spoken[:16000],
+                transcribed_duration_sec=transcribed_duration_sec,
+                burned_in_ocr=(norm_ocr or "")[:6000],
+                champion_id=cid,
+                champion_name=cname,
+                published_date=str(published_date or "").strip(),
+                error=f"已过滤机制原理/伤害测试/知识科普类视频：{mech_reason}",
+                error_code="mechanism_or_trivia",
+            )
+
         # 2) 提取海克斯（简介/置顶省流 + 全片口播 + 硬字幕联合提取）
         augs, aug_quotes = self._extract_augments_with_quotes(norm_title, combined_text)
 
@@ -2002,6 +2043,8 @@ class DongxiuSkinMayhemVideoExtractor:
         llm_style_title = ""
         llm_evidence = ""
         optional_augs: list[str] = []
+        required_aug_groups: list[list[str]] = []
+        augment_cond_text = ""
         time_range = ""
         extra_builds: list[dict[str, Any]] = []
         core_slot_choices: list[dict[str, Any]] = []
@@ -2009,6 +2052,9 @@ class DongxiuSkinMayhemVideoExtractor:
         route_condition: str = ""
         order_incomplete = False
         is_universal_route = False
+        planned_routes: list[dict[str, Any]] = []
+        isolated_short_builds: list[dict[str, Any]] = []
+        route_discrepancy_log: list[str] = []
         risk_flags: list[str] = []
         if author and _SOFT_RISK_AUTHOR_RE.search(author):
             risk_flags.append("soft_author_risk")
@@ -2124,6 +2170,15 @@ class DongxiuSkinMayhemVideoExtractor:
                         cname = str((self.store.champions.get(cid) or {}).get("name") or "")
 
                 raw_builds = refined.get("builds") if isinstance(refined.get("builds"), list) and refined.get("builds") else [refined]
+                for pr_idx, pr_raw in enumerate(refined.get("planned_routes") or [], start=1):
+                    if not isinstance(pr_raw, dict):
+                        continue
+                    planned_routes.append({
+                        "route_id": int(pr_raw.get("route_id") or pr_idx),
+                        "title": str(pr_raw.get("title") or "").strip()[:40],
+                        "condition": str(pr_raw.get("condition") or "").strip()[:80],
+                        "time_range": str(pr_raw.get("time_range") or "").strip()[:40],
+                    })
 
                 # 预计算整条视频原文无调拼音（仅本视频自身文本，严禁跨视频污染！）用于单条套路逐件证据自检
                 raw_ev_text = f"{norm_title}\n{author_written}\n{norm_ocr}\n{norm_spoken}"
@@ -2249,21 +2304,59 @@ class DongxiuSkinMayhemVideoExtractor:
                         detail = f"核心装缺乏本视频原文/拼音/贴图依据: {','.join(ungrounded_items)}"
                         self._log_build_rejection(video_id, b_title, "ungrounded_core_item", detail)
                         return None, detail
-                    # 必需符文必须能在 augments.json 中找到（禁止静默丢弃非法必需符文）
+                    # 必需符文与 OR/AND 分组校验（禁止静默丢弃非法必需符文，支持“任一即可”的 OR 符文组）
+                    raw_groups_input = b_obj.get("required_augment_groups")
                     raw_req_input = b_obj.get("required_augments") or b_obj.get("core_augments") or []
+                    b_req_groups: list[list[str]] = []
                     invalid_req_augs: list[str] = []
-                    for a_raw in raw_req_input:
-                        raw_a = str(a_raw).strip()
-                        if not raw_a:
-                            continue
-                        a_mapped = self._aug_aliases.get(raw_a, AUGMENT_SLANG_TO_NAME.get(raw_a, raw_a))
-                        if a_mapped not in self._valid_aug_names and a_mapped not in self._RANDOMIZER_AUGS:
-                            invalid_req_augs.append(raw_a)
+                    if isinstance(raw_groups_input, list) and raw_groups_input:
+                        for grp_raw in raw_groups_input:
+                            grp_items = grp_raw if isinstance(grp_raw, list) else [grp_raw]
+                            clean_g: list[str] = []
+                            for a_raw in grp_items:
+                                raw_a = str(a_raw).strip()
+                                if not raw_a:
+                                    continue
+                                a_mapped = self._aug_aliases.get(raw_a, AUGMENT_SLANG_TO_NAME.get(raw_a, raw_a))
+                                if a_mapped not in self._valid_aug_names and a_mapped not in self._RANDOMIZER_AUGS:
+                                    invalid_req_augs.append(raw_a)
+                                    continue
+                                if a_mapped in self._valid_aug_names and a_mapped not in self._RANDOMIZER_AUGS and a_mapped not in clean_g:
+                                    clean_g.append(a_mapped)
+                            if clean_g:
+                                b_req_groups.append(clean_g)
+                    else:
+                        for a_raw in raw_req_input:
+                            raw_a = str(a_raw).strip()
+                            if not raw_a:
+                                continue
+                            a_mapped = self._aug_aliases.get(raw_a, AUGMENT_SLANG_TO_NAME.get(raw_a, raw_a))
+                            if a_mapped not in self._valid_aug_names and a_mapped not in self._RANDOMIZER_AUGS:
+                                invalid_req_augs.append(raw_a)
                     if invalid_req_augs:
                         detail = f"必需符文未在 augments.json 中找到: {','.join(invalid_req_augs)}"
                         self._log_build_rejection(video_id, b_title, "invalid_required_augment", detail)
                         return None, detail
-                    b_req_raw = _clean_aug_list(raw_req_input)
+                    if b_req_groups:
+                        b_req_raw = []
+                        for g in b_req_groups:
+                            for a in g:
+                                if a not in b_req_raw:
+                                    b_req_raw.append(a)
+                    else:
+                        b_req_raw = _clean_aug_list(raw_req_input)
+                        if len(b_req_raw) >= 2:
+                            # 通用兜底：若模型未给 required_augment_groups，检查原文是否以“或/或者/任一/还是”连接所有必需符文
+                            or_linked = True
+                            for idx_a in range(len(b_req_raw) - 1):
+                                a1, a2 = b_req_raw[idx_a], b_req_raw[idx_a + 1]
+                                p12 = rf"(?:{re.escape(a1)}[^。！？\n]{{0,6}}(?:或者|或|还是|/|任一)[^。！？\n]{{0,6}}{re.escape(a2)}|{re.escape(a2)}[^。！？\n]{{0,6}}(?:或者|或|还是|/|任一)[^。！？\n]{{0,6}}{re.escape(a1)})"
+                                if not re.search(p12, raw_ev_text):
+                                    or_linked = False
+                                    break
+                            b_req_groups = [list(b_req_raw)] if or_linked else [[a] for a in b_req_raw]
+                        else:
+                            b_req_groups = [[a] for a in b_req_raw]
                     ungrounded_req_augs = [
                         a for a in b_req_raw
                         if not self._aug_has_text_evidence(a, raw_ev_text, raw_ev_pinyin)
@@ -2273,6 +2366,7 @@ class DongxiuSkinMayhemVideoExtractor:
                         self._log_build_rejection(video_id, b_title, "ungrounded_required_augment", detail)
                         return None, detail
                     b_req = b_req_raw
+                    b_aug_cond_text = _format_augment_groups_text(b_req_groups, b_req)
                     b_opt = [
                         a for a in _clean_aug_list(b_obj.get("optional_augments"), exclude=set(b_req))
                         if self._aug_has_text_evidence(a, raw_ev_text, raw_ev_pinyin)
@@ -2287,6 +2381,23 @@ class DongxiuSkinMayhemVideoExtractor:
                         b_route_cond = _extract_conditional_route_prerequisite(
                             b_title, b_stage, b_ev, raw_ev_text
                         )
+                    # v5 规则3：固定装备少于 MIN_FIXED_CORE_ITEMS (3) 件的方案不入候选池，单独隔离并记录原因
+                    if len(b_iids) < MIN_FIXED_CORE_ITEMS:
+                        short_reason = f"固定装备少于{MIN_FIXED_CORE_ITEMS}件（仅{len(b_iids)}件：{' → '.join(b_inames)}），单独隔离"
+                        isolated_short_builds.append({
+                            "style_name": b_title,
+                            "time_range": str(b_obj.get("time_range") or "").strip()[:40],
+                            "core_augments": b_req,
+                            "required_augment_groups": b_req_groups,
+                            "augment_condition_text": b_aug_cond_text,
+                            "route_condition": b_route_cond,
+                            "core_item_ids": b_iids,
+                            "core_item_names": b_inames,
+                            "evidence_quotes": b_ev,
+                            "reason": short_reason,
+                        })
+                        self._log_build_rejection(video_id, b_title, "short_core_items", short_reason)
+                        return None, f"short_core_items:{short_reason}"
                     if not b_req:
                         # 规则5：有前提条件（如“没有CD类海克斯时”）的路线严禁标通用，归入 route_condition
                         if b_route_cond:
@@ -2482,6 +2593,8 @@ class DongxiuSkinMayhemVideoExtractor:
                         "style_name": b_title,
                         "time_range": str(b_obj.get("time_range") or "").strip()[:40],
                         "core_augments": b_req,
+                        "required_augment_groups": b_req_groups,
+                        "augment_condition_text": b_aug_cond_text,
                         "optional_augments": b_opt,
                         "is_universal_route": b_universal,
                         "route_condition": b_route_cond,
@@ -2553,6 +2666,25 @@ class DongxiuSkinMayhemVideoExtractor:
                                         "quote": link_quote,
                                     })
 
+                # v5 规则1：核对全片规划路线数 vs 实际通过门禁套路数，不一致时必须记录原因
+                if planned_routes and len(planned_routes) != len(verified_builds):
+                    non_short_rej = [r for r in rejected_reasons if not r.startswith("short_core_items:")]
+                    summary_disc = (
+                        f"全片规划路线 {len(planned_routes)} 套，实际通过门禁 {len(verified_builds)} 套"
+                        f"（固定装备少于{MIN_FIXED_CORE_ITEMS}件单独隔离 {len(isolated_short_builds)} 套，"
+                        f"其他门禁拒收 {len(non_short_rej)} 套）"
+                    )
+                    route_discrepancy_log.append(summary_disc)
+                    for sb in isolated_short_builds:
+                        route_discrepancy_log.append(f"[隔离] {sb.get('style_name') or '未命名路线'}: {sb.get('reason')}")
+                    for nr in non_short_rej[:5]:
+                        route_discrepancy_log.append(f"[拒收] {nr}")
+                    if len(raw_builds) < len(planned_routes):
+                        route_discrepancy_log.append(
+                            f"[提取不足] 模型规划 {len(planned_routes)} 套但仅输出 {len(raw_builds)} 套 builds"
+                        )
+                    self._log_build_rejection(video_id, norm_title, "route_count_mismatch", "；".join(route_discrepancy_log))
+
                 if not verified_builds:
                     rej_msg = "；".join(rejected_reasons[:3]) or "所有套路均未通过逐件原文证据自检门禁"
                     return VideoExtractionResult(
@@ -2577,11 +2709,17 @@ class DongxiuSkinMayhemVideoExtractor:
                         pasted_item_names=list(pasted_names[:6]),
                         hud_item_names=list(hud_names[:6]),
                         risk_flags=risk_flags,
+                        published_date=str(published_date or "").strip(),
+                        planned_routes=planned_routes,
+                        isolated_short_builds=isolated_short_builds,
+                        route_discrepancy_log=route_discrepancy_log,
                         error=f"单套路证据自检拒收：{rej_msg}",
                     )
 
                 vb0 = verified_builds[0]
                 augs = vb0["core_augments"]
+                required_aug_groups = list(vb0.get("required_augment_groups") or [])
+                augment_cond_text = str(vb0.get("augment_condition_text") or "")
                 optional_augs = vb0["optional_augments"]
                 is_universal_route = bool(vb0.get("is_universal_route"))
                 route_condition = str(vb0.get("route_condition") or "")
@@ -2673,6 +2811,8 @@ class DongxiuSkinMayhemVideoExtractor:
             champion_name=cname,
             style_name=style_name,
             core_augments=augs,
+            required_augment_groups=required_aug_groups,
+            augment_condition_text=augment_cond_text,
             optional_augments=optional_augs,
             core_item_ids=item_ids[:6],
             core_item_names=item_names[:6],
@@ -2698,6 +2838,9 @@ class DongxiuSkinMayhemVideoExtractor:
             is_universal_route=is_universal_route,
             route_condition=route_condition,
             published_date=str(published_date or "").strip(),
+            planned_routes=planned_routes,
+            isolated_short_builds=isolated_short_builds,
+            route_discrepancy_log=route_discrepancy_log,
         )
 
     _SINGLE_CHAR_CHAMP_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
@@ -3191,8 +3334,14 @@ class DongxiuSkinMayhemVideoExtractor:
             "请综合下方四路完整证据：【1. 视频简介与UP主置顶省流(作者手写最权威)】、【2. 整条视频0:00~片尾完整博主口播语音转写(含时间戳)】、"
             "【3. 整条视频画面高清硬字幕RapidOCR(校正口播同音字)】、【4. 画面贴图/时间轴HUD装备栏(仅作辅证)】，100%忠实提取该视频真正讲解的单英雄套路。\n\n"
             "【铁律红线】：\n"
+            "0. 【先通读全片列方案，再逐套提取（两步强制法）】：先从 [00:00] 通读到片尾，把视频中提到的**每一套不同条件/路线的出装方案**完整列入 `planned_routes`（含路线序号 `route_id`、简短标题 `title`、触发条件 `condition`、对应时间段 `time_range`），然后再按 `planned_routes` 一一对应在 `builds` 中提取每套的完整装备与条件！即使某条支线在视频里只讲了 2 件装备（少于 3 件），也必须如实列入 `planned_routes` 和 `builds`（严禁凭空编造第 3 件），交由程序门禁统一单独隔离并记录差异。\n"
             "1. 白名单约束：海克斯与装备只能从下方【合法白名单】中选择标准全称，严禁编造。\n"
-            "2. 海克斯取消数量上限但必须严格分层：分为 `required_augments`（成型必需/流派核心符文）与 `optional_augments`（拿到也不错的适配/补短板符文，例如口播说“看看你缺什么/可以留意/可以考虑”的符文必须放入 `optional_augments` 而非 `required_augments`），绝不含“质变/潘多拉”等随机变形器，绝不含片头口癖（拯救/大力/残忍），不混入旁提流派。\n"
+            "2. 海克斯取消数量上限且必须严格区分「同时必需(AND)」与「任一即可(OR)」：\n"
+            "   - `required_augment_groups`（二维数组，必填）：外层表示**同时必需(AND)**，内层数组表示**任一即可(OR)**！\n"
+            "     - 例1：口播说「开局拿到珠光护手或者珠光手镯」→ 必须写成 `\"required_augment_groups\": [[\"珠光护手\", \"珠光手镯\"]]`（任一即可），**严禁**写成 `[[\"珠光护手\"], [\"珠光手镯\"]]`（那代表同时必需）！\n"
+            "     - 例2：口播说「必须同时拿到A和B」→ `\"required_augment_groups\": [[\"A\"], [\"B\"]]`。\n"
+            "     - 例3：路线条件是「没拿到某海克斯时」（如没拿到珠光护手/珠光手镯）→ `required_augment_groups` 留空 `[]`，把前提写入 `route_condition`（如 `\"无珠光护手/珠光手镯时\"`），且严禁标 `is_universal_route: true`！\n"
+            "   - `required_augments`：展开后的必需海克斯全称列表（与 `required_augment_groups` 一致）；`optional_augments`：拿到也不错的适配/补短板符文（如“看看你缺什么/可以留意/可以考虑”）。绝不含“质变/潘多拉”等随机变形器，绝不含片头口癖（拯救/大力/残忍），不混入旁提流派。\n"
             "3. 【核心必出成装 `core_items`、同一格二选一 `core_slot_choices` 与看阵容可选装 `situational_options` 严格规则】（最关键！）：\n"
             "   - `core_items`（1~6件成装）：**严格按博主口播原句报出的先后顺序排列**！绝不凭主观改换先后顺序（如口播说「装备推荐：荒野箭、攻速鞋、毁坏仪式、死亡之舞、破败、大穿」，就必须严格按这 6 件先后顺序输出）。\n"
             "   - **固定出装支持「同一格二选一」（`core_slot_choices`），且必须严格对应口播原句的同定位替换关系，绝不能跨定位错配！** 例如博主说「拿秘冲选绿叉、没拿秘冲把绿叉换成荒野箭」，则第 1 格（`slot_index: 0`）必须写入 `core_slot_choices`：`幻影之舞` ↔ `育恩塔尔荒野箭`（绝不是荒野箭替代毁坏仪式！）。**定位说明铁律：`note` 与 `condition` 必须如实保留原句中给出的定位取舍（例如原句提到便宜/快速成型/堆攻速 vs 数值更高/补伤害/补容错），但严格限于原句实际说过的内容，原文没提过的定位（攻速/伤害/容错等）严禁模型自行脑补！****注意：「先出A再出B，也可以先出B再出A」属于两件都要出的先后顺序互换，绝不是同格二选一，严禁写入 `core_slot_choices`！**\n"
@@ -3207,7 +3356,11 @@ class DongxiuSkinMayhemVideoExtractor:
             "4. 【同英雄多流派拆卡 vs 单套路分章节防误拆铁律】：只有当同一条视频围绕目标英雄讲解了 2~4 套**真正独立成型的不同流派**（例如「AP Poke 流」vs「AD 暴击流」，或「A核心海克斯完整路线」vs「B核心海克斯完整路线」）时，才在 `builds` 数组中拆成多个独立对象，且每个对象必须填齐对应的 `time_range`、本路线专属 `required_augments`、`core_stage_note` 与 `evidence_quotes`。**严禁把同一套路的“片头引子/第1件对比段”与“后半段完整出装顺序/海克斯分章节讲解”误拆成两条残缺的 build！** 若视频前半段只对比了第1件二选一（如某海克斯出A、没拿到换B），后半段（如 01:30 之后）才依次报出第2~4件完整成装，必须**合并为同一套完整出装**，把全片讲到的第1~6件固定成装按顺序收全并把第1件差异写入 `core_slot_choices`，绝不允许按章节把第2~4件核心装切丢！\n"
             "5. 国服海斗黑话与同音字强制对照：盾书/盾叔/遁数/毁灭仪式=毁坏仪式（注意：在亚索/永恩/绿叉/护盾语境下“暴击书/暴击数”=毁坏仪式，在AP法师语境下“暴击书”=影焰），15(出装语境)/死舞=死亡之舞，绿叉/率差=幻影之舞，大穿/轻语=多米尼克领主的致意，重伤弓=凡性的提醒，绿甲/真分=振奋盔甲，蓝盾=兰顿之兆，水银(非鞋)=水银弯刀，荒野剑/荒野箭/幻眼剑=育恩塔尔荒野箭，推推棒=海克斯科技火箭腰带，帽子/大帽=灭世者的死亡之帽，法穿/法穿棒=虚空之杖，影焰=影焰，黑火/火炬=黯炎火炬，面具=兰德里的折磨，钢=心之钢，迅刃=纳沃利烁刃，公理=公理圆弧；彗星治疗/灰形治疗=会心治疗，暗影积分=暗影疾奔，秘冲/密冲/秘书冲拳/秘书同学=秘术冲拳，交响乐=战争交响乐，魔转物=魔法转物理，物转法=物理转魔法，大老婆/大脑和=大法师，居家办公=作弊：我能回城！。\n"
             "6. 技能加点（严禁推测）：同时检查口播转写（源2）与画面硬字幕OCR（源3）及简介（源1），只要任意一处明确提到加点或主升技能（含对阵分支，如“主Q副E”“主W”“长手多主E副W / 近战多主E副Q”、“只学1级E · 主Q”），必须准确提取并写入 `skill_order`；若所有来源均未提及加点，必须留空字符串 \"\"，严禁凭常识自行推测！\n"
-            "7. 质量准入与容忍边界（只收教学推荐，拒收单局实况）：**只收录「英雄与符文搭配形成玩法」的结构化出装教学推荐视频**！凡属单局实况录像、针对某一局随机刷到的符文做的局内解说/娱乐爽局（如「宝宝我们今天来玩XX」「这把开局拿下XX」「第三件直接掏出无尽」「我踏前斩被打断了」等第一人称单局复盘），以及金铲铲/云顶、搞笑剧情/唱歌、纯操作集锦、或口播+简介+硬字幕全程未讲具体成装顺序的视频，**一律设 `is_valid_single_hero_build: false` 并在 `reject_reason` 注明原因**！\n\n"
+            "7. 质量准入与容忍边界（只收教学推荐，拒收单局实况与机制科普/伤害测试）：**只收录「英雄与符文搭配形成玩法」的结构化出装教学推荐视频**！凡属：\n"
+            "   - 单局实况录像、针对某一局随机刷到的符文做的局内解说/娱乐爽局（如「宝宝我们今天来玩XX」「这把开局拿下XX」「第三件直接掏出无尽」等第一人称单局复盘）；\n"
+            "   - **机制原理讲解、伤害测试/数值对比、冷知识科普、技能/装备触发机制科研**（未给出完整成装出装顺序教学）；\n"
+            "   - 金铲铲/云顶、搞笑剧情/唱歌、纯操作集锦、或口播+简介+硬字幕全程未讲具体成装顺序的视频；\n"
+            "   **一律设 `is_valid_single_hero_build: false` 并在 `reject_reason` 注明原因**！\n\n"
             f"参考英雄：{cname or '未知'}\n"
             f"视频标题：{title}\n"
             f"【源1 视频简介与UP主置顶省流】：{description or '无'}\n"
@@ -3218,7 +3371,9 @@ class DongxiuSkinMayhemVideoExtractor:
             f"【合法海斗成装白名单】：{', '.join(valid_items_list)}\n\n"
             '严格输出纯 JSON（不要 markdown）：'
             '{"is_valid_single_hero_build":true,"reject_reason":"","champion_name":"标准英雄名",'
-            '"builds":[{"style_title":"简明流派标题(14字内)","time_range":"00:00-01:20",'
+            '"planned_routes":[{"route_id":1,"title":"路线简短标题","condition":"该路线触发条件","time_range":"00:30-01:20"}],'
+            '"builds":[{"style_title":"简明流派标题(14字内)","time_range":"00:30-01:20",'
+            '"required_augment_groups":[["任一即可海克斯A","任一即可海克斯B"]],'
             '"required_augments":["成型必需核心海克斯"],'
             '"optional_augments":["拿到也不错的适配海克斯"],'
             '"core_stage_note":"出门装/卖鞋/前N件固定节奏说明(无则空字符串)",'
@@ -4333,6 +4488,8 @@ def build_creator_playstyle_entries(
                 style_name=str(eb.get("style_name") or ""),
                 core_augments=list(eb.get("core_augments") or []),
                 optional_augments=list(eb.get("optional_augments") or []),
+                required_augment_groups=[list(g) for g in (eb.get("required_augment_groups") or [])],
+                augment_condition_text=str(eb.get("augment_condition_text") or ""),
                 core_item_ids=list(eb.get("core_item_ids") or []),
                 core_item_names=list(eb.get("core_item_names") or []),
                 situational_options=list(eb.get("situational_options") or []),
@@ -4496,6 +4653,12 @@ def build_creator_playstyle_entries(
                 entry["whenToUse"] = re.sub(r"^【通用[^】]*】[^·]*·?\s*", f"【{route_cond}】 · ", entry["whenToUse"])
         if getattr(r, "published_date", ""):
             entry["publishDate"] = str(r.published_date)
+        req_grps = list(getattr(r, "required_augment_groups", None) or [])
+        aug_cond_s = str(getattr(r, "augment_condition_text", "") or _format_augment_groups_text(req_grps, r.core_augments))
+        if req_grps:
+            entry["requiredAugmentGroups"] = [list(g) for g in req_grps]
+        if aug_cond_s:
+            entry["augmentConditionText"] = aug_cond_s
 
         name_by_iid = dict(zip(r.core_item_ids, r.core_item_names))
         clean_set = set(clean_iids)
@@ -5194,17 +5357,25 @@ def fetch_bilibili_creator_fans(bvid: str, timeout: float = 8.0) -> tuple[int | 
 
 
 def _card_stability_signature(card: dict[str, Any]) -> dict[str, Any]:
-    """Extract normalized stability key fields (fixed items with order + required augments)."""
+    """Extract normalized stability key fields (fixed items with order + required augments + OR/AND groups)."""
     core_ids = [str(x).strip() for x in (card.get("coreItemIds") or []) if str(x).strip()]
     core_names = [str(x).strip() for x in (card.get("coreItems") or []) if str(x).strip()]
     req_augs = sorted(
         {str(x).strip() for x in (card.get("coreAugments") or card.get("requiredAugments") or []) if str(x).strip()}
     )
+    raw_grps = card.get("requiredAugmentGroups") or []
+    if isinstance(raw_grps, list) and raw_grps:
+        norm_grps = sorted(
+            [sorted({str(a).strip() for a in g if str(a).strip()}) for g in raw_grps if isinstance(g, list) and any(str(a).strip() for a in g)]
+        )
+    else:
+        norm_grps = [[a] for a in req_augs]
     return {
         "name": str(card.get("name") or "").strip(),
         "coreItemIds": core_ids,
         "coreItems": core_names,
         "coreAugments": req_augs,
+        "requiredAugmentGroups": norm_grps,
     }
 
 
@@ -5265,6 +5436,14 @@ def evaluate_extraction_stability(
                 "run1": a["coreAugments"],
                 "run2": b["coreAugments"],
             })
+        elif a["requiredAugmentGroups"] != b["requiredAugmentGroups"]:
+            reasons.append(f"卡#{idx + 1}必需符文逻辑(或/且)不一致")
+            mismatches.append({
+                "cardIndex": idx,
+                "field": "requiredAugmentGroups",
+                "run1": a["requiredAugmentGroups"],
+                "run2": b["requiredAugmentGroups"],
+            })
     if mismatches:
         return {
             "stable": False,
@@ -5283,6 +5462,62 @@ def evaluate_extraction_stability(
 
 
 MIN_VIDEO_PUBLISH_DATE = "2026-06-22"
+MIN_FIXED_CORE_ITEMS = 3
+
+_MECHANISM_TRIVIA_TITLE_RE = re.compile(
+    r"(?:机制(?:原理|解析|测试|科普)|伤害(?:测试|对比|计算|实测)|(?:知识|冷知识)?科普|"
+    r"实测(?:对比|数据)|哪个伤害更?高|谁伤害更?高|到底出哪个|数值(?:测试|对比)|冷知识|原理(?:解析|讲解))"
+)
+_MECHANISM_TRIVIA_BODY_RE = re.compile(
+    r"(?:测一下伤害|伤害测试|伤害对比|测试一下.{0,12}(?:伤害|机制|触发)|训练营.{0,10}测|"
+    r"木桩.{0,10}测|冷知识|机制原理|科普一下|到底能不能触发|能不能触发.{0,8}机制|实验一下|做个测试)"
+)
+_FULL_BUILD_GUIDE_RE = re.compile(
+    r"(?:出装公式|出装顺序|出装教学|完整出装|六神装|第一件.{0,60}第二件.{0,60}第三件)"
+)
+
+
+def _format_augment_groups_text(
+    groups: list[list[str]] | None,
+    flat_augs: list[str] | None = None,
+) -> str:
+    """Format required_augment_groups into human-readable AND/OR text (e.g. '珠光护手 或 珠光手镯')."""
+    clean_groups = [
+        [str(a).strip() for a in g if str(a).strip()]
+        for g in (groups or [])
+        if isinstance(g, list) and any(str(a).strip() for a in g)
+    ]
+    if clean_groups:
+        parts: list[str] = []
+        for g in clean_groups:
+            if len(g) > 1:
+                inner = " 或 ".join(g)
+                parts.append(f"({inner})" if len(clean_groups) > 1 else inner)
+            else:
+                parts.append(g[0])
+        return " + ".join(parts)
+    clean_flat = [str(a).strip() for a in (flat_augs or []) if str(a).strip()]
+    return " + ".join(clean_flat)
+
+
+def _is_mechanism_or_trivia_video(
+    title: str,
+    spoken_transcript: str,
+    burned_in_ocr: str,
+) -> tuple[bool, str]:
+    """v5 Rule 3: Reject mechanism principle, damage test, and knowledge trivia videos."""
+    t = str(title or "")
+    body = f"{spoken_transcript or ''} {burned_in_ocr or ''}"
+    combined = f"{t} {body}"
+    has_full_guide = bool(_FULL_BUILD_GUIDE_RE.search(combined))
+    if _MECHANISM_TRIVIA_TITLE_RE.search(t) and not has_full_guide:
+        return True, "标题为机制原理/伤害测试/知识科普类（非完整出装教学）"
+    body_hits = _MECHANISM_TRIVIA_BODY_RE.findall(body)
+    if len(body_hits) >= 2 and not has_full_guide:
+        return True, f"正文为机制测试/伤害对比/科普类（命中：{','.join(body_hits[:2])}）"
+    if re.search(r"(?:科研|机制|触发|叠层|上限|原理)", t) and len(body_hits) >= 1 and not has_full_guide:
+        return True, "科研/机制验证类视频（未包含完整三件套出装顺序教学）"
+    return False, ""
 
 _SINGLE_MATCH_TITLE_RE = re.compile(
     r"(?:当你(?:玩|的)?[^，,。！!]{1,12}拿到(?:了)?|开局拿下|这把[^，,。！!]{1,12}太爽|什么叫你[^，,。！!]{1,12}一[枪箭拳]|玩的最爽的一把)"
