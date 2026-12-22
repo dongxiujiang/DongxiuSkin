@@ -356,6 +356,7 @@ def _run_webengine_batch_probe(
           if (Array.isArray(obj.aweme_list)) obj.aweme_list.forEach(ingestAweme);
           if (Array.isArray(obj.data)) obj.data.forEach(ingestAweme);
           if (obj.data && Array.isArray(obj.data.aweme_list)) obj.data.aweme_list.forEach(ingestAweme);
+          if (obj.aweme_detail) ingestAweme(obj.aweme_detail);
         } catch (e) {}
       }
       const origFetch = window.fetch;
@@ -363,7 +364,7 @@ def _run_webengine_batch_probe(
         window.fetch = function() {
           const u = String(arguments[0] && (arguments[0].url || arguments[0]) || '');
           return origFetch.apply(this, arguments).then(resp => {
-            if (u.includes('/aweme/v1/web/search/') || u.includes('/aweme/v1/web/general/search/') || u.includes('/aweme/v1/web/aweme/post/')) {
+            if (u.includes('/aweme/v1/web/search/') || u.includes('/aweme/v1/web/general/search/') || u.includes('/aweme/v1/web/aweme/post/') || u.includes('/aweme/v1/web/aweme/detail/')) {
               try { resp.clone().text().then(parsePayload).catch(() => {}); } catch (e) {}
             }
             return resp;
@@ -378,7 +379,7 @@ def _run_webengine_batch_probe(
       };
       XMLHttpRequest.prototype.send = function() {
         const u = this.__dx_u || '';
-        if (u.includes('/aweme/v1/web/search/') || u.includes('/aweme/v1/web/general/search/') || u.includes('/aweme/v1/web/aweme/post/')) {
+        if (u.includes('/aweme/v1/web/search/') || u.includes('/aweme/v1/web/general/search/') || u.includes('/aweme/v1/web/aweme/post/') || u.includes('/aweme/v1/web/aweme/detail/')) {
           this.addEventListener('load', function() {
             try { if (typeof this.responseText === 'string') parsePayload(this.responseText); } catch (e) {}
           });
