@@ -220,9 +220,16 @@ def fetch_douyin_creators_batch_subprocess(
         ]
         if interactive_verify:
             cmd.append("--interactive-verify")
+        sub_env = None
+        if interactive_verify:
+            import os as _os
+
+            sub_env = dict(_os.environ)
+            sub_env.pop("QT_QPA_PLATFORM", None)
         proc = subprocess.run(
             cmd,
             cwd=str(repo_root),
+            env=sub_env,
             capture_output=True,
             text=True,
             encoding="utf-8",
@@ -259,22 +266,12 @@ def fetch_douyin_creators_batch_subprocess(
 
 
 def unlock_douyin_verify_interactive(data_dir: Path | str, sample_url: str = "") -> bool:
-    """仅在用户主动点击「抖音滑块解锁」时运行一次可见验证会话，复用已有登录态并持久化 xmst/secsdk 风控令牌。"""
+    """仅在用户主动点击「抖音滑块解锁」时运行一次可见验证会话，复用已有登录态并持久化 dy_web_profile 与风控令牌。"""
     data_path = Path(data_dir)
     target = sample_url.strip()
     if not target:
-        pool_p = data_path / "creator_pool.json"
-        if pool_p.exists():
-            try:
-                cfg = json.loads(pool_p.read_text(encoding="utf-8"))
-                for c in (cfg.get("creators") or []):
-                    u = str(c.get("channel_url") or "")
-                    if c.get("enabled") and "douyin.com" in u:
-                        target = u
-                        break
-            except Exception:
-                pass
-    target = target or "https://www.douyin.com/"
+        # 优先使用抖音搜索页完成滑块解锁，因为抖音搜索页风控高于主页，解锁搜索页后主页与站内搜索可同时免验复用
+        target = "https://www.douyin.com/search/%E6%B5%B7%E5%85%8B%E6%96%AF%E5%A4%A7%E4%B9%B1%E6%96%97?type=video"
     res = fetch_douyin_creators_batch_subprocess([target], data_path, max_videos=6, timeout_sec=120.0, interactive_verify=True)
     return bool(res.get(target))
 
@@ -302,26 +299,110 @@ def _run_webengine_batch_probe(
     QNetworkProxyFactory.setUseSystemConfiguration(False)
     app = QApplication.instance() or QApplication([])
     profile = QWebEngineProfile("dxskin_dy_batch")
+    if profile_dir:
+        try:
+            abs_pdir = Path(profile_dir).resolve()
+            abs_pdir.mkdir(parents=True, exist_ok=True)
+            profile.setPersistentStoragePath(str(abs_pdir))
+            profile.setCachePath(str(abs_pdir / "cache"))
+            profile.setPersistentCookiesPolicy(QWebEngineProfile.PersistentCookiesPolicy.ForcePersistentCookies)
+        except Exception:
+            pass
     profile.setHttpUserAgent(_DESKTOP_UA)
 
     saved_ls = (load_douyin_local_storage(data_dir).get("storage") or {})
+    ls_init_js = ""
     if saved_ls:
-        inj = QWebEngineScript()
-        inj.setName("dxskin_dy_ls_inject")
-        inj.setInjectionPoint(QWebEngineScript.InjectionPoint.DocumentCreation)
-        inj.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
-        inj.setRunsOnSubFrames(False)
-        inj.setSourceCode(
+        ls_init_js = (
             f"try {{ if (location.hostname.endsWith('douyin.com')) {{ const d = {json.dumps(saved_ls, ensure_ascii=False)}; "
             "for (const [k, v] of Object.entries(d)) { localStorage.setItem(k, v); } } } catch (e) {}"
         )
-        profile.scripts().insert(inj)
+    # 注入抖音原生 XHR/fetch 响应拦截器：自动接住浏览器原生带签名的搜索/主页 JSON（含精确标题、作者、点赞、时长）
+    hook_js = r"""
+    (() => {
+      if (window.__dx_dy_hooked) return;
+      window.__dx_dy_hooked = true;
+      window.__dx_dy_search_items = [];
+      const seen = new Set();
+      function ingestAweme(it) {
+        if (!it || typeof it !== 'object') return;
+        const aw = it.aweme_info || it;
+        const id = String(aw.aweme_id || '').trim();
+        if (!id || !/^\d{15,22}$/.test(id) || seen.has(id)) return;
+        const desc = String(aw.desc || '').trim();
+        const author = String((aw.author && aw.author.nickname) || '').trim();
+        const ct = Number(aw.create_time || 0);
+        const st = aw.statistics || {};
+        const views = Number(st.digg_count || st.play_count || 0);
+        const dur = Math.round(Number((aw.video && aw.video.duration) || aw.duration || 0) / 1000);
+        const playUrls = (aw.video && aw.video.play_addr && Array.isArray(aw.video.play_addr.url_list)) ? aw.video.play_addr.url_list : [];
+        const mediaUrl = playUrls.length > 0 ? String(playUrls[0]).replace('/playwm/', '/play/') : '';
+        seen.add(id);
+        window.__dx_dy_search_items.push({
+          id: id,
+          url: 'https://www.douyin.com/video/' + id,
+          title: desc,
+          author: author,
+          create_time: ct,
+          views: views,
+          duration_sec: dur,
+          media_url: mediaUrl
+        });
+      }
+      function parsePayload(txt) {
+        try {
+          const obj = JSON.parse(txt);
+          if (!obj || typeof obj !== 'object') return;
+          if (Array.isArray(obj.aweme_list)) obj.aweme_list.forEach(ingestAweme);
+          if (Array.isArray(obj.data)) obj.data.forEach(ingestAweme);
+          if (obj.data && Array.isArray(obj.data.aweme_list)) obj.data.aweme_list.forEach(ingestAweme);
+        } catch (e) {}
+      }
+      const origFetch = window.fetch;
+      if (origFetch) {
+        window.fetch = function() {
+          const u = String(arguments[0] && (arguments[0].url || arguments[0]) || '');
+          return origFetch.apply(this, arguments).then(resp => {
+            if (u.includes('/aweme/v1/web/search/') || u.includes('/aweme/v1/web/general/search/') || u.includes('/aweme/v1/web/aweme/post/')) {
+              try { resp.clone().text().then(parsePayload).catch(() => {}); } catch (e) {}
+            }
+            return resp;
+          });
+        };
+      }
+      const origOpen = XMLHttpRequest.prototype.open;
+      const origSend = XMLHttpRequest.prototype.send;
+      XMLHttpRequest.prototype.open = function(m, u) {
+        this.__dx_u = String(u || '');
+        return origOpen.apply(this, arguments);
+      };
+      XMLHttpRequest.prototype.send = function() {
+        const u = this.__dx_u || '';
+        if (u.includes('/aweme/v1/web/search/') || u.includes('/aweme/v1/web/general/search/') || u.includes('/aweme/v1/web/aweme/post/')) {
+          this.addEventListener('load', function() {
+            try { if (typeof this.responseText === 'string') parsePayload(this.responseText); } catch (e) {}
+          });
+        }
+        return origSend.apply(this, arguments);
+      };
+    })();
+    """
+    inj = QWebEngineScript()
+    inj.setName("dxskin_dy_ls_and_hook")
+    inj.setInjectionPoint(QWebEngineScript.InjectionPoint.DocumentCreation)
+    inj.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
+    inj.setRunsOnSubFrames(False)
+    inj.setSourceCode(ls_init_js + "\n" + hook_js)
+    profile.scripts().insert(inj)
 
     captured_cookies: dict[tuple[str, str, str], AuthCookieItem] = {}
     store = profile.cookieStore()
+    _SKIP_WAF_COOKIES = {"__ac_nonce", "__ac_signature", "__ac_referer", "mstoken"}
     if cookie_path.exists():
         for c in load_netscape_cookies(cookie_path):
             if "douyin.com" not in c.domain.lower():
+                continue
+            if c.name.lower() in _SKIP_WAF_COOKIES:
                 continue
             qc = QNetworkCookie(c.name.encode("utf-8"), c.value.encode("utf-8"))
             qc.setDomain(c.domain)
@@ -355,13 +436,33 @@ def _run_webengine_batch_probe(
     store.cookieAdded.connect(_on_cookie_added)
 
     view = QWebEngineView()
-    view.setWindowTitle("抖音安全验证 — 请手动滑动完成一次验证，通过后自动关闭并继续抓取")
-    view.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen, True)
-    view.resize(1200, 780)
+    view.setWindowTitle("抖音安全验证 — 请手动滑动完成一次验证，通过后自动保存风控令牌并关闭")
+    if interactive_verify:
+        view.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint, True)
+    else:
+        view.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen, True)
+    view.resize(1120, 760)
     page = QWebEnginePage(profile, view)
     page.setAudioMuted(True)
     view.setPage(page)
-    view.show()
+
+    def _force_bring_to_front() -> None:
+        view.showNormal()
+        view.raise_()
+        view.activateWindow()
+        if sys.platform == "win32":
+            try:
+                import ctypes
+                hwnd = int(view.winId())
+                ctypes.windll.user32.ShowWindow(hwnd, 9)  # SW_RESTORE (破除父进程 SW_HIDE 继承)
+                ctypes.windll.user32.SetForegroundWindow(hwnd)
+            except Exception:
+                pass
+
+    if interactive_verify:
+        _force_bring_to_front()
+    else:
+        view.show()
 
     # 首次等待 450ms 确保 Cookie 异步写入完成
     settle = QEventLoop()
@@ -382,6 +483,10 @@ def _run_webengine_batch_probe(
       const apiItems = Array.isArray(window.__dx_dy_api_items) ? window.__dx_dy_api_items : [];
       if (apiItems.length > 0) {
         return JSON.stringify({ is_verify: false, title: title, items: apiItems, ls: lsDump, via: 'api' });
+      }
+      const searchItems = Array.isArray(window.__dx_dy_search_items) ? window.__dx_dy_search_items : [];
+      if (searchItems.length > 0) {
+        return JSON.stringify({ is_verify: false, title: title, items: searchItems, ls: lsDump, via: 'xhr_search' });
       }
       const container =
         document.querySelector('[data-e2e="user-post-list"]') ||
@@ -407,14 +512,17 @@ def _run_webengine_batch_probe(
 
     results: dict[str, list[dict[str, Any]]] = {}
     scroll_rounds = 0 if limit <= 18 else min(14, (limit // 12) + 2)
-    base_timeout_ms = 12000 + scroll_rounds * 1500
-    shown_for_verify = False
+    base_timeout_ms = (90000 if interactive_verify else 12000) + scroll_rounds * 1500
+    shown_for_verify = bool(interactive_verify)
 
     def _set_visible_for_user(visible: bool) -> None:
         nonlocal shown_for_verify
         if visible == shown_for_verify:
             return
         shown_for_verify = visible
+        if not visible and interactive_verify:
+            view.hide()
+            return
         view.hide()
         view.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen, not visible)
         view.show()
@@ -512,13 +620,16 @@ def _run_webengine_batch_probe(
                     else:
                         st["stale"] = 0
                         st["last_cnt"] = cur_cnt
-                    if st["stale"] >= 2:
+                    if st["stale"] >= 4:
                         pt.stop()
                         if lp.isRunning():
                             lp.quit()
                         return
                     st["done_scrolls"] += 1
-                    page.runJavaScript("window.scrollBy(0, 2600);")
+                    page.runJavaScript(
+                        "window.scrollBy(0, 2600);"
+                        "try{document.querySelectorAll('div').forEach(el=>{if(el.scrollHeight>el.clientHeight+400&&el.clientHeight>300)el.scrollTop+=2600;});}catch(e){}"
+                    )
             page.runJavaScript(js, _on_js)
 
         poll_timer.timeout.connect(_check_dom)
@@ -543,8 +654,11 @@ def _run_webengine_batch_probe(
                             "id": str(item.get("id") or ""),
                             "url": str(item.get("url") or ""),
                             "title": str(item.get("title") or "").strip(),
+                            "author": str(item.get("author") or "").strip(),
+                            "create_time": int(item.get("create_time") or 0),
                             "view_count": int(item.get("views") or 0),
                             "duration": int(item.get("duration_sec") or 0),
+                            "media_url": str(item.get("media_url") or ""),
                         })
                     else:
                         raw_txt = str(item.get("raw") or "")
