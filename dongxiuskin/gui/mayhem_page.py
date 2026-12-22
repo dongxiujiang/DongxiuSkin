@@ -1455,9 +1455,28 @@ class MayhemExplorerPage(QWidget):
             ch1.addWidget(btn_apply)
             cl.addLayout(ch1)
 
-            # 第 2 行：来源 / 热门标签 / 匹配符文胶囊
+            # 第 2 行：已核对/未核对标记 + 来源 / 热门标签 / 匹配符文胶囊
             ch2 = QHBoxLayout()
             ch2.setSpacing(5)
+            is_uv = bool(getattr(ps, "user_verified", False))
+            lbl_uv = QLabel("✓ 已核对" if is_uv else "未核对", card)
+            lbl_uv.setToolTip(
+                "你已人工核对并确认的套路（优先显示）"
+                if is_uv
+                else "尚未经你人工核对的套路（仅供参考）"
+            )
+            if is_uv:
+                lbl_uv.setStyleSheet(
+                    "color: #047857; background: rgba(16,185,129,28); border: 1px solid rgba(16,185,129,110); "
+                    "padding: 1px 6px; border-radius: 5px; font-size: 10px; font-weight: 700;"
+                )
+            else:
+                lbl_uv.setStyleSheet(
+                    "color: #92400e; background: rgba(245,158,11,20); border: 1px solid rgba(245,158,11,90); "
+                    "padding: 1px 6px; border-radius: 5px; font-size: 10px; font-weight: 700;"
+                )
+            ch2.addWidget(lbl_uv)
+
             if "抖音·B站" in ps.source:
                 src_col, src_bg = "#ea580c", "rgba(234,88,12,24)"
             elif "抖音" in ps.source:

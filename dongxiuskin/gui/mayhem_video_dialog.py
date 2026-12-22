@@ -146,9 +146,12 @@ class MayhemVideoExtractDialog(QDialog):
         form.setSpacing(8)
 
         self.ed_name = QLineEdit(form_card)
+        self.ed_name.setPlaceholderText("提取后自动填入，也可手动输入套路名")
+        self.ed_name.textChanged.connect(self._update_save_enabled)
         self.ed_augs = QLineEdit(form_card)
+        self.ed_augs.setPlaceholderText("国服海克斯名，顿号/逗号分隔（可手动增删改）")
         self.ed_items = QLineEdit(form_card)
-        self.ed_items.setPlaceholderText("原文明确提到的国服装备名，逗号分隔（可手动校对）")
+        self.ed_items.setPlaceholderText("国服装备名，按出装顺序顿号/逗号分隔（可手动增删改）")
         self.ed_skill = QLineEdit(form_card)
         self.ed_skill.setPlaceholderText("原文未提及则留空，绝不盲猜（如：11级前不学W · 1级E主Q）")
         self.ed_skill_tip = QLineEdit(form_card)
@@ -184,7 +187,7 @@ class MayhemVideoExtractDialog(QDialog):
         # 4) 底部操作按钮
         btn_row = QHBoxLayout()
         btn_row.addStretch(1)
-        self.btn_save = QPushButton("保存到我的套路", self)
+        self.btn_save = QPushButton("确认保存（标记已核对）", self)
         self.btn_save.setEnabled(False)
         self.btn_save.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_save.setStyleSheet(
@@ -212,10 +215,14 @@ class MayhemVideoExtractDialog(QDialog):
         dlg.exec()
         self._refresh_auth_badge()
 
+    def _update_save_enabled(self) -> None:
+        self.btn_save.setEnabled((not self._busy) and bool(self.ed_name.text().strip()))
+
     def _set_busy(self, busy: bool) -> None:
         self._busy = busy
         self.btn_extract.setEnabled(not busy)
         self.btn_search_hero.setEnabled(not busy)
+        self._update_save_enabled()
 
     def _start_search_hero(self) -> None:
         if self._busy:
@@ -285,7 +292,33 @@ class MayhemVideoExtractDialog(QDialog):
         self._set_busy(False)
         self._last_result = res
         if not res.ok:
-            self.lbl_status.setText(f"❌ 提取失败：{res.error}")
+            err_raw = str(res.error or "未知错误")
+            is_llm_timeout = (
+                getattr(res, "error_code", "") == "llm_unavailable"
+                or bool(getattr(res, "retryable", False))
+                or any(k in err_raw.lower() for k in ("timeout", "timed out", "超时", "llm", "502", "504"))
+            )
+            if is_llm_timeout:
+                self.lbl_status.setText(
+                    f"⏱️ 模型响应超时或暂不可用（单次超时 90 秒）：{err_raw}。"
+                    "可点击「开始提取文本」重试，或参考下方逐字稿手动修改装备和海克斯后直接保存。"
+                )
+            else:
+                self.lbl_status.setText(f"❌ 提取失败：{err_raw}")
+
+            if res.title and not self.ed_name.text().strip():
+                self.ed_name.setText(res.title[:48])
+            if res.source_url:
+                self.lbl_src_url.setText(res.source_url)
+                self.btn_open_src.setEnabled(True)
+            fallback_blocks: list[str] = []
+            if res.transcript_text:
+                fallback_blocks.append("=== 已抓取的语音/字幕文本（可据此手动填写上方装备与海克斯） ===\n" + res.transcript_text)
+            elif getattr(res, "burned_in_ocr", ""):
+                fallback_blocks.append("=== 已抓取的画面字幕 ===\n" + str(res.burned_in_ocr))
+            if fallback_blocks:
+                self.txt_transcript.setPlainText("\n\n".join(fallback_blocks))
+            self._update_save_enabled()
             return
 
         if "llm" in res.transcript_source and ("ocr" in res.transcript_source or "hud" in res.transcript_source):
@@ -306,7 +339,7 @@ class MayhemVideoExtractDialog(QDialog):
         self.ed_skill_tip.setText(res.skill_tip)
         self.lbl_src_url.setText(res.source_url)
         self.btn_open_src.setEnabled(bool(res.source_url))
-        self.btn_save.setEnabled(True)
+        self._update_save_enabled()
 
         blocks: list[str] = []
         if res.core_stage_note:
@@ -335,16 +368,46 @@ class MayhemVideoExtractDialog(QDialog):
             return
         raw_augs = [t.strip() for t in re.split(r"[,，、/\s]+", self.ed_augs.text().strip()) if t.strip()]
         resolved_augs: list[str] = []
+        unknown_augs: list[str] = []
         for tk in raw_augs:
             m = self.engine.match_augment_text(tk)
-            an = m.name if (m and m.confidence >= 0.65) else tk
+            if m and m.confidence >= 0.65:
+                an = m.name
+            else:
+                an = tk
+                unknown_augs.append(tk)
             if an not in resolved_augs:
                 resolved_augs.append(an)
 
         raw_items = [t.strip() for t in re.split(r"[,，、/\s]+", self.ed_items.text().strip()) if t.strip()]
-        resolved_item_ids = self.engine._resolve_item_ids_from_names(raw_items)
-        core_set = set(resolved_item_ids[:6])
+        resolved_item_ids: list[str] = []
+        resolved_item_names: list[str] = []
+        unknown_items: list[str] = []
+        for tk in raw_items:
+            matched_ids = self.engine._resolve_item_ids_from_names([tk])
+            if matched_ids:
+                iid = str(matched_ids[0])
+                if iid not in resolved_item_ids:
+                    resolved_item_ids.append(iid)
+                    cname = str((self.store.items.get(iid) or {}).get("name") or tk)
+                    resolved_item_names.append(cname)
+            else:
+                unknown_items.append(tk)
 
+        if unknown_items or unknown_augs:
+            warn_parts: list[str] = []
+            if unknown_items:
+                warn_parts.append("未识别装备：" + "、".join(unknown_items))
+            if unknown_augs:
+                warn_parts.append("未识别海克斯：" + "、".join(unknown_augs))
+            self.lbl_status.setText("⚠️ 请先修正拼写后再保存（" + "；".join(warn_parts) + "）。")
+            return
+
+        if not resolved_item_ids and not resolved_augs:
+            self.lbl_status.setText("⚠️ 请至少填写 1 件有效装备或 1 个有效海克斯后再保存。")
+            return
+
+        core_set = set(resolved_item_ids[:6])
         res = self._last_result
         sit_opts = [
             o for o in ((res.situational_options if res else None) or [])
@@ -354,14 +417,15 @@ class MayhemVideoExtractDialog(QDialog):
             "name": title,
             "coreAugments": resolved_augs[:4],
             "coreItemIds": resolved_item_ids[:6],
-            "coreItems": raw_items[:6],
+            "coreItems": resolved_item_names[:6],
             "coreStageNote": (res.core_stage_note if res else ""),
             "situationalOptions": sit_opts,
             "situationalItemIds": [str(o["itemId"]) for o in sit_opts if o.get("itemId")],
             "skillOrder": self.ed_skill.text().strip(),
             "skillTip": self.ed_skill_tip.text().strip(),
-            "summary": (res.summary if res else f"视频提取：{title}"),
-            "sourceUrl": (res.source_url if res else ""),
+            "summary": (res.summary if res and res.ok else f"手动核对保存：{title}"),
+            "sourceUrl": (res.source_url if res else self.ed_url.text().strip()),
+            "userVerified": True,
         }
         self.store.add_custom_playstyle(self.champion_id, entry)
         self.accept()

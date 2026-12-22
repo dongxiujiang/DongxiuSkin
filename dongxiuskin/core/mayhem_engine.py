@@ -243,6 +243,7 @@ class PlaystyleBuild:
     risk_flags: list[str] = field(default_factory=list)
     core_slot_choices: list[dict[str, Any]] = field(default_factory=list)
     order_incomplete: bool = False
+    user_verified: bool = False
 
 
 @dataclass
@@ -264,6 +265,7 @@ class DynamicBuildAdvice:
     prerequisite_tags: list[str] = field(default_factory=list)
     source_url: str = ""
     is_verified: bool = False
+    user_verified: bool = False
     is_stat_fallback: bool = False
     core_stage_note: str = ""
 class DongxiuSkinMayhemEngine:
@@ -1088,6 +1090,7 @@ class DongxiuSkinMayhemEngine:
                         source="我的收藏",
                         platform="我的套路",
                         hot_tag="自定义",
+                        user_verified=bool(combo.get("userVerified", True)),
                     ),
                     combo,
                 )
@@ -1171,6 +1174,7 @@ class DongxiuSkinMayhemEngine:
                         source=platform,
                         platform=platform,
                         hot_tag=hot_tag,
+                        user_verified=bool(combo.get("userVerified", False)),
                     ),
                     combo,
                 )
@@ -1521,6 +1525,7 @@ class DongxiuSkinMayhemEngine:
 
             styles.sort(
                 key=lambda s: (
+                    0 if s.user_verified else 1,
                     _sort_bucket(s),
                     -exact_counts.get(id(s), 0),
                     -len(s.matched_augments),
@@ -1528,6 +1533,8 @@ class DongxiuSkinMayhemEngine:
                     -s.win_rate,
                 )
             )
+        else:
+            styles.sort(key=lambda s: (0 if s.user_verified else 1))
 
         # 合并 6 件套完全相同的重复方案（有多少独特出装就全量推荐多少，不截断）
         deduped: list[PlaystyleBuild] = []
@@ -1602,7 +1609,10 @@ class DongxiuSkinMayhemEngine:
             return bool(ps.source_url) or ps.platform in ("B站实证", "抖音实证", "我的套路")
 
         has_verified = any(_verified(p) for p in playstyles)
-        active_style = next((p for p in playstyles if _verified(p)), playstyles[0])
+        active_style = next(
+            (p for p in playstyles if p.user_verified),
+            next((p for p in playstyles if _verified(p)), playstyles[0]),
+        )
         locked_id = ""
         if preferred_style_id:
             for ps in playstyles:
@@ -1746,6 +1756,7 @@ class DongxiuSkinMayhemEngine:
             prerequisite_tags=list(active_style.prerequisite_tags),
             source_url=active_style.source_url,
             is_verified=active_verified,
+            user_verified=bool(active_style.user_verified),
             is_stat_fallback=is_stat_fallback,
             core_stage_note=active_style.core_stage_note,
         )

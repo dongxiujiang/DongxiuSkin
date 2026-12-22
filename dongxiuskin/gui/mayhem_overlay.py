@@ -591,6 +591,7 @@ class DynamicBuildBarOverlay(QWidget):
             advice.locked_style_id,
             advice.creator_name,
             advice.platform,
+            bool(getattr(advice, "user_verified", False)),
             advice.is_stat_fallback,
             prereq_tags,
             stage_note,
@@ -624,17 +625,18 @@ class DynamicBuildBarOverlay(QWidget):
         else:
             self.lbl_skill_order.hide()
 
+        uv_prefix = "✓已核对·" if bool(getattr(advice, "user_verified", False)) else "未核对·"
         if advice.is_verified and advice.creator_name:
             plat_ico = "🎵" if "抖音" in (advice.platform or "") else "📺"
             short_cr = advice.creator_name[:10] + ("…" if len(advice.creator_name) > 10 else "")
             extra_slot = f" · 剩{6 - len(advice.items)}格自选" if (0 < len(advice.items) < 6 and not advice.skill_order) else ""
-            self.lbl_situational.setText(f"{plat_ico}{short_cr}{extra_slot}")
+            self.lbl_situational.setText(f"{uv_prefix}{plat_ico}{short_cr}{extra_slot}")
             self.lbl_situational.setToolTip(
-                f"{advice.platform or '博主实证'} · {advice.creator_name}\n"
+                f"{'✓ 已人工核对' if getattr(advice, 'user_verified', False) else '未核对（仅供参考）'} · {advice.platform or '博主实证'} · {advice.creator_name}\n"
                 + (f"原视频：{advice.source_url}" if advice.source_url else "")
             )
         elif advice.situational_items:
-            sit_txt = "备:" + "/".join(x.name[:2] for x in advice.situational_items[:3])
+            sit_txt = f"{uv_prefix}备:" + "/".join(x.name[:2] for x in advice.situational_items[:3])
             sit_tip = "情境替换装：\n" + "\n".join(
                 f"• {x.name}（{x.synergy_reason or '情境'}）" for x in advice.situational_items
             )
@@ -644,8 +646,8 @@ class DynamicBuildBarOverlay(QWidget):
             self.lbl_situational.setText("📊 暂无实证·统计参考")
             self.lbl_situational.setToolTip("当前英雄暂无专职博主实证，临时展示 AramHex 统计参考")
         else:
-            self.lbl_situational.setText("")
-            self.lbl_situational.setToolTip("")
+            self.lbl_situational.setText("✓已核对" if bool(getattr(advice, "user_verified", False)) else "未核对")
+            self.lbl_situational.setToolTip("你已人工核对并确认的套路" if getattr(advice, "user_verified", False) else "尚未人工核对")
 
         is_locked = bool(advice.locked_style_id)
         self.btn_lock_style.setText("🔒 赌套路" if is_locked else "🔓 随缘")
