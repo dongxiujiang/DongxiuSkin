@@ -1671,6 +1671,8 @@ class TestMayhemV2GoldenBenchmark(unittest.TestCase):
         pipe = StagedMayhemVideoPipeline(self.store, llm_config={"provider": "gemini", "api_key": "dummy"})
         s1_tft = {
             "title": "金铲铲之战：三星伊泽瑞尔出装攻略",
+            "author": "夜陨zz",
+            "creator_fans": 50000,
             "description": "云顶之弈S14",
             "author_notes": "",
             "publish_date": "2026-12-20",
@@ -1685,6 +1687,8 @@ class TestMayhemV2GoldenBenchmark(unittest.TestCase):
         # 端到端 Stage 2 反例：海克斯大乱斗顺口提云顶，走 LLM 判定 build_guide 正常收录
         s1_hex_casual = {
             "title": "海克斯大乱斗：伊泽瑞尔出装教学",
+            "author": "夜陨zz",
+            "creator_fans": 50000,
             "description": "",
             "author_notes": "",
             "publish_date": "2026-12-20",
@@ -1706,6 +1710,162 @@ class TestMayhemV2GoldenBenchmark(unittest.TestCase):
             s2_hex = pipe.run_stage2_admission(s1_hex_casual)
         self.assertTrue(s2_hex["admitted"])
         self.assertEqual(s2_hex["category"], "build_guide")
+
+    def test_staged_creator_gate_discussion_removed_augment_and_non_dup_guard(self):
+        """四大通用规则测试：
+        1. 六阶段提取前执行博主准入（白名单或>=3万粉放行，低粉/批产号/未知作者/粉丝未知拦截）；
+        2. 讨论/论证类标题（如“论……为什么”）不按出装教学收录；
+        3. 依赖当前版本已移除海克斯的套路直接拒收；
+        4. Stage 6 重复检查结论为“不重复/不属于重复卡”时绝不得隔离。
+        """
+        from unittest.mock import patch
+
+        from dongxiuskin.core.mayhem_staged_extractor import StagedMayhemVideoPipeline
+
+        pipe = StagedMayhemVideoPipeline(
+            self.store,
+            llm_config={"provider": "gemini", "api_key": "dummy"},
+            creator_whitelist={"夜陨zz"},
+        )
+
+        def _base_s1(**overrides):
+            d = {
+                "video_id": "BV1TEST00001",
+                "title": "海克斯大乱斗：伊泽瑞尔出装教学",
+                "author": "夜陨zz",
+                "creator_fans": None,
+                "description": "",
+                "author_notes": "",
+                "publish_date": "2026-12-20",
+                "champion_name": "伊泽瑞尔",
+                "spoken_transcript": "[00:05] 第一件魔宗，第二件视界专注，第三件虚空之杖，第四件灭世者的死亡之帽。",
+                "burned_in_ocr": "",
+            }
+            d.update(overrides)
+            return d
+
+        # 1a. 低粉池外博主拦截（例如 1061 粉）
+        r_low = pipe.run_stage2_admission(_base_s1(author="普通路人博主", creator_fans=1061))
+        self.assertFalse(r_low["admitted"])
+        self.assertEqual(r_low["category"], "creator_low_fans")
+
+        # 1b. 批产号拦截
+        r_batch = pipe.run_stage2_admission(_base_s1(author="海斗出装小助手", creator_fans=80000))
+        self.assertFalse(r_batch["admitted"])
+        self.assertEqual(r_batch["category"], "creator_batch_helper_blocked")
+
+        # 1c. 未知作者拦截
+        r_anon = pipe.run_stage2_admission(_base_s1(author="未知", creator_fans=80000))
+        self.assertFalse(r_anon["admitted"])
+        self.assertEqual(r_anon["category"], "creator_author_missing")
+
+        # 1d. 非白名单且粉丝数未知拦截
+        r_unk = pipe.run_stage2_admission(_base_s1(author="池外未查粉作者", creator_fans=None))
+        self.assertFalse(r_unk["admitted"])
+        self.assertEqual(r_unk["category"], "creator_fans_unknown")
+
+        # 2. 讨论/论证类标题（即使白名单作者）按通用规则拒收为 discussion_or_argument
+        r_disc = pipe.run_stage2_admission(
+            _base_s1(
+                title="海斗骚套路（十二）论蛮王猎魔人为什么最暴力，一刀血条消失",
+                author="夜陨zz",
+            )
+        )
+        self.assertFalse(r_disc["admitted"])
+        self.assertEqual(r_disc["category"], "discussion_or_argument")
+
+        # 3. 依赖当前版本已移除/不存在海克斯 -> Stage 5 拒收
+        s1_rem = _base_s1()
+        route_meta = {"route_id": 1, "title": "旧版海克斯路线", "condition_summary": "拿到旧版已移除海克斯", "time_ranges": ["00:00-01:00"]}
+        raw_removed_aug = {
+            "style_title": "旧版海克斯路线",
+            "required_augment_groups": [[{"name": "已移除不存在海克斯XYZ", "ts": "00:10", "quote": "[00:10] 拿到旧版海克斯"}]],
+            "removed_or_unknown_augments": [],
+            "route_condition": {"text": "拿到已移除不存在海克斯XYZ", "ts": "00:10", "quote": "[00:10]"},
+            "is_universal_route": False,
+            "core_items": [
+                {"slot": 1, "name": "魔宗", "ts": "00:15", "quote": "[00:15] 第一件魔宗"},
+                {"slot": 2, "name": "视界专注", "ts": "00:20", "quote": "[00:20] 第二件视界专注"},
+                {"slot": 3, "name": "虚空之杖", "ts": "00:25", "quote": "[00:25] 第三件法穿棒"},
+            ],
+        }
+        val_rem = pipe._validate_route_payload(s1_rem, route_meta, raw_removed_aug, total_catalog_routes=1)
+        self.assertEqual(val_rem["status"], "rejected")
+        self.assertIn("已移除或不存在的海克斯", val_rem["reason"])
+
+        # 4. Stage 6 重复检查：LLM 把路线 3 放进 duplicate_route_issues 但结论是“不属于重复卡”，绝不得标重或隔离
+        s4_mock = {"routes": [{"route_id": 1, "title": "路线A"}, {"route_id": 3, "title": "路线B"}]}
+        s5_mock = {
+            "total_catalog_routes": 2,
+            "passed_count": 2,
+            "incomplete_passed_count": 0,
+            "isolated_count": 0,
+            "rejected_count": 0,
+            "routes": [
+                {
+                    "route_id": 1,
+                    "style_title": "路线A",
+                    "status": "passed",
+                    "build_incomplete": False,
+                    "required_augment_groups": [],
+                    "required_augment_groups_names": [],
+                    "augment_condition_text": "",
+                    "route_condition": {"text": ""},
+                    "core_items": [
+                        {"slot": 1, "itemId": "3004", "name": "魔宗", "ts": "00:10"},
+                        {"slot": 2, "itemId": "4628", "name": "视界专注", "ts": "00:15"},
+                        {"slot": 3, "itemId": "3135", "name": "虚空之杖", "ts": "00:20"},
+                    ],
+                    "core_slot_choices": [],
+                    "conditional_build_orders": [],
+                    "situational_options": [],
+                    "core_stage_note": {"note": ""},
+                    "skill_order": {"order": ""},
+                },
+                {
+                    "route_id": 3,
+                    "style_title": "路线B",
+                    "status": "passed",
+                    "build_incomplete": False,
+                    "required_augment_groups": [],
+                    "required_augment_groups_names": [],
+                    "augment_condition_text": "",
+                    "route_condition": {"text": ""},
+                    "core_items": [
+                        {"slot": 1, "itemId": "4628", "name": "视界专注", "ts": "00:30"},
+                        {"slot": 2, "itemId": "3004", "name": "魔宗", "ts": "00:35"},
+                        {"slot": 3, "itemId": "3135", "name": "虚空之杖", "ts": "00:40"},
+                    ],
+                    "core_slot_choices": [],
+                    "conditional_build_orders": [],
+                    "situational_options": [],
+                    "core_stage_note": {"note": ""},
+                    "skill_order": {"order": ""},
+                },
+            ],
+        }
+        llm_contradictory_audit = {
+            "audit_pass": False,
+            "flagged_route_ids": [3],
+            "missing_routes": [],
+            "item_order_issues": [],
+            "augment_condition_issues": [],
+            "branch_swap_skill_issues": [],
+            "duplicate_route_issues": [
+                {
+                    "route_id": 3,
+                    "duplicate_of_route_id": 1,
+                    "issue": "路线3与路线1出装顺序不同，因此不应合并为重复路线，按严格标准不属于重复卡。",
+                }
+            ],
+            "summary": "核查完毕，路线3不属于重复卡。",
+        }
+        with patch("dongxiuskin.core.mayhem_staged_extractor._call_llm_json", return_value=llm_contradictory_audit):
+            s6_res = pipe.run_stage6_omission_audit(s1_rem, s4_mock, s5_mock)
+        self.assertEqual(s6_res["duplicate_route_ids"], [])
+        self.assertEqual(s6_res["llm_audit"]["duplicate_route_issues"], [])
+        self.assertEqual(s6_res["llm_audit"]["flagged_route_ids"], [])
+        self.assertTrue(s6_res["llm_audit"]["audit_pass"])
 
 
 if __name__ == "__main__":

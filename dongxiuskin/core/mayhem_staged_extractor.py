@@ -17,8 +17,10 @@ from .mayhem_video_extractor import (
     _format_augment_groups_text,
     _is_mechanism_or_trivia_video,
     _is_single_match_commentary,
+    evaluate_creator_admission,
     evaluate_video_freshness,
     is_item_available_in_aram_mayhem,
+    load_creator_whitelist,
     normalize_spoken_gaming_text,
 )
 
@@ -38,6 +40,28 @@ _TFT_BODY_SCOPE_RE = re.compile(
     r"云顶之弈|金铲铲之战|金铲铲|\bTFT\b|羁绊|[1-5一二三四五]费卡|三星五费|三星四费|追三|D牌|搜牌|拉人口|[789]人口|选秀|野怪回合|弈子|小小英雄|城邦",
     re.I,
 )
+_DISCUSSION_ARGUMENT_TITLE_RE = re.compile(
+    r"(?:论[^，,。！!]{1,24}为什么|为什么[^，,。！!]{1,18}(?:最暴力|最强|最猛|这么强|这么猛|不行|不能玩|不推荐|必玩)|浅谈|探讨|聊聊[^，,。！!]{1,14}为什么)"
+)
+_EXPLICIT_GUIDE_TITLE_RE = re.compile(
+    r"(?:出装教学|出装攻略|出装公式|完整出装|保姆级教学|全攻略|出装顺序)"
+)
+_NON_DUPLICATE_CONCLUSION_RE = re.compile(
+    r"(?:不属于重复|不是重复|不构成重复|不判定为重复|不应(?:合并|判定)为重复|无需合并|并非重复|不重复卡|结论[：:是为]*不重复|不合并为重复|不判为重复)"
+)
+
+
+def _is_discussion_or_argument_video(title: str) -> tuple[bool, str]:
+    """通用规则：讨论、论证、评析类标题（如“论……为什么”）不按出装教学收录。"""
+    t = str(title or "").strip()
+    if not t:
+        return False, ""
+    if _EXPLICIT_GUIDE_TITLE_RE.search(t):
+        return False, ""
+    m = _DISCUSSION_ARGUMENT_TITLE_RE.search(t)
+    if m:
+        return True, f"标题属于讨论/论证类内容（命中「{m.group(0)}」），非系统出装教学"
+    return False, ""
 
 
 def _is_tft_or_wrong_mode_video(
@@ -245,10 +269,20 @@ class StagedMayhemVideoPipeline:
     Stage 6: 回查遗漏 → 若未通过则仅自动复核一轮（回原文取证）→ 复查仍不通过则隔离该套路
     """
 
-    def __init__(self, store: DongxiuSkinMayhemDataStore, llm_config: dict[str, str]) -> None:
+    def __init__(
+        self,
+        store: DongxiuSkinMayhemDataStore,
+        llm_config: dict[str, str],
+        creator_whitelist: set[str] | None = None,
+    ) -> None:
         self.store = store
         self.extractor = DongxiuSkinMayhemVideoExtractor(store)
         self.llm_config = dict(llm_config)
+        self._creator_whitelist: set[str] = (
+            set(creator_whitelist)
+            if creator_whitelist is not None
+            else load_creator_whitelist(store.data_dir)
+        )
         self._valid_augs_list = sorted(
             a for a in self.extractor._valid_aug_names if a not in self.extractor._RANDOMIZER_AUGS
         )
@@ -284,11 +318,20 @@ class StagedMayhemVideoPipeline:
             cid = self.extractor._detect_champion(title, f"{description}\n{ocr_raw}\n{spoken_raw}")
         cname = str((self.store.champions.get(cid) or {}).get("name") or evidence.get("champion_name") or "")
 
+        raw_fans = evidence.get("creator_fans")
+        creator_fans: int | None = None
+        if raw_fans is not None and str(raw_fans).strip() != "":
+            try:
+                creator_fans = int(raw_fans)
+            except Exception:
+                creator_fans = None
+
         return {
             "video_id": str(evidence.get("video_id") or ""),
             "source_url": str(evidence.get("source_url") or ""),
             "title": title,
             "author": str(evidence.get("author") or ""),
+            "creator_fans": creator_fans,
             "publish_date": str(publish_date or evidence.get("published_date") or "").strip(),
             "duration_sec": int(evidence.get("duration_sec") or 0),
             "champion_id": cid,
@@ -309,10 +352,16 @@ class StagedMayhemVideoPipeline:
     # Stage 2: 收录判断
     # ------------------------------------------------------------------
     def run_stage2_admission(self, s1: dict[str, Any]) -> dict[str, Any]:
+        creator_gate = evaluate_creator_admission(
+            author=str(s1.get("author") or ""),
+            creator_fans=s1.get("creator_fans"),
+            whitelist_names=self._creator_whitelist,
+        )
         fresh = evaluate_video_freshness(s1.get("publish_date") or None)
         is_wrong_mode, wrong_mode_reason = _is_tft_or_wrong_mode_video(
             s1["title"], s1["description"], s1["spoken_transcript"], s1["burned_in_ocr"]
         )
+        is_discussion, discussion_reason = _is_discussion_or_argument_video(s1["title"])
         is_mech, mech_reason = _is_mechanism_or_trivia_video(
             s1["title"], s1["spoken_transcript"], s1["burned_in_ocr"]
         )
@@ -323,13 +372,24 @@ class StagedMayhemVideoPipeline:
             s1["title"], f"{s1['description']}\n{s1['author_notes']}\n{s1['burned_in_ocr']}\n{s1['spoken_transcript']}"
         )
         gates = {
+            "creator_admission": creator_gate,
             "freshness": fresh,
             "wrong_game_mode_rule": {"triggered": is_wrong_mode, "reason": wrong_mode_reason},
+            "discussion_argument_rule": {"triggered": is_discussion, "reason": discussion_reason},
             "mechanism_or_trivia_rule": {"triggered": is_mech, "reason": mech_reason},
             "single_match_rule": {"triggered": is_single, "reason": single_reason},
             "verbal_item_count": len(verbal_ids),
         }
 
+        if not creator_gate["admitted"]:
+            return {
+                "admitted": False,
+                "category": f"creator_{creator_gate['status']}",
+                "reason": f"博主准入拦截：{creator_gate['reason']}",
+                "evidence_quotes": [],
+                "gates": gates,
+                "llm_judgment": None,
+            }
         if not fresh["admitted"]:
             return {
                 "admitted": False,
@@ -344,6 +404,15 @@ class StagedMayhemVideoPipeline:
                 "admitted": False,
                 "category": "wrong_game_mode",
                 "reason": f"规则拦截：{wrong_mode_reason}",
+                "evidence_quotes": [],
+                "gates": gates,
+                "llm_judgment": None,
+            }
+        if is_discussion:
+            return {
+                "admitted": False,
+                "category": "discussion_or_argument",
+                "reason": f"规则拦截：{discussion_reason}",
                 "evidence_quotes": [],
                 "gates": gates,
                 "llm_judgment": None,
@@ -384,16 +453,17 @@ class StagedMayhemVideoPipeline:
             "- 收录 (`admitted: true`, `category: \"build_guide\"`)：围绕单个英雄在英雄联盟海克斯大乱斗（嚎哭深渊 5v5）中的玩法，讲解英雄与海克斯符文搭配形成玩法的结构化出装教学/攻略（给出了具体成装出装顺序）。\n"
             "- 拒收 (`admitted: false`)：\n"
             "  1. `wrong_game_mode`：视频整体主体不是英雄联盟海克斯大乱斗（例如云顶之弈、金铲铲之战/TFT、召唤师峡谷排位、2v2v2v2 斗魂竞技场等）。**重要反例**：必须按视频整体内容判断——如果视频主体是海克斯大乱斗（嚎哭深渊 5v5）出装教学，只是顺口提到「云顶」「金铲铲」「TFT」（如类比海克斯名称或顺口调侃），**绝不能拒收**！\n"
-            "  2. `mechanism_or_trivia`：机制原理讲解、伤害/数值测试、冷知识科普、技能触发原理/科研演示（核心目的是讲机制/科普/测伤害，而非系统教完整出装顺序）。\n"
-            "  3. `single_match_commentary`：单局实况录像、针对某一局随机抽到的海克斯做的第一人称局内解说/爽局复盘。\n"
-            "  4. `multi_hero_overview`：多英雄合集/盘点/榜单。\n"
-            "  5. `non_build_other`：未讲具体成装出装顺序、纯整活/娱乐。\n\n"
+            "  2. `discussion_or_argument`：讨论、论证、评析类视频（如「论……为什么……」「为什么……最暴力/最强」「聊聊/探讨某套路为什么强或弱」等以论证观点、分析原因或展示效果为主，而非系统教授完整成装出装顺序）。\n"
+            "  3. `mechanism_or_trivia`：机制原理讲解、伤害/数值测试、冷知识科普、技能触发原理/科研演示（核心目的是讲机制/科普/测伤害，而非系统教完整出装顺序）。\n"
+            "  4. `single_match_commentary`：单局实况录像、针对某一局随机抽到的海克斯做的第一人称局内解说/爽局复盘。\n"
+            "  5. `multi_hero_overview`：多英雄合集/盘点/榜单。\n"
+            "  6. `non_build_other`：未讲具体成装出装顺序、纯整活/娱乐。\n\n"
             f"视频标题：{s1['title']}\n"
             f"参考英雄：{s1['champion_name'] or '未知'}\n"
             f"视频简介/置顶：{s1['description'] or '无'} {s1['author_notes'] or ''}\n"
             f"全片口播转写：\n{s1['spoken_transcript'][:8000]}\n"
             f"画面硬字幕OCR：\n{s1['burned_in_ocr'][:2500] or '无'}\n\n"
-            '严格输出纯 JSON：{"admitted":true,"category":"build_guide|wrong_game_mode|mechanism_or_trivia|single_match_commentary|multi_hero_overview|non_build_other",'
+            '严格输出纯 JSON：{"admitted":true,"category":"build_guide|wrong_game_mode|discussion_or_argument|mechanism_or_trivia|single_match_commentary|multi_hero_overview|non_build_other",'
             '"reason":"一句话说明判断依据","evidence_quotes":["[MM:SS] 关键原句1","[MM:SS] 关键原句2"]}'
         )
         llm_j = _call_llm_json(self.llm_config, prompt)
@@ -568,7 +638,7 @@ class StagedMayhemVideoPipeline:
                     continue
                 std_a = self._resolve_aug_name(raw_a)
                 if not std_a:
-                    aug_errors.append(f"非法海克斯:{raw_a}")
+                    aug_errors.append(f"依赖当前版本已移除或不存在的海克斯:{raw_a}")
                     continue
                 if not any(x["name"] == std_a for x in clean_g):
                     clean_g.append({"name": std_a, "ts": ts_a, "quote": q_a})
@@ -577,11 +647,26 @@ class StagedMayhemVideoPipeline:
             if clean_g:
                 resolved_groups.append(clean_g)
 
+        for rem_a in (raw_out.get("removed_or_unknown_augments") or []):
+            raw_rem = str(rem_a.get("name") if isinstance(rem_a, dict) else rem_a or "").strip()
+            if raw_rem and not self._resolve_aug_name(raw_rem):
+                msg = f"依赖当前版本已移除或不存在的海克斯:{raw_rem}"
+                if msg not in aug_errors:
+                    aug_errors.append(msg)
+
         group_names_only = [[x["name"] for x in g] for g in resolved_groups]
         aug_cond_text = _format_augment_groups_text(group_names_only, flat_augs)
 
         rc_obj = raw_out.get("route_condition") if isinstance(raw_out.get("route_condition"), dict) else {"text": str(raw_out.get("route_condition") or "")}
         route_cond_text = str(rc_obj.get("text") or "").strip()
+        if route_cond_text and not re.search(r"(?:没拿到|未拿到|没有|未获得|无)", route_cond_text):
+            for slang_k, canon_nm in AUGMENT_SLANG_TO_NAME.items():
+                if canon_nm not in self.extractor._valid_aug_names and (
+                    (len(slang_k) >= 2 and slang_k in route_cond_text) or (len(canon_nm) >= 2 and canon_nm in route_cond_text)
+                ):
+                    msg = f"依赖当前版本已移除或不存在的海克斯:{canon_nm}"
+                    if msg not in aug_errors:
+                        aug_errors.append(msg)
         is_univ = bool(raw_out.get("is_universal_route")) and not route_cond_text and not flat_augs
 
         # Rule 2: 二选一严格按装备名挂到对应格子（先按 primary itemId 定位，绝不盲信 LLM 的 slot_index）
@@ -798,6 +883,7 @@ class StagedMayhemVideoPipeline:
             "   - 例如「拿到A或者B」→ 把 A 和 B 放在**同一个内层数组**里！\n"
             "   - **软件依赖 `required_augment_groups` 匹配符文**：只要该路线（或其所属父级前提）是**正向要求**拿到某海克斯（或 A/B 任一），即使该支线只有 2 件装备，也**必须**把标准海克斯名写入 `required_augment_groups`，严禁只写在 `route_condition` 而把 `required_augment_groups` 留空 `[]`！\n"
             "   - 只有前提明确是「没拿到某海克斯时」（否定前提）→ `required_augment_groups` 才留空 `[]`，把前提填入 `route_condition`，且 `is_universal_route` 必须为 `false`！\n"
+            "   - **当前版本海克斯校验（严禁掩盖已移除海克斯）**：如果该套路正向依赖某个原视频点名的海克斯，而该海克斯**不在下方【合法海克斯白名单】中**（属于当前版本已移除的旧海克斯），**严禁悄悄丢弃或把 `required_augment_groups` 留空**！必须把该海克斯原名如实写入 `required_augment_groups` 或 `removed_or_unknown_augments`，交由程序按当前版本清单拒收。\n"
             "3. **装备顺序、同格二选一与条件完整顺序**：\n"
             "   - `core_items` 严格按口播报出的先后顺序排列（只放成装，出门守护者装和过渡散件写入 `core_stage_note`），每件必须附 `ts` 和 `quote`。\n"
             "   - **同格二选一必须入格**：如果原文明确说“第 N 件（或最后一件/第五六件）在装备 A 和装备 B 之间二选一”（如“选先出A还是先出B”），必须把主选 A 放进 `core_items` 对应格，同时把 `{\"primary\": A, \"alt\": B, \"condition\": ..., \"ts\": ..., \"quote\": ...}` 写入 `core_slot_choices`（**系统会按 `primary` 装备名精确挂到对应格子**）。\n"
@@ -816,6 +902,7 @@ class StagedMayhemVideoPipeline:
             f"【合法成装白名单】：{', '.join(self._valid_items_list)}\n\n"
             '严格输出纯 JSON：{"style_title":"简明标题(14字内)","time_range":"01:15-01:55",'
             '"required_augment_groups":[[{"name":"标准海克斯名","ts":"02:10","quote":"[02:10] 原句"}]],'
+            '"removed_or_unknown_augments":[],'
             '"optional_augments":[{"name":"适配海克斯名","ts":"03:00","quote":"[03:00] 原句"}],'
             '"route_condition":{"text":"无必需符文但有前提时填(无则空串)","ts":"01:15","quote":"[01:15] 原句"},'
             '"is_universal_route":false,'
@@ -955,6 +1042,20 @@ class StagedMayhemVideoPipeline:
                         })
         return duplicates
 
+    @staticmethod
+    def _is_confirmed_duplicate_issue(it: Any) -> bool:
+        """仅当 LLM 明确判定为重复卡时返回 True；若结论为“不重复/应分开保留”或 is_duplicate=False，绝不隔离。"""
+        if not isinstance(it, dict):
+            return False
+        if not str(it.get("route_id", "")).isdigit():
+            return False
+        if it.get("is_duplicate") is False:
+            return False
+        issue_txt = str(it.get("issue") or it.get("reason") or "").strip()
+        if issue_txt and _NON_DUPLICATE_CONCLUSION_RE.search(issue_txt):
+            return False
+        return True
+
     # ------------------------------------------------------------------
     # Stage 6: 回查遗漏与重复卡检查（只报真实成装/顺序/二选一/条件/分支/重复问题）
     # ------------------------------------------------------------------
@@ -1037,7 +1138,7 @@ class StagedMayhemVideoPipeline:
             "2. 某套路线遗漏了口播明确提到的**成装**（含 ASR 同音词对应的成装）、或成装顺序与原句不符（`item_order_issues`）；\n"
             "3. 必需符文的「或(OR)」被错写成「且(AND)」，或路线是**正向海克斯前提**（如「拿到A或B」）却未把标准海克斯名填入 `required_augment_groups`（仍为空数组 `[]`）（`augment_condition_issues`）；\n"
             "4. 同格二选一错绑了格子/遗漏同格二选一、条件出装分支未写完整后续顺序、或遗漏明确换装/加点（`branch_swap_skill_issues`）；\n"
-            "5. **重复卡检查（`duplicate_route_issues`）**：若某套路线与前面已有路线相比，只改变了某 1 个格子的单格换装/尾件选择（且已在已有路线的同格二选一里覆盖），没有改变整体出装顺序或核心符文前提，必须标为重复卡；**反之**，只要装备顺序不同或核心符文前提不同，必须分开保留，严禁误判为重复卡。\n"
+            "5. **重复卡检查（`duplicate_route_issues`）**：若某套路线与前面已有路线相比，只改变了某 1 个格子的单格换装/尾件选择（且已在已有路线的同格二选一里覆盖），没有改变整体出装顺序或核心符文前提，必须标为重复卡（`is_duplicate: true`）；**反之**，只要装备顺序不同或核心符文前提不同，必须分开保留，**严禁将结论为“不重复/应分开保留”的路线写入 `duplicate_route_issues`（必须留空 `[]`）**！\n"
             "【审计边界（严禁误报）】：\n"
             "- 出门装（守护者之刃/战锤/法球/号角、女神之泪）和前期过渡散件（爆裂魔杖、长剑等）只需写在 `core_stage_note` 中，**不属于** `core_items` 遗漏！\n"
             "- 某条支线原视频本就只讲了 2 件装备且已标 `build_incomplete: true` 如实保留的，**不属于**遗漏！\n"
@@ -1051,7 +1152,7 @@ class StagedMayhemVideoPipeline:
             '"item_order_issues":[{"route_id":1,"issue":"..."}],'
             '"augment_condition_issues":[{"route_id":1,"issue":"..."}],'
             '"branch_swap_skill_issues":[{"route_id":1,"issue":"..."}],'
-            '"duplicate_route_issues":[{"route_id":3,"duplicate_of_route_id":1,"issue":"..."}],'
+            '"duplicate_route_issues":[{"route_id":3,"duplicate_of_route_id":1,"is_duplicate":true,"issue":"..."}],'
             '"summary":"一句话审计结论"}'
         )
         llm_audit = _call_llm_json(self.llm_config, prompt) or {
@@ -1064,21 +1165,43 @@ class StagedMayhemVideoPipeline:
             "duplicate_route_issues": [],
             "summary": "回查阶段 LLM 无响应",
         }
-        llm_audit.setdefault("duplicate_route_issues", [])
+        raw_dup_issues = list(llm_audit.get("duplicate_route_issues") or [])
+        confirmed_dup_issues: list[dict[str, Any]] = []
+        non_dup_notes: list[dict[str, Any]] = []
+        for it in raw_dup_issues:
+            if self._is_confirmed_duplicate_issue(it):
+                confirmed_dup_issues.append(it)
+            elif isinstance(it, dict):
+                non_dup_notes.append(it)
+        llm_audit["duplicate_route_issues"] = confirmed_dup_issues
+        if non_dup_notes:
+            llm_audit["non_duplicate_notes"] = non_dup_notes
+
+        non_dup_rids = {
+            int(it["route_id"])
+            for it in non_dup_notes
+            if str(it.get("route_id", "")).isdigit()
+        }
         flagged: set[int] = set()
         dup_rids: set[int] = set()
-        for rid in (llm_audit.get("flagged_route_ids") or []):
-            if str(rid).isdigit():
-                flagged.add(int(rid))
+        other_issue_rids: set[int] = set()
         for k in ("item_order_issues", "augment_condition_issues", "branch_swap_skill_issues"):
             for it in (llm_audit.get(k) or []):
                 if isinstance(it, dict) and str(it.get("route_id", "")).isdigit():
-                    flagged.add(int(it["route_id"]))
-        for it in (llm_audit.get("duplicate_route_issues") or []):
-            if isinstance(it, dict) and str(it.get("route_id", "")).isdigit():
-                rid = int(it["route_id"])
-                flagged.add(rid)
-                dup_rids.add(rid)
+                    rid = int(it["route_id"])
+                    flagged.add(rid)
+                    other_issue_rids.add(rid)
+        for it in confirmed_dup_issues:
+            rid = int(it["route_id"])
+            flagged.add(rid)
+            dup_rids.add(rid)
+        for rid in (llm_audit.get("flagged_route_ids") or []):
+            if str(rid).isdigit():
+                r_int = int(rid)
+                # 若 LLM 仅因“不重复”的讨论把某路线放进了 flagged_route_ids，绝不连带标错或隔离
+                if r_int in non_dup_rids and r_int not in other_issue_rids and r_int not in dup_rids:
+                    continue
+                flagged.add(r_int)
         for d_it in programmatic_dups:
             rid = int(d_it["route_id"])
             flagged.add(rid)
@@ -1093,12 +1216,12 @@ class StagedMayhemVideoPipeline:
             or (llm_audit.get("item_order_issues") or [])
             or (llm_audit.get("augment_condition_issues") or [])
             or (llm_audit.get("branch_swap_skill_issues") or [])
-            or (llm_audit.get("duplicate_route_issues") or [])
+            or confirmed_dup_issues
             or programmatic_dups
             or programmatic_aug_issues
             or missing_ts
         )
-        llm_audit["audit_pass"] = (not has_issues) and bool(llm_audit.get("audit_pass", not has_issues))
+        llm_audit["audit_pass"] = not has_issues
         llm_audit["flagged_route_ids"] = sorted(flagged)
         return {
             "count_discrepancies": discrepancies,
