@@ -189,6 +189,7 @@ class PlaystyleBuild:
     source_url: str = ""
     creator_name: str = ""
     prerequisite_tags: list[str] = field(default_factory=list)
+    core_stage_note: str = ""
 
 
 @dataclass
@@ -211,6 +212,7 @@ class DynamicBuildAdvice:
     source_url: str = ""
     is_verified: bool = False
     is_stat_fallback: bool = False
+    core_stage_note: str = ""
 class DongxiuSkinMayhemEngine:
     """海克斯大乱斗核心推荐引擎（完全由社区统计与海斗大师流派库驱动）。"""
 
@@ -942,12 +944,45 @@ class DongxiuSkinMayhemEngine:
                     explicit_prereqs.append("🏠 居家办公")
                 if "大法师" in aug_joined:
                     explicit_prereqs.append("🧙 大法师体系")
-                if any(k in aug_joined or k in style_obj.title for k in ("法转物", "物转法", "魔法转物理", "物理转法术", "魔转物")):
+                if any(k in aug_joined or k in style_obj.title for k in ("法转物", "物转法", "魔法转物理", "物理转魔法", "物理转法术", "魔转物")):
                     explicit_prereqs.append("🔮 需法转物/物转法")
             style_obj.prerequisite_tags = explicit_prereqs
+            style_obj.core_stage_note = str((raw_combo or {}).get("coreStageNote") or "").strip()
+
+            core_id_set = {it.item_id for it in style_obj.items}
+            raw_sit_opts = (raw_combo or {}).get("situationalOptions") or []
+            explicit_sit_opts: list[BuildItemAdvice] = []
+            if isinstance(raw_sit_opts, list):
+                seen_sit: set[str] = set()
+                for opt in raw_sit_opts:
+                    if not isinstance(opt, dict):
+                        continue
+                    sid = str(opt.get("itemId") or "").strip()
+                    if not sid and opt.get("name"):
+                        resolved = self._resolve_item_ids_from_names([opt.get("name")])
+                        sid = resolved[0] if resolved else ""
+                    if not sid or sid not in self.store.items or sid in core_id_set or sid in excluded_items or sid in seen_sit:
+                        continue
+                    seen_sit.add(sid)
+                    s_info = self.store.items.get(sid) or {}
+                    cond = str(opt.get("condition") or "看对面阵容选").strip()
+                    explicit_sit_opts.append(
+                        BuildItemAdvice(
+                            item_id=sid,
+                            name=str(s_info.get("name") or opt.get("name") or f"装备#{sid}"),
+                            icon_url=str(s_info.get("icon") or ""),
+                            is_boot=bool(s_info.get("is_boot")),
+                            owned=sid in owned_set,
+                            is_next=False,
+                            synergy_reason=cond,
+                        )
+                    )
+
             explicit_sit = [str(x) for x in ((raw_combo or {}).get("situationalItemIds") or [])]
-            # 严守零造假：博主原视频实证卡未明示情境替换装时绝不自动套模板生成公式替换装
-            if style_obj.source_url and not explicit_sit:
+            if explicit_sit_opts:
+                style_obj.situational_items = explicit_sit_opts[:6]
+            elif style_obj.source_url and not explicit_sit:
+                # 严守零造假：博主原视频实证卡未明示情境替换装时绝不自动套模板生成公式替换装
                 style_obj.situational_items = []
             else:
                 style_obj.situational_items = self._build_situational_items(
@@ -955,7 +990,7 @@ class DongxiuSkinMayhemEngine:
                     item_ids,
                     owned_set,
                     excluded_items,
-                    explicit_ids=explicit_sit,
+                    explicit_ids=[x for x in explicit_sit if x not in core_id_set],
                 )
             return style_obj
 
@@ -1479,6 +1514,8 @@ class DongxiuSkinMayhemEngine:
         if locked_id:
             target_hint = " / ".join(active_style.key_augments[:3]) if active_style.key_augments else "目标海克斯"
             notes.append(f"🔒 已锁定【{active_style.title}】· 死等目标：{target_hint}")
+        if active_style.core_stage_note:
+            notes.append(f"🧭 {active_style.core_stage_note}")
         if active_style.summary:
             notes.append(active_style.summary)
         for cn in conflict_notes:
@@ -1604,4 +1641,5 @@ class DongxiuSkinMayhemEngine:
             source_url=active_style.source_url,
             is_verified=active_verified,
             is_stat_fallback=is_stat_fallback,
+            core_stage_note=active_style.core_stage_note,
         )

@@ -38,11 +38,13 @@ from ..core.mayhem_auth import (
     generate_bilibili_qrcode,
     get_auth_cookie_path,
     get_auth_status,
+    load_douyin_local_storage,
     load_netscape_cookies,
     merge_cookies,
     parse_raw_cookie_header,
     poll_bilibili_qrcode,
     render_qr_matrix,
+    save_douyin_local_storage,
     verify_auth_online,
 )
 
@@ -380,10 +382,9 @@ class MayhemQrLoginDialog(QDialog):
     def _init_douyin_hidden_engine(self) -> None:
         self._set_status("⏳ 正在后台加载抖音扫码二维码（已静音隐藏整页）…", "info")
         try:
-            from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineProfile
+            from PySide6.QtNetwork import QNetworkCookie, QNetworkProxyFactory
+            from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineProfile, QWebEngineScript
             from PySide6.QtWebEngineWidgets import QWebEngineView
-
-            from PySide6.QtNetwork import QNetworkProxyFactory
 
             QNetworkProxyFactory.setUseSystemConfiguration(False)
             self._profile = QWebEngineProfile(f"dxskin_qr_dy_{int(time.time())}", self)
@@ -391,7 +392,29 @@ class MayhemQrLoginDialog(QDialog):
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                 "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
             )
+            dy_saved_ls = (load_douyin_local_storage(self.data_dir).get("storage") or {})
+            if dy_saved_ls:
+                inj = QWebEngineScript()
+                inj.setName("dxskin_dy_ls_restore")
+                inj.setInjectionPoint(QWebEngineScript.InjectionPoint.DocumentCreation)
+                inj.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
+                inj.setRunsOnSubFrames(False)
+                inj.setSourceCode(
+                    f"try {{ if (location.hostname.endsWith('douyin.com')) {{ const d = {json.dumps(dy_saved_ls, ensure_ascii=False)}; "
+                    "for (const [k, v] of Object.entries(d)) { localStorage.setItem(k, v); } } } catch (e) {}"
+                )
+                self._profile.scripts().insert(inj)
+
             cookie_store = self._profile.cookieStore()
+            ck_path = get_auth_cookie_path(self.data_dir)
+            if ck_path.exists():
+                for c in load_netscape_cookies(ck_path):
+                    if "douyin.com" in c.domain.lower():
+                        qc = QNetworkCookie(c.name.encode("utf-8"), c.value.encode("utf-8"))
+                        qc.setDomain(c.domain)
+                        qc.setPath(c.path or "/")
+                        qc.setSecure(c.secure)
+                        cookie_store.setCookie(qc, QUrl("https://www.douyin.com/"))
             cookie_store.cookieAdded.connect(self._on_douyin_cookie_added)
             cookie_store.loadAllCookies()
 
@@ -530,6 +553,23 @@ class MayhemQrLoginDialog(QDialog):
     def _save_douyin_and_accept(self) -> None:
         if self._captured:
             merge_cookies(get_auth_cookie_path(self.data_dir), self._captured.values())
+        if self._page is not None and not self._closed:
+            def _after_ls(raw_ls: Any) -> None:
+                try:
+                    kv = json.loads(raw_ls) if isinstance(raw_ls, str) else (raw_ls if isinstance(raw_ls, dict) else {})
+                    if isinstance(kv, dict) and kv:
+                        save_douyin_local_storage(self.data_dir, kv, verify_required=False)
+                except Exception:
+                    pass
+                self.accept()
+
+            self._page.runJavaScript(
+                "(() => { try { const o = {}; for (let i = 0; i < localStorage.length; i++) { "
+                "const k = localStorage.key(i); if (k) o[k] = localStorage.getItem(k); } return JSON.stringify(o); } "
+                "catch (e) { return '{}'; } })()",
+                _after_ls,
+            )
+            return
         self.accept()
 
     def _cleanup_hidden_web(self) -> None:
@@ -610,6 +650,11 @@ class MayhemAuthManagerDialog(QDialog):
         )
         btn_dy.clicked.connect(lambda: self._open_qr_login("douyin"))
 
+        btn_dy_unlock = QPushButton("🔓 抖音滑块解锁（免重扫码）", self)
+        btn_dy_unlock.setCursor(Qt.CursorShape.PointingHandCursor)
+        btn_dy_unlock.setToolTip("若抖音已扫码但触发网页风控滑块，点此滑动一次即可持久化风控令牌（xmst/secsdk），无需重新掏手机扫码")
+        btn_dy_unlock.clicked.connect(self._unlock_douyin_slider_once)
+
         btn_check = QPushButton("🔍 立即验活", self)
         btn_check.setCursor(Qt.CursorShape.PointingHandCursor)
         btn_check.clicked.connect(lambda: self._refresh_status(verify_online=True))
@@ -620,6 +665,7 @@ class MayhemAuthManagerDialog(QDialog):
 
         btn_row.addWidget(btn_bili, 1)
         btn_row.addWidget(btn_dy, 1)
+        btn_row.addWidget(btn_dy_unlock)
         btn_row.addWidget(btn_check)
         btn_row.addWidget(btn_import)
         root.addLayout(btn_row)
@@ -667,7 +713,12 @@ class MayhemAuthManagerDialog(QDialog):
             b_txt = "未登录（可能触发 412 限流且无法拉取官方字幕）"
 
         if d_state == "valid":
-            d_txt = f"✅ 有效（剩余 {d_rem}）"
+            if st.get("douyin_verify_required"):
+                d_txt = f"⚠️ 登录有效（剩余 {d_rem}），但待点上方「🔓 抖音滑块解锁」滑动1次解除网页风控（免重扫码）"
+            elif st.get("douyin_antispider_ready"):
+                d_txt = f"✅ 有效 · 已含风控令牌（剩余 {d_rem}）"
+            else:
+                d_txt = f"✅ 有效（剩余 {d_rem}）"
         elif d_state == "expiring_soon":
             d_txt = f"⏰ 即将过期（仅剩 {d_rem}，建议重新扫码续期）"
         elif d_state == "expired":
@@ -707,6 +758,16 @@ class MayhemAuthManagerDialog(QDialog):
         dlg = MayhemQrLoginDialog(self.data_dir, platform, parent=self)
         dlg.exec()
         self._refresh_status(verify_online=True)
+
+    def _unlock_douyin_slider_once(self) -> None:
+        from ..core.mayhem_douyin_helper import unlock_douyin_verify_interactive
+
+        self.lbl_status.setText("⏳ 正在打开抖音安全滑块解锁窗口（复用已有扫码登录态，滑动通过后自动保存并关闭）…")
+        threading.Thread(
+            target=lambda: (unlock_douyin_verify_interactive(self.data_dir), self._sig_online_checked.emit(verify_auth_online(self.data_dir))),
+            daemon=True,
+            name="DySliderUnlock",
+        ).start()
 
     def _import_cookie_file(self) -> None:
         path, _ = QFileDialog.getOpenFileName(self, "选择 Netscape cookies.txt 文件", "", "Cookie 文件 (*.txt);;所有文件 (*.*)")

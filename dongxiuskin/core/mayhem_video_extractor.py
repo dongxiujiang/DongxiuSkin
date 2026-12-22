@@ -48,7 +48,7 @@ _SR_ONLY_TITLE_RE = re.compile(r"(上单|打野|中单|下路|辅助|韩服|欧�
 _ARAM_MODE_HINT_RE = re.compile(r"(海克斯|海斗|大乱斗|符文大乱斗|乱斗|极地)")
 _MULTI_OVERVIEW_BAN_RE = re.compile(
     r"(云顶|金铲铲|铲子|羁绊|手游|吃鸡|三星四费|三星五费|小程序|一图流|全方位攻略|英雄池|"
-    r"盘点|合集|十大|五个|三个|排行|梯度|全英雄|全位置|通用出装|公式出装|各个位置|"
+    r"盘点|合集|十大|五个|三个|\d+\s*种(?:玩法|出装|套路|流派)|排行|梯度|全英雄|全位置|通用出装|公式出装|各个位置|"
     r"更新公告|大更新|热补丁|线下解说|决赛|符文怎么用|海克斯怎么选|全符文|"
     r"人品局鉴赏|人品局|皮肤优化|皮肤鉴赏|新皮肤|背景故事|双城之战|双城2|语音台词)"
 )
@@ -159,7 +159,27 @@ ITEM_SLANG_TO_NAME: dict[str, str] = {
     "挺进": "挺进破坏者",
     "三相": "三相之力",
     "血手": "斯特拉克的挑战护手",
+    "盾书": "毁坏仪式",
+    "盾叔": "毁坏仪式",
+    "遁数": "毁坏仪式",
+    "顿书": "毁坏仪式",
+    "毁灭仪式": "毁坏仪式",
     "死舞": "死亡之舞",
+    "死五": "死亡之舞",
+    "死午": "死亡之舞",
+    "大穿": "多米尼克领主的致意",
+    "轻语": "多米尼克领主的致意",
+    "大轻语": "多米尼克领主的致意",
+    "真分": "振奋盔甲",
+    "振分": "振奋盔甲",
+    "蓝盾": "兰顿之兆",
+    "兰盾": "兰顿之兆",
+    "水银刀": "水银弯刀",
+    "水银弯刀": "水银弯刀",
+    "荒野剑": "育恩塔尔荒野箭",
+    "守护者之锤": "守护者战锤",
+    "战锤": "守护者战锤",
+    "巨蛇": "巨蛇之牙",
     "焚天": "焚天",
     "公理": "公理圆弧",
     "公园胡": "公理圆弧",
@@ -255,8 +275,102 @@ AUGMENT_SLANG_TO_NAME: dict[str, str] = {
     "步法接球": "物法皆修",
     "法转物": "魔法转物理",
     "魔转物": "魔法转物理",
-    "物转法": "物理转法术",
+    "物转法": "物理转魔法",
+    "物理转法术": "物理转魔法",
+    "彗星治疗": "会心治疗",
+    "灰形治疗": "会心治疗",
+    "灰心治疗": "会心治疗",
+    "慧心治疗": "会心治疗",
+    "暗影积分": "暗影疾奔",
+    "暗影急奔": "暗影疾奔",
+    "秘冲": "秘术冲拳",
+    "秘书同学": "秘术冲拳",
+    "秘术同学": "秘术冲拳",
+    "交响乐": "战争交响乐",
+    "狂凄豪气": "狂徒豪气",
 }
+
+_STARTER_GUARDIAN_ITEMS: dict[str, str] = {
+    "3184": "守护者战锤",
+    "3177": "守护者之刃",
+    "3112": "守护者法球",
+    "2051": "守护者号角",
+}
+
+
+def normalize_spoken_gaming_text(text: str) -> str:
+    """将全片口播/AI字幕中的高频海斗同音错字在出装语境下安全还原为标准装备/海克斯术语。"""
+    s = str(text or "")
+    if not s:
+        return ""
+    for wrong, right in (
+        ("盾叔", "盾书"),
+        ("遁数", "盾书"),
+        ("顿书", "盾书"),
+        ("毁灭仪式", "毁坏仪式"),
+        ("真分", "振奋"),
+        ("振分", "振奋"),
+        ("彗星治疗", "会心治疗"),
+        ("灰形治疗", "会心治疗"),
+        ("灰心治疗", "会心治疗"),
+        ("慧心治疗", "会心治疗"),
+        ("暗影积分", "暗影疾奔"),
+        ("秘书冲拳", "秘术冲拳"),
+        ("秘书同学", "秘术冲拳"),
+        ("秘术同学", "秘术冲拳"),
+        ("狂凄豪气", "狂徒豪气"),
+        ("湛克斯", "海克斯"),
+        ("痦克斯", "海克斯"),
+    ):
+        s = s.replace(wrong, right)
+    # 口播中“第三件15 / 绿叉15 / 盾书15”即“死舞(死亡之舞)”（严格排除 15秒/15级/15%/1.5/150）
+    s = re.sub(
+        r"((?:第一件|第二件|第三件|第四件|第五件|盾书|毁坏仪式|绿叉|幻影之舞|破败|无尽|电刀|荒野箭|荒野剑|搭配|先出|再出)[^。；;\n]{0,8}?)"
+        r"(?<![0-9.])(?:15|十五)(?![0-9.%秒级万分点层])",
+        r"\1死亡之舞",
+        s,
+    )
+    # 出装语境“买水银/出水银/补水银/怕控制水银”且后不接“鞋/之靴” -> 水银弯刀
+    s = re.sub(r"((?:买|出|补|选|换|任选|或者|、)[^，,。；;\n]{0,3}?)水银(?!鞋|之靴|弯刀|饰带)", r"\1水银弯刀", s)
+    return s
+
+
+_GAME_CHECK_TS: float = 0.0
+_GAME_ACTIVE_CACHE: bool = False
+
+
+def is_lol_game_active() -> bool:
+    """检测英雄联盟客户端或对局进程是否在运行（用于自动切换低优先级护航模式，零掉帧、零跳Ping）。"""
+    global _GAME_CHECK_TS, _GAME_ACTIVE_CACHE
+    if os.environ.get("DXSKIN_GAMING_SAFE") == "1":
+        return True
+    import time as _t
+
+    now = _t.monotonic()
+    if now - _GAME_CHECK_TS < 12.0:
+        return _GAME_ACTIVE_CACHE
+    _GAME_CHECK_TS = now
+    active = False
+    try:
+        import psutil  # type: ignore
+
+        targets = {"league of legends.exe", "leagueclientux.exe", "leagueclient.exe"}
+        for p in psutil.process_iter(["name"]):
+            nm = str((p.info or {}).get("name") or "").lower()
+            if nm in targets:
+                active = True
+                break
+    except Exception:
+        active = False
+    _GAME_ACTIVE_CACHE = active
+    return active
+
+
+def _low_priority_subproc_flags() -> int:
+    """Windows 子进程静默低优先级标志（CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS，绝不弹窗或抢占游戏帧率）。"""
+    import subprocess as _sp
+
+    return int(getattr(_sp, "CREATE_NO_WINDOW", 0x08000000)) | 0x00004000
 
 _LOCAL_GEMINI_CFG_CACHE: dict[str, str] | None = None
 _LOCAL_GEMINI_CFG_CHECKED = False
@@ -301,15 +415,9 @@ def discover_local_gemini_config() -> dict[str, str] | None:
     }
     return dict(_LOCAL_GEMINI_CFG_CACHE)
 
-_WHISPER_INITIAL_PROMPT = (
-    "英雄联盟海克斯大乱斗教学，出装与加点：大法师、珠光护手、王冠之重、纯粹主义者、尤里卡、"
-    "终极刷新、踢踏舞、钢化你心、尖端发明家、回归基本功、无限循环往复、虚幻武器、秘术冲拳。"
-    "装备：纳什之牙、星界驱驰、影焰、暴击书、振奋盔甲、黑色切割者、灭世者的死亡之帽、"
-    "无穷饥渴、朔极之矛、青龙刀、心之钢、冰脉护手、无终恨意、千变者贾修、残疫、卢登、"
-    "兰德里、帝国指令、海妖杀手、轻灵之靴、三速鞋、卢安娜的飓风、幻影之舞、界弓、智慧末刃、"
-    "夺萃之镰、收集者、无尽之刃、猎魔人弩箭、亵渎九头蛇、明朗之靴。加点：主Q副E、主Q副W、"
-    "主W副E、主E副Q、11级前不学W、不学Q、只学一级E、有R点R。"
-)
+_WHISPER_INITIAL_PROMPT = "英雄联盟海克斯大乱斗出装加点教学：毁坏仪式、盾书、死亡之舞、幻影之舞、会心治疗、秘术冲拳、大法师、纯粹主义者。"
+
+_WHISPER_HOTWORDS = "海克斯大乱斗 毁坏仪式 盾书 死亡之舞 幻影之舞 振奋盔甲 兰顿之兆 自然之力 会心治疗 秘术冲拳 牙仙子 珠光护手 大法师"
 
 _MODEL_LOCK = threading.Lock()
 _OCR_WORKER_SEM = threading.Semaphore(6)
@@ -345,6 +453,12 @@ class VideoExtractionResult:
     burned_in_ocr: str = ""
     pasted_item_names: list[str] = field(default_factory=list)
     hud_item_names: list[str] = field(default_factory=list)
+    description: str = ""
+    author_notes: str = ""
+    core_stage_note: str = ""
+    situational_options: list[dict[str, str]] = field(default_factory=list)
+    spoken_transcript: str = ""
+    transcribed_duration_sec: float = 0.0
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "VideoExtractionResult":
@@ -366,7 +480,7 @@ class VideoExtractionResult:
             "views": int(self.views or 0),
             "duration_sec": int(self.duration_sec or 0),
             "transcript_source": self.transcript_source,
-            "transcript_text": (self.transcript_text or "")[:9000],
+            "transcript_text": (self.transcript_text or "")[:16000],
             "champion_id": self.champion_id,
             "champion_name": self.champion_name,
             "style_name": self.style_name,
@@ -378,9 +492,15 @@ class VideoExtractionResult:
             "evidence_quotes": list(self.evidence_quotes),
             "summary": self.summary,
             "error": self.error,
-            "burned_in_ocr": (self.burned_in_ocr or "")[:3200],
+            "burned_in_ocr": (self.burned_in_ocr or "")[:6000],
             "pasted_item_names": list(self.pasted_item_names[:6]),
             "hud_item_names": list(self.hud_item_names[:6]),
+            "description": (self.description or "")[:2000],
+            "author_notes": (self.author_notes or "")[:2000],
+            "core_stage_note": (self.core_stage_note or "")[:240],
+            "situational_options": list(self.situational_options[:8]),
+            "spoken_transcript": (self.spoken_transcript or "")[:16000],
+            "transcribed_duration_sec": round(float(self.transcribed_duration_sec or 0.0), 1),
         }
 
     def to_playstyle_entry(self) -> dict[str, Any]:
@@ -388,6 +508,28 @@ class VideoExtractionResult:
         prefix = "bili" if "B站" in self.platform else ("dy" if "抖音" in self.platform else "vid")
         view_txt = f"{self.views / 10000:.1f}万播" if self.views >= 10000 else (f"{self.views}播" if self.views > 0 else "视频实证")
         augs_txt = " / ".join(self.core_augments[:3]) if self.core_augments else "原视频核对"
+        core_ids = list(self.core_item_ids[:6])
+        core_set = set(core_ids)
+        clean_sit_opts: list[dict[str, str]] = []
+        sit_ids: list[str] = []
+        for opt in (self.situational_options or []):
+            if not isinstance(opt, dict):
+                continue
+            siid = str(opt.get("itemId") or opt.get("item_id") or "").strip()
+            cond = str(opt.get("condition") or opt.get("when") or "").strip()
+            sname = str(opt.get("name") or "").strip()
+            if not siid or siid in core_set or siid in sit_ids:
+                continue
+            clean_sit_opts.append({"itemId": siid, "name": sname, "condition": cond or "按阵容选"})
+            sit_ids.append(siid)
+        if self.core_stage_note:
+            wtu = f"抽到【{augs_txt}】· {self.core_stage_note}"
+        elif 0 < len(core_ids) < 6 and clean_sit_opts:
+            wtu = f"抽到【{augs_txt}】前 {len(core_ids)} 件核心必出固定，后续格子按下方对面阵容选"
+        elif 0 < len(core_ids) < 6:
+            wtu = f"抽到【{augs_txt}】参考本视频实证出装（共 {len(core_ids)} 件必出核心装，其余格子局内自由补装）"
+        else:
+            wtu = f"抽到【{augs_txt}】参考本视频实证路线"
         return {
             "id": f"{prefix}_ext_{cid_tag}",
             "name": self.style_name or _clean_build_title(self.title) or "视频提取套路",
@@ -396,15 +538,18 @@ class VideoExtractionResult:
             "summary": self.summary or f"{self.author or 'UP主'}({view_txt})：{self.title}",
             "coreAugments": list(self.core_augments[:4]),
             "optionalAugments": [],
-            "coreItemIds": list(self.core_item_ids[:6]),
+            "coreItemIds": core_ids,
+            "coreStageNote": self.core_stage_note,
+            "situationalItemIds": sit_ids[:6],
+            "situationalOptions": clean_sit_opts[:6],
             "skillOrder": self.skill_order,
             "skillTip": self.skill_tip,
-            "whenToUse": f"抽到【{augs_txt}】参考本视频实证出装（共 {len(self.core_item_ids[:6])} 件核心装，其余格子局内自由补装）"
-            if 0 < len(self.core_item_ids[:6]) < 6
-            else f"抽到【{augs_txt}】参考本视频实证路线",
+            "whenToUse": wtu,
             "whenNotToUse": "",
             "sourceUrl": self.source_url,
             "transcriptSource": self.transcript_source,
+            "transcribedDurationSec": round(float(self.transcribed_duration_sec or 0.0), 1),
+            "durationSec": int(self.duration_sec or 0),
             "evidenceQuotes": list(self.evidence_quotes[:5]),
         }
 
@@ -454,31 +599,145 @@ def _resolve_ffmpeg_exe() -> str:
         return ""
 
 
+_SHARED_RAPID_OCR: Any = None
+_RAPID_OCR_LOCK = threading.Lock()
+
+
+def _get_shared_rapid_ocr() -> Any:
+    """线程安全单例加载 RapidOCR (PP-OCR ONNX)，高清识别视频烧录花字且无需拉起多个 PowerShell 子进程。"""
+    global _SHARED_RAPID_OCR
+    with _RAPID_OCR_LOCK:
+        if _SHARED_RAPID_OCR is not None:
+            return _SHARED_RAPID_OCR
+        try:
+            from rapidocr_onnxruntime import RapidOCR  # type: ignore
+
+            _SHARED_RAPID_OCR = RapidOCR()
+        except Exception:
+            _SHARED_RAPID_OCR = False
+        return _SHARED_RAPID_OCR
+
+
+def _resolve_local_whisper_dir(sz: str) -> str:
+    """查找本机已缓存的 faster-whisper 模型目录（存在且 model.bin > 50MB 则直接离线秒加载）。"""
+    d1 = Path.home() / ".cache" / "dxskin_whisper" / sz
+    if (d1 / "model.bin").exists() and (d1 / "model.bin").stat().st_size > 50_000_000:
+        return str(d1)
+    hf_snaps = Path.home() / ".cache" / "huggingface" / "hub" / f"models--Systran--faster-whisper-{sz}" / "snapshots"
+    if hf_snaps.exists():
+        for snap in hf_snaps.iterdir():
+            if (snap / "model.bin").exists() and (snap / "model.bin").stat().st_size > 50_000_000:
+                return str(snap)
+    return ""
+
+
 def _get_whisper_model(model_size: str = "small") -> Any:
-    """线程安全单例加载 faster-whisper 模型（自动启用国内镜像加速首次下载）。"""
+    """线程安全单例加载 faster-whisper 模型（游戏运行期间优先秒加载本机已缓存离线模型+切 CPU 低优 4 线程零占显卡/零大包下载）。"""
     global _CACHED_WHISPER_MODEL, _CACHED_WHISPER_NAME
+    gaming = is_lol_game_active()
+    mode_key = f"{model_size}:{'cpu_game' if gaming else 'auto'}"
     with _MODEL_LOCK:
-        if _CACHED_WHISPER_MODEL is not None and _CACHED_WHISPER_NAME == model_size:
+        if _CACHED_WHISPER_MODEL is not None and _CACHED_WHISPER_NAME == mode_key:
             return _CACHED_WHISPER_MODEL
-        local_dir = Path.home() / ".cache" / "dxskin_whisper" / model_size
-        model_ref: str = model_size
-        if (local_dir / "model.bin").exists() and (local_dir / "model.bin").stat().st_size > 50_000_000:
-            model_ref = str(local_dir)  # 优先使用本地已下载完整模型，免联网
-        elif not os.environ.get("HF_ENDPOINT"):
-            os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
+        if gaming:
+            try:
+                import psutil  # type: ignore
+
+                psutil.Process().nice(psutil.BELOW_NORMAL_PRIORITY_CLASS)
+            except Exception:
+                pass
+        os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
+        os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+        try:
+            import huggingface_hub.constants as _hfc  # type: ignore
+
+            if "huggingface.co" in str(getattr(_hfc, "ENDPOINT", "")):
+                _hfc.ENDPOINT = os.environ["HF_ENDPOINT"]
+        except Exception:
+            pass
         from faster_whisper import WhisperModel  # type: ignore
 
-        try:
-            import ctranslate2  # type: ignore
+        has_cuda = False
+        if not gaming:
+            try:
+                import ctranslate2  # type: ignore
 
-            has_cuda = getattr(ctranslate2, "get_cuda_device_count", lambda: 0)() > 0
-        except Exception:
-            has_cuda = False
+                has_cuda = getattr(ctranslate2, "get_cuda_device_count", lambda: 0)() > 0
+            except Exception:
+                has_cuda = False
         device = "cuda" if has_cuda else "cpu"
         compute_type = "float16" if has_cuda else "int8"
-        _CACHED_WHISPER_MODEL = WhisperModel(model_ref, device=device, compute_type=compute_type)
-        _CACHED_WHISPER_NAME = model_size
+        base_cands = [model_size] if model_size == "base" else [model_size, "base"]
+        if gaming:
+            # 游戏护航期间：优先使用本机已落盘缓存的模型，彻底杜绝后台偷跑 480MB 模型大包抢占团战带宽
+            cached_first = [sz for sz in base_cands if _resolve_local_whisper_dir(sz)]
+            uncached_rest = [sz for sz in base_cands if sz not in cached_first]
+            candidates = cached_first + uncached_rest
+        else:
+            candidates = base_cands
+        last_err: Exception | None = None
+        for cand_sz in candidates:
+            local_ref = _resolve_local_whisper_dir(cand_sz)
+            model_ref = local_ref or cand_sz
+            try:
+                kwargs: dict[str, Any] = {"device": device, "compute_type": compute_type}
+                if device == "cpu":
+                    kwargs["cpu_threads"] = 4 if gaming else 8
+                _CACHED_WHISPER_MODEL = WhisperModel(model_ref, **kwargs)
+                _CACHED_WHISPER_NAME = mode_key
+                return _CACHED_WHISPER_MODEL
+            except Exception as exc:
+                last_err = exc
+                continue
+        if last_err is not None:
+            raise last_err
         return _CACHED_WHISPER_MODEL
+
+
+_AD_SPAM_COMMENT_RE = re.compile(r"(电竞|陪玩|抽免单|领券|下单|女客服|幼稚园群|粉丝群|商务合作|代练|淘宝|橱窗)")
+
+
+def _fetch_bili_author_notes(aid: int | str, owner_mid: int | str = "", timeout: float = 7.0) -> str:
+    """拉取 B站视频下 UP 主置顶评论或作者首评中的「省流出装/海克斯文字总结」，自动过滤陪玩/广告置顶。"""
+    if not aid:
+        return ""
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    req = urllib.request.Request(
+        f"https://api.bilibili.com/x/v2/reply/main?type=1&oid={aid}&mode=3&ps=8",
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+            "Referer": "https://www.bilibili.com/",
+        },
+    )
+    notes: list[str] = []
+    owner_s = str(owner_mid or "").strip()
+    try:
+        with opener.open(req, timeout=timeout) as resp:
+            data = (json.loads(resp.read().decode("utf-8", "replace")).get("data") or {})
+        candidates: list[dict[str, Any]] = []
+        top_upper = (data.get("top") or {}).get("upper")
+        if isinstance(top_upper, dict):
+            candidates.append(top_upper)
+        for rep in (data.get("replies") or [])[:6]:
+            if isinstance(rep, dict):
+                mid_r = str((rep.get("member") or {}).get("mid") or "").strip()
+                if owner_s and mid_r == owner_s:
+                    candidates.append(rep)
+        for c in candidates:
+            msg = str(((c.get("content") or {}).get("message")) or "").strip()
+            if not msg or len(msg) < 6:
+                continue
+            clean_lines = [
+                ln.strip()
+                for ln in msg.splitlines()
+                if ln.strip() and not _AD_SPAM_COMMENT_RE.search(ln) and "http" not in ln.lower()
+            ]
+            joined = "；".join(clean_lines).strip()
+            if len(joined) >= 6 and joined not in notes:
+                notes.append(joined[:600])
+    except Exception:
+        return ""
+    return "\n".join(notes)[:900]
 
 
 def _fetch_bili_api_meta(bvid: str, timeout: float = 8.0) -> dict[str, Any]:
@@ -527,8 +786,8 @@ class DongxiuSkinMayhemVideoExtractor:
     def __init__(
         self,
         store: DongxiuSkinMayhemDataStore,
-        whisper_model_size: str = "base",
-        max_audio_seconds: int = 300,
+        whisper_model_size: str = "small",
+        max_audio_seconds: int = 0,
         cookies_from_browser: str = "",
     ) -> None:
         self.store = store
@@ -627,8 +886,11 @@ class DongxiuSkinMayhemVideoExtractor:
             common_opts["proxy"] = ""
             common_opts["socket_timeout"] = 18
             common_opts["retries"] = 2
+        if is_lol_game_active():
+            # 游戏护航模式：单流限速 600KB/s，彻底杜绝打游戏跳 Ping
+            common_opts["ratelimit"] = 600_000
 
-        # 0.5) B站已登录直连官方/AI 字幕极速通道（~0.7s/条，绕开 yt-dlp 启动与代理延迟）
+        # 0.5) B站已登录直连获取精确元信息与平台带时间戳字幕（注意：不再跳过完整音轨下载，确保 0:00~片尾全片口播双轨提取！）
         if is_bili and bili_authed:
             m_bv = _BVID_RE.search(url)
             if m_bv:
@@ -645,6 +907,16 @@ class DongxiuSkinMayhemVideoExtractor:
                     with direct_opener.open(v_req, timeout=8) as vr:
                         v_obj = json.loads(vr.read().decode("utf-8", "replace"))
                     v_data = v_obj.get("data") or {}
+                    meta = {
+                        "title": str(v_data.get("title") or ""),
+                        "description": str(v_data.get("desc") or ""),
+                        "uploader": str((v_data.get("owner") or {}).get("name") or ""),
+                        "owner_mid": str((v_data.get("owner") or {}).get("mid") or ""),
+                        "aid": v_data.get("aid") or "",
+                        "view_count": int((v_data.get("stat") or {}).get("view") or 0),
+                        "duration": int(v_data.get("duration") or 0),
+                        "id": bvid,
+                    }
                     v_cid = v_data.get("cid")
                     if v_cid:
                         p_req = urllib.request.Request(
@@ -653,31 +925,26 @@ class DongxiuSkinMayhemVideoExtractor:
                         with direct_opener.open(p_req, timeout=8) as pr:
                             p_obj = json.loads(pr.read().decode("utf-8", "replace"))
                         subs = ((p_obj.get("data") or {}).get("subtitle") or {}).get("subtitles") or []
-                        if subs:
-                            surl = str(subs[0].get("subtitle_url") or "")
+                        zh_subs = [
+                            s for s in subs
+                            if "zh" in str(s.get("lan") or "").lower() or "中文" in str(s.get("lan_doc") or "")
+                        ]
+                        if zh_subs:
+                            surl = str(zh_subs[0].get("subtitle_url") or "")
                             if surl.startswith("//"):
                                 surl = "https:" + surl
                             if surl.startswith("http"):
                                 with direct_opener.open(urllib.request.Request(surl, headers=hdr), timeout=8) as sr:
                                     s_obj = json.loads(sr.read().decode("utf-8", "replace"))
-                                sub_fast = "。".join(
-                                    str(it.get("content") or "").strip()
-                                    for it in (s_obj.get("body") or [])
-                                    if str(it.get("content") or "").strip()
-                                )
-                                if len(sub_fast) >= 60:
-                                    return (
-                                        {
-                                            "title": str(v_data.get("title") or ""),
-                                            "description": str(v_data.get("desc") or ""),
-                                            "uploader": str((v_data.get("owner") or {}).get("name") or ""),
-                                            "view_count": int((v_data.get("stat") or {}).get("view") or 0),
-                                            "duration": int(v_data.get("duration") or 0),
-                                            "id": bvid,
-                                        },
-                                        sub_fast,
-                                        None,
-                                    )
+                                sub_chunks: list[str] = []
+                                for it in (s_obj.get("body") or []):
+                                    c_txt = str(it.get("content") or "").strip()
+                                    if not c_txt:
+                                        continue
+                                    sec_f = int(float(it.get("from") or 0.0))
+                                    sub_chunks.append(f"[{sec_f // 60:02d}:{sec_f % 60:02d}] {c_txt}")
+                                if sub_chunks:
+                                    sub_text = "\n".join(sub_chunks)
                 except Exception:
                     pass
 
@@ -709,8 +976,8 @@ class DongxiuSkinMayhemVideoExtractor:
             except Exception:
                 pass
 
-        # 1) 非 B 站链接或 B 站已登录时先探测现成字幕（已登录可解锁 B 站官方/AI 字幕，秒级免 ASR！）
-        if (not is_bili) or bili_authed:
+        # 1) 若尚未拿到字幕则顺带探测现成字幕（不提前 return，继续拉取完整音轨跑全片热词口播提取）
+        if (not sub_text) and ((not is_bili) or bili_authed):
             try:
                 sub_opts = {
                     **common_opts,
@@ -721,19 +988,20 @@ class DongxiuSkinMayhemVideoExtractor:
                 }
                 with yt_dlp.YoutubeDL(sub_opts) as ydl:
                     info = ydl.extract_info(url, download=True) or {}
-                meta = {
-                    "title": str(info.get("title") or ""),
-                    "description": str(info.get("description") or ""),
-                    "uploader": str(info.get("uploader") or ""),
-                    "view_count": int(info.get("view_count") or 0),
-                    "duration": int(info.get("duration") or 0),
-                    "id": str(info.get("id") or ""),
-                }
+                if not meta.get("title"):
+                    meta = {
+                        "title": str(info.get("title") or ""),
+                        "description": str(info.get("description") or ""),
+                        "uploader": str(info.get("uploader") or ""),
+                        "view_count": int(info.get("view_count") or 0),
+                        "duration": int(info.get("duration") or 0),
+                        "id": str(info.get("id") or ""),
+                    }
                 for f in work_dir.glob("media*"):
                     if f.suffix.lower() in (".vtt", ".srt", ".ass", ".json"):
                         sub_text = _parse_subtitle_file(f)
-                        if len(sub_text) >= 60:
-                            return meta, sub_text, None
+                        if sub_text:
+                            break
             except Exception:
                 pass
 
@@ -814,31 +1082,68 @@ class DongxiuSkinMayhemVideoExtractor:
         if self.max_audio_seconds > 0:
             cmd += ["-t", str(self.max_audio_seconds)]
         cmd += ["-f", "f32le", "-acodec", "pcm_f32le", "-ar", "16000", "-ac", "1", "pipe:1"]
-        proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=90, check=True)
+        proc = subprocess.run(
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            timeout=150,
+            check=True,
+            creationflags=_low_priority_subproc_flags(),
+        )
         return np.frombuffer(proc.stdout, dtype=np.float32)
+
+    def _transcribe_audio_full(
+        self,
+        audio_path: Path,
+        on_progress: Callable[[str], None] | None = None,
+    ) -> tuple[str, float]:
+        """00:00 ~ 视频片尾 100% 全量博主口播语音转写（带 [MM:SS] 时间戳与海斗热词增强，返回 (口播全文, 覆盖结束秒数)）。"""
+        if on_progress:
+            on_progress(f"正在全片转写博主口播语音 ({self.whisper_model_size})...")
+        audio_input = self._decode_audio_to_f32(audio_path)
+        audio_dur = round(float(len(audio_input)) / 16000.0, 1) if hasattr(audio_input, "__len__") else 0.0
+        model = _get_whisper_model(self.whisper_model_size)
+        try:
+            seg_iter, _info = model.transcribe(
+                audio_input,
+                language="zh",
+                vad_filter=True,
+                beam_size=2,
+                condition_on_previous_text=False,
+                initial_prompt=_WHISPER_INITIAL_PROMPT,
+                hotwords=_WHISPER_HOTWORDS,
+            )
+            segments = list(seg_iter)
+        except Exception:
+            seg_iter, _info = model.transcribe(
+                audio_input,
+                language="zh",
+                vad_filter=True,
+                beam_size=2,
+                condition_on_previous_text=False,
+                initial_prompt=_WHISPER_INITIAL_PROMPT,
+            )
+            segments = list(seg_iter)
+        chunks: list[str] = []
+        last_end = audio_dur
+        for seg in segments:
+            t = str(getattr(seg, "text", "") or "").strip()
+            if not t:
+                continue
+            st_sec = int(float(getattr(seg, "start", 0.0) or 0.0))
+            end_sec = float(getattr(seg, "end", 0.0) or 0.0)
+            if end_sec > last_end:
+                last_end = end_sec
+            chunks.append(f"[{st_sec // 60:02d}:{st_sec % 60:02d}] {t}")
+        return normalize_spoken_gaming_text("\n".join(chunks)), round(last_end, 1)
 
     def _transcribe_audio(
         self,
         audio_path: Path,
         on_progress: Callable[[str], None] | None = None,
     ) -> str:
-        if on_progress:
-            on_progress(f"正在本地离线中文语音转文本 ({self.whisper_model_size})...")
-        audio_input = self._decode_audio_to_f32(audio_path)
-        model = _get_whisper_model(self.whisper_model_size)
-        segments, _info = model.transcribe(
-            audio_input,
-            language="zh",
-            vad_filter=True,
-            beam_size=2,
-            initial_prompt=_WHISPER_INITIAL_PROMPT,
-        )
-        chunks: list[str] = []
-        for seg in segments:
-            t = str(getattr(seg, "text", "") or "").strip()
-            if t:
-                chunks.append(t)
-        return "。".join(chunks)
+        txt, _dur = self._transcribe_audio_full(audio_path, on_progress=on_progress)
+        return txt
 
     def _inspect_video_keyframes(
         self,
@@ -868,8 +1173,8 @@ class DongxiuSkinMayhemVideoExtractor:
             except Exception:
                 pass
 
-        span_sec = max(20, min(int(duration_sec or 0), 260)) if duration_sec else 90
-        step_sec = max(2.2, span_sec / float(max(8, max_frames)))
+        span_sec = max(20, min(int(duration_sec or 0), 900)) if duration_sec else 180
+        step_sec = max(2.2, span_sec / float(max(10, max_frames)))
         vf_expr = f"fps=1/{step_sec:.2f},scale='min(1280,iw)':-2"
         try:
             subprocess.run(
@@ -889,8 +1194,9 @@ class DongxiuSkinMayhemVideoExtractor:
                 ],
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
-                timeout=45,
+                timeout=60,
                 check=False,
+                creationflags=_low_priority_subproc_flags(),
             )
         except Exception:
             return "", [], [], [], []
@@ -917,27 +1223,22 @@ class DongxiuSkinMayhemVideoExtractor:
         act_h = max(60, act_y1 - act_y0)
 
         worker = None
-        rapid_ocr = None
         ocr_sem_acquired = False
-        try:
-            from .mayhem_ocr import _WinRtOcrWorker, has_winrt_ocr_runtime
-
-            if has_winrt_ocr_runtime():
-                _OCR_WORKER_SEM.acquire()
-                ocr_sem_acquired = True
-                worker = _WinRtOcrWorker()
-        except Exception:
-            if ocr_sem_acquired:
-                _OCR_WORKER_SEM.release()
-                ocr_sem_acquired = False
-            worker = None
-        if worker is None:
+        shared_rapid = _get_shared_rapid_ocr()
+        rapid_ocr = shared_rapid if shared_rapid and shared_rapid is not False else None
+        if rapid_ocr is None:
             try:
-                from rapidocr_onnxruntime import RapidOCR  # type: ignore
+                from .mayhem_ocr import _WinRtOcrWorker, has_winrt_ocr_runtime
 
-                rapid_ocr = RapidOCR()
+                if has_winrt_ocr_runtime():
+                    _OCR_WORKER_SEM.acquire()
+                    ocr_sem_acquired = True
+                    worker = _WinRtOcrWorker()
             except Exception:
-                rapid_ocr = None
+                if ocr_sem_acquired:
+                    _OCR_WORKER_SEM.release()
+                    ocr_sem_acquired = False
+                worker = None
 
         icon_matcher = None
         try:
@@ -967,16 +1268,13 @@ class DongxiuSkinMayhemVideoExtractor:
                 rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
                 ch, cw = rgb.shape[:2]
 
-                # 1) 画面下中段烧录硬字幕 OCR（帧间差分去重，跳过无文字变化帧与纯伤害数字）
-                if worker is not None or rapid_ocr is not None:
+                # 1) 画面下中段烧录硬字幕高清 RapidOCR（原生 720p/1080p 不缩图 720px，彻底消除花字乱码，附带 [MM:SS] 时间戳）
+                if rapid_ocr is not None or worker is not None:
                     sy0 = max(0, act_y0 + int(act_h * 0.64))
                     sy1 = min(ch, act_y0 + int(act_h * 0.94))
-                    sx0, sx1 = int(cw * 0.06), int(cw * 0.94)
+                    sx0, sx1 = int(cw * 0.05), int(cw * 0.95)
                     sub_rgb = rgb[sy0:sy1, sx0:sx1]
                     if sub_rgb.size > 0 and sub_rgb.shape[0] >= 24 and sub_rgb.shape[1] >= 80:
-                        if sub_rgb.shape[1] > 720:
-                            nh = max(24, int(round(sub_rgb.shape[0] * 720.0 / sub_rgb.shape[1])))
-                            sub_rgb = cv2.resize(sub_rgb, (720, nh), interpolation=cv2.INTER_AREA)
                         sub_gray = cv2.cvtColor(sub_rgb, cv2.COLOR_RGB2GRAY)
                         changed = True
                         if prev_sub_gray is not None and prev_sub_gray.shape == sub_gray.shape:
@@ -987,10 +1285,11 @@ class DongxiuSkinMayhemVideoExtractor:
                             prev_sub_gray = sub_gray
                             ocr_res = None
                             try:
-                                if worker is not None:
+                                if rapid_ocr is not None:
+                                    with _RAPID_OCR_LOCK:
+                                        ocr_res, _ = rapid_ocr(sub_rgb[:, :, ::-1])
+                                elif worker is not None:
                                     ocr_res = worker.recognize(sub_rgb)
-                                elif rapid_ocr is not None:
-                                    ocr_res, _ = rapid_ocr(sub_rgb[:, :, ::-1])
                             except Exception:
                                 ocr_res = None
                             if ocr_res:
@@ -1000,12 +1299,14 @@ class DongxiuSkinMayhemVideoExtractor:
                                         continue
                                     txt = str(item[1] or "").strip()
                                     conf = float(item[2]) if len(item) >= 3 and item[2] is not None else 0.9
-                                    if conf >= 0.62 and len(txt) >= 2 and any("\u4e00" <= c <= "\u9fff" for c in txt):
+                                    cn_cnt = sum(1 for c in txt if "\u4e00" <= c <= "\u9fff")
+                                    if conf >= 0.68 and cn_cnt >= 2:
                                         segs.append(txt)
-                                line = " ".join(segs).strip()
+                                line = normalize_spoken_gaming_text(" ".join(segs).strip())
                                 if line and line not in seen_lines:
                                     seen_lines.add(line)
-                                    out_lines.append(line)
+                                    t_sec = int(round(f_idx * step_sec))
+                                    out_lines.append(f"[{t_sec // 60:02d}:{t_sec % 60:02d}] {line}")
 
                 # 2) 画面贴出成排装备图标检测（采样 ~5 帧，确保预留 >=20% CPU 空余）
                 if icon_matcher is not None and (f_idx % pasted_stride == 0 or f_idx == len(frame_files) - 2):
@@ -1072,11 +1373,116 @@ class DongxiuSkinMayhemVideoExtractor:
         )
         return ocr_txt
 
+    def _parse_situational_options_from_llm(self, raw_opts: Any, core_id_set: set[str]) -> list[dict[str, str]]:
+        out: list[dict[str, str]] = []
+        seen_ids: set[str] = set()
+        if not isinstance(raw_opts, list):
+            return out
+        for it in raw_opts:
+            if isinstance(it, dict):
+                raw_n = str(it.get("item") or it.get("name") or "").strip()
+                cond = str(it.get("condition") or it.get("when") or it.get("reason") or "").strip()
+            elif isinstance(it, str):
+                raw_n = it.strip()
+                cond = "按阵容选"
+            else:
+                continue
+            if not raw_n:
+                continue
+            std = ITEM_SLANG_TO_NAME.get(raw_n, raw_n)
+            iid = self._name_to_item_id.get(std)
+            if not iid or iid in _STARTER_GUARDIAN_ITEMS or iid in core_id_set or iid in seen_ids:
+                continue
+            iname = str((self.store.items.get(iid) or {}).get("name") or std)
+            if iname in self._ARENA_ONLY_ITEM_NAMES:
+                continue
+            seen_ids.add(iid)
+            out.append({"itemId": iid, "name": iname, "condition": (cond or "按阵容选")[:28]})
+        return out[:6]
+
+    def _extract_situational_and_stage_notes(
+        self,
+        author_text: str,
+        spoken_and_ocr: str,
+        negated_names: set[str],
+    ) -> tuple[str, list[dict[str, str]], set[str]]:
+        """从简介/置顶省流与全片口播中提取：① 出门装/舍弃鞋子等核心节奏说明；② 看对面阵容/局势任选的可替换装备及条件。"""
+        merged = normalize_spoken_gaming_text(f"{author_text}。\n{spoken_and_ocr}")
+        stage_parts: list[str] = []
+        for giid, gname in _STARTER_GUARDIAN_ITEMS.items():
+            short_g = gname.replace("守护者", "")
+            if gname in merged or (len(short_g) >= 2 and f"出门{short_g}" in merged) or (short_g == "战锤" and "出门战锤" in merged):
+                stage_parts.append(f"出门{gname}")
+                break
+        if re.search(r"(?:舍弃鞋子|不出鞋子?|不要鞋子?|不买鞋子?)", merged):
+            stage_parts.append("舍弃鞋子")
+        m_fix = re.search(r"前\s*([二三四两234])\s*件(?:成装)?(?:绝对)?(?:公式|固定)?不变", merged)
+        if m_fix:
+            cn_num = {"二": "2", "两": "2", "三": "3", "四": "4"}.get(m_fix.group(1), m_fix.group(1))
+            stage_parts.append(f"前{cn_num}件成装固定")
+
+        kw_pairs: list[tuple[str, str, str]] = []
+        for name, iid in self._name_to_item_id.items():
+            if len(name) >= 2 and iid not in _STARTER_GUARDIAN_ITEMS:
+                kw_pairs.append((name, name, iid))
+        for slang, std_name in ITEM_SLANG_TO_NAME.items():
+            iid = self._name_to_item_id.get(std_name)
+            if iid and len(slang) >= 2 and iid not in _STARTER_GUARDIAN_ITEMS:
+                kw_pairs.append((slang, std_name, iid))
+        kw_pairs.sort(key=lambda x: -len(x[0]))
+
+        def _find_items_in_seg(seg: str) -> list[tuple[str, str]]:
+            low = seg.lower()
+            masked = list(low)
+            hits: list[tuple[int, str, str]] = []
+            for kw, std_name, iid in kw_pairs:
+                if std_name in negated_names:
+                    continue
+                pos = "".join(masked).find(kw.lower())
+                if pos >= 0:
+                    hits.append((pos, iid, std_name))
+                    for j in range(pos, pos + len(kw)):
+                        masked[j] = " "
+            hits.sort(key=lambda x: x[0])
+            return [(ii, sn) for _, ii, sn in hits]
+
+        sit_map: dict[str, tuple[str, str]] = {}
+        cond_rules: tuple[tuple[re.Pattern[str], str], ...] = (
+            (re.compile(r"缺吸血[^，,。；;\n]{0,10}"), "缺吸血"),
+            (re.compile(r"(?:缺伤害|肉多|坦克多|打不动肉)[^，,。；;\n]{0,12}"), "打肉/缺伤害"),
+            (re.compile(r"(?:怕控制|控制多)[^，,。；;\n]{0,10}"), "怕控制"),
+            (re.compile(r"(?:AP|ap|法术|法师)多[^，,。；;\n]{0,12}"), "对面AP多"),
+            (re.compile(r"暴击多[^，,。；;\n]{0,12}"), "对面暴击多"),
+            (re.compile(r"(?:拿到会心|吸血很多|回复多)[^，,。；;\n]{0,14}"), "拿会心/高回复"),
+            (re.compile(r"(?:对面回血|治疗多|重伤)[^，,。；;\n]{0,12}"), "对面回血多"),
+            (re.compile(r"如果要买[^，,。；;\n]{0,16}(?:大穿|穿透)以?后[^，,。；;\n]{0,6}"), "大穿之后补"),
+        )
+        for pat_c, label_c in cond_rules:
+            for m_c in pat_c.finditer(merged):
+                for iid, sn in _find_items_in_seg(m_c.group(0)):
+                    if label_c == "大穿之后补" and sn == "多米尼克领主的致意":
+                        continue
+                    sit_map.setdefault(iid, (sn, label_c))
+
+        # 泛指任选句（如“后续在破败、大穿、兰顿、自然之力、无尽、水银里任选” / “第四件开始...”）
+        for m_pool in re.finditer(
+            r"(?:后续在|后面在|第四件开始|第4件开始|第五件开始|其余装备在|后面看阵容选?|后续看情况补?)([^。；;\n]{4,80})",
+            merged,
+        ):
+            for iid, sn in _find_items_in_seg(m_pool.group(1)):
+                sit_map.setdefault(iid, (sn, "按对面阵容选"))
+
+        sit_opts = [{"itemId": iid, "name": sn, "condition": cond} for iid, (sn, cond) in sit_map.items()][:6]
+        return " · ".join(stage_parts), sit_opts, set(sit_map.keys())
+
     def analyze_text(
         self,
         title: str,
         transcript: str,
         description: str = "",
+        author_notes: str = "",
+        spoken_transcript: str = "",
+        transcribed_duration_sec: float = 0.0,
         champion_id_hint: str = "",
         source_url: str = "",
         platform: str = "视频实证",
@@ -1091,29 +1497,97 @@ class DongxiuSkinMayhemVideoExtractor:
         burned_in_ocr: str = "",
         llm_config: dict[str, str] | None = None,
     ) -> VideoExtractionResult:
-        """多模态（画面硬字幕OCR + 语音转写 + 贴图/HUD装备栏 + 可选Gemini闭集语义精炼）结构化解析，绝不凭空编造。"""
-        # 1) 识别英雄（优先标题实测，其次外部 hint，最后正文前段；若标题明确为另一英雄则以标题为准防止串英雄）
-        title_cid = self._detect_champion(title, "")
+        """四源全片联合解析（0:00~片尾完整博主口播 + 简介/置顶省流 + 原生高清RapidOCR + 贴图/时间轴HUD + 本机Gemini二分核验）。"""
+        norm_title = normalize_spoken_gaming_text(title)
+        norm_desc = normalize_spoken_gaming_text(description)
+        norm_notes = normalize_spoken_gaming_text(author_notes)
+        norm_spoken = normalize_spoken_gaming_text(spoken_transcript or transcript)
+        norm_ocr = normalize_spoken_gaming_text(burned_in_ocr)
+        _promo_line_re = re.compile(
+            r"(BV[0-9A-Za-z]{10}|https?://|传送门|往期|系列：|天阶功法|心里话|幼稚园群|粉丝群|硬币|bgm\s*[:：]|持续更新中)",
+            re.I,
+        )
+        clean_written_lines: list[str] = []
+        for blk in (norm_desc, norm_notes):
+            for ln in str(blk or "").splitlines():
+                ln_s = ln.strip()
+                if not ln_s or _AD_SPAM_COMMENT_RE.search(ln_s) or _promo_line_re.search(ln_s):
+                    continue
+                clean_written_lines.append(ln_s)
+        author_written = "\n".join(clean_written_lines)
+
+        # 1) 识别英雄（优先标题实测，其次外部 hint，最后简介/正文；若标题明确为另一英雄则以标题为准防止串英雄）
+        title_cid = self._detect_champion(norm_title, "")
         hint_cid = str(champion_id_hint or "").strip()
         if title_cid and title_cid in self.store.champions:
             cid = title_cid
         elif hint_cid and hint_cid in self.store.champions:
             cid = hint_cid
         else:
-            cid = self._detect_champion(title, burned_in_ocr or transcript)
+            cid = self._detect_champion(norm_title, f"{author_written}。{norm_ocr or norm_spoken}")
         cname = str((self.store.champions.get(cid) or {}).get("name") or "")
 
-        combined_text = (
-            f"{burned_in_ocr}。{transcript}"
-            if burned_in_ocr and burned_in_ocr not in (transcript or "")
-            else (transcript or burned_in_ocr or "")
+        parts_all = [x for x in (author_written, norm_ocr, norm_spoken) if x and x.strip()]
+        combined_text = "\n".join(parts_all)
+
+        # 硬拦截明确自认娱乐低胜率科研（排除安逸天晴固定片尾谦辞口癖“不说九成吧，两成/三成胜率也是有的”，纯娱乐无出装片由下方零口播装备门禁与 Gemini 联合拦截）
+        _full_chk = f"{norm_title}。{combined_text}"
+        if re.search(r"(?:纯娱乐别学|纯整活别学)", _full_chk) or (
+            re.search(r"(?:两成胜率|三成胜率)", _full_chk)
+            and not re.search(r"不说[九9]成", _full_chk)
+            and not re.search(r"装备构[筑驻助]|装备的构[筑驻助]|核心出装|第一件", _full_chk)
+        ):
+            return VideoExtractionResult(
+                ok=False,
+                source_url=source_url,
+                platform=platform,
+                video_id=video_id,
+                title=title,
+                author=author,
+                duration_sec=duration_sec,
+                transcript_source=transcript_source,
+                transcript_text=combined_text,
+                champion_id=cid,
+                champion_name=cname,
+                error="已过滤自认低胜率娱乐测试/非出装教学视频",
+            )
+
+        # 2) 提取海克斯（简介/置顶省流 + 全片口播 + 硬字幕联合提取）
+        augs, aug_quotes = self._extract_augments_with_quotes(norm_title, combined_text)
+
+        # 3) 提取正向装备 + 拆分「固定必出成装」与「出门节奏 / 看阵容可选装」
+        verbal_item_ids, verbal_item_names, item_quotes, negated_names = self._extract_items_and_negations(norm_title, combined_text)
+        core_stage_note, sit_options, sit_id_set = self._extract_situational_and_stage_notes(
+            author_written, f"{norm_ocr}\n{norm_spoken}", negated_names
         )
+        # 剔除出门守护者散件（已写入 core_stage_note）以及明确属于看阵容任选的可选装（确保必出核心栏纯净）
+        non_starter_ids = [i for i in verbal_item_ids if i not in _STARTER_GUARDIAN_ITEMS]
+        core_only_ids = [i for i in non_starter_ids if i not in sit_id_set]
+        if len(core_only_ids) >= 2:
+            item_ids = core_only_ids[:6]
+        else:
+            item_ids = non_starter_ids[:6]
+            sit_options = [o for o in sit_options if o["itemId"] not in set(item_ids)]
+        item_names = [str((self.store.items.get(i) or {}).get("name") or i) for i in item_ids]
 
-        # 2) 提取海克斯（严格校验 self._valid_aug_names + 两字日常词强语境门控 + 长词掩码）
-        augs, aug_quotes = self._extract_augments_with_quotes(title, combined_text)
+        # 若全片口播+简介+置顶+硬字幕一件装备都没讲，且也没有贴出装总结图，严禁仅靠对局 HUD 强凑套路！
+        if not verbal_item_ids and not (visual_item_ids or []):
+            if not llm_config:
+                return VideoExtractionResult(
+                    ok=False,
+                    source_url=source_url,
+                    platform=platform,
+                    video_id=video_id,
+                    title=title,
+                    author=author,
+                    duration_sec=duration_sec,
+                    transcript_source=transcript_source,
+                    transcript_text=combined_text,
+                    champion_id=cid,
+                    champion_name=cname,
+                    error="已过滤全文未讲解出装的视频（禁止仅靠HUD强凑方案）",
+                )
 
-        # 3) 提取装备（放弃过渡装/敌方装/反例装剔除 + 精准海斗实买装备词典 + OpenCV 贴图/HUD 视觉补全）
-        item_ids, item_names, item_quotes, negated_names = self._extract_items_and_negations(title, combined_text)
         pasted_names: list[str] = []
         hud_names: list[str] = []
         for src_ids, tag_lbl, collector in (
@@ -1124,34 +1598,38 @@ class DongxiuSkinMayhemVideoExtractor:
             for viid in src_ids:
                 v_str = str(viid).strip()
                 v_info = self.store.items.get(v_str)
-                if not v_info:
+                if not v_info or v_str in _STARTER_GUARDIAN_ITEMS:
                     continue
                 v_name = str(v_info.get("name") or "").strip()
                 if not v_name or v_name in self._ARENA_ONLY_ITEM_NAMES:
                     continue
                 collector.append(v_name)
-                if v_name in negated_names or v_name in item_names:
+                if tag_lbl == "对局底部HUD实穿识别" and not verbal_item_ids:
+                    # 口播完全未讲出装时绝不拿 HUD 塞入主推荐
                     continue
-                if len(item_ids) < 6:
+                if v_name in negated_names or v_name in item_names or v_str in sit_id_set:
+                    continue
+                if len(item_ids) < 6 and not sit_options:
                     item_ids.append(v_str)
                     item_names.append(v_name)
                     added_vis.append(v_name)
             if added_vis:
                 item_quotes.append(f"{tag_lbl}：{' + '.join(added_vis)}")
 
-        # 4) 提取技能加点（仅当口播/字幕明确提到加点规则时提取，未提及绝不盲猜！）
-        skill_order, skill_tip, skill_quotes = self._extract_skill_order_with_quotes(f"{title}。{combined_text}")
+        # 4) 提取技能加点（支持口播对阵加点分支，如“长手多主E副W，近战多主E副Q”）
+        skill_order, skill_tip, skill_quotes = self._extract_skill_order_with_quotes(f"{norm_title}。{combined_text}")
 
-        # 5) Gemini / OpenAI 兼容闭集语义精炼（修正同音错字、剥离换掉/敌方/反例装、校验单英雄出装真实性）
+        # 5) 本机 Gemini MCP (Neon/Pro) 四源全片无截断联合分析（严格二分 core_items vs situational_options）
         llm_style_title = ""
         llm_evidence = ""
-        if llm_config and llm_config.get("api_key") and llm_config.get("api_url") and (combined_text or pasted_names or hud_names):
+        if llm_config and llm_config.get("api_key") and llm_config.get("api_url") and (combined_text or pasted_names):
             refined = self._refine_with_optional_llm(
                 llm_config,
                 cname=cname,
-                title=title,
-                transcript=(transcript or "")[:3600],
-                burned_in_ocr=(burned_in_ocr or "")[:3200],
+                title=norm_title,
+                description=author_written[:2400],
+                transcript=norm_spoken[:12000],
+                burned_in_ocr=norm_ocr[:6000],
                 pasted_items=pasted_names,
                 hud_items=hud_names,
             )
@@ -1172,6 +1650,10 @@ class DongxiuSkinMayhemVideoExtractor:
                         transcript_text=combined_text,
                         champion_id=cid,
                         champion_name=cname,
+                        description=description,
+                        author_notes=author_notes,
+                        spoken_transcript=norm_spoken,
+                        transcribed_duration_sec=transcribed_duration_sec,
                         error=f"已过滤非单英雄出装视频：{rej}",
                     )
                 llm_champ = str(refined.get("champion_name") or "").strip()
@@ -1194,16 +1676,25 @@ class DongxiuSkinMayhemVideoExtractor:
                     valid_ids = [
                         str(i) for i in refined["core_item_ids"]
                         if str(i) in self.store.items
+                        and str(i) not in _STARTER_GUARDIAN_ITEMS
                         and str(self.store.items[str(i)].get("name") or "") not in self._ARENA_ONLY_ITEM_NAMES
                     ]
                     if valid_ids:
                         item_ids = valid_ids[:6]
                         item_names = [str(self.store.items[i].get("name") or i) for i in item_ids]
 
+                llm_stage = str(refined.get("core_stage_note") or "").strip()
+                if llm_stage:
+                    core_stage_note = llm_stage[:120]
+                llm_sit = self._parse_situational_options_from_llm(refined.get("situational_options"), set(item_ids))
+                if llm_sit:
+                    sit_options = llm_sit
+                else:
+                    sit_options = [o for o in sit_options if o["itemId"] not in set(item_ids)]
+
                 llm_sk = str(refined.get("skill_order") or "").strip()
                 if llm_sk:
-                    # 硬核防幻觉：只有原文确实包含明确加点语境时才接受 LLM 返回的 skill_order
-                    if re.search(r"(?:一级|1级|主\s*[QWEqwe]|副\s*[QWEqwe]|不学|不点|点满|满级\s*[QWEqwe]|加点)", f"{title}。{combined_text}"):
+                    if re.search(r"(?:一级|1级|主\s*[QWEqwe]|副\s*[QWEqwe]|不学|不点|点满|满级\s*[QWEqwe]|加点)", f"{norm_title}。{combined_text}"):
                         skill_order = llm_sk
                 elif not skill_order:
                     skill_order = ""
@@ -1216,9 +1707,25 @@ class DongxiuSkinMayhemVideoExtractor:
                 if "llm" not in transcript_source:
                     transcript_source = f"{transcript_source}+llm" if transcript_source else "llm"
 
+        if not item_ids:
+            return VideoExtractionResult(
+                ok=False,
+                source_url=source_url,
+                platform=platform,
+                video_id=video_id,
+                title=title,
+                author=author,
+                duration_sec=duration_sec,
+                transcript_source=transcript_source,
+                transcript_text=combined_text,
+                champion_id=cid,
+                champion_name=cname,
+                error="未提取到有效必出核心装备",
+            )
+
         quotes: list[str] = []
         if llm_evidence:
-            quotes.append(llm_evidence[:140])
+            quotes.append(llm_evidence[:160])
         for q in skill_quotes + item_quotes + aug_quotes:
             if q and q not in quotes:
                 quotes.append(q)
@@ -1231,18 +1738,18 @@ class DongxiuSkinMayhemVideoExtractor:
         elif len(style_name) < 4 and augs and cname:
             style_name = f"{augs[0]}·{cname}实证套路"
 
-        if "llm" in transcript_source and ("ocr" in transcript_source or "icon" in transcript_source):
-            src_tag = "画面OCR+语义核验"
+        if "llm" in transcript_source and ("asr" in transcript_source or "ocr" in transcript_source):
+            src_tag = "全片口播+四源核验"
         elif "llm" in transcript_source:
-            src_tag = "字幕+语义核验"
+            src_tag = "全片文本+语义核验"
         elif "icon" in transcript_source:
-            src_tag = "字幕/ASR+图标识别"
+            src_tag = "全片口播+图标识别"
         elif "ocr" in transcript_source:
-            src_tag = "字幕/ASR+画面OCR"
+            src_tag = "全片口播+高清OCR"
+        elif "asr" in transcript_source:
+            src_tag = "全片口播ASR"
         elif transcript_source == "subtitle":
             src_tag = "平台字幕"
-        elif transcript_source == "asr":
-            src_tag = "本地ASR转写"
         else:
             src_tag = "简介元信息"
         view_s = f"{views / 10000:.1f}万播" if views >= 10000 else (f"{views}播" if views > 0 else "")
@@ -1271,9 +1778,15 @@ class DongxiuSkinMayhemVideoExtractor:
             skill_tip=skill_tip,
             evidence_quotes=quotes,
             summary=summary,
-            burned_in_ocr=(burned_in_ocr or "")[:3200],
+            burned_in_ocr=(norm_ocr or "")[:6000],
             pasted_item_names=list(pasted_names[:6]),
             hud_item_names=list(hud_names[:6]),
+            description=description,
+            author_notes=author_notes,
+            core_stage_note=core_stage_note,
+            situational_options=sit_options[:6],
+            spoken_transcript=norm_spoken[:16000],
+            transcribed_duration_sec=transcribed_duration_sec,
         )
 
     _SINGLE_CHAR_CHAMP_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
@@ -1744,11 +2257,12 @@ class DongxiuSkinMayhemVideoExtractor:
         cname: str,
         title: str,
         transcript: str,
+        description: str = "",
         burned_in_ocr: str = "",
         pasted_items: list[str] | None = None,
         hud_items: list[str] | None = None,
     ) -> dict[str, Any] | None:
-        """闭集语义核验引擎（原生支持本机已登录 Gemini 客户端与 OpenAI 兼容接口，强校验海斗真实白名单）。"""
+        """四源全片无截断语义核验引擎（对接本机已登录 Gemini 客户端，严格二分固定必出核心装 vs 看阵容可选补装）。"""
         api_url = str(llm_config.get("api_url") or "").strip().rstrip("/")
         api_key = str(llm_config.get("api_key") or "").strip()
         provider = str(llm_config.get("provider") or "").strip().lower()
@@ -1757,40 +2271,41 @@ class DongxiuSkinMayhemVideoExtractor:
             return None
 
         valid_augs_list = sorted(a for a in self._valid_aug_names if a not in self._RANDOMIZER_AUGS)
-        valid_items_list = sorted(self._name_to_item_id.keys())
+        valid_items_list = sorted(k for k, v in self._name_to_item_id.items() if v not in _STARTER_GUARDIAN_ITEMS)
         vis_pasted_s = "、".join(pasted_items or []) or "无"
         vis_hud_s = " → ".join(hud_items or []) or "无"
 
         prompt = (
             "你是英雄联盟【国服海克斯大乱斗(符文大乱斗)】专职出装攻略结构化提取专家。\n"
-            "请综合下方【视频标题】、【画面烧录硬字幕OCR(无同音错字，最权威)】、【语音转写字幕(补充漏句，注意修正同音错字)】"
-            "以及【OpenCV 画面贴图/对局中后期底部HUD装备栏时间轴出现顺序】，100%忠实提取该视频真正推荐/实穿的单英雄套路。\n\n"
+            "请综合下方四路完整证据：【1. 视频简介与UP主置顶省流(作者手写最权威)】、【2. 整条视频0:00~片尾完整博主口播语音转写(含时间戳)】、"
+            "【3. 整条视频画面高清硬字幕RapidOCR(校正口播同音字)】、【4. 画面贴图/时间轴HUD装备栏(仅作辅证)】，100%忠实提取该视频真正讲解的单英雄套路。\n\n"
             "【铁律红线】：\n"
-            "1. 只允许从下方【合法海克斯白名单】和【合法海斗装备白名单】中选择标准全称，严禁编造不在白名单中的名称。\n"
-            "2. 海克斯(1~4个)：绝不输出“质变/潘多拉”等随机变形器，绝不混入主播顺口对比的其他流派海克斯，绝不把片头口头禅（如“拯救你的大乱斗”的“拯救”、“大力出奇迹”的“大力”）当成海克斯。\n"
-            "3. 装备(2~6个)与【严格出装顺序铁律】：\n"
-            "   - 严禁提取：①前期想出但中途换掉/卖掉放弃的过渡装（如“本来想出狂妄…换掉直接全AP”绝不能提狂妄）；②敌方英雄出的装备（如“对面派克出了夜刃”）；③主播警告“千万不要学/陷阱/别出”的反例装；④“最后看情况补”的非核心装不要挤掉固定核心装。\n"
-            "   - **必须严格按照局内真实购买/合成先后顺序（第1件 → 第2件 → 第3件 → 第4件 → 第5件 → 第6件）输出 `core_items`**：\n"
-            "     (a) 最高优先级遵循字幕/口播明确提到的出装顺序（“第一件/先出/起手/裸”→“第二件/接着出/再出”→“第三件”→“第四件”→“最后补”）；\n"
-            "     (b) 若字幕未明说顺序，参考对局时间轴HUD先后出现顺序以及国服海斗真实出装节奏：先出功能/启动/叠层核心装（如残疫、黯炎火炬、心之钢、魔宗、大天使之杖、斯塔缇克电刃、纳什之牙、帝国指令、公理圆弧、海克斯科技火箭腰带、毁坏仪式、狂妄等）→ 鞋子（一般在第2或第3件，除非视频明确要求先裸鞋或后期补鞋，绝不要莫名把鞋子塞到第6格）→ 中期输出/急速装（兰德里的折磨、影焰、巫妖之祸、星界驱驰、纳沃利烁刃、视界专注等）→ 后期倍率/穿透/功能大件（灭世者的死亡之帽、虚空之杖、莫雷洛秘典、多米尼克领主的致意、凡性的提醒、中娅沙漏、振奋盔甲等）；\n"
-            "     (c) **除非主播明确说明“第一件裸大帽/第一件裸法穿”，否则绝不允许把灭世者的死亡之帽、虚空之杖等后期倍率/穿透装排在核心启动装之前！**\n"
-            "   - 有几件真实核心装就按正确顺序输出几件，少于6件保持原样绝不凑数补满6件；若HUD结果中出现与整套流派属性明显矛盾且字幕未提及的单件孤立装（如纯AP流派混入死亡之舞），属于图标误识别，必须丢弃。\n"
-            "4. 常见黑话对照：大老婆/大脑和=大法师，推推棒=海克斯科技火箭腰带，帽子/大帽=灭世者的死亡之帽，法穿/法穿棒=虚空之杖，暴击书=影焰，减治疗(法系)=莫雷洛秘典，青龙刀=朔极之矛，黑火/火炬=黯炎火炬，面具=兰德里的折磨，钢=心之钢，迅刃=纳沃利烁刃，公理/公园胡=公理圆弧，居家办公=作弊：我能回城！。\n"
-            "5. 技能加点：仅当原文明确提到加点要求（如“一级E满级Q”->“只学1级E · 主Q”，“11级前不学W，主Q副E”）时提取简洁格式；若原文完全未提加点，skill_order 必须为空字符串 \"\"。\n"
-            "6. 质量准入：若该视频不是单英雄海克斯大乱斗出装/流派玩法（例如：多英雄盘点/一图流、人品局多英雄混剪、纯BUG演示无出装、皮肤鉴赏、搞笑切片、峡谷排位），必须设 is_valid_single_hero_build 为 false。\n\n"
+            "1. 白名单约束：海克斯与装备只能从下方【合法白名单】中选择标准全称，严禁编造。\n"
+            "2. 海克斯(1~4个)：绝不含“质变/潘多拉”等随机变形器，绝不含片头口癖（拯救/大力/残忍），不混入旁提流派。\n"
+            "3. 【核心必出成装 `core_items` vs 看阵容可替换装 `situational_options` 严格二分铁律】（最关键！）：\n"
+            "   - `core_items`（1~6件成装）：**只允许放博主明确要求每局固定必出的核心成装，并严格按第1件→第2件→第3件真实合成先后顺序排列**！\n"
+            "     * 若博主说“前三件盾书(毁坏仪式)、绿叉(幻影之舞)、死舞(死亡之舞)绝对固定不变，第四件开始缺吸血买破败、缺伤害买大穿、怕控制买水银、AP多买自然之力、暴击多买兰顿、拿会心考虑振奋、无尽在大穿后出”，则 `core_items` **只能是** `[\"毁坏仪式\", \"幻影之舞\", \"死亡之舞\"]`（3件！绝不能把后面的破败/兰顿/自然之力/振奋/无尽塞进 `core_items`！），后面的针对装**必须全部放入 `situational_options` 并写清对应触发条件**！\n"
+            "     * 出门过渡装（守护者战锤/守护者之刃/守护者法球/守护者号角）及“舍弃鞋子/不出鞋”不要占 `core_items` 格子，统一简明写入 `core_stage_note`（如 `\"出门守护者战锤 · 舍弃鞋子 · 前3件成装固定\"`）。\n"
+            "     * 严禁提取中途卖掉换掉的过渡装、敌方装备、主播警告别出的反例陷阱装；除非主播明确要求“第一件裸大帽/裸法穿”，否则绝不把灭世者的死亡之帽、虚空之杖排在启动核心装之前。\n"
+            "4. 国服海斗黑话与同音字强制对照：盾书/盾叔/遁数/毁灭仪式=毁坏仪式，15(出装语境)/死舞=死亡之舞，绿叉=幻影之舞，大穿/轻语=多米尼克领主的致意，重伤弓=凡性的提醒，绿甲/真分=振奋盔甲，蓝盾=兰顿之兆，水银(非鞋)=水银弯刀，荒野剑/荒野箭=育恩塔尔荒野箭，推推棒=海克斯科技火箭腰带，帽子/大帽=灭世者的死亡之帽，法穿/法穿棒=虚空之杖，暴击书=影焰，黑火/火炬=黯炎火炬，面具=兰德里的折磨，钢=心之钢，迅刃=纳沃利烁刃，公理=公理圆弧；彗星治疗/灰形治疗=会心治疗，暗影积分=暗影疾奔，秘冲/秘书冲拳/秘书同学=秘术冲拳，交响乐=战争交响乐，魔转物=魔法转物理，物转法=物理转魔法，大老婆/大脑和=大法师，居家办公=作弊：我能回城！。\n"
+            "5. 技能加点：仅当原文明确提到加点规则时提取（含对阵分支，如“长手多主E副W / 近战多主E副Q”、“只学1级E · 主Q”）；未提加点必须为空字符串 \"\"。\n"
+            "6. 严苛质量准入：若整条视频口播+简介+硬字幕并未讲解出装方案（例如：自称“三成胜率”的召唤师技能娱乐测试、多英雄盘点/一图流、人品局混剪、纯BUG演示、皮肤鉴赏、峡谷排位），**即使HUD拍到了装备也必须设 `is_valid_single_hero_build: false`**！\n\n"
             f"参考英雄：{cname or '未知'}\n"
             f"视频标题：{title}\n"
-            f"画面烧录硬字幕OCR：{burned_in_ocr or '无'}\n"
-            f"语音自动字幕/ASR：{transcript or '无'}\n"
-            f"画面贴图识别装备：{vis_pasted_s}\n"
-            f"对局时间轴HUD先后出现装备：{vis_hud_s}\n\n"
+            f"【源1 视频简介与UP主置顶省流】：{description or '无'}\n"
+            f"【源2 整条视频0:00~片尾完整博主口播转写】：{transcript or '无'}\n"
+            f"【源3 整条视频高清硬字幕RapidOCR】：{burned_in_ocr or '无'}\n"
+            f"【源4 画面贴图识别】：{vis_pasted_s}  |  【时间轴HUD辅证】：{vis_hud_s}\n\n"
             f"【合法海克斯白名单】：{', '.join(valid_augs_list)}\n"
-            f"【合法海斗装备白名单】：{', '.join(valid_items_list)}\n\n"
+            f"【合法海斗成装白名单】：{', '.join(valid_items_list)}\n\n"
             '严格输出纯 JSON（不要 markdown）：'
             '{"is_valid_single_hero_build":true,"reject_reason":"","champion_name":"标准英雄名",'
-            '"style_title":"简明流派标题(14字内)","core_augments":["海克斯1"],"core_items":["第1件装备","第2件装备"],'
-            '"skill_order":"明确加点或空字符串","skill_tip":"一句话核心要点(原文有才写)",'
-            '"evidence_summary":"一句话说明原视频真实海克斯、出装先后顺序与核验依据"}'
+            '"style_title":"简明流派标题(14字内)","core_augments":["海克斯1"],'
+            '"core_stage_note":"出门装/卖鞋/前N件固定节奏说明(无则空字符串)",'
+            '"core_items":["第1件必出成装","第2件必出成装"],'
+            '"situational_options":[{"item":"看阵容可选成装标准名","condition":"博主口播触发条件如对面AP多/暴击多/缺吸血/打肉"}],'
+            '"skill_order":"明确加点或空字符串","skill_tip":"一句话口播核心打法要点",'
+            '"evidence_summary":"一句话说明口播/简介中必出装顺序与可选装核验依据"}'
         )
 
         content = ""
@@ -1824,7 +2339,7 @@ class DongxiuSkinMayhemVideoExtractor:
                         method="POST",
                     )
                     try:
-                        with direct_opener.open(req, timeout=28) as resp:
+                        with direct_opener.open(req, timeout=90) as resp:
                             body = json.loads(resp.read().decode("utf-8", "replace"))
                         content = str(
                             ((((body.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [{}])[0].get("text"))
@@ -1883,47 +2398,56 @@ class DongxiuSkinMayhemVideoExtractor:
         llm_config: dict[str, str],
         batch_rows: list[dict[str, Any]],
     ) -> dict[str, dict[str, Any]]:
-        """批量合并 6~8 条视频为单次 Neon(gemini-3.8-flash/3.1-pro) 语义核验请求，吞吐提升 8x 且避免高频限流。"""
+        """每次精读 1~2 条完整全片口播长文本（零 950 字截断！）送入 Neon/Pro 执行四源二分语义核验。"""
         api_url = str(llm_config.get("api_url") or "").strip().rstrip("/")
         api_key = str(llm_config.get("api_key") or "").strip()
         if not api_url or not api_key or not batch_rows:
             return {}
         valid_augs_list = sorted(a for a in self._valid_aug_names if a not in self._RANDOMIZER_AUGS)
-        valid_items_list = sorted(self._name_to_item_id.keys())
+        valid_items_list = sorted(k for k, v in self._name_to_item_id.items() if v not in _STARTER_GUARDIAN_ITEMS)
 
         items_blocks: list[str] = []
         for idx, b in enumerate(batch_rows):
             vid_k = str(b.get("key") or f"v{idx}")
             cname = str(b.get("champion_name") or "未知")
-            title = str(b.get("title") or "")[:120]
-            ocr_s = str(b.get("burned_in_ocr") or "")[:650]
-            tr_s = str(b.get("transcript_text") or "")[:950]
+            title = normalize_spoken_gaming_text(str(b.get("title") or ""))[:150]
+            desc_s = normalize_spoken_gaming_text(
+                "\n".join(x for x in (str(b.get("description") or ""), str(b.get("author_notes") or "")) if x.strip())
+            )[:2000]
+            ocr_s = normalize_spoken_gaming_text(str(b.get("burned_in_ocr") or ""))[:4500]
+            tr_s = normalize_spoken_gaming_text(str(b.get("spoken_transcript") or b.get("transcript_text") or ""))[:9000]
             pasted_s = "、".join(b.get("pasted_item_names") or []) or "无"
             hud_s = " → ".join(b.get("hud_item_names") or []) or "无"
             items_blocks.append(
                 f"### 视频 {vid_k}\n"
                 f"- 参考英雄：{cname}\n- 标题：{title}\n"
-                f"- 画面硬字幕OCR：{ocr_s or '无'}\n- 语音转写：{tr_s or '无'}\n"
-                f"- 贴图装：{pasted_s}\n- 时间轴HUD装：{hud_s}"
+                f"- 简介与UP主置顶省流：{desc_s or '无'}\n"
+                f"- 整片0:00~片尾完整博主口播：{tr_s or '无'}\n"
+                f"- 整片高清硬字幕RapidOCR：{ocr_s or '无'}\n"
+                f"- 贴图装：{pasted_s} | 时间轴HUD辅证：{hud_s}"
             )
 
         prompt = (
-            "你是英雄联盟【国服海克斯大乱斗】专职出装攻略批量语义核验专家。请逐条核验下方多条视频，输出 JSON 数组（每条对应一个 key）。\n"
+            "你是英雄联盟【国服海克斯大乱斗】专职出装攻略四源全片语义核验专家。请逐条精读完整口播与简介，输出 JSON 数组（每条对应一个 key）。\n"
             "【铁律】：\n"
             "1. 只能从下方白名单选取标准全称，严禁编造。\n"
-            "2. 海克斯(1~4个)：不含质变/潘多拉等随机变形器，不含片头口癖（拯救/大力/残忍），不混入旁提流派。\n"
-            "3. 装备(2~6个)：剔除换掉/卖掉的过渡装、敌方装备、反例陷阱装、与属性明显矛盾的孤立HUD误识别装；\n"
-            "   **必须严格按照真实购买/合成先后顺序（第1件→第2件→第3件→第4件→第5件→第6件）排列 `core_items`**，\n"
-            "   先出启动/叠层核心装→鞋子(若提及)→中期输出装→后期倍率/穿透装（除非主播明说第一件裸大帽/法穿，绝不把灭世者的死亡之帽/虚空之杖排在启动装之前），少于6件保持原样绝不补满。\n"
-            "4. 加点：仅原文明确提到加点规则时填写 `skill_order`（如“只学1级E · 主Q”），未提及必须为 \"\"。\n"
-            "5. 非单英雄海斗出装教学（盘点/一图流/多英雄混剪/无出装BUG演示/皮肤/峡谷排位）设 `is_valid_single_hero_build: false`。\n\n"
+            "2. 海克斯(1~4个)：不含质变/潘多拉，不含片头口癖（拯救/大力/残忍），不混入旁提流派。\n"
+            "3. 【核心必出成装 `core_items` vs 看阵容可选装 `situational_options` 严格二分】：\n"
+            "   - `core_items` 只放每局固定必出的核心成装，严格按第1件→第2件→第3件真实合成顺序排列；不满6件保持原样，**绝不把“第四件开始看阵容/缺吸血/AP多/暴击多/怕控制任选”的针对装塞进 `core_items`**！\n"
+            "   - 看对面阵容/局势二选一或后续任选的装备必须放入 `situational_options: [{\"item\":\"标准装备名\",\"condition\":\"博主口播触发条件\"}]`。\n"
+            "   - 出门守护者战锤/之刃/法球/号角及“舍弃鞋子”写入 `core_stage_note`，不占 `core_items`。\n"
+            "   - 黑话对照：盾书/盾叔/遁数/毁灭仪式=毁坏仪式，15(出装语境)/死舞=死亡之舞，绿叉=幻影之舞，大穿/轻语=多米尼克领主的致意，绿甲/真分=振奋盔甲，蓝盾=兰顿之兆，水银(非鞋)=水银弯刀，彗星/灰形治疗=会心治疗，暗影积分=暗影疾奔，秘冲/秘书冲拳=秘术冲拳，交响乐=战争交响乐，魔转物=魔法转物理，物转法=物理转魔法，居家办公=作弊：我能回城！。\n"
+            "4. 加点：仅原文明确提到时填写 `skill_order`（含对阵分支），未提必须为 \"\"。\n"
+            "5. 若全片口播+简介+硬字幕并未讲解出装方案（如“三成胜率”纯技能测试、多英雄盘点/一图流、混剪、皮肤、峡谷排位），即使HUD有装备也必须设 `is_valid_single_hero_build: false`。\n\n"
             f"【合法海克斯白名单】：{', '.join(valid_augs_list)}\n"
-            f"【合法海斗装备白名单】：{', '.join(valid_items_list)}\n\n"
+            f"【合法海斗成装白名单】：{', '.join(valid_items_list)}\n\n"
             + "\n\n".join(items_blocks)
             + '\n\n严格输出纯 JSON 数组（不要 markdown）：'
             '[{"key":"视频key","is_valid_single_hero_build":true,"reject_reason":"","champion_name":"标准英雄名",'
-            '"style_title":"14字内流派名","core_augments":["海克斯1"],"core_items":["第1件","第2件"],'
-            '"skill_order":"","skill_tip":"","evidence_summary":"一句话核验依据"}]'
+            '"style_title":"14字内流派名","core_augments":["海克斯1"],"core_stage_note":"出门装/卖鞋节奏或空串",'
+            '"core_items":["第1件必出成装","第2件必出成装"],'
+            '"situational_options":[{"item":"看阵容可选装","condition":"触发条件"}],'
+            '"skill_order":"","skill_tip":"","evidence_summary":"口播/简介核验依据"}]'
         )
 
         direct_opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -1947,7 +2471,7 @@ class DongxiuSkinMayhemVideoExtractor:
                     method="POST",
                 )
                 try:
-                    with direct_opener.open(req, timeout=60) as resp:
+                    with direct_opener.open(req, timeout=90) as resp:
                         body = json.loads(resp.read().decode("utf-8", "replace"))
                     content = str(
                         ((((body.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [{}])[0].get("text"))
@@ -1976,9 +2500,12 @@ class DongxiuSkinMayhemVideoExtractor:
                     raw_n = str(iname).strip()
                     std = ITEM_SLANG_TO_NAME.get(raw_n, raw_n)
                     iid = self._name_to_item_id.get(std)
-                    if iid and iid not in iids:
+                    if iid and iid not in _STARTER_GUARDIAN_ITEMS and iid not in iids:
                         iids.append(iid)
                 obj["core_item_ids"] = iids
+                obj["parsed_situational_options"] = self._parse_situational_options_from_llm(
+                    obj.get("situational_options"), set(iids)
+                )
                 out[k] = obj
             return out
         except Exception:
@@ -2006,6 +2533,8 @@ class DongxiuSkinMayhemVideoExtractor:
         }
         if ffmpeg_exe:
             opts["ffmpeg_location"] = str(Path(ffmpeg_exe).parent)
+        if is_lol_game_active():
+            opts["ratelimit"] = 600_000
         cookie_file = get_auth_cookie_path(self.store.data_dir)
         if cookie_file.exists() and cookie_file.stat().st_size > 20:
             opts["cookiefile"] = str(cookie_file)
@@ -2039,6 +2568,17 @@ class DongxiuSkinMayhemVideoExtractor:
         bili_meta = _fetch_bili_api_meta(vid) if vid.startswith("BV") else {}
         pre_title = str(bili_meta.get("title") or "")
         pre_author = str((bili_meta.get("owner") or {}).get("name") or "")
+        pre_pubdate = int(bili_meta.get("pubdate") or 0)
+        if pre_pubdate and pre_pubdate < 1735689600:
+            return VideoExtractionResult(
+                ok=False,
+                source_url=url,
+                platform=platform,
+                video_id=vid,
+                title=pre_title,
+                author=pre_author,
+                error=f"已前置拦截海克斯大乱斗上线前(2025年前)的旧版大乱斗/峡谷视频：{pre_title[:40]}",
+            )
         if pre_title and (_MULTI_OVERVIEW_BAN_RE.search(pre_title) or _PRO_CLIP_TITLE_BAN_RE.search(pre_title)):
             return VideoExtractionResult(
                 ok=False,
@@ -2082,45 +2622,61 @@ class DongxiuSkinMayhemVideoExtractor:
             views = int(meta.get("view_count") or (bili_meta.get("stat") or {}).get("view") or 0)
             duration = int(meta.get("duration") or bili_meta.get("duration") or 0)
             vid_final = vid or str(meta.get("id") or "")
+            aid_val = meta.get("aid") or bili_meta.get("aid") or ""
+            owner_mid_val = meta.get("owner_mid") or ((bili_meta.get("owner") or {}).get("mid")) or ""
+            author_notes = _fetch_bili_author_notes(aid_val, owner_mid_val) if aid_val else ""
 
-            transcript = sub_text
-            transcript_source = "subtitle" if sub_text else "metadata_only"
-
-            if not transcript and audio_path is not None:
-                if not rt["faster_whisper"]:
-                    return VideoExtractionResult(
-                        ok=False,
-                        source_url=url,
-                        platform=platform,
-                        video_id=vid_final,
-                        title=title,
-                        error="缺少 faster-whisper 依赖，无法对无字幕视频进行本地中文转写",
-                    )
+            spoken_asr = ""
+            trans_dur_sec = 0.0
+            if audio_path is not None and rt["faster_whisper"]:
                 try:
-                    transcript = self._transcribe_audio(audio_path, on_progress=on_progress)
-                    transcript_source = "asr"
+                    spoken_asr, trans_dur_sec = self._transcribe_audio_full(audio_path, on_progress=on_progress)
                 except Exception as exc:
-                    return VideoExtractionResult(
-                        ok=False,
-                        source_url=url,
-                        platform=platform,
-                        video_id=vid_final,
-                        title=title,
-                        error=f"本地 ASR 语音转文本失败：{exc}",
-                    )
+                    if not sub_text:
+                        return VideoExtractionResult(
+                            ok=False,
+                            source_url=url,
+                            platform=platform,
+                            video_id=vid_final,
+                            title=title,
+                            error=f"本地全片口播转写失败：{exc}",
+                        )
+            elif (not sub_text) and audio_path is not None and (not rt["faster_whisper"]):
+                return VideoExtractionResult(
+                    ok=False,
+                    source_url=url,
+                    platform=platform,
+                    video_id=vid_final,
+                    title=title,
+                    error="缺少 faster-whisper 依赖，无法对视频进行全片口播转写",
+                )
 
-            # 强制对双平台视频（B站 + 抖音）执行关键帧画面硬字幕 OCR + 贴图/底部 HUD 装备栏核验
-            is_dy_plat = ("抖音" in str(platform or "")) or ("douyin.com" in str(url or "").lower())
+            # 合并「0:00~片尾完整热词口播转写」与「平台带时间戳字幕」双轨互补
+            if spoken_asr and sub_text:
+                transcript = f"{spoken_asr}\n--- 平台字幕补充 ---\n{normalize_spoken_gaming_text(sub_text)}"
+                transcript_source = "asr+subtitle"
+            elif spoken_asr:
+                transcript = spoken_asr
+                transcript_source = "asr"
+            elif sub_text:
+                transcript = normalize_spoken_gaming_text(sub_text)
+                transcript_source = "subtitle"
+                trans_dur_sec = float(duration or 0.0)
+            else:
+                transcript = ""
+                transcript_source = "metadata_only"
+
+            # 强制对双平台视频（B站 + 抖音）执行全片关键帧高清 RapidOCR 硬字幕 + 贴图/底部时间轴 HUD 核验
             vis_target_path: Path | None = None
             if audio_path is not None and audio_path.suffix.lower() in (".mp4", ".mkv", ".webm", ".flv"):
                 vis_target_path = audio_path
-            elif vid_final.startswith("BV") and 0 < duration <= 600:
+            elif vid_final.startswith("BV") and 0 < duration <= 900:
                 vis_target_path = self._download_bili_lowres_video_for_visual(url, work_dir)
 
             if vis_target_path is not None:
                 if on_progress:
-                    on_progress("正在提取画面硬字幕 OCR 与对局底部 HUD 装备栏...")
-                kf_count = 16 if duration >= 90 else 12
+                    on_progress("正在提取全片高清硬字幕 RapidOCR 与对局时间轴 HUD 装备栏...")
+                kf_count = 20 if duration >= 120 else 14
                 ocr_text, vis_ids, _vis_names, hud_ids, _hud_names = self._inspect_video_keyframes(
                     vis_target_path, work_dir, max_frames=kf_count, duration_sec=duration
                 )
@@ -2140,12 +2696,15 @@ class DongxiuSkinMayhemVideoExtractor:
         eff_llm = llm_config if llm_config is not None else (discover_local_gemini_config() if use_local_llm else None)
 
         if on_progress:
-            on_progress("正在对照国服海斗白名单执行语义核验..." if eff_llm else "正在对照国服装备/海克斯库结构化提取...")
+            on_progress("正在执行全片口播+四源二分语义核验..." if eff_llm else "正在对照国服装备/海克斯库结构化提取...")
 
         return self.analyze_text(
             title=title,
             transcript=transcript,
             description=desc,
+            author_notes=author_notes,
+            spoken_transcript=transcript,
+            transcribed_duration_sec=trans_dur_sec,
             champion_id_hint=champion_id_hint,
             source_url=url,
             platform=platform,
@@ -2159,6 +2718,128 @@ class DongxiuSkinMayhemVideoExtractor:
             burned_in_ocr=burned_in_ocr,
             llm_config=eff_llm,
         )
+
+    def fetch_bili_full_spoken_and_meta(self, bvid: str) -> dict[str, Any]:
+        """轻量级获取 B站视频 0:00~片尾完整口播文本 + 简介 + UP主置顶首评（仅当无完整中文字幕时才按限速流拉取纯音轨转写，免重复下载整段视频流）。"""
+        import yt_dlp  # type: ignore
+
+        bvid = str(bvid or "").strip()
+        if not bvid.startswith("BV"):
+            return {"ok": False, "error": "invalid_bvid"}
+        bili_ck = build_cookie_header_for_domain(self.store.data_dir, "bilibili.com")
+        direct_opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        hdr = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+            "Referer": "https://www.bilibili.com/",
+            "Cookie": bili_ck,
+        }
+        try:
+            v_req = urllib.request.Request(f"https://api.bilibili.com/x/web-interface/view?bvid={bvid}", headers=hdr)
+            with direct_opener.open(v_req, timeout=8) as vr:
+                v_data = (json.loads(vr.read().decode("utf-8", "replace")).get("data") or {})
+        except Exception as exc:
+            return {"ok": False, "error": f"view_api_err:{exc}"}
+
+        pubdate = int(v_data.get("pubdate") or 0)
+        title = str(v_data.get("title") or "")
+        if pubdate and pubdate < 1735689600:
+            return {"ok": False, "pre_2025": True, "error": f"pre_2025:{title[:30]}"}
+        if title and (_MULTI_OVERVIEW_BAN_RE.search(title) or _PRO_CLIP_TITLE_BAN_RE.search(title)):
+            return {"ok": False, "banned": True, "error": f"banned_title:{title[:30]}"}
+
+        desc = str(v_data.get("desc") or "")
+        aid = v_data.get("aid") or ""
+        owner_mid = str((v_data.get("owner") or {}).get("mid") or "")
+        author = str((v_data.get("owner") or {}).get("name") or "")
+        duration = int(v_data.get("duration") or 0)
+        views = int((v_data.get("stat") or {}).get("view") or 0)
+        author_notes = _fetch_bili_author_notes(aid, owner_mid) if aid else ""
+
+        sub_text = ""
+        sub_end_sec = 0.0
+        v_cid = v_data.get("cid")
+        if v_cid and bili_ck:
+            try:
+                p_req = urllib.request.Request(f"https://api.bilibili.com/x/player/wbi/v2?bvid={bvid}&cid={v_cid}", headers=hdr)
+                with direct_opener.open(p_req, timeout=8) as pr:
+                    p_obj = json.loads(pr.read().decode("utf-8", "replace"))
+                subs = ((p_obj.get("data") or {}).get("subtitle") or {}).get("subtitles") or []
+                zh_subs = [
+                    s for s in subs
+                    if "zh" in str(s.get("lan") or "").lower() or "中文" in str(s.get("lan_doc") or "")
+                ]
+                if zh_subs:
+                    surl = str(zh_subs[0].get("subtitle_url") or "")
+                    if surl.startswith("//"):
+                        surl = "https:" + surl
+                    if surl.startswith("http"):
+                        with direct_opener.open(urllib.request.Request(surl, headers=hdr), timeout=8) as sr:
+                            s_obj = json.loads(sr.read().decode("utf-8", "replace"))
+                        sub_chunks: list[str] = []
+                        for it in (s_obj.get("body") or []):
+                            c_txt = str(it.get("content") or "").strip()
+                            if not c_txt:
+                                continue
+                            sec_f = int(float(it.get("from") or 0.0))
+                            sec_to = float(it.get("to") or sec_f)
+                            if sec_to > sub_end_sec:
+                                sub_end_sec = sec_to
+                            sub_chunks.append(f"[{sec_f // 60:02d}:{sec_f % 60:02d}] {c_txt}")
+                        if sub_chunks:
+                            sub_text = normalize_spoken_gaming_text("\n".join(sub_chunks))
+            except Exception:
+                pass
+
+        asr_text = ""
+        trans_dur = float(duration) if sub_text else 0.0
+        # 若平台无中文字幕或字幕覆盖不足全片 65%，自动下载紧凑纯音轨执行 0:00~片尾完整 Whisper 转写
+        need_audio_asr = (not sub_text) or (duration > 40 and sub_end_sec < duration * 0.65)
+        if need_audio_asr and 0 < duration <= 900:
+            with tempfile.TemporaryDirectory(prefix="dxskin_aud_") as td:
+                wd = Path(td)
+                opts: dict[str, Any] = {
+                    "quiet": True,
+                    "no_warnings": True,
+                    "noplaylist": True,
+                    "proxy": "",
+                    "socket_timeout": 18,
+                    "retries": 2,
+                    "format": "worstaudio[ext=m4a]/worstaudio/bestaudio[filesize<12M]/worst",
+                    "outtmpl": str(wd / "aud.%(ext)s"),
+                }
+                if is_lol_game_active():
+                    opts["ratelimit"] = 600_000
+                ck_p = get_auth_cookie_path(self.store.data_dir)
+                if ck_p.exists() and ck_p.stat().st_size > 20:
+                    opts["cookiefile"] = str(ck_p)
+                try:
+                    with yt_dlp.YoutubeDL(opts) as ydl:
+                        ydl.extract_info(f"https://www.bilibili.com/video/{bvid}", download=True)
+                    for f in wd.glob("aud.*"):
+                        if f.stat().st_size > 2000:
+                            asr_text, trans_dur = self._transcribe_audio_full(f)
+                            break
+                except Exception:
+                    pass
+
+        merged_spoken = (
+            f"{asr_text}\n--- 平台字幕补充 ---\n{sub_text}"
+            if (asr_text and sub_text)
+            else (asr_text or sub_text)
+        )
+        return {
+            "ok": True,
+            "title": title,
+            "description": desc,
+            "author_notes": author_notes,
+            "author": author,
+            "duration_sec": duration,
+            "views": views,
+            "spoken_transcript": merged_spoken,
+            "transcribed_duration_sec": max(trans_dur, round(sub_end_sec, 1)),
+            "used_asr": bool(asr_text),
+            "used_sub": bool(sub_text),
+        }
 
     def _load_verified_creator_index(self) -> tuple[set[str], set[str]]:
         """加载 creator_pool.json 中已核验专职出装博主的 (B站 UID 集合, 博主昵称集合)。"""
@@ -2295,6 +2976,9 @@ class DongxiuSkinMayhemVideoExtractor:
                         for it in ((data.get("data") or {}).get("result") or []):
                             bvid = str(it.get("bvid") or "").strip()
                             if not bvid or bvid in seen_bv:
+                                continue
+                            pub_ts = int(it.get("pubdate") or 0)
+                            if pub_ts and pub_ts < 1735689600:
                                 continue
                             author_name = str(it.get("author") or "").strip()
                             if author_name in _BANNED_NON_TEACH_AUTHORS or _ENTERTAINMENT_AUTHOR_BAN_RE.search(author_name):
@@ -2477,7 +3161,7 @@ def _extract_prerequisite_tags(core_augments: list[str], title: str = "", transc
         tags.append("🚫 回归基本功(禁R)")
     if "作弊：我能回城" in augs_s or "居家办公" in title:
         tags.append("🏠 居家办公")
-    if any(k in augs_s or k in title for k in ("魔法转物理", "物理转法术", "魔转物", "物转法")):
+    if any(k in augs_s or k in title for k in ("魔法转物理", "物理转魔法", "物理转法术", "魔转物", "物转法")):
         tags.append("🔮 需法转物/物转法")
     if "大法师" in augs_s:
         tags.append("🧙 大法师体系")
@@ -2512,7 +3196,7 @@ def _clean_cross_contaminated_items(
     text = f"{title} {' '.join(core_augments or [])}"
     allow_hybrid = (
         str(champion_id) in _HYBRID_CHAMP_IDS
-        or any(k in text for k in ("魔法转物理", "物理转法术", "魔转物", "物转法", "大法师", "虚幻武器", "双修", "混伤", "AP", "ap", "法爆"))
+        or any(k in text for k in ("魔法转物理", "物理转魔法", "物理转法术", "魔转物", "物转法", "大法师", "虚幻武器", "双修", "混伤", "AP", "ap", "法爆"))
     )
     if allow_hybrid:
         return item_ids
@@ -2642,7 +3326,16 @@ def build_creator_playstyle_entries(
             raw_name = f"【{short_aug}】{raw_name}"
         entry["name"] = ensure_unique_playstyle_name(raw_name, author, used_names)
 
+        name_by_iid = dict(zip(r.core_item_ids, r.core_item_names))
+        clean_set = set(clean_iids)
+        clean_sits = [
+            s for s in (entry.get("situationalOptions") or [])
+            if isinstance(s, dict) and str(s.get("itemId") or "") and str(s.get("itemId") or "") not in clean_set
+        ]
         entry["coreItemIds"] = clean_iids
+        entry["coreItems"] = [name_by_iid.get(i, str(i)) for i in clean_iids]
+        entry["situationalOptions"] = clean_sits
+        entry["situationalItemIds"] = [str(s["itemId"]) for s in clean_sits]
         entry["platform"] = plat_label
         entry["creator"] = author
         entry["creators"] = [author]
@@ -2737,7 +3430,7 @@ def sync_creators_video_incremental(
     store: DongxiuSkinMayhemDataStore,
     per_creator: int = 12,
     max_transcribe: int = 6,
-    whisper_model: str = "base",
+    whisper_model: str = "small",
     rate_limit_sec: float = 1.0,
     on_progress: Callable[[str], None] | None = None,
 ) -> dict[str, Any]:
@@ -2765,7 +3458,7 @@ def sync_creators_video_incremental(
     extractor = DongxiuSkinMayhemVideoExtractor(
         store,
         whisper_model_size=whisper_model,
-        max_audio_seconds=240,
+        max_audio_seconds=0,
     )
 
     ckpt_path = data_dir / "multi_creator_checkpoint.json"
@@ -2961,7 +3654,7 @@ def sync_single_champion_videos(
     store: DongxiuSkinMayhemDataStore,
     champion_id: int | str,
     max_videos: int = 5,
-    whisper_model: str = "base",
+    whisper_model: str = "small",
     on_progress: Callable[[str], None] | None = None,
 ) -> dict[str, Any]:
     """针对单个英雄一键定向搜索专职出装教学视频（多流派/多博主独立成卡），提取并写入本地套路库。"""
@@ -2982,7 +3675,7 @@ def sync_single_champion_videos(
     extractor = DongxiuSkinMayhemVideoExtractor(
         store,
         whisper_model_size=whisper_model,
-        max_audio_seconds=200,
+        max_audio_seconds=0,
     )
 
     if on_progress:

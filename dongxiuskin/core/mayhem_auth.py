@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 AUTH_COOKIE_FILENAME = "auth_cookies.txt"
+DY_LOCAL_STORAGE_FILENAME = "dy_local_storage.json"
 EXPIRING_SOON_THRESHOLD_SEC = 86400  # 剩余不足 24 小时视为“即将过期”
 
 _BILI_SESSION_COOKIES = frozenset({"SESSDATA"})
@@ -49,6 +50,51 @@ class AuthCookieItem:
 
 def get_auth_cookie_path(data_dir: Path | str) -> Path:
     return Path(data_dir) / AUTH_COOKIE_FILENAME
+
+
+def get_douyin_storage_path(data_dir: Path | str) -> Path:
+    return Path(data_dir) / DY_LOCAL_STORAGE_FILENAME
+
+
+def load_douyin_local_storage(data_dir: Path | str) -> dict[str, Any]:
+    p = get_douyin_storage_path(data_dir)
+    if not p.exists():
+        return {"storage": {}, "verify_required": False, "updated_at": 0}
+    try:
+        obj = json.loads(p.read_text(encoding="utf-8"))
+        if isinstance(obj, dict):
+            return {
+                "storage": dict(obj.get("storage") or {}),
+                "verify_required": bool(obj.get("verify_required", False)),
+                "updated_at": int(obj.get("updated_at") or 0),
+            }
+    except Exception:
+        pass
+    return {"storage": {}, "verify_required": False, "updated_at": 0}
+
+
+def save_douyin_local_storage(
+    data_dir: Path | str,
+    storage_kv: dict[str, str] | None = None,
+    verify_required: bool | None = None,
+) -> Path:
+    """原子持久化抖音 localStorage 风控令牌（xmst / secsdk / SLARDAR 等）与滑块状态（绝不入库 Git）。"""
+    cur = load_douyin_local_storage(data_dir)
+    merged_kv = dict(cur.get("storage") or {})
+    for k, v in (storage_kv or {}).items():
+        ks = str(k).strip()
+        if ks and v is not None:
+            merged_kv[ks] = str(v)
+    if verify_required is not None:
+        cur["verify_required"] = bool(verify_required)
+    cur["storage"] = merged_kv
+    cur["updated_at"] = int(time.time())
+    p = get_douyin_storage_path(data_dir)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(cur, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp, p)
+    return p
 
 
 def load_netscape_cookies(cookie_path: Path | str) -> list[AuthCookieItem]:
@@ -246,6 +292,11 @@ def get_auth_status(data_dir: Path | str, now_ts: int | None = None) -> dict[str
 
     b_state, b_rem = _eval_session_state(bili_sess, now)
     d_state, d_rem = _eval_session_state(dy_sess, now)
+    dy_store = load_douyin_local_storage(data_dir)
+    dy_kv = dy_store.get("storage") or {}
+    has_antispider_tokens = any(
+        k in dy_kv for k in ("xmst", "tt_scid")
+    ) or any("secsdk" in k.lower() or "security" in k.lower() for k in dy_kv)
 
     status: dict[str, Any] = {
         "cookie_file": str(p) if p.exists() else "",
@@ -262,6 +313,8 @@ def get_auth_status(data_dir: Path | str, now_ts: int | None = None) -> dict[str
         "douyin_expiring_soon": d_state == "expiring_soon",
         "douyin_remaining_sec": d_rem,
         "douyin_cookie_count": len(dy_all),
+        "douyin_verify_required": bool(dy_store.get("verify_required", False)),
+        "douyin_antispider_ready": bool(has_antispider_tokens and not dy_store.get("verify_required", False)),
         "online_verified": False,
     }
     _compose_auth_alerts(status)
@@ -317,6 +370,11 @@ def build_cookie_header_for_domain(data_dir: Path | str, domain_substr: str) -> 
 
 def clear_auth_cookies(data_dir: Path | str, platform: str = "all") -> None:
     p = get_auth_cookie_path(data_dir)
+    if platform in ("all", "douyin"):
+        try:
+            get_douyin_storage_path(data_dir).unlink(missing_ok=True)
+        except Exception:
+            pass
     if not p.exists():
         return
     if platform == "all":

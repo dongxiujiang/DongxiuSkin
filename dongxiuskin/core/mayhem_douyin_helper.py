@@ -16,10 +16,18 @@ import ssl
 import subprocess
 import sys
 import urllib.request
+import time
 from pathlib import Path
 from typing import Any
 
-from .mayhem_auth import get_auth_cookie_path, load_netscape_cookies
+from .mayhem_auth import (
+    AuthCookieItem,
+    get_auth_cookie_path,
+    load_douyin_local_storage,
+    load_netscape_cookies,
+    merge_cookies,
+    save_douyin_local_storage,
+)
 
 
 _MOBILE_UA = (
@@ -250,6 +258,32 @@ def fetch_douyin_creators_batch_subprocess(
             pass
 
 
+def unlock_douyin_verify_interactive(data_dir: Path | str, sample_url: str = "") -> bool:
+    """仅在用户主动点击「抖音滑块解锁」时运行一次可见验证会话，复用已有登录态并持久化 xmst/secsdk 风控令牌。"""
+    data_path = Path(data_dir)
+    target = sample_url.strip()
+    if not target:
+        pool_p = data_path / "creator_pool.json"
+        if pool_p.exists():
+            try:
+                cfg = json.loads(pool_p.read_text(encoding="utf-8"))
+                for c in (cfg.get("creators") or []):
+                    u = str(c.get("channel_url") or "")
+                    if c.get("enabled") and "douyin.com" in u:
+                        target = u
+                        break
+            except Exception:
+                pass
+    target = target or "https://www.douyin.com/"
+    res = fetch_douyin_creators_batch_subprocess([target], data_path, max_videos=6, timeout_sec=120.0, interactive_verify=True)
+    return bool(res.get(target))
+
+
+def _extract_sec_uid_from_url(user_url: str) -> str:
+    m = re.search(r"/user/([A-Za-z0-9_-]+)", user_url or "")
+    return m.group(1) if m else ""
+
+
 def _run_webengine_batch_probe(
     user_urls: list[str],
     cookie_path: Path,
@@ -259,16 +293,31 @@ def _run_webengine_batch_probe(
 ) -> dict[str, list[dict[str, Any]]]:
     from PySide6.QtCore import QEventLoop, Qt, QTimer, QUrl
     from PySide6.QtNetwork import QNetworkCookie, QNetworkProxyFactory
-    from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineProfile
+    from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineProfile, QWebEngineScript
     from PySide6.QtWebEngineWidgets import QWebEngineView
     from PySide6.QtWidgets import QApplication
 
+    data_dir = cookie_path.parent
     # 强制国内直连抖音（绕开海外系统代理节点，避免加载卡死与海外 IP 风控）
     QNetworkProxyFactory.setUseSystemConfiguration(False)
     app = QApplication.instance() or QApplication([])
-    # 单次批量会话内全部 10 位博主共用同一个 QWebEngineProfile（避免 Windows 持久化目录锁死 loadFinished）
     profile = QWebEngineProfile("dxskin_dy_batch")
     profile.setHttpUserAgent(_DESKTOP_UA)
+
+    saved_ls = (load_douyin_local_storage(data_dir).get("storage") or {})
+    if saved_ls:
+        inj = QWebEngineScript()
+        inj.setName("dxskin_dy_ls_inject")
+        inj.setInjectionPoint(QWebEngineScript.InjectionPoint.DocumentCreation)
+        inj.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
+        inj.setRunsOnSubFrames(False)
+        inj.setSourceCode(
+            f"try {{ if (location.hostname.endsWith('douyin.com')) {{ const d = {json.dumps(saved_ls, ensure_ascii=False)}; "
+            "for (const [k, v] of Object.entries(d)) { localStorage.setItem(k, v); } } } catch (e) {}"
+        )
+        profile.scripts().insert(inj)
+
+    captured_cookies: dict[tuple[str, str, str], AuthCookieItem] = {}
     store = profile.cookieStore()
     if cookie_path.exists():
         for c in load_netscape_cookies(cookie_path):
@@ -279,6 +328,31 @@ def _run_webengine_batch_probe(
             qc.setPath(c.path or "/")
             qc.setSecure(c.secure)
             store.setCookie(qc, QUrl("https://www.douyin.com/"))
+
+    def _on_cookie_added(qcookie) -> None:
+        try:
+            dom = bytes(qcookie.domain().encode("utf-8")).decode("utf-8", "replace").strip()
+            if "douyin.com" not in dom.lower():
+                return
+            nm = bytes(qcookie.name()).decode("utf-8", "replace").strip()
+            vl = bytes(qcookie.value()).decode("utf-8", "replace").strip()
+            pt = str(qcookie.path() or "/")
+            exp_dt = qcookie.expirationDate()
+            exp = int(exp_dt.toSecsSinceEpoch()) if exp_dt.isValid() else (int(time.time()) + 86400 * 60)
+            if nm and vl:
+                captured_cookies[(dom.lower(), pt, nm)] = AuthCookieItem(
+                    domain=dom,
+                    include_subdomains=True,
+                    path=pt,
+                    secure=bool(qcookie.isSecure()),
+                    expires=exp,
+                    name=nm,
+                    value=vl,
+                )
+        except Exception:
+            pass
+
+    store.cookieAdded.connect(_on_cookie_added)
 
     view = QWebEngineView()
     view.setWindowTitle("抖音安全验证 — 请手动滑动完成一次验证，通过后自动关闭并继续抓取")
@@ -298,6 +372,17 @@ def _run_webengine_batch_probe(
     (() => {
       const title = document.title || '';
       const isVerify = title.includes('验证码') || !!document.querySelector('#captcha_container, .captcha_verify_container, [class*="secsdk-captcha"]');
+      const lsDump = {};
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k) lsDump[k] = localStorage.getItem(k);
+        }
+      } catch (e) {}
+      const apiItems = Array.isArray(window.__dx_dy_api_items) ? window.__dx_dy_api_items : [];
+      if (apiItems.length > 0) {
+        return JSON.stringify({ is_verify: false, title: title, items: apiItems, ls: lsDump, via: 'api' });
+      }
       const container =
         document.querySelector('[data-e2e="user-post-list"]') ||
         document.querySelector('[data-e2e="scroll-list"]') ||
@@ -316,7 +401,7 @@ def _run_webengine_batch_probe(
         const alt = img ? (img.getAttribute('alt') || '') : '';
         out.push({ id: m[1], url: 'https://www.douyin.com/video/' + m[1], raw: (txt || alt).slice(0, 180) });
       }
-      return JSON.stringify({ is_verify: isVerify && out.length === 0, title: title, items: out });
+      return JSON.stringify({ is_verify: isVerify && out.length === 0, title: title, items: out, ls: lsDump, via: 'dom' });
     })()
     """
 
@@ -337,9 +422,13 @@ def _run_webengine_batch_probe(
             view.raise_()
             view.activateWindow()
 
+    any_verify_blocked = False
+    latest_ls: dict[str, str] = {}
+
     for user_url in user_urls:
+        sec_uid = _extract_sec_uid_from_url(user_url)
         box: list[Any] = [None]
-        scroll_state = {"done_scrolls": 0, "last_cnt": 0, "stale": 0, "verify_notified": False}
+        scroll_state = {"done_scrolls": 0, "last_cnt": 0, "stale": 0, "verify_notified": False, "api_fired": False}
         loop = QEventLoop()
         poll_timer = QTimer()
         poll_timer.setInterval(850)
@@ -347,20 +436,54 @@ def _run_webengine_batch_probe(
         deadline_timer.setSingleShot(True)
         deadline_timer.timeout.connect(lambda pt=poll_timer, lp=loop: (pt.stop(), lp.quit() if lp.isRunning() else None))
 
-        def _check_dom(b=box, pt=poll_timer, lp=loop, st=scroll_state, dt=deadline_timer) -> None:
+        def _check_dom(b=box, pt=poll_timer, lp=loop, st=scroll_state, dt=deadline_timer, suid=sec_uid) -> None:
+            nonlocal any_verify_blocked, latest_ls
+            if suid and not st["api_fired"]:
+                st["api_fired"] = True
+                api_cnt = min(max(limit, 18), 35)
+                page.runJavaScript(
+                    f"""
+                    (() => {{
+                      window.__dx_dy_api_items = null;
+                      fetch('/aweme/v1/web/aweme/post/?device_platform=webapp&aid=6383&channel=channel_pc_web&sec_user_id='
+                            + encodeURIComponent({json.dumps(suid)}) + '&max_cursor=0&count={api_cnt}', {{ credentials: 'include' }})
+                        .then(r => r.json())
+                        .then(d => {{
+                          const lst = (d && d.aweme_list) || [];
+                          if (lst.length > 0) {{
+                            window.__dx_dy_api_items = lst
+                              .filter(it => !it.create_time || Number(it.create_time) >= 1735689600)
+                              .map(it => ({{
+                                id: String(it.aweme_id || ''),
+                                url: 'https://www.douyin.com/video/' + String(it.aweme_id || ''),
+                                title: String(it.desc || '').trim(),
+                                views: Number((it.statistics && (it.statistics.digg_count || it.statistics.play_count)) || 0),
+                                duration_sec: Math.round(Number((it.video && it.video.duration) || it.duration || 0) / 1000)
+                              }}))
+                              .filter(x => x.id && x.title);
+                          }}
+                        }})
+                        .catch(() => {{}});
+                    }})();
+                    """
+                )
+
             def _on_js(res: Any) -> None:
+                nonlocal any_verify_blocked, latest_ls
                 if not res:
                     return
                 try:
                     parsed = json.loads(res)
                 except Exception:
                     return
+                if isinstance(parsed.get("ls"), dict) and parsed["ls"]:
+                    latest_ls.update({str(k): str(v) for k, v in parsed["ls"].items() if k and v is not None})
                 if parsed.get("is_verify"):
+                    any_verify_blocked = True
                     if interactive_verify and not st["verify_notified"]:
                         st["verify_notified"] = True
                         _set_visible_for_user(True)
                         print("DX_DY_VERIFY_REQUIRED:" + user_url, flush=True)
-                        # 给用户 90 秒手动完成一次安全验证
                         dt.start(90000)
                     elif not interactive_verify:
                         pt.stop()
@@ -369,9 +492,15 @@ def _run_webengine_batch_probe(
                     return
                 items_list = parsed.get("items") or []
                 if items_list:
+                    any_verify_blocked = False
                     if shown_for_verify:
                         _set_visible_for_user(False)
                     b[0] = items_list
+                    if parsed.get("via") == "api":
+                        pt.stop()
+                        if lp.isRunning():
+                            lp.quit()
+                        return
                     cur_cnt = len(items_list)
                     if cur_cnt >= limit or st["done_scrolls"] >= scroll_rounds:
                         pt.stop()
@@ -409,18 +538,39 @@ def _run_webengine_batch_probe(
         if box[0]:
             try:
                 for item in box[0][:limit]:
-                    raw_txt = str(item.get("raw") or "")
-                    out.append({
-                        "id": str(item.get("id") or ""),
-                        "url": str(item.get("url") or ""),
-                        "title": _clean_douyin_card_title(raw_txt),
-                        "view_count": _parse_cn_count(raw_txt),
-                        "duration": 0,
-                    })
+                    if item.get("title") is not None:
+                        out.append({
+                            "id": str(item.get("id") or ""),
+                            "url": str(item.get("url") or ""),
+                            "title": str(item.get("title") or "").strip(),
+                            "view_count": int(item.get("views") or 0),
+                            "duration": int(item.get("duration_sec") or 0),
+                        })
+                    else:
+                        raw_txt = str(item.get("raw") or "")
+                        out.append({
+                            "id": str(item.get("id") or ""),
+                            "url": str(item.get("url") or ""),
+                            "title": _clean_douyin_card_title(raw_txt),
+                            "view_count": _parse_cn_count(raw_txt),
+                            "duration": 0,
+                        })
             except Exception:
                 pass
         results[user_url] = out
         print("DX_DY_ITEM:" + json.dumps({"url": user_url, "videos": out}, ensure_ascii=False), flush=True)
+
+    try:
+        if captured_cookies:
+            merge_cookies(cookie_path, captured_cookies.values())
+        any_ok = any(bool(v) for v in results.values())
+        save_douyin_local_storage(
+            data_dir,
+            latest_ls or None,
+            verify_required=(False if any_ok else (True if any_verify_blocked else None)),
+        )
+    except Exception:
+        pass
 
     _set_visible_for_user(False)
     view.close()

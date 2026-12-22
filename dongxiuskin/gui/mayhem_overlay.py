@@ -376,10 +376,32 @@ class DynamicBuildBarOverlay(QWidget):
         self.meta_row_wrap.hide()
         p_lay.addWidget(self.meta_row_wrap)
 
-        # 极简第 2 行：紧凑 6 件套装备图标与短名
+        # 出门散件 / 卖鞋 / 前N件固定节奏提示条（严控在 404px 内自动换行，为空时隐藏）
+        self.lbl_stage_bar = QLabel("", self._panel)
+        self.lbl_stage_bar.setWordWrap(True)
+        self.lbl_stage_bar.setMaximumWidth(self._max_bar_width - 20)
+        self.lbl_stage_bar.setStyleSheet(
+            "color: #bae6fd; background: rgba(14,165,233,36); border: 1px solid rgba(56,189,248,110); "
+            "border-radius: 5px; padding: 2px 6px; font-size: 9.5px; font-weight: 600;"
+        )
+        self.lbl_stage_bar.hide()
+        p_lay.addWidget(self.lbl_stage_bar)
+
+        # 固定必出核心装行（①~⑥ 严格合成顺序）
         self.items_row = QHBoxLayout()
         self.items_row.setSpacing(6)
         p_lay.addLayout(self.items_row)
+
+        # 看阵容 / 局势可选补装独立专区（严控在 404px 内自动换行，与必出装严格分离）
+        self.lbl_sit_bar = QLabel("", self._panel)
+        self.lbl_sit_bar.setWordWrap(True)
+        self.lbl_sit_bar.setMaximumWidth(self._max_bar_width - 20)
+        self.lbl_sit_bar.setStyleSheet(
+            "color: #e0e7ff; background: rgba(67,56,202,44); border: 1px dashed rgba(129,140,248,130); "
+            "border-radius: 6px; padding: 2px 6px; font-size: 9.5px; font-weight: 600;"
+        )
+        self.lbl_sit_bar.hide()
+        p_lay.addWidget(self.lbl_sit_bar)
 
         self._apply_panel_style(interactive=False)
         self._position_bottom_left()
@@ -481,15 +503,20 @@ class DynamicBuildBarOverlay(QWidget):
         self.prereq_lay.invalidate()
         self.prereq_lay.activate()
         self.prereq_wrap.updateGeometry()
+        self.lbl_stage_bar.updateGeometry()
+        self.lbl_sit_bar.updateGeometry()
+        panel_hfw = 0
         if self._panel.layout() is not None:
             self._panel.layout().invalidate()
             self._panel.layout().activate()
+            if self._panel.layout().hasHeightForWidth():
+                panel_hfw = int(self._panel.layout().heightForWidth(self._max_bar_width))
         self._panel.updateGeometry()
         if self.layout() is not None:
             self.layout().invalidate()
             self.layout().activate()
         min_h = 96 if self.items_row.count() > 0 else 44
-        target_h = max(min_h, int(self._panel.sizeHint().height()), int(self.sizeHint().height()))
+        target_h = max(min_h, panel_hfw, int(self._panel.sizeHint().height()), int(self.sizeHint().height()))
         if self.height() != target_h:
             self.resize(self._max_bar_width, target_h)
         self._repin_anchor(target_h=self.height())
@@ -553,6 +580,8 @@ class DynamicBuildBarOverlay(QWidget):
 
     def update_build(self, advice: DynamicBuildAdvice, style_idx: int = 0, style_total: int = 1) -> None:
         prereq_tags = tuple(str(x).strip() for x in (getattr(advice, "prerequisite_tags", None) or ()) if str(x).strip())
+        stage_note = str(getattr(advice, "core_stage_note", "") or "").strip()
+        sit_sig = tuple((x.item_id, str(x.synergy_reason or "")) for x in (advice.situational_items or ()))
         sig = (
             advice.champion_id,
             advice.champion_name,
@@ -563,6 +592,8 @@ class DynamicBuildBarOverlay(QWidget):
             advice.platform,
             advice.is_stat_fallback,
             prereq_tags,
+            stage_note,
+            sit_sig,
             style_idx,
             style_total,
             tuple(str(a.get("id") or "") for a in advice.picked_augments),
@@ -695,9 +726,18 @@ class DynamicBuildBarOverlay(QWidget):
         else:
             self.aug_chips_wrap.hide()
 
-        # 渲染紧凑 6 件套（仅图标 + 短名，边框颜色区分下一件/已出/联动，悬停看详情）
+        if stage_note:
+            self.lbl_stage_bar.setText(f"🧭 {stage_note}")
+            self.lbl_stage_bar.setToolTip(f"出门与合成节奏：{stage_note}")
+            self.lbl_stage_bar.show()
+        else:
+            self.lbl_stage_bar.clear()
+            self.lbl_stage_bar.hide()
+
+        # 渲染固定必出核心装（标注 ①~⑥ 真实合成顺序，边框颜色区分下一件/已出/联动）
+        _ord_syms = ("①", "②", "③", "④", "⑤", "⑥")
         self._clear_layout(self.items_row)
-        for it in advice.items:
+        for idx_it, it in enumerate(advice.items):
             cell = QFrame(self._panel)
             c_lay = QVBoxLayout(cell)
             c_lay.setContentsMargins(3, 4, 3, 4)
@@ -730,12 +770,13 @@ class DynamicBuildBarOverlay(QWidget):
                 ico_lbl.setText(it.name[:2])
                 ico_lbl.setStyleSheet("color: #f8fafc; font-weight: 700; font-size: 11px; border: none; background: transparent;")
 
-            short_name = it.name[:4] + ("…" if len(it.name) > 4 else "")
+            ord_s = _ord_syms[idx_it] if idx_it < len(_ord_syms) else f"{idx_it + 1}"
+            short_name = f"{ord_s}{it.name[:3]}" + ("…" if len(it.name) > 3 else "")
             name_lbl = QLabel(short_name, cell)
             name_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            name_lbl.setStyleSheet("color: #e2e8f0; font-size: 10px; border: none; background: transparent;")
+            name_lbl.setStyleSheet("color: #e2e8f0; font-size: 9.5px; font-weight: 600; border: none; background: transparent;")
 
-            tip_lines = [it.name]
+            tip_lines = [f"第{idx_it + 1}件必出：{it.name}"]
             if it.owned:
                 tip_lines.append("✓ 已拥有")
             elif it.is_next:
@@ -749,6 +790,24 @@ class DynamicBuildBarOverlay(QWidget):
             self.items_row.addWidget(cell)
 
         self.items_row.addStretch(1)
+
+        # 渲染看阵容 / 局势可选补装专区（实证方案与统计方案只要存在可选装均独立清晰展示）
+        if advice.situational_items:
+            compact_parts: list[str] = []
+            tip_parts: list[str] = ["看对面阵容 / 局势可选补装："]
+            for sit_it in advice.situational_items[:6]:
+                sn_short = sit_it.name[:4] if len(sit_it.name) > 4 else sit_it.name
+                cond_s = str(sit_it.synergy_reason or "可选").strip()
+                cond_short = cond_s[:6] + ("…" if len(cond_s) > 6 else "")
+                compact_parts.append(f"{sn_short}({cond_short})")
+                tip_parts.append(f"• {sit_it.name} —— {cond_s}")
+            self.lbl_sit_bar.setText("🔄 看阵容补：" + " · ".join(compact_parts))
+            self.lbl_sit_bar.setToolTip("\n".join(tip_parts))
+            self.lbl_sit_bar.show()
+        else:
+            self.lbl_sit_bar.clear()
+            self.lbl_sit_bar.hide()
+
         self._fit_size_keep_anchor()
 
 

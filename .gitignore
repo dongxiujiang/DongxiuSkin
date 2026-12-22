@@ -4,7 +4,10 @@ data/overlay/
 data/*.log
 data/*.dat
 data/mayhem/auth_cookies.txt
+data/mayhem/dy_local_storage.json
+data/mayhem/dy_web_profile/
 data/mayhem/*_checkpoint.json
+data/mayhem/*.v2_staging.json
 *.log
 *.tmp
 *.bak

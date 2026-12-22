@@ -1059,12 +1059,20 @@ class MayhemExplorerPage(QWidget):
                 "border-radius: 6px; padding: 4px 10px; font-weight: 700; }"
             )
         elif b_ok and d_ok:
-            self.btn_platform_auth.setText("🔑 B站✓ · 抖音✓")
-            self.btn_platform_auth.setToolTip("B站与抖音登录态有效（点击可管理或重新扫码）")
-            self.btn_platform_auth.setStyleSheet(
-                "QPushButton { background: rgba(16,185,129,20); color: #047857; border: 1px solid rgba(16,185,129,110); "
-                "border-radius: 6px; padding: 4px 10px; font-weight: 700; }"
-            )
+            if st.get("douyin_verify_required"):
+                self.btn_platform_auth.setText("🔑 B站✓ · 抖音✓(待解锁)")
+                self.btn_platform_auth.setToolTip("B站与抖音已登录，但抖音待滑动解锁一次网页风控（点击打开登录管理 → 点「🔓 抖音滑块解锁」，免重新扫码）")
+                self.btn_platform_auth.setStyleSheet(
+                    "QPushButton { background: rgba(245,158,11,22); color: #b45309; border: 1px solid rgba(245,158,11,130); "
+                    "border-radius: 6px; padding: 4px 10px; font-weight: 700; }"
+                )
+            else:
+                self.btn_platform_auth.setText("🔑 B站✓ · 抖音✓")
+                self.btn_platform_auth.setToolTip("B站与抖音登录态有效（点击可管理或重新扫码）")
+                self.btn_platform_auth.setStyleSheet(
+                    "QPushButton { background: rgba(16,185,129,20); color: #047857; border: 1px solid rgba(16,185,129,110); "
+                    "border-radius: 6px; padding: 4px 10px; font-weight: 700; }"
+                )
         elif b_ok or d_ok:
             b_s = "B站✓" if b_ok else "B站未登"
             d_s = "抖音✓" if d_ok else "抖音未登"
@@ -1540,20 +1548,34 @@ class MayhemExplorerPage(QWidget):
                 lbl_info.setWordWrap(True)
                 cl.addWidget(lbl_info)
 
-            # 自适应等宽 6 件套网格（完整展示中文名，永不横向溢出，且锁定最小高度杜绝多卡切换时被挤压）
+            # 第 3 行（可选）：出门散件 / 卖鞋 / 前N件固定节奏说明条
+            stage_note = str(getattr(ps, "core_stage_note", "") or "").strip()
+            if stage_note:
+                lbl_stage = QLabel(f"🧭 出门与合成节奏：{stage_note}", card)
+                lbl_stage.setWordWrap(True)
+                lbl_stage.setStyleSheet(
+                    "color: #0369a1; background: rgba(14,165,233,16); border: 1px solid rgba(14,165,233,85); "
+                    "border-radius: 6px; padding: 3px 8px; font-size: 10.5px; font-weight: 700;"
+                )
+                cl.addWidget(lbl_stage)
+
+            # 第 3.5 行：【固定必出核心装】区（严格按 ①→⑥ 真实合成顺序展示，不满 6 件绝不乱塞可选装）
+            _ord_syms = ("①", "②", "③", "④", "⑤", "⑥")
             i_row = QHBoxLayout()
             i_row.setSpacing(6)
-            for it in ps.items:
+            for idx_it, it in enumerate(ps.items):
                 cell = QFrame(card)
                 cell.setMinimumWidth(68)
-                cell.setMinimumHeight(86)
+                cell.setMinimumHeight(88)
                 cell.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
                 if len(ps.items) < 6:
                     cell.setMaximumWidth(114)
                 if it.synergy_reason:
                     cell.setStyleSheet("QFrame { border: 1.5px solid #a855f7; border-radius: 7px; background: rgba(168,85,247,14); }")
+                elif idx_it == 0 and not it.is_boot:
+                    cell.setStyleSheet("QFrame { border: 1.5px solid rgba(217,119,6,140); border-radius: 7px; background: rgba(254,243,199,65); }")
                 else:
-                    cell.setStyleSheet("QFrame { border: 1px solid rgba(148,163,184,70); border-radius: 7px; background: rgba(248,250,252,160); }")
+                    cell.setStyleSheet("QFrame { border: 1px solid rgba(148,163,184,75); border-radius: 7px; background: rgba(248,250,252,170); }")
                 c_lay = QVBoxLayout(cell)
                 c_lay.setContentsMargins(4, 6, 4, 5)
                 c_lay.setSpacing(4)
@@ -1571,14 +1593,21 @@ class MayhemExplorerPage(QWidget):
                 lbl_n.setMinimumHeight(28)
                 lbl_n.setStyleSheet("border: none; background: transparent; font-size: 10px; font-weight: 600; color: #1e293b;")
 
-                tag_t = "★联动" if it.synergy_reason else ("鞋" if it.is_boot else "核心")
-                tag_c = "#9333ea" if it.synergy_reason else ("#0284c7" if it.is_boot else "#64748b")
+                ord_s = _ord_syms[idx_it] if idx_it < len(_ord_syms) else f"#{idx_it + 1}"
+                if it.synergy_reason:
+                    tag_t, tag_c = f"{ord_s} ★联动", "#9333ea"
+                elif it.is_boot:
+                    tag_t, tag_c = f"{ord_s} 鞋", "#0284c7"
+                elif idx_it == 0:
+                    tag_t, tag_c = f"{ord_s} 首件", "#b45309"
+                else:
+                    tag_t, tag_c = f"{ord_s} 必出", "#475569"
                 lbl_tag = QLabel(tag_t, cell)
                 lbl_tag.setAlignment(Qt.AlignmentFlag.AlignCenter)
                 lbl_tag.setFixedHeight(14)
-                lbl_tag.setStyleSheet(f"border: none; background: transparent; color: {tag_c}; font-size: 9px; font-weight: 600;")
+                lbl_tag.setStyleSheet(f"border: none; background: transparent; color: {tag_c}; font-size: 9px; font-weight: 700;")
 
-                cell.setToolTip(f"{it.name}\n{it.synergy_reason}" if it.synergy_reason else it.name)
+                cell.setToolTip(f"第{idx_it + 1}件：{it.name}\n{it.synergy_reason}" if it.synergy_reason else f"第{idx_it + 1}件必出核心：{it.name}")
                 c_lay.addWidget(ico, 0, Qt.AlignmentFlag.AlignCenter)
                 c_lay.addWidget(lbl_n)
                 c_lay.addWidget(lbl_tag)
@@ -1587,17 +1616,32 @@ class MayhemExplorerPage(QWidget):
                 i_row.addStretch(1)
             cl.addLayout(i_row)
 
-            # 第 4 行：加点要点 + 情境替换装（打肉/重伤/保命）
-            foot_parts: list[str] = []
-            if ps.skill_tip:
-                foot_parts.append(f"🎯 加点要点：{ps.skill_tip}")
+            # 第 4 行（独立可选装专区）：🔄 看对面阵容 / 局势可选补装（完整展示最多 6 件及博主口播触发条件）
             if ps.situational_items:
-                sit_str = " · ".join(
-                    f"{x.name}({x.synergy_reason or '替换'})" for x in ps.situational_items[:3]
+                sit_frame = QFrame(card)
+                sit_frame.setStyleSheet(
+                    "QFrame { background: rgba(99,102,241,11); border: 1px dashed rgba(99,102,241,105); border-radius: 7px; }"
                 )
-                foot_parts.append(f"🔄 情境替换：{sit_str}")
-            if foot_parts:
-                lbl_foot = QLabel("\n".join(foot_parts), card)
+                sit_lay = QVBoxLayout(sit_frame)
+                sit_lay.setContentsMargins(8, 5, 8, 5)
+                sit_lay.setSpacing(2)
+                sit_pairs = [
+                    f"<b>{x.name}</b><span style='color:#4f46e5;'>【{x.synergy_reason or '按阵容选'}】</span>"
+                    for x in ps.situational_items[:6]
+                ]
+                lbl_sit_zone = QLabel(
+                    "🔄 <span style='color:#3730a3;font-weight:700;'>看阵容/局势可选补装：</span>" + " · ".join(sit_pairs),
+                    sit_frame,
+                )
+                lbl_sit_zone.setTextFormat(Qt.TextFormat.RichText)
+                lbl_sit_zone.setWordWrap(True)
+                lbl_sit_zone.setStyleSheet("border: none; background: transparent; font-size: 10.5px; color: #1e293b;")
+                sit_lay.addWidget(lbl_sit_zone)
+                cl.addWidget(sit_frame)
+
+            # 第 5 行：口播核心打法 / 加点要点
+            if ps.skill_tip:
+                lbl_foot = QLabel(f"🎯 打法/加点要点：{ps.skill_tip}", card)
                 lbl_foot.setObjectName("MutedLabel")
                 lbl_foot.setStyleSheet("font-size: 10.5px;")
                 lbl_foot.setWordWrap(True)
@@ -1740,7 +1784,7 @@ class MayhemExplorerPage(QWidget):
                     self.store,
                     cid,
                     max_videos=4,
-                    whisper_model="base",
+                    whisper_model="small",
                     on_progress=lambda m: self._sig_hero_sync_progress.emit(m),
                 )
                 self._sig_hero_sync_done.emit(cid, bool(res.get("ok")), str(res.get("message") or ""))

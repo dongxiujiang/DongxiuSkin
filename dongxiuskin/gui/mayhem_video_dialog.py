@@ -309,10 +309,17 @@ class MayhemVideoExtractDialog(QDialog):
         self.btn_save.setEnabled(True)
 
         blocks: list[str] = []
+        if res.core_stage_note:
+            blocks.append(f"=== 出门与合成节奏 ===\n🧭 {res.core_stage_note}")
+        if res.situational_options:
+            blocks.append(
+                "=== 看阵容 / 局势可选补装（已从必出装中拆出） ===\n"
+                + "\n".join(f"• {o.get('name', '')} —— {o.get('condition', '')}" for o in res.situational_options)
+            )
         if res.evidence_quotes:
             blocks.append("=== 关键证据句 ===\n" + "\n".join(f"• {q}" for q in res.evidence_quotes))
         if res.transcript_text:
-            blocks.append("=== 完整语音/字幕文本 ===\n" + res.transcript_text)
+            blocks.append("=== 完整语音/字幕/简介文本 ===\n" + res.transcript_text)
         else:
             blocks.append("（该视频未提取到语音文本，仅解析了标题与简介）")
         self.txt_transcript.setPlainText("\n\n".join(blocks))
@@ -336,13 +343,21 @@ class MayhemVideoExtractDialog(QDialog):
 
         raw_items = [t.strip() for t in re.split(r"[,，、/\s]+", self.ed_items.text().strip()) if t.strip()]
         resolved_item_ids = self.engine._resolve_item_ids_from_names(raw_items)
+        core_set = set(resolved_item_ids[:6])
 
         res = self._last_result
+        sit_opts = [
+            o for o in ((res.situational_options if res else None) or [])
+            if isinstance(o, dict) and str(o.get("itemId") or "") not in core_set
+        ]
         entry = {
             "name": title,
             "coreAugments": resolved_augs[:4],
             "coreItemIds": resolved_item_ids[:6],
             "coreItems": raw_items[:6],
+            "coreStageNote": (res.core_stage_note if res else ""),
+            "situationalOptions": sit_opts,
+            "situationalItemIds": [str(o["itemId"]) for o in sit_opts if o.get("itemId")],
             "skillOrder": self.ed_skill.text().strip(),
             "skillTip": self.ed_skill_tip.text().strip(),
             "summary": (res.summary if res else f"视频提取：{title}"),
