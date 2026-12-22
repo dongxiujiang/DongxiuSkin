@@ -2293,7 +2293,7 @@ class DongxiuSkinMayhemVideoExtractor:
                         r"(?:先出|先做|先后|顺序|调换|互换|看喜好|晚点出|早点出|谁先出都|想先.{1,6}先)"
                     )
                     _sit_real_swap_re = re.compile(
-                        r"(?:换成|替换|改为|代替|取代|替代|换掉|对阵|对面|前排多|回血多|控制多|AP多|AD多|缺输出|缺容错|最后一件)"
+                        r"(?:换成|替换|改为|代替|取代|替代|换掉|最后一件)"
                     )
                     for s_raw in (raw_sits_input or []):
                         if not isinstance(s_raw, dict):
@@ -2305,8 +2305,9 @@ class DongxiuSkinMayhemVideoExtractor:
                         if s_iid and s_iid in set(b_iids) and s_iid not in slot_alt_set:
                             s_cond = str(s_raw.get("condition") or "").strip()
                             s_rep = str(s_raw.get("replace_item") or s_raw.get("replacesItemName") or "").strip()
+                            rep_in_core = bool(s_rep and s_rep in set(b_inames))
                             is_order_only = (
-                                not s_rep
+                                (not s_rep or rep_in_core)
                                 and bool(_ORDER_SWAP_NOTE_RE.search(s_cond) or _sit_order_only_re.search(s_cond))
                                 and not bool(_sit_real_swap_re.search(s_cond))
                             )
@@ -3137,7 +3138,7 @@ class DongxiuSkinMayhemVideoExtractor:
             "   - **顺序不完整标记（`order_incomplete`）**：若博主口播并未说明第 1 件/第 2 件是什么（例如只说「中期配合影焰、第三件出无尽」），**必须设 `order_incomplete: true`** 并在 `core_stage_note` 注明「顺序不完整（前两件无口播依据）」，绝不能把中期装备伪装成第 1 件！\n"
             "   - 出门过渡装（守护者战锤/守护者之刃/守护者法球/守护者号角）及“舍弃鞋子/不出鞋”不要占 `core_items` 格子，统一简明写入 `core_stage_note`。\n"
             "   - 严禁提取中途卖掉换掉的过渡装、敌方装备、主播警告别出的反例陷阱装。\n"
-            "4. 【同英雄多流派/多顺序按时间段拆卡铁律】：只要同一条视频围绕目标英雄讲解了 2~4 种不同出装路线或**不同海克斯条件下的不同出装顺序**（例如「没胡某海克斯时的稳健顺序」vs「胡了某海克斯时的提前顺序」），请在 `builds` 数组中**按时间段拆成多个独立对象**，每个对象必须填写对应的 `time_range`、本路线专属的 `required_augments`、**清晰的本路线适用前提（写入 `core_stage_note`）**与 `evidence_quotes`（原句含时间戳），严禁吞掉其中一条路线，也严禁 A/B 串装！\n"
+            "4. 【同英雄多流派拆卡 vs 单套路分章节防误拆铁律】：只有当同一条视频围绕目标英雄讲解了 2~4 套**真正独立成型的不同流派**（例如「AP Poke 流」vs「AD 暴击流」，或「A核心海克斯完整路线」vs「B核心海克斯完整路线」）时，才在 `builds` 数组中拆成多个独立对象，且每个对象必须填齐对应的 `time_range`、本路线专属 `required_augments`、`core_stage_note` 与 `evidence_quotes`。**严禁把同一套路的“片头引子/第1件对比段”与“后半段完整出装顺序/海克斯分章节讲解”误拆成两条残缺的 build！** 若视频前半段只对比了第1件二选一（如某海克斯出A、没拿到换B），后半段（如 01:30 之后）才依次报出第2~4件完整成装，必须**合并为同一套完整出装**，把全片讲到的第1~6件固定成装按顺序收全并把第1件差异写入 `core_slot_choices`，绝不允许按章节把第2~4件核心装切丢！\n"
             "5. 国服海斗黑话与同音字强制对照：盾书/盾叔/遁数/毁灭仪式=毁坏仪式（注意：在亚索/永恩/绿叉/护盾语境下“暴击书/暴击数”=毁坏仪式，在AP法师语境下“暴击书”=影焰），15(出装语境)/死舞=死亡之舞，绿叉/率差=幻影之舞，大穿/轻语=多米尼克领主的致意，重伤弓=凡性的提醒，绿甲/真分=振奋盔甲，蓝盾=兰顿之兆，水银(非鞋)=水银弯刀，荒野剑/荒野箭/幻眼剑=育恩塔尔荒野箭，推推棒=海克斯科技火箭腰带，帽子/大帽=灭世者的死亡之帽，法穿/法穿棒=虚空之杖，影焰=影焰，黑火/火炬=黯炎火炬，面具=兰德里的折磨，钢=心之钢，迅刃=纳沃利烁刃，公理=公理圆弧；彗星治疗/灰形治疗=会心治疗，暗影积分=暗影疾奔，秘冲/密冲/秘书冲拳/秘书同学=秘术冲拳，交响乐=战争交响乐，魔转物=魔法转物理，物转法=物理转魔法，大老婆/大脑和=大法师，居家办公=作弊：我能回城！。\n"
             "6. 技能加点：仅当原文明确提到加点规则时提取（含对阵分支，如“长手多主E副W / 近战多主E副Q”、“只学1级E · 主Q”）；未提加点必须为空字符串 \"\"。\n"
             "7. 质量准入与容忍边界：只要视频主讲目标英雄的海斗出装，**即使结尾顺口提及其他也适配该符文的英雄，也必须正常提取目标英雄的方案**；反之，若整条视频是金铲铲/云顶、搞笑剧情/唱歌、纯操作集锦/贴吧热议、或口播+简介+硬字幕全程未讲目标英雄任何具体成装，**即使HUD拍到了装备也必须设 `is_valid_single_hero_build: false`**！\n\n"
@@ -5107,5 +5108,95 @@ def fetch_bilibili_creator_fans(bvid: str, timeout: float = 8.0) -> tuple[int | 
         return int(follower), mid, author
     except Exception:
         return None, mid, author
+
+
+def _card_stability_signature(card: dict[str, Any]) -> dict[str, Any]:
+    """Extract normalized stability key fields (fixed items with order + required augments)."""
+    core_ids = [str(x).strip() for x in (card.get("coreItemIds") or []) if str(x).strip()]
+    core_names = [str(x).strip() for x in (card.get("coreItems") or []) if str(x).strip()]
+    req_augs = sorted(
+        {str(x).strip() for x in (card.get("coreAugments") or card.get("requiredAugments") or []) if str(x).strip()}
+    )
+    return {
+        "name": str(card.get("name") or "").strip(),
+        "coreItemIds": core_ids,
+        "coreItems": core_names,
+        "coreAugments": req_augs,
+    }
+
+
+def evaluate_extraction_stability(
+    run1_cards: list[dict[str, Any]],
+    run2_cards: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Dual-run stability gate (通用规则).
+
+    Every video is extracted twice independently. A video passes stability ONLY when:
+    1. Both runs produce the same non-zero number of cards.
+    2. For every aligned card pair, fixed items (`coreItemIds`, preserving exact order)
+       and required augments (`coreAugments`, order-insensitive set) match exactly.
+    """
+    s1 = [_card_stability_signature(c) for c in (run1_cards or []) if isinstance(c, dict)]
+    s2 = [_card_stability_signature(c) for c in (run2_cards or []) if isinstance(c, dict)]
+    if not s1 or not s2:
+        return {
+            "stable": False,
+            "reason": f"存在空提取结果 (run1={len(s1)}, run2={len(s2)})",
+            "diff": {"run1_count": len(s1), "run2_count": len(s2), "mismatches": []},
+        }
+    if len(s1) != len(s2):
+        return {
+            "stable": False,
+            "reason": f"两次提取拆卡数量不一致 (run1={len(s1)}, run2={len(s2)})",
+            "diff": {
+                "run1_count": len(s1),
+                "run2_count": len(s2),
+                "run1": s1,
+                "run2": s2,
+                "mismatches": [{"field": "card_count", "run1": len(s1), "run2": len(s2)}],
+            },
+        }
+    key_fn = lambda x: (tuple(x["coreAugments"]), tuple(x["coreItemIds"]), tuple(x["coreItems"]))
+    s1_sorted = sorted(s1, key=key_fn)
+    s2_sorted = sorted(s2, key=key_fn)
+    mismatches: list[dict[str, Any]] = []
+    reasons: list[str] = []
+    for idx, (a, b) in enumerate(zip(s1_sorted, s2_sorted)):
+        items_a = a["coreItemIds"] or a["coreItems"]
+        items_b = b["coreItemIds"] or b["coreItems"]
+        if items_a != items_b:
+            same_set = sorted(items_a) == sorted(items_b)
+            kind = "固定装备顺序不一致" if same_set else "固定装备集合不一致"
+            reasons.append(f"卡#{idx + 1}{kind}")
+            mismatches.append({
+                "cardIndex": idx,
+                "field": "coreItems_order" if same_set else "coreItems",
+                "run1": a["coreItems"] or a["coreItemIds"],
+                "run2": b["coreItems"] or b["coreItemIds"],
+            })
+        if a["coreAugments"] != b["coreAugments"]:
+            reasons.append(f"卡#{idx + 1}必需符文不一致")
+            mismatches.append({
+                "cardIndex": idx,
+                "field": "coreAugments",
+                "run1": a["coreAugments"],
+                "run2": b["coreAugments"],
+            })
+    if mismatches:
+        return {
+            "stable": False,
+            "reason": "；".join(reasons),
+            "diff": {
+                "run1_count": len(s1),
+                "run2_count": len(s2),
+                "mismatches": mismatches,
+            },
+        }
+    return {
+        "stable": True,
+        "reason": "",
+        "diff": {"run1_count": len(s1), "run2_count": len(s2), "mismatches": []},
+    }
+
 
 

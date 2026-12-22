@@ -1306,6 +1306,49 @@ class TestMayhemV2GoldenBenchmark(unittest.TestCase):
         self.assertEqual(r_mir.core_slot_choices[0]["primaryName"], "幻影之舞")
         self.assertEqual(r_mir.core_slot_choices[0]["altName"], "育恩塔尔荒野箭")
 
+    def test_q2_dual_run_stability_gate(self) -> None:
+        from dongxiuskin.core.mayhem_video_extractor import evaluate_extraction_stability
+
+        c_base = {
+            "name": "【秘术冲拳】秘冲绿叉流",
+            "coreItemIds": ["3046", "123430", "6333", "3036"],
+            "coreItems": ["幻影之舞", "毁坏仪式", "死亡之舞", "多米尼克领主的致意"],
+            "coreAugments": ["秘术冲拳", "生机迸发"],
+        }
+        c_same_aug_reordered = {
+            **c_base,
+            "coreAugments": ["生机迸发", "秘术冲拳"],
+        }
+        r_ok = evaluate_extraction_stability([c_base], [c_same_aug_reordered])
+        self.assertTrue(r_ok["stable"])
+
+        c_item_order_diff = {
+            **c_base,
+            "coreItemIds": ["123430", "3046", "6333", "3036"],
+            "coreItems": ["毁坏仪式", "幻影之舞", "死亡之舞", "多米尼克领主的致意"],
+        }
+        r_ord = evaluate_extraction_stability([c_base], [c_item_order_diff])
+        self.assertFalse(r_ord["stable"])
+        self.assertIn("顺序不一致", r_ord["reason"])
+
+        c_item_missing = {
+            **c_base,
+            "coreItemIds": ["3046", "6333"],
+            "coreItems": ["幻影之舞", "死亡之舞"],
+        }
+        r_miss = evaluate_extraction_stability([c_base], [c_item_missing])
+        self.assertFalse(r_miss["stable"])
+        self.assertIn("集合不一致", r_miss["reason"])
+
+        c_aug_diff = {**c_base, "coreAugments": ["秘术冲拳"]}
+        r_aug = evaluate_extraction_stability([c_base], [c_aug_diff])
+        self.assertFalse(r_aug["stable"])
+        self.assertIn("必需符文不一致", r_aug["reason"])
+
+        r_cnt = evaluate_extraction_stability([c_base], [c_base, c_aug_diff])
+        self.assertFalse(r_cnt["stable"])
+        self.assertIn("拆卡数量不一致", r_cnt["reason"])
+
 
 if __name__ == "__main__":
     unittest.main()

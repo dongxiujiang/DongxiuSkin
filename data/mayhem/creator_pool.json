@@ -1,6 +1,6 @@
 {
   "schema_version": 4,
-  "description": "海克斯大乱斗【100%专职讲出装】双平台头部博主池（B站 10 位 + 抖音 10 位），彻底剔除泛娱乐集锦、主播实况切片与低粉小号。",
+  "description": "海克斯大乱斗【100%专职讲出装】双平台头部博主池（B站 12 位 + 抖音 10 位），彻底剔除泛娱乐集锦、主播实况切片与低粉小号。",
   "creators": [
     {
       "id": "bili_zhuhan",
@@ -110,6 +110,28 @@
       "channel_url": "https://space.bilibili.com/624753/video",
       "role": "4.6万粉海克斯搭配与出装专项研究（单条96万播）",
       "priority": 9,
+      "enabled": true
+    },
+    {
+      "id": "bili_yixiaodong",
+      "platform": "B站",
+      "name": "以小冬",
+      "uid": "348783475",
+      "fans": 37997,
+      "channel_url": "https://space.bilibili.com/348783475/video",
+      "role": "3.8万粉海克斯大乱斗垂直出装攻略（候选池+主库双命中）",
+      "priority": 8,
+      "enabled": true
+    },
+    {
+      "id": "bili_hylon",
+      "platform": "B站",
+      "name": "Hylon",
+      "uid": "35237036",
+      "fans": 33248,
+      "channel_url": "https://space.bilibili.com/35237036/video",
+      "role": "3.3万粉海克斯大乱斗垂直出装攻略（候选池+主库双命中）",
+      "priority": 8,
       "enabled": true
     },
     {
