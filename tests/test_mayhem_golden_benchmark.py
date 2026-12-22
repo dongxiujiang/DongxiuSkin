@@ -1349,6 +1349,91 @@ class TestMayhemV2GoldenBenchmark(unittest.TestCase):
         self.assertFalse(r_cnt["stable"])
         self.assertIn("拆卡数量不一致", r_cnt["reason"])
 
+    def test_v4_freshness_conditional_order_single_match_skill_and_route_cond(self) -> None:
+        from unittest.mock import patch
+        from dongxiuskin.core.mayhem_video_extractor import (
+            _extract_conditional_route_prerequisite,
+            _is_single_match_commentary,
+            build_creator_playstyle_entries,
+            evaluate_video_freshness,
+        )
+
+        # Rule 1: freshness gate (> 2026-06-22), unknown date isolated & retryable
+        self.assertTrue(evaluate_video_freshness("2026-06-23")["admitted"])
+        self.assertFalse(evaluate_video_freshness("2026-06-22")["admitted"])
+        self.assertEqual(evaluate_video_freshness("2026-06-22")["status"], "expired")
+        unk = evaluate_video_freshness(None)
+        self.assertFalse(unk["admitted"])
+        self.assertEqual(unk["status"], "date_unknown")
+        self.assertTrue(unk["retryable"])
+
+        # Rule 3: single-match commentary rejected (BV1Wya369Eww pattern), structured guide admitted
+        sm, _ = _is_single_match_commentary(
+            "当你玩ap亚索拿到了牙仙子＋珠光护手！一个e技能秒杀对手！",
+            "[00:02] 宝宝，我们今天来玩黑夜使者亚索。[00:06] 开局拿下有始有终。[00:09] 这把牙仙子法爆AP锁",
+            "",
+            order_incomplete=True,
+        )
+        self.assertTrue(sm)
+        sm_ok, _ = _is_single_match_commentary(
+            "AP卡莎最完美的出装公式！【海克斯大乱斗】",
+            "[00:07] 如果七级之前有虚幻武器可以直接做黄昏与黎明，没拿到先出纳什之牙，第二件做电刀",
+            "",
+            order_incomplete=False,
+        )
+        self.assertFalse(sm_ok)
+
+        # Rule 5: negative/conditional prerequisite NEVER labeled "通用"
+        rc = _extract_conditional_route_prerequisite("无CD海克斯电刀攻速流", "", ["[00:03] 没有CD海克斯千万不要玩蘑菇流"], "")
+        self.assertEqual(rc, "没有CD类海克斯时")
+
+        # Rule 2 + Rule 4 + Rule 5 integrated through analyze_text + build_creator_playstyle_entries
+        spoken = "[00:03] 没有CD海克斯不要玩蘑菇流，第一件电刀，第二件纳什之牙，第三件虚空之杖，主E副Q。"
+        llm_mock = {
+            "is_valid_single_hero_build": True,
+            "champion_name": "提莫",
+            "builds": [{
+                "style_title": "电刀攻速流",
+                "required_augments": [],
+                "is_universal_route": True,
+                "route_condition": "没有CD类海克斯时",
+                "core_items": ["斯塔缇克电刃", "纳什之牙", "虚空之杖"],
+                "conditional_build_orders": [
+                    {"condition": "7级前有虚幻武器", "items": ["纳什之牙", "斯塔缇克电刃", "虚空之杖"], "quote": spoken},
+                    {"condition": "没有CD类海克斯时", "items": ["斯塔缇克电刃", "纳什之牙", "虚空之杖"], "quote": spoken},
+                ],
+                "skill_order": "主E副Q",
+                "evidence_quotes": [spoken],
+            }],
+        }
+        with patch.object(self.extractor, "_refine_with_optional_llm", return_value=llm_mock):
+            res = self.extractor.analyze_text(
+                title="海斗2分钟：提莫出装顺序教学",
+                transcript=spoken,
+                spoken_transcript=spoken,
+                champion_id_hint="17",
+                source_url="https://www.bilibili.com/video/BV1UTV40001",
+                platform="B站视频实证",
+                video_id="BV1UTV40001",
+                author="以小冬",
+                published_date="2026-12-01",
+                llm_config={"provider": "gemini", "api_key": "dummy", "api_url": "http://127.0.0.1:8081"},
+            )
+        self.assertTrue(res.ok)
+        self.assertEqual(res.published_date, "2026-12-01")
+        self.assertEqual(res.skill_order, "主E副Q")
+        self.assertFalse(res.is_universal_route)
+        self.assertEqual(res.route_condition, "没有CD类海克斯时")
+        self.assertEqual(len(res.conditional_build_orders), 2)
+        entries = build_creator_playstyle_entries([res])
+        self.assertEqual(len(entries), 1)
+        e0 = entries[0]
+        self.assertFalse(e0["isUniversalRoute"])
+        self.assertNotIn("通用", e0["name"])
+        self.assertIn("没有CD类海克斯时", e0["name"])
+        self.assertEqual(e0["publishDate"], "2026-12-01")
+        self.assertEqual(len(e0["conditionalBuildOrders"]), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

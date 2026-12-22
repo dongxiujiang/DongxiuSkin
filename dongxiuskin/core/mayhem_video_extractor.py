@@ -502,8 +502,11 @@ class VideoExtractionResult:
     risk_flags: list[str] = field(default_factory=list)
     extra_builds: list[dict[str, Any]] = field(default_factory=list)
     core_slot_choices: list[dict[str, Any]] = field(default_factory=list)
+    conditional_build_orders: list[dict[str, Any]] = field(default_factory=list)
     order_incomplete: bool = False
     is_universal_route: bool = False
+    route_condition: str = ""
+    published_date: str = ""
     error_code: str = ""
     retryable: bool = False
 
@@ -553,8 +556,11 @@ class VideoExtractionResult:
             "risk_flags": list(self.risk_flags),
             "extra_builds": list(self.extra_builds),
             "core_slot_choices": list(self.core_slot_choices),
+            "conditional_build_orders": list(self.conditional_build_orders),
             "order_incomplete": bool(self.order_incomplete),
             "is_universal_route": bool(self.is_universal_route),
+            "route_condition": str(self.route_condition or ""),
+            "published_date": str(self.published_date or ""),
             "error_code": str(self.error_code or ""),
             "retryable": bool(self.retryable),
         }
@@ -619,8 +625,11 @@ class VideoExtractionResult:
             "timeRange": str(self.time_range or ""),
             "riskFlags": list(self.risk_flags),
             "coreSlotChoices": list(self.core_slot_choices),
+            "conditionalBuildOrders": list(self.conditional_build_orders),
             "orderIncomplete": bool(self.order_incomplete),
             "isUniversalRoute": bool(self.is_universal_route),
+            "routeCondition": str(self.route_condition or ""),
+            "publishDate": str(self.published_date or ""),
         }
 
 
@@ -1862,6 +1871,7 @@ class DongxiuSkinMayhemVideoExtractor:
         visual_item_ids: list[str] | None = None,
         hud_item_ids: list[str] | None = None,
         burned_in_ocr: str = "",
+        published_date: str = "",
         llm_config: dict[str, str] | None = None,
     ) -> VideoExtractionResult:
         """四源全片联合解析（0:00~片尾完整博主口播 + 简介/置顶省流 + 原生高清RapidOCR + 贴图/时间轴HUD + 本机Gemini二分核验）。"""
@@ -1995,6 +2005,8 @@ class DongxiuSkinMayhemVideoExtractor:
         time_range = ""
         extra_builds: list[dict[str, Any]] = []
         core_slot_choices: list[dict[str, Any]] = []
+        conditional_build_orders: list[dict[str, Any]] = []
+        route_condition: str = ""
         order_incomplete = False
         is_universal_route = False
         risk_flags: list[str] = []
@@ -2270,18 +2282,57 @@ class DongxiuSkinMayhemVideoExtractor:
                     if not b_ev and b_obj.get("evidence_summary"):
                         b_ev = [str(b_obj.get("evidence_summary")).strip()[:160]]
                     b_universal = False
-                    if not b_req:
-                        # Q3-B：仅当本视频原文明确给出“没拿到某海克斯也能这么出”或不挑海克斯的保底路线时，才允许必需符文为空并标“通用”
-                        raw_has_univ = self._has_universal_route_evidence(raw_ev_text)
-                        build_declares_univ = bool(b_obj.get("is_universal_route")) or self._has_universal_route_evidence(
-                            f"{b_title} {b_stage} {' '.join(b_ev)}"
+                    b_route_cond = str(b_obj.get("route_condition") or "").strip()[:80]
+                    if not b_route_cond:
+                        b_route_cond = _extract_conditional_route_prerequisite(
+                            b_title, b_stage, b_ev, raw_ev_text
                         )
-                        if raw_has_univ and build_declares_univ:
-                            b_universal = True
+                    if not b_req:
+                        # 规则5：有前提条件（如“没有CD类海克斯时”）的路线严禁标通用，归入 route_condition
+                        if b_route_cond:
+                            b_universal = False
                         else:
-                            self._log_build_rejection(video_id, b_title, "missing_required_augment", "缺少必需海克斯符文（且原文未明确声明通用/保底路线）")
-                            return None, "missing_required_augment"
+                            # 仅当本视频原文明确给出不挑海克斯的无前提保底路线时，才允许标“通用”
+                            raw_has_univ = self._has_universal_route_evidence(raw_ev_text)
+                            build_declares_univ = bool(b_obj.get("is_universal_route")) or self._has_universal_route_evidence(
+                                f"{b_title} {b_stage} {' '.join(b_ev)}"
+                            )
+                            if raw_has_univ and build_declares_univ:
+                                b_universal = True
+                            else:
+                                self._log_build_rejection(video_id, b_title, "missing_required_augment", "缺少必需海克斯符文（且原文未明确声明通用/前提条件路线）")
+                                return None, "missing_required_augment"
+                    elif b_route_cond and b_obj.get("is_universal_route"):
+                        b_universal = False
                     b_choices = _parse_slot_choices(b_obj.get("core_slot_choices"), b_iids, b_inames)
+                    b_cond_orders: list[dict[str, Any]] = []
+                    for co_raw in (b_obj.get("conditional_build_orders") or []):
+                        if not isinstance(co_raw, dict):
+                            continue
+                        co_cond = str(co_raw.get("condition") or "").strip()[:100]
+                        co_items_in = co_raw.get("items") or []
+                        if not co_cond or not isinstance(co_items_in, list):
+                            continue
+                        co_iids: list[str] = []
+                        co_inames: list[str] = []
+                        for ci in co_items_in[:6]:
+                            ci_s = str(ci).strip()
+                            if not ci_s:
+                                continue
+                            ci_id, ci_std, _ = self.resolve_item_strict(ci_s, video_id=video_id, context=b_title)
+                            if ci_id and ci_id not in co_iids:
+                                co_iids.append(ci_id)
+                                co_inames.append(ci_std)
+                        if len(co_inames) >= 2:
+                            co_entry: dict[str, Any] = {
+                                "condition": co_cond,
+                                "itemIds": co_iids,
+                                "items": co_inames,
+                            }
+                            co_q = str(co_raw.get("quote") or "").strip()[:160]
+                            if co_q:
+                                co_entry["quote"] = co_q
+                            b_cond_orders.append(co_entry)
                     slot_alt_set = {str(c.get("altItemId") or "") for c in b_choices}
                     # Q1-2 角色校验：换装条件里的装备不得填进固定核心格（检查 LLM 自相矛盾 + 原文纯换装句式）
                     # 通用豁免：若 situational_options 中某条目只是固定格装备的“先后顺序偏好/晚点出说明”（非替换装），
@@ -2418,17 +2469,26 @@ class DongxiuSkinMayhemVideoExtractor:
                     if b_ord_inc and "顺序不完整" not in b_stage:
                         b_stage = (f"顺序不完整（前两件无口播依据） · {b_stage}" if b_stage else "顺序不完整（前两件无口播依据）")[:140]
                     b_sk = str(b_obj.get("skill_order") or "").strip()
-                    if b_sk and not re.search(r"(?:一级|1级|主\s*[QWEqwe]|副\s*[QWEqwe]|不学|不点|点满|满级\s*[QWEqwe]|加点)", f"{norm_title}。{combined_text}"):
+                    if b_sk and not re.search(r"(?:一级|1级|主\s*[QWEqwe]|副\s*[QWEqwe]|不学|不点|点满|满级\s*[QWEqwe]|加点)", f"{norm_title}。{combined_text}。{norm_ocr}"):
                         b_sk = ""
+                    # 规则3：单局实况/单局抽卡解说硬拦截（仅收“英雄与符文搭配形成玩法”的教学推荐）
+                    is_single_match, sm_reason = _is_single_match_commentary(
+                        norm_title, norm_spoken, norm_ocr, b_ord_inc
+                    )
+                    if is_single_match:
+                        self._log_build_rejection(video_id, b_title, "single_match_commentary", sm_reason)
+                        return None, f"single_match_commentary:{sm_reason}"
                     return {
                         "style_name": b_title,
                         "time_range": str(b_obj.get("time_range") or "").strip()[:40],
                         "core_augments": b_req,
                         "optional_augments": b_opt,
                         "is_universal_route": b_universal,
+                        "route_condition": b_route_cond,
                         "core_item_ids": b_iids,
                         "core_item_names": b_inames,
                         "core_slot_choices": b_choices,
+                        "conditional_build_orders": b_cond_orders,
                         "order_incomplete": b_ord_inc,
                         "situational_options": b_sits,
                         "core_stage_note": b_stage,
@@ -2524,9 +2584,11 @@ class DongxiuSkinMayhemVideoExtractor:
                 augs = vb0["core_augments"]
                 optional_augs = vb0["optional_augments"]
                 is_universal_route = bool(vb0.get("is_universal_route"))
+                route_condition = str(vb0.get("route_condition") or "")
                 item_ids = vb0["core_item_ids"]
                 item_names = vb0["core_item_names"]
                 core_slot_choices = vb0["core_slot_choices"]
+                conditional_build_orders = list(vb0.get("conditional_build_orders") or [])
                 order_incomplete = vb0["order_incomplete"]
                 sit_options = vb0["situational_options"]
                 core_stage_note = vb0["core_stage_note"] or core_stage_note
@@ -2631,8 +2693,11 @@ class DongxiuSkinMayhemVideoExtractor:
             risk_flags=risk_flags,
             extra_builds=extra_builds,
             core_slot_choices=core_slot_choices,
+            conditional_build_orders=conditional_build_orders,
             order_incomplete=order_incomplete,
             is_universal_route=is_universal_route,
+            route_condition=route_condition,
+            published_date=str(published_date or "").strip(),
         )
 
     _SINGLE_CHAR_CHAMP_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
@@ -3134,14 +3199,15 @@ class DongxiuSkinMayhemVideoExtractor:
             "   - **动态换装条件必须完整保留（涵盖「针对海克斯换装」与「针对敌方阵容换装」）**：每条 `situational_options` 必须写明 `trigger_type`（`\"augment\"` 针对抽到某海克斯换装 / `\"enemy\"` 针对敌方阵容换装 / `\"stage\"` 局势节奏替换）、`replace_item`（替换哪件固定装，无则空串）、`condition`（具体触发条件；若原句说明了原装与替代装各自的定位取舍如攻速/伤害/容错则如实写明，原文未提严禁编造）与 `quote`（对应口播原句含时间戳）。严禁遗漏口播里明确提到的海克斯换装或阵容换装！\n"
             "   - **严禁跨视频臆测或强凑替代装**：每一件 `core_items` 必须忠实于本视频原文（口播/简介/硬字幕/贴图），若听写出现同音词（如「圆弧/圆湖/元湖」=公理圆弧，「吸血鞋」=暴食胫甲），必须准确还原，绝不允许用其他装备张冠李戴！\n"
             "   - **严禁把换装条件里的装备塞进 `core_items` 固定格**：凡口播说「前排多把收集者换成吸蓝刀」「有大腕把吸血鞋换攻速鞋」的替换装备，**只能**放进 `situational_options`，严禁填进 `core_items` 任何一格！\n"
-            "   - **通用/保底路线标记**：只有当原文明确说明是「不挑/不吃海克斯」「没胡/非某核心海克斯时的保底/稳健出装」时，才允许 `required_augments: []` 并设 `\"is_universal_route\": true`；若只是没听清符文，严禁设 `is_universal_route: true`。\n"
+            "   - **条件出装顺序（`conditional_build_orders`）**：若博主给出了按条件分叉的不同完整出装顺序（例如「7级前有虚幻武器直接做黄昏与黎明→电刀→……；没拿到先出纳什之牙→电刀→黄昏与黎明→……」），除填写主序列 `core_items` 外，**必须**在 `conditional_build_orders` 中按每个条件分别列出完整出装顺序（`condition`、`items`、`quote`），不得只靠备注一带而过！\n"
+            "   - **有前提条件的路线严禁标“通用”**：若路线有明确前提条件（例如「没有CD类海克斯时」「没拿到秘术冲拳时」「没刷到高CD海克斯时」），**严禁**设 `is_universal_route: true` 或在标题写「通用」，必须把前提条件填入 `route_condition`（如 `\"没有CD类海克斯时\"`）！只有真正不挑任何海克斯、无前提条件的常规出装才允许设 `is_universal_route: true`。\n"
             "   - **顺序不完整标记（`order_incomplete`）**：若博主口播并未说明第 1 件/第 2 件是什么（例如只说「中期配合影焰、第三件出无尽」），**必须设 `order_incomplete: true`** 并在 `core_stage_note` 注明「顺序不完整（前两件无口播依据）」，绝不能把中期装备伪装成第 1 件！\n"
             "   - 出门过渡装（守护者战锤/守护者之刃/守护者法球/守护者号角）及“舍弃鞋子/不出鞋”不要占 `core_items` 格子，统一简明写入 `core_stage_note`。\n"
             "   - 严禁提取中途卖掉换掉的过渡装、敌方装备、主播警告别出的反例陷阱装。\n"
             "4. 【同英雄多流派拆卡 vs 单套路分章节防误拆铁律】：只有当同一条视频围绕目标英雄讲解了 2~4 套**真正独立成型的不同流派**（例如「AP Poke 流」vs「AD 暴击流」，或「A核心海克斯完整路线」vs「B核心海克斯完整路线」）时，才在 `builds` 数组中拆成多个独立对象，且每个对象必须填齐对应的 `time_range`、本路线专属 `required_augments`、`core_stage_note` 与 `evidence_quotes`。**严禁把同一套路的“片头引子/第1件对比段”与“后半段完整出装顺序/海克斯分章节讲解”误拆成两条残缺的 build！** 若视频前半段只对比了第1件二选一（如某海克斯出A、没拿到换B），后半段（如 01:30 之后）才依次报出第2~4件完整成装，必须**合并为同一套完整出装**，把全片讲到的第1~6件固定成装按顺序收全并把第1件差异写入 `core_slot_choices`，绝不允许按章节把第2~4件核心装切丢！\n"
             "5. 国服海斗黑话与同音字强制对照：盾书/盾叔/遁数/毁灭仪式=毁坏仪式（注意：在亚索/永恩/绿叉/护盾语境下“暴击书/暴击数”=毁坏仪式，在AP法师语境下“暴击书”=影焰），15(出装语境)/死舞=死亡之舞，绿叉/率差=幻影之舞，大穿/轻语=多米尼克领主的致意，重伤弓=凡性的提醒，绿甲/真分=振奋盔甲，蓝盾=兰顿之兆，水银(非鞋)=水银弯刀，荒野剑/荒野箭/幻眼剑=育恩塔尔荒野箭，推推棒=海克斯科技火箭腰带，帽子/大帽=灭世者的死亡之帽，法穿/法穿棒=虚空之杖，影焰=影焰，黑火/火炬=黯炎火炬，面具=兰德里的折磨，钢=心之钢，迅刃=纳沃利烁刃，公理=公理圆弧；彗星治疗/灰形治疗=会心治疗，暗影积分=暗影疾奔，秘冲/密冲/秘书冲拳/秘书同学=秘术冲拳，交响乐=战争交响乐，魔转物=魔法转物理，物转法=物理转魔法，大老婆/大脑和=大法师，居家办公=作弊：我能回城！。\n"
-            "6. 技能加点：仅当原文明确提到加点规则时提取（含对阵分支，如“长手多主E副W / 近战多主E副Q”、“只学1级E · 主Q”）；未提加点必须为空字符串 \"\"。\n"
-            "7. 质量准入与容忍边界：只要视频主讲目标英雄的海斗出装，**即使结尾顺口提及其他也适配该符文的英雄，也必须正常提取目标英雄的方案**；反之，若整条视频是金铲铲/云顶、搞笑剧情/唱歌、纯操作集锦/贴吧热议、或口播+简介+硬字幕全程未讲目标英雄任何具体成装，**即使HUD拍到了装备也必须设 `is_valid_single_hero_build: false`**！\n\n"
+            "6. 技能加点（严禁推测）：同时检查口播转写（源2）与画面硬字幕OCR（源3）及简介（源1），只要任意一处明确提到加点或主升技能（含对阵分支，如“主Q副E”“主W”“长手多主E副W / 近战多主E副Q”、“只学1级E · 主Q”），必须准确提取并写入 `skill_order`；若所有来源均未提及加点，必须留空字符串 \"\"，严禁凭常识自行推测！\n"
+            "7. 质量准入与容忍边界（只收教学推荐，拒收单局实况）：**只收录「英雄与符文搭配形成玩法」的结构化出装教学推荐视频**！凡属单局实况录像、针对某一局随机刷到的符文做的局内解说/娱乐爽局（如「宝宝我们今天来玩XX」「这把开局拿下XX」「第三件直接掏出无尽」「我踏前斩被打断了」等第一人称单局复盘），以及金铲铲/云顶、搞笑剧情/唱歌、纯操作集锦、或口播+简介+硬字幕全程未讲具体成装顺序的视频，**一律设 `is_valid_single_hero_build: false` 并在 `reject_reason` 注明原因**！\n\n"
             f"参考英雄：{cname or '未知'}\n"
             f"视频标题：{title}\n"
             f"【源1 视频简介与UP主置顶省流】：{description or '无'}\n"
@@ -3158,6 +3224,8 @@ class DongxiuSkinMayhemVideoExtractor:
             '"core_stage_note":"出门装/卖鞋/前N件固定节奏说明(无则空字符串)",'
             '"core_items":["第1件必出成装","第2件必出成装"],'
             '"core_slot_choices":[{"slot_index":0,"primary":"幻影之舞","alt":"育恩塔尔荒野箭","note":"没拿到某海克斯或特定条件时的具体替换说明(绝不写笼统的二选一)"}],'
+            '"conditional_build_orders":[{"condition":"触发该顺序的条件(无条件分叉则空数组)","items":["第1件","第2件","第3件"],"quote":"[MM:SS] 原句"}],'
+            '"route_condition":"无必需符文但有前提条件时的条件说明(如:没有CD类海克斯时；无则空串)",'
             '"order_incomplete":false,'
             '"situational_options":[{"item":"换装/补装标准名","trigger_type":"augment或enemy或stage","replace_item":"替换哪件固定装(无则空串)","condition":"博主口播触发条件(如:有大腕/对面全丢子/前排多/AP多)","quote":"[MM:SS] 对应口播原句"}],'
             '"skill_order":"明确加点或空字符串","skill_tip":"一句话口播核心打法要点",'
@@ -4275,14 +4343,17 @@ def build_creator_playstyle_entries(
                 time_range=str(eb.get("time_range") or ""),
                 risk_flags=list(getattr(r, "risk_flags", None) or []),
                 core_slot_choices=list(eb.get("core_slot_choices") or []),
+                conditional_build_orders=list(eb.get("conditional_build_orders") or []),
                 order_incomplete=bool(eb.get("order_incomplete")),
                 is_universal_route=bool(eb.get("is_universal_route")),
+                route_condition=str(eb.get("route_condition") or ""),
+                published_date=str(getattr(r, "published_date", "") or ""),
             )
             expanded.append((sub_r, f"#b{b_idx}"))
 
     valid = [
         (r, suffix) for r, suffix in expanded
-        if r.ok and (r.core_augments or getattr(r, "is_universal_route", False)) and _passes_single_core_alternative_gate(r)
+        if r.ok and (r.core_augments or getattr(r, "is_universal_route", False) or str(getattr(r, "route_condition", "") or "").strip()) and _passes_single_core_alternative_gate(r)
     ]
     if not valid:
         return []
@@ -4401,18 +4472,30 @@ def build_creator_playstyle_entries(
             seen_video_keys.add(surl)
 
         prereqs = _extract_prerequisite_tags(r.core_augments, r.title, r.transcript_text)
-        is_univ = bool(getattr(r, "is_universal_route", False))
+        route_cond = str(getattr(r, "route_condition", "") or "").strip()
+        is_univ = bool(getattr(r, "is_universal_route", False)) and not route_cond
         if is_univ and "🌐 通用" not in prereqs:
             prereqs.insert(0, "🌐 通用")
+        elif route_cond and f"🎯 {route_cond}" not in prereqs:
+            prereqs.insert(0, f"🎯 {route_cond}")
         is_dy = ("douyin.com" in surl) or ("抖音" in str(r.platform or ""))
         plat_label = "抖音实证" if is_dy else "B站实证"
 
         primary_aug = r.core_augments[0].rstrip("！!") if r.core_augments else ""
-        short_aug = ("居家办公" if "我能回城" in primary_aug else primary_aug) if primary_aug else ("通用" if is_univ else "")
+        short_aug = ("居家办公" if "我能回城" in primary_aug else primary_aug) if primary_aug else (route_cond if route_cond else ("通用" if is_univ else ""))
         raw_name = str(entry.get("name") or "").strip()
+        if route_cond:
+            raw_name = re.sub(r"^【通用】", "", raw_name).strip()
         if short_aug and short_aug[:2] not in raw_name:
             raw_name = f"【{short_aug}】{raw_name}"
         entry["name"] = ensure_unique_playstyle_name(raw_name, author, used_names)
+        entry["isUniversalRoute"] = is_univ
+        if route_cond:
+            entry["routeCondition"] = route_cond
+            if entry.get("whenToUse", "").startswith("【通用"):
+                entry["whenToUse"] = re.sub(r"^【通用[^】]*】[^·]*·?\s*", f"【{route_cond}】 · ", entry["whenToUse"])
+        if getattr(r, "published_date", ""):
+            entry["publishDate"] = str(r.published_date)
 
         name_by_iid = dict(zip(r.core_item_ids, r.core_item_names))
         clean_set = set(clean_iids)
@@ -5197,6 +5280,118 @@ def evaluate_extraction_stability(
         "reason": "",
         "diff": {"run1_count": len(s1), "run2_count": len(s2), "mismatches": []},
     }
+
+
+MIN_VIDEO_PUBLISH_DATE = "2026-06-22"
+
+_SINGLE_MATCH_TITLE_RE = re.compile(
+    r"(?:当你(?:玩|的)?[^，,。！!]{1,12}拿到(?:了)?|开局拿下|这把[^，,。！!]{1,12}太爽|什么叫你[^，,。！!]{1,12}一[枪箭拳]|玩的最爽的一把)"
+)
+_SINGLE_MATCH_BODY_RE = re.compile(
+    r"(?:宝宝.{0,8}今天来玩|开局拿下|这把.{0,12}(?:杀人|伤害|直接|爽)|哪有小孩天天哭|我真服了|主包这把|这局我们)"
+)
+_STRUCTURED_GUIDE_CUE_RE = re.compile(
+    r"(?:出装公式|出装顺序|第一件|第1件|出装教学|玩法与解析|海斗两分钟|海斗2分钟|海斗异食癖|海斗科研|最详细的解析|怎么出装|核心出装)"
+)
+_COND_PREREQ_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"(?:没有|无|没刷到|未拿到)\s*(?:CD|cd|CAD|高CD|减CD)\s*(?:类)?(?:海克斯|符文)"), "没有CD类海克斯时"),
+    (re.compile(r"(?:没拿到|未拿到|没有|没刷到)\s*秘术冲拳"), "没拿到秘术冲拳时"),
+    (re.compile(r"(?:没拿到|未拿到|没刷到|未胡)\s*雷霆战机"), "未胡雷霆战机时"),
+    (re.compile(r"(?:没拿到|未拿到|没刷到|没有)\s*([\u4e00-\u9fffA-Za-z0-9]{2,8})\s*(?:海克斯|符文)?时"), ""),
+)
+
+
+def _extract_conditional_route_prerequisite(
+    title: str,
+    stage_note: str,
+    quotes: list[str],
+    raw_text: str,
+) -> str:
+    """Detect negative/conditional prerequisite on a route so it is NEVER mislabeled as '通用'."""
+    scope = f"{title} {stage_note} {' '.join(quotes or [])}"
+    for pat, fixed_label in _COND_PREREQ_PATTERNS:
+        m = pat.search(scope)
+        if m:
+            if fixed_label:
+                return fixed_label
+            return m.group(0).strip()[:24]
+    if re.search(r"无\s*(?:CD|cd)\s*海克斯", scope):
+        return "没有CD类海克斯时"
+    return ""
+
+
+def _is_single_match_commentary(
+    title: str,
+    spoken_transcript: str,
+    burned_in_ocr: str,
+    order_incomplete: bool = False,
+) -> tuple[bool, str]:
+    """Rule 3: Reject single-match gameplay narrations (only admit structured teaching guides)."""
+    t = str(title or "")
+    body = f"{spoken_transcript or ''} {burned_in_ocr or ''}"
+    title_hit = bool(_SINGLE_MATCH_TITLE_RE.search(t))
+    body_hits = _SINGLE_MATCH_BODY_RE.findall(body)
+    guide_hit = bool(_STRUCTURED_GUIDE_CUE_RE.search(f"{t} {body}"))
+    if title_hit and (len(body_hits) >= 1 or order_incomplete) and not guide_hit:
+        return True, f"单局实况解说（标题/口播为单局抽卡复盘，非结构化出装教学）"
+    if len(body_hits) >= 2 and not guide_hit:
+        return True, f"单局实况解说（命中多处单局第一人称复盘词：{','.join(body_hits[:2])}）"
+    return False, ""
+
+
+def evaluate_video_freshness(
+    publish_date: str | None,
+    min_date: str = MIN_VIDEO_PUBLISH_DATE,
+) -> dict[str, Any]:
+    """Rule 1: Freshness gate. Only accept videos strictly after min_date (YYYY-MM-DD)."""
+    dt = str(publish_date or "").strip()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", dt):
+        return {
+            "admitted": False,
+            "status": "date_unknown",
+            "retryable": True,
+            "publishDate": None,
+            "reason": "未查到有效发布日期（记为未知，隔离待重试）",
+        }
+    if dt > min_date:
+        return {
+            "admitted": True,
+            "status": "fresh",
+            "retryable": False,
+            "publishDate": dt,
+            "reason": f"发布日期 {dt} 晚于门槛 {min_date}",
+        }
+    return {
+        "admitted": False,
+        "status": "expired",
+        "retryable": False,
+        "publishDate": dt,
+        "reason": f"发布日期 {dt} 不晚于门槛 {min_date}（移入过期隔离文件）",
+    }
+
+
+def fetch_bilibili_video_publish_date(bvid: str, timeout: float = 8.0) -> str | None:
+    """Fetch Bilibili video publish date (YYYY-MM-DD, Asia/Shanghai). Returns None on failure."""
+    bvid = str(bvid or "").strip()
+    if not bvid:
+        return None
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+        "Referer": "https://www.bilibili.com/",
+    }
+    try:
+        req = urllib.request.Request(f"https://api.bilibili.com/x/web-interface/view?bvid={bvid}", headers=headers)
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            d = json.loads(resp.read().decode("utf-8", "replace"))
+        if d.get("code") != 0:
+            return None
+        ts = (d.get("data") or {}).get("pubdate")
+        if not ts:
+            return None
+        import datetime as _dt
+        return _dt.datetime.fromtimestamp(int(ts), _dt.timezone(_dt.timedelta(hours=8))).strftime("%Y-%m-%d")
+    except Exception:
+        return None
 
 
 
