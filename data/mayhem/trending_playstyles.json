@@ -2661,6 +2661,52 @@
   ],
   "30": [
     {
+      "id": "bili_verified_BV1nbgb6GEbd",
+      "name": "无鞋双烧公式死歌",
+      "platform": "B站实证",
+      "hotTag": "已核对套路",
+      "summary": "无鞋双烧公式死歌",
+      "coreAugments": [],
+      "optionalAugments": [],
+      "coreItemIds": [],
+      "coreItems": [
+        "黯炎火炬",
+        "兰德里的折磨",
+        "虚空之杖",
+        "影焰",
+        "灭世者的死亡之帽",
+        "中娅沙漏"
+      ],
+      "coreSlotChoices": [
+        {
+          "slotIndex": 5,
+          "altItemId": "3165",
+          "altName": "莫雷洛秘典",
+          "condition": "需要挂重伤的局顶掉沙漏"
+        }
+      ],
+      "coreStageNote": "{'note': '永远不考虑残疫，不需要鞋子。', 'ts': '00:00', 'quote': '[00:00] 永远不考虑残疫 [00:27] 死歌不需要鞋子'}",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "{'order': '三级Q后主E（或直接主E）', 'ts': '00:49', 'quote': '[00:49] 技能加点我个人喜欢三级Q主E 直接主E也没问题'}",
+      "skillTip": "",
+      "whenToUse": "",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1nbgb6GEbd",
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1nbgb6GEbd"
+      ],
+      "creator": "以小冬",
+      "creators": [
+        "以小冬"
+      ],
+      "creatorCount": 1,
+      "timeRange": "00:00-00:57",
+      "orderIncomplete": false,
+      "prerequisiteTags": [],
+      "userVerified": true
+    },
+    {
       "id": "bili_ext_BV1ZyuQ6iEHu",
       "name": "【纯粹主义者 - 术师】死歌0秒大招，公式化打法",
       "platform": "B站实证",
@@ -2887,6 +2933,138 @@
   ],
   "222": [
     {
+      "id": "bili_verified_BV1pqY16nEJ6_r2",
+      "name": "有升级无尽先无尽流",
+      "platform": "B站实证",
+      "hotTag": "已核对套路",
+      "summary": "升级：无尽之刃",
+      "coreAugments": [
+        "升级：无尽之刃"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [],
+      "coreItems": [
+        "育恩塔尔荒野箭",
+        "多米尼克领主的致意",
+        "暴食胫甲",
+        "无尽之刃",
+        "卢安娜的飓风",
+        "海克斯镜片 C44"
+      ],
+      "coreSlotChoices": [
+        {
+          "slotIndex": 1,
+          "altItemId": "3033",
+          "altName": "凡性的提醒",
+          "condition": "对面需要重伤时选绿大穿"
+        }
+      ],
+      "coreStageNote": "{'note': '出门装守护者战锤+长剑；11级两件套+鞋拿到升级：无尽之刃后先无尽再飓风。', 'ts': '00:57', 'quote': '[00:57] 两件套加鞋子刚刚好11级'}",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "{'order': '', 'ts': '', 'quote': ''}",
+      "skillTip": "",
+      "whenToUse": "升级：无尽之刃",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1pqY16nEJ6",
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1pqY16nEJ6"
+      ],
+      "creator": "以小冬",
+      "creators": [
+        "以小冬"
+      ],
+      "creatorCount": 1,
+      "timeRange": "00:08-01:12",
+      "orderIncomplete": false,
+      "prerequisiteTags": [
+        "升级：无尽之刃"
+      ],
+      "userVerified": true
+    },
+    {
+      "id": "bili_verified_BV1pqY16nEJ6_r1",
+      "name": "无升级无尽公式流",
+      "platform": "B站实证",
+      "hotTag": "已核对套路",
+      "summary": "11级未拿到升级：无尽之刃时",
+      "coreAugments": [],
+      "optionalAugments": [],
+      "coreItemIds": [],
+      "coreItems": [
+        "育恩塔尔荒野箭",
+        "多米尼克领主的致意",
+        "暴食胫甲",
+        "卢安娜的飓风",
+        "海克斯镜片 C44",
+        "无尽之刃"
+      ],
+      "coreSlotChoices": [
+        {
+          "slotIndex": 0,
+          "altItemId": "6676",
+          "altName": "收集者",
+          "condition": "第一波回家无人头无补刀发育极差时"
+        },
+        {
+          "slotIndex": 0,
+          "altItemId": "2523",
+          "altName": "海克斯镜片 C44",
+          "condition": "开局发灵巧或能克服低攻速手感时"
+        },
+        {
+          "slotIndex": 1,
+          "altItemId": "3033",
+          "altName": "凡性的提醒",
+          "condition": "对面需要重伤时选绿大穿"
+        },
+        {
+          "slotIndex": 5,
+          "altItemId": "3153",
+          "altName": "破败王者之刃",
+          "condition": "末件按对局需要替换"
+        },
+        {
+          "slotIndex": 5,
+          "altItemId": "3143",
+          "altName": "兰顿之兆",
+          "condition": "末件补防暴击肉装"
+        },
+        {
+          "slotIndex": 5,
+          "altItemId": "2504",
+          "altName": "败魔",
+          "condition": "末件补魔抗装"
+        },
+        {
+          "slotIndex": 5,
+          "altItemId": "3139",
+          "altName": "水银弯刀",
+          "condition": "末件补解控"
+        }
+      ],
+      "coreStageNote": "{'note': '出门装选守护者战锤+长剑；有踢踏舞也不建议第二件出飓风。', 'ts': '00:08', 'quote': '[00:08] 出门装选择守护者战锤加长剑 [01:35] 不建议因为有了踢踏舞就第二件出飓风'}",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "{'order': '', 'ts': '', 'quote': ''}",
+      "skillTip": "",
+      "whenToUse": "11级未拿到升级：无尽之刃时",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1pqY16nEJ6",
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1pqY16nEJ6"
+      ],
+      "creator": "以小冬",
+      "creators": [
+        "以小冬"
+      ],
+      "creatorCount": 1,
+      "timeRange": "00:08-01:42",
+      "orderIncomplete": false,
+      "prerequisiteTags": [],
+      "userVerified": true
+    },
+    {
       "id": "bili_ext_BV1y4sG6zE2w",
       "name": "【大法师】无线r金克丝，全屏导弹怕不怕",
       "platform": "B站实证",
@@ -2992,7 +3170,7 @@
       "sourceUrls": [
         "https://www.bilibili.com/video/BV1XCak6REWU"
       ],
-      "userVerified": false
+      "userVerified": true
     },
     {
       "id": "bili_ext_BV1y9to66Evk",
@@ -10599,6 +10777,45 @@
   ],
   "21": [
     {
+      "id": "bili_verified_BV1bbygzuEyR",
+      "name": "常规AD暴击穿甲出装路线",
+      "platform": "B站实证",
+      "hotTag": "已核对套路",
+      "summary": "开局未拿到CD类海克斯时走AD路线",
+      "coreAugments": [],
+      "optionalAugments": [],
+      "coreItemIds": [],
+      "coreItems": [
+        "收集者",
+        "公理圆弧",
+        "多米尼克领主的致意",
+        "暴食胫甲",
+        "无尽之刃",
+        "无穷饥渴"
+      ],
+      "coreSlotChoices": [],
+      "coreStageNote": "{'note': '出门守护者装加长剑，第五件卖掉守护者换无穷饥渴', 'ts': '00:33', 'quote': '[00:33] 出装方面 攻士出装 守护者加长剑 [00:44] 第五剑卖掉守护者 出无穷即可'}",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "{'order': '', 'ts': '', 'quote': ''}",
+      "skillTip": "",
+      "whenToUse": "开局未拿到CD类海克斯时走AD路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1bbygzuEyR",
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1bbygzuEyR"
+      ],
+      "creator": "晚风乱斗",
+      "creators": [
+        "晚风乱斗"
+      ],
+      "creatorCount": 1,
+      "timeRange": "00:10-00:14, 00:33-00:44",
+      "orderIncomplete": false,
+      "prerequisiteTags": [],
+      "userVerified": true
+    },
+    {
       "id": "bili_ext_BV1JpDzBBEDt",
       "name": "【当心小蛋糕】小蛋糕心之钢与老练E流",
       "platform": "B站实证",
@@ -15768,6 +15985,44 @@
   ],
   "63": [
     {
+      "id": "bili_verified_BV1CbTv6dEoq",
+      "name": "双烧冰杖火男",
+      "platform": "B站实证",
+      "hotTag": "已核对套路",
+      "summary": "双烧冰杖火男",
+      "coreAugments": [],
+      "optionalAugments": [],
+      "coreItemIds": [],
+      "coreItems": [
+        "黯炎火炬",
+        "兰德里的折磨",
+        "瑞莱的冰晶节杖",
+        "暴食胫甲",
+        "放血者的诅咒"
+      ],
+      "coreSlotChoices": [],
+      "coreStageNote": "{'note': '有炽燃利息时火炬后可不出面具多叠CD偷米；海克斯很胡时两三件输出装后可转全肉。', 'ts': '01:52', 'quote': '[01:52] 如果有炽燃利息的话 可以火炬出完不出面具多叠CD'}",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "{'order': '', 'ts': '', 'quote': ''}",
+      "skillTip": "",
+      "whenToUse": "",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1CbTv6dEoq",
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1CbTv6dEoq"
+      ],
+      "creator": "乱斗一番",
+      "creators": [
+        "乱斗一番"
+      ],
+      "creatorCount": 1,
+      "timeRange": "01:49-02:08",
+      "orderIncomplete": false,
+      "prerequisiteTags": [],
+      "userVerified": true
+    },
+    {
       "id": "bili_ext_BV1xKYg6REU9",
       "name": "【牙仙子】玩火男出装不要公式化，根据海克斯选装备",
       "platform": "B站实证",
@@ -17601,6 +17856,49 @@
     }
   ],
   "875": [
+    {
+      "id": "bili_verified_BV1gUnf6TE3Q",
+      "name": "针插垫爆穿腕豪",
+      "platform": "B站实证",
+      "hotTag": "已核对套路",
+      "summary": "针插垫",
+      "coreAugments": [
+        "针插垫"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [],
+      "coreItems": [
+        "狂妄",
+        "收集者",
+        "多米尼克领主的致意",
+        "无尽之刃",
+        "电震涡流剑",
+        "破败王者之刃"
+      ],
+      "coreSlotChoices": [],
+      "coreStageNote": "{'note': '舍弃血量装备全往穿甲暴击伤害方向出，靠Q两拳叠加针插垫钉子引爆。', 'ts': '00:47', 'quote': '[00:47] 建议舍弃一切血量的装备 全部往爆伤方面选择'}",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "{'order': '', 'ts': '', 'quote': ''}",
+      "skillTip": "",
+      "whenToUse": "针插垫",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1gUnf6TE3Q",
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1gUnf6TE3Q"
+      ],
+      "creator": "太农712",
+      "creators": [
+        "太农712"
+      ],
+      "creatorCount": 1,
+      "timeRange": "00:45-01:18",
+      "orderIncomplete": false,
+      "prerequisiteTags": [
+        "针插垫"
+      ],
+      "userVerified": true
+    },
     {
       "id": "bili_ext_BV1Hs6aBoEkN",
       "name": "【裁决使】小丑学院·瑟提实证套路",

@@ -48,9 +48,9 @@ def test_trending_playstyles_all_have_user_verified_flag() -> None:
 def test_user_verified_playstyle_prioritized_in_sorting(tmp_path: Path) -> None:
     store = _make_temp_store(tmp_path)
     engine = DongxiuSkinMayhemEngine(store)
-    cid = "222"  # 金克丝
+    cid = "157"  # 亚索（主库当前均为未核对）
 
-    # Default trending routes are all userVerified=False
+    # Default trending routes for this champion are all userVerified=False
     before = engine.recommend_playstyles(cid, picked_ids=[])
     assert before and all(not s.user_verified for s in before)
 
@@ -58,10 +58,10 @@ def test_user_verified_playstyle_prioritized_in_sorting(tmp_path: Path) -> None:
     store.add_custom_playstyle(
         cid,
         {
-            "name": "我核对过的金克丝路线",
+            "name": "我核对过的亚索路线",
             "coreAugments": ["老练狙神"],
-            "coreItemIds": ["6697", "3036"],
-            "coreItems": ["傲岸", "多米尼克领主的致意"],
+            "coreItemIds": ["6676", "3031"],
+            "coreItems": ["收集者", "无尽之刃"],
             "sourceUrl": "https://www.bilibili.com/video/BV1XCak6REWU",
             "userVerified": True,
         },
@@ -70,18 +70,30 @@ def test_user_verified_playstyle_prioritized_in_sorting(tmp_path: Path) -> None:
     # 1) Without picked augments: user_verified must be first
     after_empty = engine.recommend_playstyles(cid, picked_ids=[])
     assert after_empty[0].user_verified is True
-    assert after_empty[0].title == "我核对过的金克丝路线"
+    assert after_empty[0].title == "我核对过的亚索路线"
 
     # 2) Even when picked augments match an unverified route, user_verified still ranks ahead
     any_aug_id = next(iter(store.augments.keys()))
     after_picked = engine.recommend_playstyles(cid, picked_ids=[any_aug_id])
     assert after_picked[0].user_verified is True
-    assert after_picked[0].title == "我核对过的金克丝路线"
+    assert after_picked[0].title == "我核对过的亚索路线"
 
     # 3) recommend_build active_style must pick user_verified route
     advice = engine.recommend_build(cid, picked_ids=[])
     assert advice.user_verified is True
-    assert advice.archetype_label == "我核对过的金克丝路线"
+    assert advice.archetype_label == "我核对过的亚索路线"
+
+    # 4) Live library champion with imported verified routes (金克丝 222) also puts all verified first
+    jinx_routes = engine.recommend_playstyles("222", picked_ids=[])
+    seen_unverified = False
+    verified_n = 0
+    for s in jinx_routes:
+        if s.user_verified:
+            assert not seen_unverified, "user_verified route appeared after unverified route"
+            verified_n += 1
+        else:
+            seen_unverified = True
+    assert verified_n >= 3
 
 
 def test_video_dialog_timeout_prompt_and_edit_save(tmp_path: Path) -> None:
