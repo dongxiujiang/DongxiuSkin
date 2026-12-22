@@ -32,6 +32,7 @@ from ..core.mayhem_engine import (
     AugmentCardAdvice,
     DongxiuSkinMayhemEngine,
     DynamicBuildAdvice,
+    format_situational_short_tag,
 )
 from ..core.mayhem_ocr import (
     AugmentCardLayout,
@@ -789,19 +790,62 @@ class DynamicBuildBarOverlay(QWidget):
             c_lay.addWidget(name_lbl)
             self.items_row.addWidget(cell)
 
+        # 紧跟在固定必出核心装后面：若右侧有空余格位（核心装 < 6 件），直接内联展示带图标的虚线可选补装格（选·AP多 / 选·暴击多 等）
+        sit_all = list(advice.situational_items[:6])
+        inline_cap = max(0, 6 - len(advice.items))
+        inline_sits = sit_all[:inline_cap]
+        overflow_sits = sit_all[inline_cap:]
+
+        if inline_sits:
+            sep_line = QFrame(self._panel)
+            sep_line.setFixedWidth(2)
+            sep_line.setMinimumHeight(42)
+            sep_line.setStyleSheet("QFrame { background: rgba(129,140,248,150); border: none; border-radius: 1px; }")
+            self.items_row.addWidget(sep_line)
+
+            for sit_it in inline_sits:
+                scell = QFrame(self._panel)
+                sc_lay = QVBoxLayout(scell)
+                sc_lay.setContentsMargins(2, 3, 2, 3)
+                sc_lay.setSpacing(2)
+                sc_lay.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                scell.setStyleSheet(
+                    "QFrame { background: rgba(67,56,202,42); border: 1.5px dashed rgba(129,140,248,165); border-radius: 7px; }"
+                )
+                scell.setFixedWidth(56)
+
+                s_ico = QLabel(scell)
+                s_ico.setFixedSize(30, 30)
+                s_ico.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                spm = self._get_item_pixmap(sit_it.item_id)
+                if spm is not None:
+                    s_ico.setPixmap(spm.scaled(30, 30, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
+                else:
+                    s_ico.setText(sit_it.name[:2])
+                    s_ico.setStyleSheet("color: #e0e7ff; font-weight: 700; font-size: 10px; border: none; background: transparent;")
+
+                s_tag, _ = format_situational_short_tag(sit_it.synergy_reason, sit_it.name, compact=True)
+                s_lbl = QLabel(s_tag[:5], scell)
+                s_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                s_lbl.setStyleSheet("color: #c7d2fe; font-size: 8.5px; font-weight: 700; border: none; background: transparent;")
+                scell.setToolTip(f"【可选补装】{sit_it.name}\n适用局势：{sit_it.synergy_reason or '按对面阵容选'}")
+
+                sc_lay.addWidget(s_ico, 0, Qt.AlignmentFlag.AlignCenter)
+                sc_lay.addWidget(s_lbl)
+                self.items_row.addWidget(scell)
+
         self.items_row.addStretch(1)
 
-        # 渲染看阵容 / 局势可选补装专区（实证方案与统计方案只要存在可选装均独立清晰展示）
-        if advice.situational_items:
+        # 超出单行剩余格位的其余可选补装在下方紧凑区续展（全部带上清晰的可选场景标签）
+        if overflow_sits:
             compact_parts: list[str] = []
-            tip_parts: list[str] = ["看对面阵容 / 局势可选补装："]
-            for sit_it in advice.situational_items[:6]:
+            tip_parts: list[str] = ["其余看对面阵容 / 局势可选补装："]
+            for sit_it in overflow_sits:
+                s_tag, _ = format_situational_short_tag(sit_it.synergy_reason, sit_it.name, compact=False)
                 sn_short = sit_it.name[:4] if len(sit_it.name) > 4 else sit_it.name
-                cond_s = str(sit_it.synergy_reason or "可选").strip()
-                cond_short = cond_s[:6] + ("…" if len(cond_s) > 6 else "")
-                compact_parts.append(f"{sn_short}({cond_short})")
-                tip_parts.append(f"• {sit_it.name} —— {cond_s}")
-            self.lbl_sit_bar.setText("🔄 看阵容补：" + " · ".join(compact_parts))
+                compact_parts.append(f"{sn_short}({s_tag})")
+                tip_parts.append(f"• {sit_it.name} —— {sit_it.synergy_reason or '按阵容选'}")
+            self.lbl_sit_bar.setText("🔄 更多可选：" + " · ".join(compact_parts))
             self.lbl_sit_bar.setToolTip("\n".join(tip_parts))
             self.lbl_sit_bar.show()
         else:

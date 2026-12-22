@@ -36,7 +36,12 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.mayhem_data import DongxiuSkinMayhemDataStore
-from ..core.mayhem_engine import DongxiuSkinMayhemEngine, DynamicBuildAdvice, TIER_RANK
+from ..core.mayhem_engine import (
+    DongxiuSkinMayhemEngine,
+    DynamicBuildAdvice,
+    TIER_RANK,
+    format_situational_short_tag,
+)
 from ..core.mayhem_ocr import DEFAULT_MAYHEM_HOTKEYS, format_hotkey_label, get_ocr_backend_label, has_ocr_runtime
 from .widgets import ToggleSwitch
 
@@ -1559,85 +1564,121 @@ class MayhemExplorerPage(QWidget):
                 )
                 cl.addWidget(lbl_stage)
 
-            # 第 3.5 行：【固定必出核心装】区（严格按 ①→⑥ 真实合成顺序展示，不满 6 件绝不乱塞可选装）
+            # 第 3.5 行：【固定必出核心装 ①~⑥】紧跟【可选补装（带图标 + AP多/AD多等场景短签）】一体化网格
             _ord_syms = ("①", "②", "③", "④", "⑤", "⑥")
-            i_row = QHBoxLayout()
-            i_row.setSpacing(6)
-            for idx_it, it in enumerate(ps.items):
-                cell = QFrame(card)
-                cell.setMinimumWidth(68)
-                cell.setMinimumHeight(88)
-                cell.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
-                if len(ps.items) < 6:
-                    cell.setMaximumWidth(114)
-                if it.synergy_reason:
-                    cell.setStyleSheet("QFrame { border: 1.5px solid #a855f7; border-radius: 7px; background: rgba(168,85,247,14); }")
-                elif idx_it == 0 and not it.is_boot:
-                    cell.setStyleSheet("QFrame { border: 1.5px solid rgba(217,119,6,140); border-radius: 7px; background: rgba(254,243,199,65); }")
-                else:
-                    cell.setStyleSheet("QFrame { border: 1px solid rgba(148,163,184,75); border-radius: 7px; background: rgba(248,250,252,170); }")
-                c_lay = QVBoxLayout(cell)
-                c_lay.setContentsMargins(4, 6, 4, 5)
-                c_lay.setSpacing(4)
-                c_lay.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignHCenter)
+            all_cells: list[tuple[str, Any, int]] = [("core", it, idx_it) for idx_it, it in enumerate(ps.items)]
+            sit_list = list(ps.situational_items[:6])
+            for idx_s, sit_it in enumerate(sit_list):
+                all_cells.append(("sit", sit_it, idx_s))
 
-                ico = QLabel(it.name[:2], cell)
-                ico.setFixedSize(34, 34)
-                ico.setAlignment(Qt.AlignmentFlag.AlignCenter)
-                ico.setStyleSheet("border: none; background: transparent; font-weight: 700; font-size: 11px;")
-                self._request_item_icon(it.item_id, ico)
+            per_row = 6
+            row_start = 0
+            while row_start < len(all_cells):
+                chunk = all_cells[row_start : row_start + per_row]
+                i_row = QHBoxLayout()
+                i_row.setSpacing(6)
+                prev_kind = ""
+                for kind, it_obj, idx_in_kind in chunk:
+                    if prev_kind == "core" and kind == "sit":
+                        # 固定必出与可选补装之间的竖向醒目分隔线
+                        sep_wrap = QFrame(card)
+                        sep_wrap.setFixedWidth(18)
+                        sep_wrap.setStyleSheet("QFrame { border: none; background: transparent; }")
+                        sep_lay = QVBoxLayout(sep_wrap)
+                        sep_lay.setContentsMargins(0, 8, 0, 8)
+                        sep_lay.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                        sep_lbl = QLabel("可\n选\n>", sep_wrap)
+                        sep_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                        sep_lbl.setStyleSheet(
+                            "border-left: 1.5px dashed rgba(99,102,241,140); padding-left: 3px; "
+                            "color: #4f46e5; font-size: 9px; font-weight: 800; background: transparent;"
+                        )
+                        sep_lay.addWidget(sep_lbl)
+                        i_row.addWidget(sep_wrap)
 
-                lbl_n = QLabel(it.name, cell)
-                lbl_n.setAlignment(Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
-                lbl_n.setWordWrap(True)
-                lbl_n.setMinimumHeight(28)
-                lbl_n.setStyleSheet("border: none; background: transparent; font-size: 10px; font-weight: 600; color: #1e293b;")
+                    cell = QFrame(card)
+                    cell.setMinimumWidth(68)
+                    cell.setMinimumHeight(92)
+                    cell.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+                    if len(chunk) < per_row:
+                        cell.setMaximumWidth(118)
 
-                ord_s = _ord_syms[idx_it] if idx_it < len(_ord_syms) else f"#{idx_it + 1}"
-                if it.synergy_reason:
-                    tag_t, tag_c = f"{ord_s} ★联动", "#9333ea"
-                elif it.is_boot:
-                    tag_t, tag_c = f"{ord_s} 鞋", "#0284c7"
-                elif idx_it == 0:
-                    tag_t, tag_c = f"{ord_s} 首件", "#b45309"
-                else:
-                    tag_t, tag_c = f"{ord_s} 必出", "#475569"
-                lbl_tag = QLabel(tag_t, cell)
-                lbl_tag.setAlignment(Qt.AlignmentFlag.AlignCenter)
-                lbl_tag.setFixedHeight(14)
-                lbl_tag.setStyleSheet(f"border: none; background: transparent; color: {tag_c}; font-size: 9px; font-weight: 700;")
+                    c_lay = QVBoxLayout(cell)
+                    c_lay.setContentsMargins(4, 6, 4, 5)
+                    c_lay.setSpacing(3)
+                    c_lay.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignHCenter)
 
-                cell.setToolTip(f"第{idx_it + 1}件：{it.name}\n{it.synergy_reason}" if it.synergy_reason else f"第{idx_it + 1}件必出核心：{it.name}")
-                c_lay.addWidget(ico, 0, Qt.AlignmentFlag.AlignCenter)
-                c_lay.addWidget(lbl_n)
-                c_lay.addWidget(lbl_tag)
-                i_row.addWidget(cell, 1)
-            if len(ps.items) < 6:
-                i_row.addStretch(1)
-            cl.addLayout(i_row)
+                    ico = QLabel(it_obj.name[:2], cell)
+                    ico.setFixedSize(34, 34)
+                    ico.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                    ico.setStyleSheet("border: none; background: transparent; font-weight: 700; font-size: 11px;")
+                    self._request_item_icon(it_obj.item_id, ico)
 
-            # 第 4 行（独立可选装专区）：🔄 看对面阵容 / 局势可选补装（完整展示最多 6 件及博主口播触发条件）
-            if ps.situational_items:
-                sit_frame = QFrame(card)
-                sit_frame.setStyleSheet(
-                    "QFrame { background: rgba(99,102,241,11); border: 1px dashed rgba(99,102,241,105); border-radius: 7px; }"
+                    lbl_n = QLabel(it_obj.name, cell)
+                    lbl_n.setAlignment(Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
+                    lbl_n.setWordWrap(True)
+                    lbl_n.setMinimumHeight(26)
+                    lbl_n.setStyleSheet("border: none; background: transparent; font-size: 10px; font-weight: 600; color: #1e293b;")
+
+                    if kind == "core":
+                        if it_obj.synergy_reason:
+                            cell.setStyleSheet("QFrame { border: 1.5px solid #a855f7; border-radius: 7px; background: rgba(168,85,247,14); }")
+                        elif idx_in_kind == 0 and not it_obj.is_boot:
+                            cell.setStyleSheet("QFrame { border: 1.5px solid rgba(217,119,6,145); border-radius: 7px; background: rgba(254,243,199,68); }")
+                        else:
+                            cell.setStyleSheet("QFrame { border: 1px solid rgba(148,163,184,80); border-radius: 7px; background: rgba(248,250,252,175); }")
+                        ord_s = _ord_syms[idx_in_kind] if idx_in_kind < len(_ord_syms) else f"#{idx_in_kind + 1}"
+                        if it_obj.synergy_reason:
+                            tag_t, tag_c = f"{ord_s} ★联动", "#9333ea"
+                        elif it_obj.is_boot:
+                            tag_t, tag_c = f"{ord_s} 鞋", "#0284c7"
+                        elif idx_in_kind == 0:
+                            tag_t, tag_c = f"{ord_s} 首件", "#b45309"
+                        else:
+                            tag_t, tag_c = f"{ord_s} 必出", "#475569"
+                        lbl_tag = QLabel(tag_t, cell)
+                        lbl_tag.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                        lbl_tag.setFixedHeight(15)
+                        lbl_tag.setStyleSheet(f"border: none; background: transparent; color: {tag_c}; font-size: 9px; font-weight: 700;")
+                        cell.setToolTip(
+                            f"第{idx_in_kind + 1}件必出核心：{it_obj.name}\n{it_obj.synergy_reason}"
+                            if it_obj.synergy_reason
+                            else f"第{idx_in_kind + 1}件必出核心：{it_obj.name}"
+                        )
+                    else:
+                        short_tag, tag_c = format_situational_short_tag(it_obj.synergy_reason, it_obj.name, compact=False)
+                        cell.setStyleSheet(
+                            "QFrame { border: 1.5px dashed rgba(99,102,241,145); border-radius: 7px; background: rgba(99,102,241,11); }"
+                        )
+                        lbl_tag = QLabel(short_tag, cell)
+                        lbl_tag.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                        lbl_tag.setFixedHeight(16)
+                        lbl_tag.setStyleSheet(
+                            f"border: none; background: rgba(255,255,255,180); color: {tag_c}; "
+                            "border-radius: 4px; padding: 0px 3px; font-size: 9px; font-weight: 700;"
+                        )
+                        raw_cond = str(it_obj.synergy_reason or "按对面阵容灵活选择").strip()
+                        cell.setToolTip(f"【可选补装】{it_obj.name}\n适用局势：{raw_cond}")
+
+                    c_lay.addWidget(ico, 0, Qt.AlignmentFlag.AlignCenter)
+                    c_lay.addWidget(lbl_n)
+                    c_lay.addWidget(lbl_tag)
+                    i_row.addWidget(cell, 1)
+                    prev_kind = kind
+                if len(chunk) < per_row:
+                    i_row.addStretch(1)
+                cl.addLayout(i_row)
+                row_start += per_row
+
+            # 第 4 行（图例提示）：明确区分固定必出 vs 紧跟其后的可选补装（悬停看原话条件）
+            if sit_list:
+                lbl_sit_hint = QLabel(
+                    "💡 实线格为固定必出核心装（按 ①→⑥ 合成）；右侧虚线紫格为按对面阵容可选补装（如 AP多/暴击多/缺吸血/打肉，悬停看原话）",
+                    card,
                 )
-                sit_lay = QVBoxLayout(sit_frame)
-                sit_lay.setContentsMargins(8, 5, 8, 5)
-                sit_lay.setSpacing(2)
-                sit_pairs = [
-                    f"<b>{x.name}</b><span style='color:#4f46e5;'>【{x.synergy_reason or '按阵容选'}】</span>"
-                    for x in ps.situational_items[:6]
-                ]
-                lbl_sit_zone = QLabel(
-                    "🔄 <span style='color:#3730a3;font-weight:700;'>看阵容/局势可选补装：</span>" + " · ".join(sit_pairs),
-                    sit_frame,
-                )
-                lbl_sit_zone.setTextFormat(Qt.TextFormat.RichText)
-                lbl_sit_zone.setWordWrap(True)
-                lbl_sit_zone.setStyleSheet("border: none; background: transparent; font-size: 10.5px; color: #1e293b;")
-                sit_lay.addWidget(lbl_sit_zone)
-                cl.addWidget(sit_frame)
+                lbl_sit_hint.setWordWrap(True)
+                lbl_sit_hint.setStyleSheet("color: #4f46e5; font-size: 10px; font-weight: 600;")
+                cl.addWidget(lbl_sit_hint)
 
             # 第 5 行：口播核心打法 / 加点要点
             if ps.skill_tip:

@@ -212,8 +212,9 @@ class TestMayhemV2GoldenBenchmark(unittest.TestCase):
                 self.assertIn("① 首件", all_texts)
                 self.assertIn("② 必出", all_texts)
                 self.assertIn("出门与合成节奏", all_texts)
-                self.assertIn("看阵容/局势可选补装", all_texts)
-                self.assertIn("对面AP多", all_texts)
+                self.assertIn("可选·AP多", all_texts)
+                self.assertIn("可选·暴击/AD多", all_texts)
+                self.assertIn("可选·缺吸血", all_texts)
                 page.close()
 
                 bar = DynamicBuildBarOverlay(self.store)
@@ -226,8 +227,9 @@ class TestMayhemV2GoldenBenchmark(unittest.TestCase):
                 self.assertEqual(bar.width(), 404)
                 self.assertEqual(abs(bottom_after - bottom_before), 0)
                 self.assertFalse(bar.lbl_stage_bar.isHidden())
+                # 3 件固定装 + 4 件可选装：前 3 件可选装紧跟在固定装右侧内联显示，第 4 件溢到下方“更多可选”条
                 self.assertFalse(bar.lbl_sit_bar.isHidden())
-                self.assertIn("看阵容补", bar.lbl_sit_bar.text())
+                self.assertIn("更多可选", bar.lbl_sit_bar.text())
                 bar.close()
             finally:
                 self.store.trending_playstyles["157"] = orig_157

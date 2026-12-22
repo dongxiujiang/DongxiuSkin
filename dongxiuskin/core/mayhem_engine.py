@@ -91,6 +91,52 @@ DEFAULT_BOOT_BY_STYLE: dict[str, str] = {
 }
 
 
+def format_situational_short_tag(condition: str, item_name: str = "", compact: bool = False) -> tuple[str, str]:
+    """将博主口播的可选补装触发条件归一为醒目场景短签，返回 (短签文本, 主题色Hex)。"""
+    raw = str(condition or "").strip()
+    iname = str(item_name or "").strip()
+    prefix = "选·" if compact else "可选·"
+    blob = f"{raw} {iname}"
+
+    # 优先依据口播条件精准归类（AP多 / AD暴击多 / 缺吸血 / 打肉缺伤 / 怕控制 / 重伤 / 破盾 / 保命等）
+    rules: tuple[tuple[tuple[str, ...], str, str], ...] = (
+        (("AP多", "ap多", "法伤多", "法师多", "魔法伤害多", "魔抗", "自然之力", "败魔", "饮魔刀", "玛莫提乌斯"), "AP多", "#0369a1"),
+        (("暴击多", "暴击", "兰顿"), "暴击/AD多", "#b45309"),
+        (("AD多", "ad多", "菜刀", "物理伤害多", "物理多", "护甲", "冰霜之心", "荆棘之甲"), "AD多", "#b45309"),
+        (("怕控制", "解控", "控制多", "水银"), "怕控制", "#7c3aed"),
+        (("减治疗", "重伤", "回血多", "打奶", "凡性", "莫雷洛"), "重伤", "#be123c"),
+        (("女妖", "夜之锋刃", "白盾", "高额护盾", "破盾", "巨蛇之牙"), "破盾", "#c2410c"),
+        (("缺吸血", "吸血", "续航"), "缺吸血", "#047857"),
+        (("会心", "治疗", "振奋"), "回血/会心", "#047857"),
+        (("缺伤害", "打肉", "坦克多", "前排多", "穿透", "大穿", "多米尼克", "虚空之杖"), "打肉/缺伤", "#be123c"),
+        (("长手多", "长手"), "长手多", "#4338ca"),
+        (("短手多", "近战多", "短手"), "近战多", "#4338ca"),
+        (("保命", "防切", "防秒", "沙漏", "复活", "中娅", "守护天使"), "保命", "#6d28d9"),
+        (("无纯粹", "没有纯粹"), "无纯粹选", "#6366f1"),
+        (("压缩", "冷却", "减CD", "极速"), "补冷却", "#0f766e"),
+    )
+    for kws, label, color in rules:
+        if any(k in raw for k in kws):
+            short_lbl = label.replace("暴击/AD多", "暴击多").replace("打肉/缺伤", "打肉").replace("回血/会心", "回血") if compact else label
+            return f"{prefix}{short_lbl}", color
+    # 次级：若口播条件较泛（如“按阵容选”），结合装备本身定位提示
+    for kws, label, color in rules:
+        if any(k in blob for k in kws):
+            short_lbl = label.replace("暴击/AD多", "暴击多").replace("打肉/缺伤", "打肉").replace("回血/会心", "回血") if compact else label
+            return f"{prefix}{short_lbl}", color
+
+    cleaned = re.sub(
+        r"^(?:第[0-9四五六]件(?:开始|起|后)?|后续|后面|口播提及|时间轴HUD(?:显示)?|对面|敌方|拿到|需要|想要|追求|想)+",
+        "",
+        raw,
+    )
+    cleaned = re.sub(r"(?:时出|时补出|时考虑|时可选|可选|可替换|备选|补出|选择|作为备选装备|时)$", "", cleaned).strip("，,。；;、：: ")
+    if cleaned:
+        lim = 3 if compact else 5
+        return f"{prefix}{cleaned[:lim]}", "#4f46e5"
+    return (f"{prefix}看阵容"), "#4f46e5"
+
+
 def _clean_text(text: str) -> str:
     return _NOISE_RE.sub("", text or "").strip()
 
