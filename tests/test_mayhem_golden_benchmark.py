@@ -1236,6 +1236,76 @@ class TestMayhemV2GoldenBenchmark(unittest.TestCase):
             )
         self.assertFalse(r_rej.ok)
 
+    def test_q1_creator_admission_and_q3_slot_choice_mirror(self) -> None:
+        """Q1：白名单优先、池外>=3万粉、批产号拦截、粉丝未知记None单独隔离可重试；Q3：replaceItem 同步镜像至对应格二选一。"""
+        from unittest.mock import patch
+        from dongxiuskin.core.mayhem_video_extractor import (
+            evaluate_creator_admission,
+            fetch_bilibili_creator_fans,
+        )
+
+        wl = {"安逸天晴", "驻韩研究员"}
+        self.assertEqual(evaluate_creator_admission("安逸天晴", None, wl)["status"], "whitelist")
+        self.assertEqual(evaluate_creator_admission("海斗小助手", 999999, wl)["status"], "batch_helper_blocked")
+        r_anon = evaluate_creator_admission("抖音主播", None, wl)
+        self.assertFalse(r_anon["admitted"])
+        self.assertEqual(r_anon["status"], "author_missing")
+        self.assertTrue(r_anon["retryable"])
+        # 粉丝查询失败必须为 None -> fans_unknown & retryable=True（不能记成 0）
+        r_unk = evaluate_creator_admission("某外部博主", None, wl)
+        self.assertFalse(r_unk["admitted"])
+        self.assertEqual(r_unk["status"], "fans_unknown")
+        self.assertTrue(r_unk["retryable"])
+        # 池外低粉拦截（不可重试）
+        r_low = evaluate_creator_admission("某外部博主", 12000, wl)
+        self.assertFalse(r_low["admitted"])
+        self.assertEqual(r_low["status"], "low_fans")
+        self.assertFalse(r_low["retryable"])
+        # 池外 >= 3 万粉放行
+        self.assertEqual(evaluate_creator_admission("某达标博主", 35000, wl)["status"], "admitted_external")
+        # fetch_bilibili_creator_fans 网络失败返回 None 而非 0
+        with patch("urllib.request.urlopen", side_effect=OSError("network down")):
+            fans, _, _ = fetch_bilibili_creator_fans("BV1TESTFAIL01")
+        self.assertIsNone(fans)
+
+        # Q3：situational_options 带 replace_item 指向第 1 格时，自动同步到 core_slot_choices[0]
+        spoken = "[00:10] 拿秘术冲拳先出绿叉快速成型压Q到1.33秒。[00:22] 没拿秘术冲拳把绿叉换成数值更高的荒野箭。[00:35] 第二件出死亡之舞。"
+        llm_mock = {
+            "is_valid_single_hero_build": True,
+            "champion_name": "亚索",
+            "builds": [{
+                "style_title": "秘冲绿叉流",
+                "required_augments": ["秘术冲拳"],
+                "core_items": ["幻影之舞", "死亡之舞"],
+                "core_slot_choices": [],
+                "situational_options": [{
+                    "item": "育恩塔尔荒野箭",
+                    "replace_item": "幻影之舞",
+                    "trigger_type": "augment",
+                    "condition": "拿秘术冲拳出绿叉快速成型，没拿秘术冲拳数值不够换荒野箭",
+                    "quote": spoken,
+                }],
+                "evidence_quotes": [spoken],
+            }],
+        }
+        with patch.object(self.extractor, "_refine_with_optional_llm", return_value=llm_mock):
+            r_mir = self.extractor.analyze_text(
+                title="亚索海斗教学",
+                transcript=spoken,
+                spoken_transcript=spoken,
+                champion_id_hint="157",
+                source_url="https://www.bilibili.com/video/BV1UTMIR001",
+                platform="B站视频实证",
+                video_id="BV1UTMIR001",
+                author="测试博主",
+                llm_config={"provider": "gemini", "api_key": "dummy", "api_url": "http://127.0.0.1:8081"},
+            )
+        self.assertTrue(r_mir.ok)
+        self.assertEqual(len(r_mir.core_slot_choices), 1)
+        self.assertEqual(r_mir.core_slot_choices[0]["slotIndex"], 0)
+        self.assertEqual(r_mir.core_slot_choices[0]["primaryName"], "幻影之舞")
+        self.assertEqual(r_mir.core_slot_choices[0]["altName"], "育恩塔尔荒野箭")
+
 
 if __name__ == "__main__":
     unittest.main()

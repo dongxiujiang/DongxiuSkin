@@ -2129,7 +2129,7 @@ class DongxiuSkinMayhemVideoExtractor:
                             sidx = -1
                         p_raw = str(ch.get("primary") or ch.get("primaryName") or "").strip()
                         a_raw = str(ch.get("alt") or ch.get("altName") or "").strip()
-                        note_s = str(ch.get("note") or "同一格二选一").strip()[:40]
+                        note_s = str(ch.get("note") or "同一格二选一").strip()[:100]
                         # 先后顺序互换（两件都要出，只是先出谁）不是同格二选一，直接拦截
                         if _ORDER_SWAP_NOTE_RE.search(note_s):
                             continue
@@ -2336,6 +2336,30 @@ class DongxiuSkinMayhemVideoExtractor:
                         s for s in raw_sits
                         if self._item_has_text_or_visual_evidence(str(s.get("name") or ""), raw_ev_text, raw_ev_pinyin, pasted_names)
                     ]
+                    # 通用同格二选一同步：若 situational_options 已明确标注 replaceItem 为某固定格装备，
+                    # 则同步镜像到 core_slot_choices 对应格（例如第 1 格），确保卡片该格清晰显示二选一。
+                    existing_choice_pairs = {(int(c.get("slotIndex", -1)), str(c.get("altItemId") or "")) for c in b_choices}
+                    for s_opt in b_sits:
+                        rep_nm = str(s_opt.get("replaceItem") or "").strip()
+                        alt_iid = str(s_opt.get("itemId") or "").strip()
+                        alt_nm = str(s_opt.get("name") or "").strip()
+                        if not rep_nm or not alt_iid or not alt_nm:
+                            continue
+                        if rep_nm in b_inames:
+                            r_idx = b_inames.index(rep_nm)
+                            if alt_iid != b_iids[r_idx] and (r_idx, alt_iid) not in existing_choice_pairs:
+                                mirrored: dict[str, Any] = {
+                                    "slotIndex": r_idx,
+                                    "primaryItemId": b_iids[r_idx],
+                                    "primaryName": rep_nm,
+                                    "altItemId": alt_iid,
+                                    "altName": alt_nm,
+                                    "note": str(s_opt.get("condition") or "").strip()[:80],
+                                }
+                                if s_opt.get("quote"):
+                                    mirrored["quote"] = str(s_opt["quote"])[:160]
+                                b_choices.append(mirrored)
+                                existing_choice_pairs.add((r_idx, alt_iid))
                     # 显式承接超出 6 格的溢出装备，记录取舍依据，绝不静默丢弃
                     if overflow_items:
                         existing_sit_ids = {str(s.get("itemId") or "") for s in b_sits}
@@ -2422,6 +2446,51 @@ class DongxiuSkinMayhemVideoExtractor:
                         verified_builds.append(vb)
                     elif rj:
                         rejected_reasons.append(rj)
+
+                # 通用同视频双路线单格差异联动：若同视频拆出的两条路线 core_item_ids 长度一致且仅在唯一槽位 k 不同，
+                # 且口播原句明确给出该对装备的替换/二选一说明，则自动在槽位 k 补齐 core_slot_choices（说明严格取自原句，不编造）。
+                if len(verified_builds) >= 2:
+                    for i_a in range(len(verified_builds)):
+                        for i_b in range(i_a + 1, len(verified_builds)):
+                            va, vb_other = verified_builds[i_a], verified_builds[i_b]
+                            ids_a, ids_b = va["core_item_ids"], vb_other["core_item_ids"]
+                            if len(ids_a) != len(ids_b) or not ids_a:
+                                continue
+                            diff_idxs = [k for k in range(len(ids_a)) if ids_a[k] != ids_b[k]]
+                            if len(diff_idxs) != 1:
+                                continue
+                            k = diff_idxs[0]
+                            nm_a, nm_b = va["core_item_names"][k], vb_other["core_item_names"][k]
+                            ta = self._item_search_terms(nm_a)
+                            tb = self._item_search_terms(nm_b)
+                            link_quote = ""
+                            for _ln in (norm_spoken or "").splitlines():
+                                _ln_s = _ln.strip()
+                                if _ln_s and any(t in _ln_s for t in ta) and any(t in _ln_s for t in tb) and re.search(r"(?:换成|替换|改为|还是|二选一)", _ln_s):
+                                    link_quote = _ln_s[:160]
+                                    break
+                            if not link_quote:
+                                continue
+                            # 严格基于两条路线已验证的原句/阶段说明拼接定位取舍，绝不编造原文未提内容
+                            qa_aug = "、".join(va["core_augments"]) if va["core_augments"] else "无必需海克斯"
+                            qb_aug = "、".join(vb_other["core_augments"]) if vb_other["core_augments"] else "无必需海克斯"
+                            note_ab = f"{qa_aug}出{nm_a}；{qb_aug}换{nm_b}（见原句）"
+                            note_ba = f"{qb_aug}出{nm_b}；{qa_aug}换{nm_a}（见原句）"
+                            for src_v, p_id, p_nm, a_id, a_nm, nt in (
+                                (va, ids_a[k], nm_a, ids_b[k], nm_b, note_ab),
+                                (vb_other, ids_b[k], nm_b, ids_a[k], nm_a, note_ba),
+                            ):
+                                pairs = {(int(c.get("slotIndex", -1)), str(c.get("altItemId") or "")) for c in src_v["core_slot_choices"]}
+                                if (k, a_id) not in pairs:
+                                    src_v["core_slot_choices"].append({
+                                        "slotIndex": k,
+                                        "primaryItemId": p_id,
+                                        "primaryName": p_nm,
+                                        "altItemId": a_id,
+                                        "altName": a_nm,
+                                        "note": nt[:100],
+                                        "quote": link_quote,
+                                    })
 
                 if not verified_builds:
                     rej_msg = "；".join(rejected_reasons[:3]) or "所有套路均未通过逐件原文证据自检门禁"
@@ -3060,8 +3129,8 @@ class DongxiuSkinMayhemVideoExtractor:
             "2. 海克斯取消数量上限但必须严格分层：分为 `required_augments`（成型必需/流派核心符文）与 `optional_augments`（拿到也不错的适配/补短板符文，例如口播说“看看你缺什么/可以留意/可以考虑”的符文必须放入 `optional_augments` 而非 `required_augments`），绝不含“质变/潘多拉”等随机变形器，绝不含片头口癖（拯救/大力/残忍），不混入旁提流派。\n"
             "3. 【核心必出成装 `core_items`、同一格二选一 `core_slot_choices` 与看阵容可选装 `situational_options` 严格规则】（最关键！）：\n"
             "   - `core_items`（1~6件成装）：**严格按博主口播原句报出的先后顺序排列**！绝不凭主观改换先后顺序（如口播说「装备推荐：荒野箭、攻速鞋、毁坏仪式、死亡之舞、破败、大穿」，就必须严格按这 6 件先后顺序输出）。\n"
-            "   - **固定出装支持「同一格二选一」（`core_slot_choices`），且必须严格对应口播原句的同定位替换关系，绝不能跨定位错配！** 例如博主说「拿秘冲选绿叉、没拿秘冲把绿叉换成荒野箭」，则二选一的两件是 `幻影之舞` ↔ `育恩塔尔荒野箭`（绝不是荒野箭替代毁坏仪式！）；再如「荒野箭和绿叉都可以第一件出」，则第 1 格 `core_items[0]` 放 `育恩塔尔荒野箭`，`core_slot_choices` 填 `{\"slot_index\": 0, \"primary\": \"育恩塔尔荒野箭\", \"alt\": \"幻影之舞\", \"note\": \"首件二选一\"}`。**注意：「先出A再出B，也可以先出B再出A」属于两件都要出的先后顺序互换，绝不是同格二选一，严禁写入 `core_slot_choices`！**\n"
-            "   - **动态换装条件必须完整保留（涵盖「针对海克斯换装」与「针对敌方阵容换装」）**：每条 `situational_options` 必须写明 `trigger_type`（`\"augment\"` 针对抽到某海克斯换装 / `\"enemy\"` 针对敌方阵容换装 / `\"stage\"` 局势节奏替换）、`replace_item`（替换哪件固定装，无则空串）、`condition`（具体触发条件）与 `quote`（对应口播原句含时间戳）。严禁遗漏口播里明确提到的海克斯换装或阵容换装！\n"
+            "   - **固定出装支持「同一格二选一」（`core_slot_choices`），且必须严格对应口播原句的同定位替换关系，绝不能跨定位错配！** 例如博主说「拿秘冲选绿叉、没拿秘冲把绿叉换成荒野箭」，则第 1 格（`slot_index: 0`）必须写入 `core_slot_choices`：`幻影之舞` ↔ `育恩塔尔荒野箭`（绝不是荒野箭替代毁坏仪式！）。**定位说明铁律：`note` 与 `condition` 必须如实保留原句中给出的定位取舍（例如原句提到便宜/快速成型/堆攻速 vs 数值更高/补伤害/补容错），但严格限于原句实际说过的内容，原文没提过的定位（攻速/伤害/容错等）严禁模型自行脑补！****注意：「先出A再出B，也可以先出B再出A」属于两件都要出的先后顺序互换，绝不是同格二选一，严禁写入 `core_slot_choices`！**\n"
+            "   - **动态换装条件必须完整保留（涵盖「针对海克斯换装」与「针对敌方阵容换装」）**：每条 `situational_options` 必须写明 `trigger_type`（`\"augment\"` 针对抽到某海克斯换装 / `\"enemy\"` 针对敌方阵容换装 / `\"stage\"` 局势节奏替换）、`replace_item`（替换哪件固定装，无则空串）、`condition`（具体触发条件；若原句说明了原装与替代装各自的定位取舍如攻速/伤害/容错则如实写明，原文未提严禁编造）与 `quote`（对应口播原句含时间戳）。严禁遗漏口播里明确提到的海克斯换装或阵容换装！\n"
             "   - **严禁跨视频臆测或强凑替代装**：每一件 `core_items` 必须忠实于本视频原文（口播/简介/硬字幕/贴图），若听写出现同音词（如「圆弧/圆湖/元湖」=公理圆弧，「吸血鞋」=暴食胫甲），必须准确还原，绝不允许用其他装备张冠李戴！\n"
             "   - **严禁把换装条件里的装备塞进 `core_items` 固定格**：凡口播说「前排多把收集者换成吸蓝刀」「有大腕把吸血鞋换攻速鞋」的替换装备，**只能**放进 `situational_options`，严禁填进 `core_items` 任何一格！\n"
             "   - **通用/保底路线标记**：只有当原文明确说明是「不挑/不吃海克斯」「没胡/非某核心海克斯时的保底/稳健出装」时，才允许 `required_augments: []` 并设 `\"is_universal_route\": true`；若只是没听清符文，严禁设 `is_universal_route: true`。\n"
@@ -4938,4 +5007,105 @@ class BatchLLMCircuitBreaker:
             "retryable": False,
         })
         return False
+
+
+# ---------------------------------------------------------------------------
+# Q1 博主准入与真实粉丝数门禁（白名单优先 + 池外 >=3万粉 + 拦截批产号；查询失败记 None 单独隔离可重试）
+# ---------------------------------------------------------------------------
+MIN_EXTERNAL_CREATOR_FANS = 30000
+_BATCH_HELPER_CREATOR_RE = re.compile(r"(?:小助手|攻略助手|出装助手|海斗助手|秘籍助手|推荐助手|攻略号|营销号)")
+_ANON_CREATOR_NAMES = {"", "?", "未知", "抖音主播", "B站UP主", "b站up主", "匿名"}
+
+
+def load_creator_whitelist(data_dir: Path) -> set[str]:
+    """从 creator_pool.json 加载已启用白名单博主名称集合。"""
+    p = Path(data_dir) / "creator_pool.json"
+    if not p.exists():
+        return set()
+    try:
+        raw = json.loads(p.read_text(encoding="utf-8"))
+        return {
+            str(c.get("name") or "").strip()
+            for c in (raw.get("creators") or [])
+            if c.get("enabled", True) and str(c.get("name") or "").strip()
+        }
+    except Exception:
+        return set()
+
+
+def evaluate_creator_admission(
+    author: str,
+    creator_fans: int | None,
+    whitelist_names: set[str],
+    min_fans: int = MIN_EXTERNAL_CREATOR_FANS,
+) -> dict[str, Any]:
+    """评估单条视频博主的准入状态。
+
+    规则：
+      1. 白名单（creator_pool.json）直接放行（status='whitelist'）；
+      2. 批产号（如 *小助手）直接拦截（status='batch_helper_blocked', retryable=False）；
+      3. 匿名/作者信息缺失单独隔离可重试（status='author_missing', retryable=True）；
+      4. 池外博主粉丝数查询失败必须传 None（严禁记成 0），单独隔离可重试（status='fans_unknown', retryable=True）；
+      5. 池外博主真实粉丝数 < min_fans 直接拦截（播放量高也不能自动放行，status='low_fans', retryable=False）；
+      6. 池外博主真实粉丝数 >= min_fans 放行（status='admitted_external'）。
+    """
+    au = str(author or "").strip()
+    if au and (au in whitelist_names or any(len(au) >= 3 and (au in w or w in au) for w in whitelist_names)):
+        return {"admitted": True, "status": "whitelist", "retryable": False, "reason": "白名单头部博主"}
+    if au and _BATCH_HELPER_CREATOR_RE.search(au):
+        return {"admitted": False, "status": "batch_helper_blocked", "retryable": False, "reason": f"批产营销号拦截: {au}"}
+    if au in _ANON_CREATOR_NAMES:
+        return {"admitted": False, "status": "author_missing", "retryable": True, "reason": "作者信息缺失/未抓到"}
+    if creator_fans is None:
+        return {"admitted": False, "status": "fans_unknown", "retryable": True, "reason": "粉丝数查询失败/未知（可重试）"}
+    if int(creator_fans) < int(min_fans):
+        return {
+            "admitted": False,
+            "status": "low_fans",
+            "retryable": False,
+            "reason": f"池外博主粉丝数 {int(creator_fans)} 低于门槛 {int(min_fans)}",
+        }
+    return {"admitted": True, "status": "admitted_external", "retryable": False, "reason": f"池外达标博主（{int(creator_fans)} 粉）"}
+
+
+def fetch_bilibili_creator_fans(bvid: str, timeout: float = 8.0) -> tuple[int | None, str, str]:
+    """通过 B站公开接口查询视频 UP 主真实粉丝数。
+
+    返回 (fans_or_None, mid, author_name)。任何网络/限流/解析失败均返回 fans=None（严禁返回 0）。
+    """
+    if not bvid:
+        return None, "", ""
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        "Referer": f"https://www.bilibili.com/video/{bvid}",
+    }
+    mid = ""
+    author = ""
+    try:
+        req1 = urllib.request.Request(f"https://api.bilibili.com/x/web-interface/view?bvid={bvid}", headers=headers)
+        with urllib.request.urlopen(req1, timeout=timeout) as resp1:
+            d1 = json.loads(resp1.read().decode("utf-8", "replace"))
+        if d1.get("code") != 0:
+            return None, "", ""
+        owner = (d1.get("data") or {}).get("owner") or {}
+        mid = str(owner.get("mid") or "").strip()
+        author = str(owner.get("name") or "").strip()
+        if not mid:
+            return None, "", author
+    except Exception:
+        return None, "", ""
+
+    try:
+        req2 = urllib.request.Request(f"https://api.bilibili.com/x/relation/stat?vmid={mid}", headers=headers)
+        with urllib.request.urlopen(req2, timeout=timeout) as resp2:
+            d2 = json.loads(resp2.read().decode("utf-8", "replace"))
+        if d2.get("code") != 0:
+            return None, mid, author
+        follower = (d2.get("data") or {}).get("follower")
+        if follower is None:
+            return None, mid, author
+        return int(follower), mid, author
+    except Exception:
+        return None, mid, author
+
 
