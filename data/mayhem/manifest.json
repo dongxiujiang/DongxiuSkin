@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "patch": "16.24",
-  "seq": 28,
-  "snapshot_at": "2026-12-18T01:00:00+08:00",
-  "generated_at": "2026-12-19T07:28:25Z",
+  "seq": 29,
+  "snapshot_at": "2026-12-23T11:00:00+08:00",
+  "generated_at": "2026-12-23T08:21:03Z",
   "source_attribution": "统计数据来源于 github.com/czgreat/aramhex-data (CC BY-NC 4.0)",
   "counts": {
     "champions": 173,
@@ -21,12 +21,12 @@
       "size": 32980
     },
     "champions.json": {
-      "sha256": "53f4e873db091d48dcc7ffd0255994de35184c56fddfb4963a491adb8930eca5",
-      "size": 2254421
+      "sha256": "ae0371220e288ffabcfae4f7373cb23dc0800f71594ac37b7dd6c6e5ed8317a6",
+      "size": 2296511
     },
     "augment_items.json": {
-      "sha256": "3e3e1a98089af30e32f788faf6b7fcb41f623534a3a7e1e3ac745f1e431ec0ed",
-      "size": 21609
+      "sha256": "93dbe43807cf632e16a43c5acd7f85fd65029ab1c99e6b1bddf4d4c5f9002e89",
+      "size": 22836
     },
     "playstyles.json": {
       "sha256": "a894c840ac8d16c9df82926e457c542dd039e42bef6a2f5b9ac379c3f976e9f5",
