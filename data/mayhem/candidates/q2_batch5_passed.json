@@ -1,0 +1,227 @@
+{
+  "by_champion": {
+    "145": [
+      {
+        "id": "bili_ext_BV1ga1az6ELj",
+        "name": "【虚幻武器】AP卡莎三进化流",
+        "platform": "B站实证",
+        "hotTag": "📺 Hylon",
+        "summary": "[全片文本+语义核验] Hylon(4.5万播)：AP卡莎三进化流",
+        "coreAugments": [
+          "虚幻武器"
+        ],
+        "optionalAugments": [
+          "物理转魔法"
+        ],
+        "coreItemIds": [
+          "3115",
+          "3087",
+          "2510",
+          "3135",
+          "3089",
+          "3003"
+        ],
+        "coreStageNote": "出门女神泪+守护者法球（口播“守护者卡丘”）；第3件“黄昏与黎明”若前期拿虚幻武器直接舍弃鞋子，若前期出纳什之牙先出狂战士胫甲（口播“攻速鞋”）后续拿到黄昏与黎明再卖鞋换黄昏与黎明",
+        "situationalItemIds": [
+          "8010",
+          "3004"
+        ],
+        "situationalOptions": [
+          {
+            "itemId": "8010",
+            "name": "放血者的诅咒",
+            "condition": "法穿位中，想要提高容错率可替换虚空之杖（手法好、命中率高推荐虚空之杖）",
+            "triggerType": "enemy",
+            "replaceItem": "虚空之杖",
+            "quote": "[00:46] 那在法穿的选择上 [00:47] 手腕好 [00:48] 命中一高的话 [00:49] 推荐虚空之杖 [00:50] 想要提高容错率 [00:51] 也可以换成放血者的诅咒"
+          },
+          {
+            "itemId": "3004",
+            "name": "魔宗",
+            "condition": "最后一件若有物理转魔法（口播“无转法”）或想升级全部三个技能可替换大天使之杖，其余情况出",
+            "triggerType": "augment",
+            "replaceItem": "大天使之杖",
+            "quote": "[00:57] 最后一件装备 [00:58] 如果有无转法 [00:59] 或者想升级全部三个技能可以选择魔宗 [01:01] 其余情况下正常出大天使就好了"
+          }
+        ],
+        "skillOrder": "",
+        "skillTip": "配合Q技能快速推线拿视野压制后更容易命中W，第3件成装即可升级W和E，配合R技能获得双护盾保命。",
+        "whenToUse": "抽到【虚幻武器】· 出门女神泪+守护者法球（口播“守护者卡丘”）；第3件“黄昏与黎明”若前期拿虚幻武器直接舍弃鞋子，若前期出纳什之牙先出狂战士胫甲（口播“攻速鞋”）后续拿到黄昏与黎明再卖鞋换黄昏与黎明",
+        "whenNotToUse": "",
+        "sourceUrl": "https://www.bilibili.com/video/BV1ga1az6ELj",
+        "transcriptSource": "llm",
+        "transcribedDurationSec": 76.0,
+        "durationSec": 76,
+        "evidenceQuotes": [
+          "[00:02] 出生中选择女神泪加守护者卡丘 [00:04] 然后依次出爆裂魔杖 [00:06] 得剑和迎尘 [00:07] 如果七级之前有虚影蜜蜂 [00:08] 可以直接做轰轰远地名没拿到 [00:10] 就先出纳什之牙过渡 | [00:15] 第二件做电刀 [00:18] 卡尔本身也需要一个轻进装 [00:20]",
+          "[00:10] 就先出纳什之牙过渡",
+          "[00:15] 第二件做电刀",
+          "[00:26] 如果是前期拿到虚幻小蜜蜂D件",
+          "[00:33] 如果前期没有虚幻小蜜蜂"
+        ],
+        "timeRange": "00:00-01:10",
+        "riskFlags": [],
+        "coreSlotChoices": [
+          {
+            "slotIndex": 3,
+            "primaryItemId": "3135",
+            "primaryName": "虚空之杖",
+            "altItemId": "8010",
+            "altName": "放血者的诅咒",
+            "note": "法穿位中，想要提高容错率可替换虚空之杖（手法好、命中率高推荐虚空之杖）",
+            "quote": "[00:46] 那在法穿的选择上 [00:47] 手腕好 [00:48] 命中一高的话 [00:49] 推荐虚空之杖 [00:50] 想要提高容错率 [00:51] 也可以换成放血者的诅咒"
+          },
+          {
+            "slotIndex": 5,
+            "primaryItemId": "3003",
+            "primaryName": "大天使之杖",
+            "altItemId": "3004",
+            "altName": "魔宗",
+            "note": "最后一件若有物理转魔法（口播“无转法”）或想升级全部三个技能可替换大天使之杖，其余情况出",
+            "quote": "[00:57] 最后一件装备 [00:58] 如果有无转法 [00:59] 或者想升级全部三个技能可以选择魔宗 [01:01] 其余情况下正常出大天使就好了"
+          }
+        ],
+        "orderIncomplete": false,
+        "isUniversalRoute": false,
+        "coreItems": [
+          "纳什之牙",
+          "斯塔缇克电刃",
+          "黄昏与黎明",
+          "虚空之杖",
+          "灭世者的死亡之帽",
+          "大天使之杖"
+        ],
+        "creator": "Hylon",
+        "creators": [
+          "Hylon"
+        ],
+        "creatorCount": 1,
+        "creatorFans": 0,
+        "prerequisiteTags": [
+          "✓ 无纯粹主义可用",
+          "🗡️ 虚幻武器"
+        ],
+        "sourceUrls": [
+          "https://www.bilibili.com/video/BV1ga1az6ELj"
+        ]
+      }
+    ]
+  },
+  "videos": [
+    {
+      "cid": "145",
+      "hero": "卡莎",
+      "video_id": "BV1ga1az6ELj",
+      "author": "Hylon",
+      "title": "AP卡莎最完美的出装公式！【海克斯大乱斗】小蓝狐邪修派学院",
+      "source_url": "https://www.bilibili.com/video/BV1ga1az6ELj",
+      "card_count": 1,
+      "cards": [
+        {
+          "id": "bili_ext_BV1ga1az6ELj",
+          "name": "【虚幻武器】AP卡莎三进化流",
+          "platform": "B站实证",
+          "hotTag": "📺 Hylon",
+          "summary": "[全片文本+语义核验] Hylon(4.5万播)：AP卡莎三进化流",
+          "coreAugments": [
+            "虚幻武器"
+          ],
+          "optionalAugments": [
+            "物理转魔法"
+          ],
+          "coreItemIds": [
+            "3115",
+            "3087",
+            "2510",
+            "3135",
+            "3089",
+            "3003"
+          ],
+          "coreStageNote": "出门女神泪+守护者法球（口播“守护者卡丘”）；第3件“黄昏与黎明”若前期拿虚幻武器直接舍弃鞋子，若前期出纳什之牙先出狂战士胫甲（口播“攻速鞋”）后续拿到黄昏与黎明再卖鞋换黄昏与黎明",
+          "situationalItemIds": [
+            "8010",
+            "3004"
+          ],
+          "situationalOptions": [
+            {
+              "itemId": "8010",
+              "name": "放血者的诅咒",
+              "condition": "法穿位中，想要提高容错率可替换虚空之杖（手法好、命中率高推荐虚空之杖）",
+              "triggerType": "enemy",
+              "replaceItem": "虚空之杖",
+              "quote": "[00:46] 那在法穿的选择上 [00:47] 手腕好 [00:48] 命中一高的话 [00:49] 推荐虚空之杖 [00:50] 想要提高容错率 [00:51] 也可以换成放血者的诅咒"
+            },
+            {
+              "itemId": "3004",
+              "name": "魔宗",
+              "condition": "最后一件若有物理转魔法（口播“无转法”）或想升级全部三个技能可替换大天使之杖，其余情况出",
+              "triggerType": "augment",
+              "replaceItem": "大天使之杖",
+              "quote": "[00:57] 最后一件装备 [00:58] 如果有无转法 [00:59] 或者想升级全部三个技能可以选择魔宗 [01:01] 其余情况下正常出大天使就好了"
+            }
+          ],
+          "skillOrder": "",
+          "skillTip": "配合Q技能快速推线拿视野压制后更容易命中W，第3件成装即可升级W和E，配合R技能获得双护盾保命。",
+          "whenToUse": "抽到【虚幻武器】· 出门女神泪+守护者法球（口播“守护者卡丘”）；第3件“黄昏与黎明”若前期拿虚幻武器直接舍弃鞋子，若前期出纳什之牙先出狂战士胫甲（口播“攻速鞋”）后续拿到黄昏与黎明再卖鞋换黄昏与黎明",
+          "whenNotToUse": "",
+          "sourceUrl": "https://www.bilibili.com/video/BV1ga1az6ELj",
+          "transcriptSource": "llm",
+          "transcribedDurationSec": 76.0,
+          "durationSec": 76,
+          "evidenceQuotes": [
+            "[00:02] 出生中选择女神泪加守护者卡丘 [00:04] 然后依次出爆裂魔杖 [00:06] 得剑和迎尘 [00:07] 如果七级之前有虚影蜜蜂 [00:08] 可以直接做轰轰远地名没拿到 [00:10] 就先出纳什之牙过渡 | [00:15] 第二件做电刀 [00:18] 卡尔本身也需要一个轻进装 [00:20]",
+            "[00:10] 就先出纳什之牙过渡",
+            "[00:15] 第二件做电刀",
+            "[00:26] 如果是前期拿到虚幻小蜜蜂D件",
+            "[00:33] 如果前期没有虚幻小蜜蜂"
+          ],
+          "timeRange": "00:00-01:10",
+          "riskFlags": [],
+          "coreSlotChoices": [
+            {
+              "slotIndex": 3,
+              "primaryItemId": "3135",
+              "primaryName": "虚空之杖",
+              "altItemId": "8010",
+              "altName": "放血者的诅咒",
+              "note": "法穿位中，想要提高容错率可替换虚空之杖（手法好、命中率高推荐虚空之杖）",
+              "quote": "[00:46] 那在法穿的选择上 [00:47] 手腕好 [00:48] 命中一高的话 [00:49] 推荐虚空之杖 [00:50] 想要提高容错率 [00:51] 也可以换成放血者的诅咒"
+            },
+            {
+              "slotIndex": 5,
+              "primaryItemId": "3003",
+              "primaryName": "大天使之杖",
+              "altItemId": "3004",
+              "altName": "魔宗",
+              "note": "最后一件若有物理转魔法（口播“无转法”）或想升级全部三个技能可替换大天使之杖，其余情况出",
+              "quote": "[00:57] 最后一件装备 [00:58] 如果有无转法 [00:59] 或者想升级全部三个技能可以选择魔宗 [01:01] 其余情况下正常出大天使就好了"
+            }
+          ],
+          "orderIncomplete": false,
+          "isUniversalRoute": false,
+          "coreItems": [
+            "纳什之牙",
+            "斯塔缇克电刃",
+            "黄昏与黎明",
+            "虚空之杖",
+            "灭世者的死亡之帽",
+            "大天使之杖"
+          ],
+          "creator": "Hylon",
+          "creators": [
+            "Hylon"
+          ],
+          "creatorCount": 1,
+          "creatorFans": 0,
+          "prerequisiteTags": [
+            "✓ 无纯粹主义可用",
+            "🗡️ 虚幻武器"
+          ],
+          "sourceUrls": [
+            "https://www.bilibili.com/video/BV1ga1az6ELj"
+          ]
+        }
+      ]
+    }
+  ]
+}

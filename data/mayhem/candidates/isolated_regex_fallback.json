@@ -1,0 +1,58 @@
+[
+  {
+    "championId": "222",
+    "reason": "regex_fallback_rejected_on_llm_reverify",
+    "card": {
+      "id": "dy_ext_7716784523606194085",
+      "name": "大法师·金克丝实证套路",
+      "platform": "抖音实证",
+      "hotTag": "🎵 抖音主播",
+      "summary": "[全片口播+高清OCR] 抖音视频实证：大法师·金克丝实证套路",
+      "coreAugments": [
+        "大法师",
+        "纯粹主义者 - 术师"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3158"
+      ],
+      "coreStageNote": "",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【大法师 / 纯粹主义者 - 术师】参考本视频实证出装（共 1 件必出核心装，其余格子局内自由补装）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7716784523606194085",
+      "transcriptSource": "asr+ocr",
+      "transcribedDurationSec": 39.3,
+      "durationSec": 0,
+      "evidenceQuotes": [
+        "[00:27] 只需要舒适搭配任意剑cd鞋克斯",
+        "[00:00] 不是你玩金克斯 连纯粹主义者都不要啊",
+        "[00:32] 你要是再来个大法师"
+      ],
+      "timeRange": "",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "明朗之靴"
+      ],
+      "creator": "抖音主播",
+      "creators": [
+        "抖音主播"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "⚡ 需纯粹主义者 - 术师",
+        "🧙 大法师体系"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7716784523606194085"
+      ]
+    }
+  }
+]

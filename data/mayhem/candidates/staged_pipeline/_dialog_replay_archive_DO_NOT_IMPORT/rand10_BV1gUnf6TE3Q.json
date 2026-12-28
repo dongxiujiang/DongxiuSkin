@@ -1,0 +1,371 @@
+{
+  "video_id": "BV1gUnf6TE3Q",
+  "title": "针插垫就是爆穿腕豪的答案！",
+  "author": "太农712",
+  "publish_date": "2026-10-27",
+  "champion_name": "瑟提",
+  "elapsed_sec": 0.01,
+  "stage1_transcript": {
+    "spoken_line_count": 62,
+    "ocr_line_count": 0,
+    "duration_sec": 115,
+    "pasted_item_names": [],
+    "hud_item_names": [],
+    "spoken_transcript": "[00:00] 两步打一拳\n[00:02] 两拳必死啊\n[00:07] 一拳打死满拳军警侦察电\n[00:10] 腕猴绝对是海盗最变态的黑科技\n[00:12] 先说原理\n[00:13] 侦察电在技能期间攻击会储存钉子\n[00:16] 时间结束就会同时引爆\n[00:18] 每一个是等级加成的\n[00:19] 物理伤害最高60点\n[00:20] 特别注意具体机制并不是每一次攻击加一个\n[00:23] 而是每70点伤害加一个\n[00:25] 比如你一下平A70一点血\n[00:27] 那就是两个钉子腕豪Q的两拳\n[00:29] 作为高贵的百分比\n[00:30] 物理伤害无疑是最适合这个海克斯的技能之一\n[00:33] 因为Q打两拳被侦察电炸一下都是物理伤害\n[00:36] 所以算是吃到两次护甲减伤\n[00:38] 如果你的穿甲溢出提升伤害\n[00:40] 甚至将近86%\n[00:42] 非常超模\n[00:43] 所以穿甲越高\n[00:44] 伤害提升越多\n[00:45] 出装就变得尤为重要\n[00:47] 建议舍弃一切血量的装备\n[00:49] 全部往爆伤方面选择\n[00:50] 才能把伤害拉满\n[00:51] 推荐狂风收集者\n[00:53] 大穿无尽火六剑\n[00:54] 如果穿甲足够了\n[00:55] 后期可以再补一件破败Q的百分比伤害加暴击\n[00:58] 伤害加\n[00:59] 破败和物流剑的百分比伤害全部可以增加\n[01:02] 电子数\n[01:02] 穿甲足够两拳\n[01:04] 基本上都是必死\n[01:05] 这套出装不仅是Q厉害\n[01:07] 大招爆的前排伤害也是毁灭性的\n[01:09] 海克斯必备侦查电联动\n[01:11] 强力X大力小小的额外帮助\n[01:13] 更万叶的瞄准镜牙仙子灵魂虹吸有始有终\n[01:17] 冰运值武器\n[01:18] 小丑学院巨人杀手\n[01:19] 11级大船没出\n[01:20] 打心之刚\n[01:21] 俄洛伊两拳基本掉半血\n[01:23] 三插电最大赢爆数来到15分\n[01:25] 出完大闪之后\n[01:26] 给你们看一下什么叫伤害3300血\n[01:29] 俄洛伊落地左拳\n[01:30] 右拳加上时光老头炸弹瞬间融化\n[01:32] 越后期那就越不用多说\n[01:34] 时间越久\n[01:35] 对面血条消失越快\n[01:36] 打团更是超模\n[01:37] 前排基本上都是指挥\n[01:39] 格洛伊皇子三下两拳全部做掉满血\n[01:43] 没有一拳直接被吓出去\n[01:44] 吃金身结束\n[01:46] 原地蹬地\n[01:46] 直到时光老头加速追击\n[01:48] 小炮E过来一个平A直接做掉\n[01:51] 豪意值满WR大爆锤拿下五杀",
+    "burned_in_ocr": ""
+  },
+  "stage2_admission": {
+    "admitted": true,
+    "category": "build_guide",
+    "reason": "围绕瑟提（腕豪）「针插垫」爆穿流，给出了明确成装出装顺序、核心海克斯及后期补破败思路。",
+    "evidence_quotes": [
+      "[00:51] 推荐狂妄、收集者、大穿、无尽、电震涡流剑，后期穿甲够补破败",
+      "[01:09] 海克斯必备针插垫"
+    ],
+    "gates": {
+      "creator_admission": {
+        "admitted": true,
+        "status": "whitelist",
+        "retryable": false,
+        "reason": "白名单头部博主"
+      },
+      "freshness": {
+        "admitted": true,
+        "status": "fresh",
+        "retryable": false,
+        "publishDate": "2026-10-27",
+        "reason": "发布日期 2026-10-27 晚于门槛 2026-06-22"
+      },
+      "wrong_game_mode_rule": {
+        "triggered": false,
+        "reason": ""
+      },
+      "discussion_argument_rule": {
+        "triggered": false,
+        "reason": ""
+      },
+      "mechanism_or_trivia_rule": {
+        "triggered": false,
+        "reason": ""
+      },
+      "single_match_rule": {
+        "triggered": false,
+        "reason": ""
+      },
+      "verbal_item_count": 5
+    },
+    "llm_judgment": {
+      "admitted": true,
+      "category": "build_guide",
+      "reason": "围绕瑟提（腕豪）「针插垫」爆穿流，给出了明确成装出装顺序、核心海克斯及后期补破败思路。",
+      "evidence_quotes": [
+        "[00:51] 推荐狂妄、收集者、大穿、无尽、电震涡流剑，后期穿甲够补破败",
+        "[01:09] 海克斯必备针插垫"
+      ]
+    }
+  },
+  "stage3_timeline_nodes": {
+    "node_count": 2,
+    "nodes": [
+      {
+        "node_id": 1,
+        "start_ts": "00:45",
+        "end_ts": "01:05",
+        "start_sec": 45,
+        "end_sec": 65,
+        "node_type": "出装",
+        "target_route_hint": "针插垫爆穿流",
+        "summary": "舍弃血量全堆爆伤穿甲六神装",
+        "raw_quote": "[00:51] 推荐狂风[狂妄]收集者 大穿无尽火六剑[电震涡流剑] 穿甲足够后期补破败"
+      },
+      {
+        "node_id": 2,
+        "start_ts": "01:09",
+        "end_ts": "01:18",
+        "start_sec": 69,
+        "end_sec": 78,
+        "node_type": "符文",
+        "target_route_hint": "针插垫爆穿流",
+        "summary": "必备针插垫及联动海克斯",
+        "raw_quote": "[01:09] 海克斯必备针插垫"
+      }
+    ]
+  },
+  "stage4_route_catalog": {
+    "route_count": 1,
+    "routes": [
+      {
+        "route_id": 1,
+        "title": "针插垫爆穿腕豪",
+        "condition_summary": "必备针插垫",
+        "has_conditional_order": false,
+        "time_ranges": [
+          "00:45-01:18"
+        ],
+        "node_ids": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "stage5_route_extractions_initial": {
+    "total_catalog_routes": 1,
+    "passed_count": 1,
+    "incomplete_passed_count": 0,
+    "isolated_count": 0,
+    "rejected_count": 0,
+    "routes": [
+      {
+        "route_id": 1,
+        "catalog_title": "针插垫爆穿腕豪",
+        "style_title": "针插垫爆穿腕豪",
+        "time_range": "00:45-01:18",
+        "status": "passed",
+        "reason": "",
+        "build_incomplete": false,
+        "build_incomplete_note": "",
+        "required_augment_groups": [
+          [
+            {
+              "name": "针插垫",
+              "ts": "01:09",
+              "quote": "[01:09] 海克斯必备侦查电[针插垫]"
+            }
+          ]
+        ],
+        "required_augment_groups_names": [
+          [
+            "针插垫"
+          ]
+        ],
+        "augment_condition_text": "针插垫",
+        "route_condition": {
+          "text": "",
+          "ts": "",
+          "quote": ""
+        },
+        "is_universal_route": false,
+        "core_items": [
+          {
+            "slot": 1,
+            "itemId": "6697",
+            "name": "狂妄",
+            "raw_name": "狂妄",
+            "resolve_status": "exact",
+            "ts": "00:51",
+            "quote": "[00:51] 推荐狂风[狂妄]收集者"
+          },
+          {
+            "slot": 2,
+            "itemId": "6676",
+            "name": "收集者",
+            "raw_name": "收集者",
+            "resolve_status": "exact",
+            "ts": "00:51",
+            "quote": "[00:51] 收集者"
+          },
+          {
+            "slot": 3,
+            "itemId": "3036",
+            "name": "多米尼克领主的致意",
+            "raw_name": "多米尼克领主的致意",
+            "resolve_status": "exact",
+            "ts": "00:53",
+            "quote": "[00:53] 大穿"
+          },
+          {
+            "slot": 4,
+            "itemId": "3031",
+            "name": "无尽之刃",
+            "raw_name": "无尽之刃",
+            "resolve_status": "exact",
+            "ts": "00:53",
+            "quote": "[00:53] 无尽"
+          },
+          {
+            "slot": 5,
+            "itemId": "6699",
+            "name": "电震涡流剑",
+            "raw_name": "电震涡流剑",
+            "resolve_status": "exact",
+            "ts": "00:53",
+            "quote": "[00:53] 火六剑/物流剑[电震涡流剑]"
+          },
+          {
+            "slot": 6,
+            "itemId": "3153",
+            "name": "破败王者之刃",
+            "raw_name": "破败王者之刃",
+            "resolve_status": "exact",
+            "ts": "00:55",
+            "quote": "[00:55] 穿甲足够后期可以再补一件破败"
+          }
+        ],
+        "core_slot_choices": [],
+        "conditional_build_orders": [],
+        "situational_options": [],
+        "skill_order": {
+          "order": "",
+          "ts": "",
+          "quote": ""
+        },
+        "core_stage_note": {
+          "note": "舍弃血量装备全往穿甲暴击伤害方向出，靠Q两拳叠加针插垫钉子引爆。",
+          "ts": "00:47",
+          "quote": "[00:47] 建议舍弃一切血量的装备 全部往爆伤方面选择"
+        }
+      }
+    ]
+  },
+  "stage6_omission_audit_initial": {
+    "count_discrepancies": [],
+    "missing_timestamps": [],
+    "programmatic_duplicate_routes": [],
+    "duplicate_route_ids": [],
+    "llm_audit": {
+      "audit_pass": true,
+      "flagged_route_ids": [],
+      "missing_routes": [],
+      "item_order_issues": [],
+      "augment_condition_issues": [],
+      "branch_swap_skill_issues": [],
+      "duplicate_route_issues": [],
+      "summary": "必备海克斯针插垫与爆穿六神装顺序均与原文一致。"
+    }
+  },
+  "stage6_repair_round": {
+    "triggered": false,
+    "max_rounds": 1,
+    "repaired_route_ids": [],
+    "isolated_after_repair_route_ids": []
+  },
+  "stage5_route_extractions_final": {
+    "total_catalog_routes": 1,
+    "passed_count": 1,
+    "incomplete_passed_count": 0,
+    "isolated_count": 0,
+    "rejected_count": 0,
+    "routes": [
+      {
+        "route_id": 1,
+        "catalog_title": "针插垫爆穿腕豪",
+        "style_title": "针插垫爆穿腕豪",
+        "time_range": "00:45-01:18",
+        "status": "passed",
+        "reason": "",
+        "build_incomplete": false,
+        "build_incomplete_note": "",
+        "required_augment_groups": [
+          [
+            {
+              "name": "针插垫",
+              "ts": "01:09",
+              "quote": "[01:09] 海克斯必备侦查电[针插垫]"
+            }
+          ]
+        ],
+        "required_augment_groups_names": [
+          [
+            "针插垫"
+          ]
+        ],
+        "augment_condition_text": "针插垫",
+        "route_condition": {
+          "text": "",
+          "ts": "",
+          "quote": ""
+        },
+        "is_universal_route": false,
+        "core_items": [
+          {
+            "slot": 1,
+            "itemId": "6697",
+            "name": "狂妄",
+            "raw_name": "狂妄",
+            "resolve_status": "exact",
+            "ts": "00:51",
+            "quote": "[00:51] 推荐狂风[狂妄]收集者"
+          },
+          {
+            "slot": 2,
+            "itemId": "6676",
+            "name": "收集者",
+            "raw_name": "收集者",
+            "resolve_status": "exact",
+            "ts": "00:51",
+            "quote": "[00:51] 收集者"
+          },
+          {
+            "slot": 3,
+            "itemId": "3036",
+            "name": "多米尼克领主的致意",
+            "raw_name": "多米尼克领主的致意",
+            "resolve_status": "exact",
+            "ts": "00:53",
+            "quote": "[00:53] 大穿"
+          },
+          {
+            "slot": 4,
+            "itemId": "3031",
+            "name": "无尽之刃",
+            "raw_name": "无尽之刃",
+            "resolve_status": "exact",
+            "ts": "00:53",
+            "quote": "[00:53] 无尽"
+          },
+          {
+            "slot": 5,
+            "itemId": "6699",
+            "name": "电震涡流剑",
+            "raw_name": "电震涡流剑",
+            "resolve_status": "exact",
+            "ts": "00:53",
+            "quote": "[00:53] 火六剑/物流剑[电震涡流剑]"
+          },
+          {
+            "slot": 6,
+            "itemId": "3153",
+            "name": "破败王者之刃",
+            "raw_name": "破败王者之刃",
+            "resolve_status": "exact",
+            "ts": "00:55",
+            "quote": "[00:55] 穿甲足够后期可以再补一件破败"
+          }
+        ],
+        "core_slot_choices": [],
+        "conditional_build_orders": [],
+        "situational_options": [],
+        "skill_order": {
+          "order": "",
+          "ts": "",
+          "quote": ""
+        },
+        "core_stage_note": {
+          "note": "舍弃血量装备全往穿甲暴击伤害方向出，靠Q两拳叠加针插垫钉子引爆。",
+          "ts": "00:47",
+          "quote": "[00:47] 建议舍弃一切血量的装备 全部往爆伤方面选择"
+        }
+      }
+    ]
+  },
+  "stage6_omission_audit_final": {
+    "count_discrepancies": [],
+    "missing_timestamps": [],
+    "programmatic_duplicate_routes": [],
+    "duplicate_route_ids": [],
+    "llm_audit": {
+      "audit_pass": true,
+      "flagged_route_ids": [],
+      "missing_routes": [],
+      "item_order_issues": [],
+      "augment_condition_issues": [],
+      "branch_swap_skill_issues": [],
+      "duplicate_route_issues": [],
+      "summary": "必备海克斯针插垫与爆穿六神装顺序均与原文一致。"
+    }
+  },
+  "model_used": "gemini-client-neon",
+  "DO_NOT_IMPORT": true,
+  "execution_source": "对话生成(NEON_RESPONSES回放，禁止进入候选库)"
+}

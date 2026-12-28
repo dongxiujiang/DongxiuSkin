@@ -1,0 +1,108 @@
+{
+  "ok": true,
+  "cid": "202",
+  "cards": [
+    {
+      "id": "bili_ext_BV14jsg6zEoV",
+      "name": "大腕暴击第四枪流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗秘籍小助手",
+      "summary": "[全片口播+四源核验] 海斗秘籍小助手(3.2万播)：大腕暴击第四枪流",
+      "coreAugments": [
+        "大腕"
+      ],
+      "optionalAugments": [
+        "鼓声暴起 低音轰鸣",
+        "命运之武器",
+        "升级：收集者",
+        "升级：无尽之刃",
+        "大力",
+        "逃跑计划",
+        "会心防御",
+        "弹跳蜜蜂",
+        "巨人杀手",
+        "三重射击"
+      ],
+      "coreItemIds": [
+        "6676",
+        "3009",
+        "3031"
+      ],
+      "coreStageNote": "出装先做收集者，鞋子选轻灵之靴，第二件大装做无尽之刃，第三件看最缺什么，后续补射程/穿甲或留一格保命",
+      "situationalItemIds": [
+        "3094",
+        "3036",
+        "3033",
+        "6673"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3094",
+          "name": "疾射火炮",
+          "condition": "对面手太长，平时点不到人时第三件补出",
+          "triggerType": "enemy",
+          "quote": "[02:13] 对面手太长 平时点不到人 就补急受火炮"
+        },
+        {
+          "itemId": "3036",
+          "name": "多米尼克领主的致意",
+          "condition": "能打到人但前排护甲已经起来时先做",
+          "triggerType": "enemy",
+          "quote": "[02:19] 能打到人 但前排护甲已经起来了 就先做多米尼克领主的质疑"
+        },
+        {
+          "itemId": "3033",
+          "name": "凡性的提醒",
+          "condition": "对面回复多且队友没人出重伤时替换(换多米尼克领主的致意)",
+          "triggerType": "enemy",
+          "replaceItem": "多米尼克领主的致意",
+          "quote": "[02:24] 对面回复多 队里又没人出众伤 就换凡兴的提醒"
+        },
+        {
+          "itemId": "6673",
+          "name": "不朽盾弓",
+          "condition": "经常被一套带走时留一格出",
+          "triggerType": "enemy",
+          "quote": "[02:31] 经常被一套带走 就留一格给不朽不朽盾弓"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "队友先摸到人再接W定住，留第四枪安全打残血，别绕前排送命",
+      "whenToUse": "抽到【大腕】· 出装先做收集者，鞋子选轻灵之靴，第二件大装做无尽之刃，第三件看最缺什么，后续补射程/穿甲或留一格保命",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV14jsg6zEoV",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 187.3,
+      "durationSec": 188,
+      "evidenceQuotes": [
+        "[00:14] 我查的国服样本里 48万多局进拿了大万 胜率46.7 比进整体低两个点 想玩第四枪当然可以 别看到大万就锁 | [01:17] 刷到补生暴起 低音轰鸣 我会优先拿 | [02:03] 出装先做收集者 鞋子选清零之靴 第二件大装做无尽之刃",
+        "[01:27] 没刷到补生 可以看命运之武器 他会绑定第一件大装 打暴击就先做收集者",
+        "[02:00] 三重射击也能拿 进这张强化的士Q 会额外瞄准前面两个敌人 出装先做收集者 鞋子选清零之靴 第二件大装做无尽之刃",
+        "烬刷到大腕该不该拿",
+        "00:24 大腕和第四枪"
+      ],
+      "timeRange": "00:00-02:32",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "轻灵之靴",
+        "无尽之刃"
+      ],
+      "creator": "海斗秘籍小助手",
+      "creators": [
+        "海斗秘籍小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV14jsg6zEoV"
+      ]
+    }
+  ]
+}

@@ -42,6 +42,7 @@ from ..core.ifeo import _debugger_value, dongxiuskin_ifeo_install, dongxiuskin_i
 from ..core.mayhem_data import DongxiuSkinMayhemDataStore
 from ..core.mayhem_ocr import has_ocr_runtime, install_ocr_dependencies
 from ..core.pengu import DongxiuSkinPengu
+from ..core.perf_monitor import PerfMonitor
 from ..core.skinfetch import DongxiuSkinBulkSync, dongxiuskin_ensure_skin_pack
 from .mayhem_overlay import MayhemOverlayController
 from .mayhem_page import MayhemExplorerPage
@@ -125,6 +126,7 @@ class DongxiuSkinNativeWindow(QMainWindow):
         self._server_lcu_port: int = 0
         self._last_running_ui_state: bool | None = None
         self._last_lcu_probe_ts: float = 0.0
+        self.perf_monitor = PerfMonitor()
         self._build_ui()
         self.toast = ToastOverlay(self)
         self._setup_shortcuts()
@@ -220,6 +222,33 @@ class DongxiuSkinNativeWindow(QMainWindow):
         m_lay.addWidget(self.mini_dot)
         m_lay.addWidget(self.lbl_mini_status, 1)
         sb_lay.addWidget(mini)
+
+        perf_card = QFrame(sidebar)
+        perf_card.setObjectName("SubCard")
+        pf_lay = QHBoxLayout(perf_card)
+        pf_lay.setContentsMargins(10, 6, 10, 6)
+        pf_lay.setSpacing(8)
+        self.perf_dot = StatusDot("ok", 8, perf_card)
+        pf_txt = QVBoxLayout()
+        pf_txt.setContentsMargins(0, 0, 0, 0)
+        pf_txt.setSpacing(1)
+        self.lbl_perf_app = QLabel("本软件 --% · --MB", perf_card)
+        self.lbl_perf_app.setStyleSheet("font-size: 11px; font-weight: 600;")
+        self.lbl_perf_sys = QLabel("系统采样中…", perf_card)
+        self.lbl_perf_sys.setStyleSheet("font-size: 10.5px; color: #64748b;")
+        pf_txt.addWidget(self.lbl_perf_app)
+        pf_txt.addWidget(self.lbl_perf_sys)
+        pf_lay.addWidget(self.perf_dot)
+        pf_lay.addLayout(pf_txt, 1)
+        self.btn_perf_mgr = QPushButton("管家", perf_card)
+        self.btn_perf_mgr.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_perf_mgr.setFixedSize(40, 24)
+        self.btn_perf_mgr.setStyleSheet("font-size: 11px; padding: 0px 4px; border-radius: 5px;")
+        self.btn_perf_mgr.setToolTip("打开性能与进程管家（彻底关闭后台软件 / 限核限流 / 开机自启管理）")
+        self.btn_perf_mgr.clicked.connect(self._open_perf_manager)
+        pf_lay.addWidget(self.btn_perf_mgr)
+        self.perf_card = perf_card
+        sb_lay.addWidget(perf_card)
 
         self.btn_theme = QPushButton("外观：清爽亮白", sidebar)
         self.btn_theme.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -793,6 +822,20 @@ class DongxiuSkinNativeWindow(QMainWindow):
         apply_windows_titlebar_theme(int(self.winId()), dark=(name == "dark"))
         self._rerender_logs()
 
+    def _open_perf_manager(self) -> None:
+        from .perf_manager import PerfManagerDialog
+
+        dlg = getattr(self, "_perf_mgr_dlg", None)
+        if dlg is None or not dlg.isVisible():
+            dlg = PerfManagerDialog(self)
+            dlg.setModal(False)
+            self._perf_mgr_dlg = dlg
+            dlg.show()
+        else:
+            dlg.refresh_all()
+            dlg.raise_()
+            dlg.activateWindow()
+
     def _toggle_theme(self) -> None:
         nxt = "dark" if self.theme_name == "light" else "light"
         self.app.config.theme = nxt
@@ -860,6 +903,22 @@ class DongxiuSkinNativeWindow(QMainWindow):
         self.lbl_kpi_lcu_sub.setText(f"通信端口 {lcu_port}" if lcu_ok else "从 WeGame 打开游戏自动连接")
 
     def _refresh_dashboard(self) -> None:
+        with self.perf_monitor.track_duration("dashboard_poll"):
+            self._refresh_dashboard_inner()
+        snap = self.perf_monitor.snapshot()
+        l1, l2 = snap.sidebar_lines()
+        self.perf_dot.set_state(snap.warning_level)
+        self.lbl_perf_app.setText(l1)
+        self.lbl_perf_sys.setText(l2)
+        if snap.warning_level == "err":
+            self.lbl_perf_sys.setStyleSheet("font-size: 10.5px; color: #ef4444; font-weight: 600;")
+        elif snap.warning_level == "warn":
+            self.lbl_perf_sys.setStyleSheet("font-size: 10.5px; color: #d97706; font-weight: 600;")
+        else:
+            self.lbl_perf_sys.setStyleSheet("font-size: 10.5px; color: #64748b;")
+        self.perf_card.setToolTip(snap.tooltip_text())
+
+    def _refresh_dashboard_inner(self) -> None:
         self.app.dongxiuskin_sync_state()
         running = self._is_server_running()
         if not running or self._server_lcu_port <= 0:

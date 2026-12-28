@@ -11,12 +11,15 @@
 from __future__ import annotations
 
 import json
+import random
 import re
 import ssl
 import subprocess
 import sys
-import urllib.request
+import threading
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Any
 
@@ -61,65 +64,137 @@ def extract_douyin_aweme_id(url: str) -> str:
     return ""
 
 
-def fetch_douyin_video_info(url_or_id: str, timeout: float = 12.0) -> dict[str, Any]:
-    """通过 iesdouyin 移动端分享页解析抖音单视频元数据与直链 MP4 URL（零 a_bogus 依赖）。"""
+_IESDOUYIN_LOCK = threading.Lock()
+_IESDOUYIN_LAST_TS = 0.0
+_IESDOUYIN_MIN_INTERVAL = 1.8
+_IESDOUYIN_CACHE: dict[str, tuple[float, dict[str, Any]]] = {}
+_IESDOUYIN_CACHE_TTL = 600.0
+
+
+def _pace_iesdouyin(min_interval: float = _IESDOUYIN_MIN_INTERVAL) -> None:
+    """线程安全的 iesdouyin 请求节流器：确保相邻请求至少间隔 min_interval + 随机抖动。"""
+    global _IESDOUYIN_LAST_TS
+    with _IESDOUYIN_LOCK:
+        now = time.monotonic()
+        target_gap = min_interval + random.uniform(0.2, 0.7)
+        wait = (_IESDOUYIN_LAST_TS + target_gap) - now
+        if wait > 0:
+            time.sleep(wait)
+        _IESDOUYIN_LAST_TS = time.monotonic()
+
+
+def clear_douyin_info_cache() -> None:
+    """清空进程内抖音分享页元数据缓存。"""
+    with _IESDOUYIN_LOCK:
+        _IESDOUYIN_CACHE.clear()
+
+
+def fetch_douyin_video_info(
+    url_or_id: str,
+    timeout: float = 12.0,
+    max_retries: int = 3,
+    use_cache: bool = True,
+) -> dict[str, Any]:
+    """通过 iesdouyin 移动端分享页解析抖音单视频元数据与直链 MP4 URL（内置节流、TTL 缓存与退避重试）。"""
     vid = url_or_id if re.fullmatch(r"\d+", str(url_or_id or "").strip()) else extract_douyin_aweme_id(str(url_or_id))
     if not vid:
         return {}
+    if use_cache:
+        with _IESDOUYIN_LOCK:
+            cached = _IESDOUYIN_CACHE.get(vid)
+            if cached and (time.monotonic() - cached[0]) < _IESDOUYIN_CACHE_TTL:
+                return dict(cached[1])
+
     share_url = f"https://www.iesdouyin.com/share/video/{vid}/"
-    req = urllib.request.Request(share_url, headers={"User-Agent": _MOBILE_UA})
     direct_opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    with direct_opener.open(req, timeout=timeout) as resp:
-        html = resp.read().decode("utf-8", "replace")
-    m = re.search(r"window\._ROUTER_DATA\s*=\s*(\{.*?\})</script>", html)
-    if not m:
-        return {}
-    data = json.loads(m.group(1))
-    page = (data.get("loaderData") or {}).get("video_(id)/page") or {}
-    items = ((page.get("videoInfoRes") or {}).get("item_list") or [])
-    if not items:
-        return {}
-    item = items[0]
-    author = item.get("author") or {}
-    video = item.get("video") or {}
-    play_urls = list((video.get("play_addr") or {}).get("url_list") or [])
-    media_url = ""
-    if play_urls:
-        # 优先去水印直链 play/，否则退回 playwm/
-        media_url = str(play_urls[0]).replace("/playwm/", "/play/")
-    dur_ms = int(video.get("duration") or item.get("duration") or 0)
-    stats = item.get("statistics") or {}
-    return {
-        "id": vid,
-        "title": str(item.get("desc") or "").strip(),
-        "description": str(item.get("desc") or "").strip(),
-        "uploader": str(author.get("nickname") or "").strip(),
-        "sec_uid": str(author.get("sec_uid") or "").strip(),
-        "view_count": int(stats.get("digg_count") or stats.get("play_count") or 0),
-        "duration": int(dur_ms // 1000) if dur_ms > 1000 else dur_ms,
-        "media_url": media_url,
-        "source_url": f"https://www.douyin.com/video/{vid}",
-    }
+    backoffs = (2.5, 5.0, 8.0)
+
+    for attempt in range(max(1, max_retries)):
+        _pace_iesdouyin()
+        req = urllib.request.Request(
+            share_url,
+            headers={
+                "User-Agent": _MOBILE_UA,
+                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                "Accept-Language": "zh-CN,zh;q=0.9",
+            },
+        )
+        try:
+            with direct_opener.open(req, timeout=timeout) as resp:
+                html = resp.read().decode("utf-8", "replace")
+            m = re.search(r"window\._ROUTER_DATA\s*=\s*(\{.*?\})</script>", html)
+            if m:
+                data = json.loads(m.group(1))
+                page = (data.get("loaderData") or {}).get("video_(id)/page") or {}
+                items = (page.get("videoInfoRes") or {}).get("item_list") or []
+                if items:
+                    item = items[0]
+                    author = item.get("author") or {}
+                    video = item.get("video") or {}
+                    play_urls = list((video.get("play_addr") or {}).get("url_list") or [])
+                    media_url = ""
+                    if play_urls:
+                        # 优先去水印直链 play/，否则退回 playwm/
+                        media_url = str(play_urls[0]).replace("/playwm/", "/play/")
+                    dur_ms = int(video.get("duration") or item.get("duration") or 0)
+                    stats = item.get("statistics") or {}
+                    result = {
+                        "id": vid,
+                        "title": str(item.get("desc") or "").strip(),
+                        "description": str(item.get("desc") or "").strip(),
+                        "uploader": str(author.get("nickname") or "").strip(),
+                        "sec_uid": str(author.get("sec_uid") or "").strip(),
+                        "view_count": int(stats.get("digg_count") or stats.get("play_count") or 0),
+                        "duration": int(dur_ms // 1000) if dur_ms > 1000 else dur_ms,
+                        "media_url": media_url,
+                        "source_url": f"https://www.douyin.com/video/{vid}",
+                    }
+                    if media_url and use_cache:
+                        with _IESDOUYIN_LOCK:
+                            _IESDOUYIN_CACHE[vid] = (time.monotonic(), dict(result))
+                    return result
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (429, 500, 502, 503, 504):
+                break
+        except Exception:
+            pass
+
+        if attempt + 1 < max_retries:
+            delay = backoffs[min(attempt, len(backoffs) - 1)] + random.uniform(0.3, 1.2)
+            time.sleep(delay)
+    return {}
 
 
-def download_douyin_media(media_url: str, dest_path: Path, timeout: float = 35.0) -> bool:
-    """下载抖音视频/音频流到本地临时文件。"""
+def download_douyin_media(
+    media_url: str,
+    dest_path: Path,
+    timeout: float = 35.0,
+    max_retries: int = 2,
+) -> bool:
+    """下载抖音视频/音频流到本地临时文件（含瞬时故障重试）。"""
     if not media_url:
         return False
-    req = urllib.request.Request(
-        media_url,
-        headers={
-            "User-Agent": _MOBILE_UA,
-            "Referer": "https://www.iesdouyin.com/",
-        },
-    )
     direct_opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    with direct_opener.open(req, timeout=timeout) as resp:
-        raw = resp.read()
-    if len(raw) < 4096:
-        return False
-    dest_path.write_bytes(raw)
-    return True
+    for attempt in range(max(1, max_retries)):
+        req = urllib.request.Request(
+            media_url,
+            headers={
+                "User-Agent": _MOBILE_UA,
+                "Referer": "https://www.iesdouyin.com/",
+                "Accept-Language": "zh-CN,zh;q=0.9",
+            },
+        )
+        try:
+            with direct_opener.open(req, timeout=timeout) as resp:
+                raw = resp.read()
+            if len(raw) >= 4096:
+                dest_path.write_bytes(raw)
+                return True
+        except Exception:
+            pass
+        if attempt + 1 < max_retries:
+            time.sleep(1.5 + random.uniform(0.2, 0.8))
+    return False
 
 
 def _parse_cn_count(text: str) -> int:

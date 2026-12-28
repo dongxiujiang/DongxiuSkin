@@ -1,0 +1,64 @@
+{
+  "video_id": "BV1sLRnBNE3r",
+  "title": "逆天大招流「石头人」5件大招流装备!谢谢你设计师!",
+  "author": "安逸天晴",
+  "publish_date": "2026-05-06",
+  "champion_name": "墨菲特",
+  "elapsed_sec": 0.0,
+  "stage1_transcript": {
+    "spoken_line_count": 4,
+    "ocr_line_count": 1,
+    "duration_sec": 196,
+    "pasted_item_names": [],
+    "hud_item_names": [],
+    "spoken_transcript": "[00:00] 绝了﹑大招流装备竟增加到五剑之多﹑设计师还贴心的留个格子给主包出鞋子﹑真的谢谢你了﹑设计师好在平均金币只需两千六百家﹑成形难度没有想象中高﹑像主包这把物理转模法石头人﹑输出尽高达四瓦﹑融货类似家评非﹑波波团战有大招﹑队友从开始的无限﹑到最后默不作声﹑默默点价﹑不输明石头人这把贡献之大﹑好样的石头人 足离以你为荣﹑\n[00:30] 兰顿之兆 打载评论区 那话不多说 接下来 便随为师第一视角\n[00:34] 立晚狂兰 拯救队友与水深火热 如果你也尝试这套玩法 不说九成吧 三成胜率也是有的\n[01:03] 你有发现谁还记得那年 我拉着你说 爱永远已",
+    "burned_in_ocr": "[00:00] 设计师还贴心的留个格子给煮包出鞋子。[00:10] 像煮包这把物理转魔法石头人。[00:20] 无不说明石头人这把贡献之大。[00:29] 便随为师第一视角"
+  },
+  "stage2_admission": {
+    "admitted": false,
+    "category": "expired",
+    "reason": "发布日期 2026-05-06 不晚于门槛 2026-06-22（移入过期隔离文件）",
+    "evidence_quotes": [],
+    "gates": {
+      "creator_admission": {
+        "admitted": true,
+        "status": "whitelist",
+        "retryable": false,
+        "reason": "白名单头部博主"
+      },
+      "freshness": {
+        "admitted": false,
+        "status": "expired",
+        "retryable": false,
+        "publishDate": "2026-05-06",
+        "reason": "发布日期 2026-05-06 不晚于门槛 2026-06-22（移入过期隔离文件）"
+      },
+      "wrong_game_mode_rule": {
+        "triggered": false,
+        "reason": ""
+      },
+      "discussion_argument_rule": {
+        "triggered": false,
+        "reason": ""
+      },
+      "mechanism_or_trivia_rule": {
+        "triggered": false,
+        "reason": ""
+      },
+      "single_match_rule": {
+        "triggered": false,
+        "reason": ""
+      },
+      "verbal_item_count": 1
+    },
+    "llm_judgment": null
+  },
+  "stage3_timeline_nodes": null,
+  "stage4_route_catalog": null,
+  "stage5_route_extractions_initial": null,
+  "stage6_omission_audit_initial": null,
+  "stage6_repair_round": null,
+  "stage5_route_extractions_final": null,
+  "stage6_omission_audit_final": null,
+  "model_used": "无(规则拦截)"
+}

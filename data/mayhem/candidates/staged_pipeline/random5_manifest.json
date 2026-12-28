@@ -1,0 +1,20 @@
+{
+  "frozen_commit": "f9938e1",
+  "seed": 20261222,
+  "pool_size": 255,
+  "excluded_tuned": [
+    "BV1A8ty6zEtm",
+    "BV1QJUYzEEgJ",
+    "BV1Wya369Eww",
+    "BV1ga1az6ELj",
+    "BV1r8xt62E8h"
+  ],
+  "sampled_bvids": [
+    "BV1LgJK6bE4S",
+    "BV1y9CvzNELF",
+    "BV1bbygzuEyR",
+    "BV16typztEey",
+    "BV1mRHy6fE8C"
+  ],
+  "drawn_at": "2026-12-22 20:27:01"
+}

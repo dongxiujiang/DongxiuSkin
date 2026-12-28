@@ -1,0 +1,330 @@
+{
+  "ok": true,
+  "cid": "145",
+  "cards": [
+    {
+      "id": "bili_ext_BV1hxnU6GENS",
+      "name": "小蜜蜂卡莎",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "[全片口播+四源核验] 海斗小助手(9093播)：小蜜蜂卡莎",
+      "coreAugments": [
+        "小蜜蜂！！！"
+      ],
+      "optionalAugments": [
+        "虚幻武器",
+        "老练狙神",
+        "珠光护手",
+        "回归基本功"
+      ],
+      "coreItemIds": [
+        "4645",
+        "4646",
+        "3135",
+        "3089",
+        "3004",
+        "4628"
+      ],
+      "coreStageNote": "原口播共列7件成装，前6件入固定格，超出件【黯炎火炬】顺延至备选",
+      "situationalItemIds": [
+        "2503"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "2503",
+          "name": "黯炎火炬",
+          "condition": "原口播共列7件成装（原文未给换装条件），超出6格上限，第7件顺延为备选",
+          "triggerType": "overflow",
+          "quote": "[00:33] 魔踪 世界专注 和暗言火炬"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "小蜜蜂让范围内敌人全能触发攻击特效并引爆被动电浆，搭配黯炎火炬打出范围伤害很容易叠满被动。",
+      "whenToUse": "抽到【小蜜蜂！！！】· 原口播共列7件成装，前6件入固定格，超出件【黯炎火炬】顺延至备选",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1hxnU6GENS",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 162.6,
+      "durationSec": 163,
+      "evidenceQuotes": [
+        "[00:14] 第一套﹑小蜜蜂卡沙﹑核心必拿小蜜蜂﹑效果相当于群体版虚幻武器﹑后续搭配虚幻武器﹑老练居神﹑珠光护手﹑和回归基本功。 | [00:28] 初装选择影验 风暴狂泳 虚空之杖 灭世者的死亡之梦 | [00:33] 魔踪 世界专注 和暗言火炬",
+        "[00:24] 出装选择影焰、风暴狂涌、虚空之杖、灭世者的 死亡之帽、魔宗、视界专注和黯炎火炬",
+        "[00:16] 效果相当于群体版虚幻武器",
+        "[00:41] 下班了，打把游 第二套，虚幻武器卡莎"
+      ],
+      "timeRange": "00:14-00:41",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "影焰",
+        "风暴狂涌",
+        "虚空之杖",
+        "灭世者的死亡之帽",
+        "魔宗",
+        "视界专注"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1hxnU6GENS"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1hxnU6GENS_b3",
+      "name": "物法双修卡莎",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(9093播)：海斗4.0卡莎拿到小蜜蜂也太离谱了",
+      "coreAugments": [
+        "物法皆修"
+      ],
+      "optionalAugments": [
+        "狂热者",
+        "神射法师"
+      ],
+      "coreItemIds": [
+        "3087",
+        "3085",
+        "3302",
+        "4645",
+        "3089",
+        "3146"
+      ],
+      "coreStageNote": "原口播共列9件成装，前6件入固定格，超出件【鬼索的狂暴之刃/魔宗/纳什之牙】顺延至备选",
+      "situationalItemIds": [
+        "3124",
+        "3004",
+        "3115"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3124",
+          "name": "鬼索的狂暴之刃",
+          "condition": "原口播共列9件成装（原文未给换装条件），超出6格上限，第7件顺延为备选",
+          "triggerType": "overflow",
+          "quote": "[01:29] 海克斯科技枪刃 鬼索的狂暴之刃 魔宗和纳什之牙"
+        },
+        {
+          "itemId": "3004",
+          "name": "魔宗",
+          "condition": "原口播共列9件成装（原文未给换装条件），超出6格上限，第8件顺延为备选",
+          "triggerType": "overflow",
+          "quote": "[01:29] 海克斯科技枪刃 鬼索的狂暴之刃 魔宗和纳什之牙"
+        },
+        {
+          "itemId": "3115",
+          "name": "纳什之牙",
+          "condition": "原口播共列9件成装（原文未给换装条件），超出6格上限，第9件顺延为备选",
+          "triggerType": "overflow",
+          "quote": "[01:29] 海克斯科技枪刃 鬼索的狂暴之刃 魔宗和纳什之牙"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "核心物法皆修让普攻不断叠法强，攻速起来后电浆伤害非常高。",
+      "whenToUse": "抽到【物法皆修】· 原口播共列9件成装，前6件入固定格，超出件【鬼索的狂暴之刃/魔宗/纳什之牙】顺延至备选",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1hxnU6GENS",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 162.6,
+      "durationSec": 163,
+      "evidenceQuotes": [
+        "[01:08] 第三套 物法双修卡莎 核心事物法接修 普攻不断叠法墙 殿疆也吃法墙加成",
+        "[01:17] 海克斯再补活力再生 狂热者 和神社法师",
+        "[01:22] 装备选择斯塔提克殿刃 卢安娜的巨峰 借弓 影艳 灭世者的死亡之帽",
+        "[01:29] 海克斯科技枪刃 鬼索的狂暴之刃 魔宗和纳什之牙",
+        "[01:34] 攻速起来以后 殿将伤害非常高"
+      ],
+      "timeRange": "01:08-01:36",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "斯塔缇克电刃",
+        "卢安娜的飓风",
+        "界弓",
+        "影焰",
+        "灭世者的死亡之帽",
+        "海克斯科技枪刃"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1hxnU6GENS"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1hxnU6GENS_b2",
+      "name": "虚幻武器卡莎",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(9093播)：海斗4.0卡莎拿到小蜜蜂也太离谱了",
+      "coreAugments": [
+        "虚幻武器"
+      ],
+      "optionalAugments": [
+        "物理转魔法",
+        "沃格勒特的巫师帽",
+        "珠光护手",
+        "回归基本功"
+      ],
+      "coreItemIds": [
+        "4645",
+        "3135",
+        "3089",
+        "3004",
+        "4628"
+      ],
+      "coreStageNote": "",
+      "situationalItemIds": [
+        "2510"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "2510",
+          "name": "黄昏与黎明",
+          "condition": "配合虚幻武器让技能命中触发攻击特效",
+          "triggerType": "augment",
+          "quote": "[00:45] 虚幻武器让技能命中也能触发攻击特效 配上黄昏与黎宁"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "虚幻武器让技能命中触发攻击特效，配合黄昏与黎明，一个强化W技能就能引爆电浆远距离收人。",
+      "whenToUse": "抽到【虚幻武器】前 5 件核心必出固定，后续格子按下方对面阵容选",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1hxnU6GENS",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 162.6,
+      "durationSec": 163,
+      "evidenceQuotes": [
+        "[00:45] 虚幻武器让技能命中也能触发攻击特效 配上黄昏与黎宁",
+        "[00:51] 一个强化W技能就能引爆电疆 远距离直接收人",
+        "[00:56] 海克斯补物理转魔法 莫格勒特的巫师梦 珠光护手 和回归基本宫",
+        "[01:02] 装备选择影验 虚空之杖 灭世者的死亡之梦 魔宗和世界专注"
+      ],
+      "timeRange": "00:42-01:07",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "影焰",
+        "虚空之杖",
+        "灭世者的死亡之帽",
+        "魔宗",
+        "视界专注"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🗡️ 虚幻武器"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1hxnU6GENS"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1hxnU6GENS_b4",
+      "name": "秘术冲拳无限Q",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(9093播)：海斗4.0卡莎拿到小蜜蜂也太离谱了",
+      "coreAugments": [
+        "秘术冲拳"
+      ],
+      "optionalAugments": [
+        "回归基本功",
+        "珠光护手",
+        "虚幻武器",
+        "小蜜蜂！！！",
+        "老练狙神"
+      ],
+      "coreItemIds": [
+        "3004",
+        "3124",
+        "3302",
+        "3115"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据）",
+      "situationalItemIds": [
+        "3085",
+        "2510"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3085",
+          "name": "卢安娜的飓风",
+          "condition": "配合秘术冲拳让分裂箭也触发减冷却",
+          "triggerType": "augment",
+          "quote": "[01:45] 露安娜的巨峰让分裂剑也触发减冷却"
+        },
+        {
+          "itemId": "2510",
+          "name": "黄昏与黎明",
+          "condition": "配合秘术冲拳与卢安娜的飓风提供双倍攻击特效减冷却",
+          "triggerType": "augment",
+          "quote": "[01:49] 再配黄昏与灵灵的双倍攻击特效"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "秘术冲拳配合卢安娜的飓风和黄昏与黎明大幅减冷却不断刷新Q技能，注意必须攻击到目标才生效，别碰扳机炼狱。",
+      "whenToUse": "抽到【秘术冲拳】· 顺序不完整（前两件无口播依据）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1hxnU6GENS",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 162.6,
+      "durationSec": 163,
+      "evidenceQuotes": [
+        "[01:40] 核心是秘术冲拳 普攻可以减少全部技能的冷却",
+        "[01:45] 露安娜的巨峰让分裂剑也触发减冷却",
+        "[01:49] 再配黄昏与灵灵的双倍攻击特效",
+        "[01:57] 不过一定要攻击到目标 空点地板可不会生效",
+        "[02:01] 海克斯再拿回归基本功和珠光护手"
+      ],
+      "timeRange": "01:37-02:36",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "魔宗",
+        "鬼索的狂暴之刃",
+        "界弓",
+        "纳什之牙"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1hxnU6GENS"
+      ]
+    }
+  ]
+}

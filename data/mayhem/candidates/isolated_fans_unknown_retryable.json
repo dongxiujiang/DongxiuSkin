@@ -1,0 +1,195 @@
+[
+  {
+    "championId": "157",
+    "hero": "亚索",
+    "author": "乱斗-不良人",
+    "fans": null,
+    "status": "fans_unknown",
+    "retryable": true,
+    "reason": "粉丝数查询失败/未知（可重试）",
+    "card": {
+      "id": "dy_ext_7718807139582594042",
+      "name": "秘术冲拳亚索第一件别再出荒野剑了好吗",
+      "platform": "抖音实证",
+      "hotTag": "🎵 乱斗-不良人",
+      "summary": "[全片口播+四源核验] 乱斗-不良人(3485播)：秘术冲拳亚索第一件别再出荒野剑了好吗",
+      "coreAugments": [
+        "秘术冲拳"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3046",
+        "123430",
+        "3065"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 第一件优先出幻影之舞，7级即可达成无限Q且性价比更高，不建议第一件出育恩塔尔荒野箭",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "秘术冲拳开局先出幻影之舞卡无限Q攻速阈值，配合毁坏仪式与振奋盔甲强化护盾与治疗效果",
+      "whenToUse": "抽到【秘术冲拳】· 顺序不完整（前两件无口播依据） · 第一件优先出幻影之舞，7级即可达成无限Q且性价比更高，不建议第一件出育恩塔尔荒野箭",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7718807139582594042",
+      "transcriptSource": "asr+ocr+llm",
+      "transcribedDurationSec": 40.0,
+      "durationSec": 39,
+      "evidenceQuotes": [
+        "[00:06] 错了兄弟 秘术冲拳开局的亚索 第一件装备一定要先出绿叉 | [00:10] 怎么说 众所周知 秘术冲拳的亚索 想要做到无限Q攻速必须达到1.35以上 | [00:22] 而绿叉只需要2650就可以让亚索在7级的时候做到无限Q这性价比直接耗爆了",
+        "[00:06] 错了兄弟 秘术冲拳开局的亚索 第一件装备一定要先出绿叉",
+        "[00:31] 其中 毁坏仪式可以给压作提供无限的护盾",
+        "秘术冲拳亚索第一件别再出荒野箭了好吗",
+        "[00:00] 秘术冲拳 政击特效使你的各个技能的冷却时间缩减"
+      ],
+      "timeRange": "00:00-00:38",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "幻影之舞",
+        "毁坏仪式",
+        "振奋盔甲"
+      ],
+      "creator": "乱斗-不良人",
+      "creators": [
+        "乱斗-不良人"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7718807139582594042"
+      ]
+    }
+  },
+  {
+    "championId": "157",
+    "hero": "亚索",
+    "author": "芝士不是知识（ 海克斯大乱斗）",
+    "fans": null,
+    "status": "fans_unknown",
+    "retryable": true,
+    "reason": "粉丝数查询失败/未知（可重试）",
+    "card": {
+      "id": "dy_ext_7716607422499949850",
+      "name": "【泰坦的坚决】睡前来把亚索美美睡觉",
+      "platform": "抖音实证",
+      "hotTag": "🎵 芝士不是知识（ 海克斯大乱斗）",
+      "summary": "[全片口播+四源核验] 芝士不是知识（ 海克斯大乱斗）(3258播)：睡前来把亚索美美睡觉",
+      "coreAugments": [
+        "泰坦的坚决",
+        "秘术冲拳"
+      ],
+      "optionalAugments": [
+        "双刀流"
+      ],
+      "coreItemIds": [
+        "123430",
+        "3006",
+        "3065"
+      ],
+      "coreStageNote": "第一件直接毁坏仪式起手，随后出狂战士胫甲和振奋盔甲（口播提及先出小绿甲、复活后出绿甲），口播明确不准备多出输出装以更好叠泰坦",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "配合乌鸦大招持续伤害与亚索灵活性快速叠满泰坦坚决层数，利用秘术冲拳减CD与毁坏仪式护盾进场拉扯",
+      "whenToUse": "抽到【泰坦的坚决 / 秘术冲拳】· 第一件直接毁坏仪式起手，随后出狂战士胫甲和振奋盔甲（口播提及先出小绿甲、复活后出绿甲），口播明确不准备多出输出装以更好叠泰坦",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7716607422499949850",
+      "transcriptSource": "asr+ocr+llm",
+      "transcribedDurationSec": 117.2,
+      "durationSec": 117,
+      "evidenceQuotes": [
+        "[00:19] 泰坦坚决 | [00:35] 第一件装备你此时脑袋中灵光一闪 直接亚索专金装毁坏仪式起手 | [00:56] 你随手一刷 秘术冲拳就来了",
+        "[00:42] 装备第一件·毁坏仪式 暴击几率25% 毁坏仪式 技能有几率给自己护盾 而护盾的厚度是随着等级成长和双攻加成",
+        "[01:24] 装备·绿甲·复活出门 振奋盔甲 护盾和治疗效果 让毁坏仪式的盾再次提升，快乐再次翻倍",
+        "[00:08] 巨像的勇气 定身或缚地一个敌方英雄后获得219=（150-450公+4%）护盾值 当三个海克斯出现在你眼前时",
+        "[00:17] 泰坦的坚决每次在造成或承受英雄伤害"
+      ],
+      "timeRange": "00:00-01:38",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "毁坏仪式",
+        "狂战士胫甲",
+        "振奋盔甲"
+      ],
+      "creator": "芝士不是知识（ 海克斯大乱斗）",
+      "creators": [
+        "芝士不是知识（ 海克斯大乱斗）"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7716607422499949850"
+      ]
+    }
+  },
+  {
+    "championId": "157",
+    "hero": "亚索",
+    "author": "乱斗-不良人",
+    "fans": null,
+    "status": "fans_unknown",
+    "retryable": true,
+    "reason": "粉丝数查询失败/未知（可重试）",
+    "card": {
+      "id": "dy_ext_7625584945931803569",
+      "name": "【秘术冲拳】亚索的正确玩法",
+      "platform": "抖音实证",
+      "hotTag": "🎵 乱斗-不良人",
+      "summary": "[全片口播+四源核验] 乱斗-不良人(3651播)：亚索的正确玩法",
+      "coreAugments": [
+        "秘术冲拳"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "123430"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 仅明确第一件必出装，后续六神装口播未逐件报出",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "拿到秘术冲拳后第一件出毁坏仪式，利用高频Q技能触发持续护盾，兼顾坦度与输出",
+      "whenToUse": "抽到【秘术冲拳】· 顺序不完整（前两件无口播依据） · 仅明确第一件必出装，后续六神装口播未逐件报出",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7625584945931803569",
+      "transcriptSource": "asr+ocr+icon+llm",
+      "transcribedDurationSec": 33.3,
+      "durationSec": 33,
+      "evidenceQuotes": [
+        "[00:13] 秘术冲拳的亚索 想爽的第一件 必须出一个毁坏仪式 | [00:20] 毁坏仪式是 只要你既能打到人 就会给你盾 | [00:22] 你这把有秘术冲拳 可以无限Q 那相当于无限盾啊",
+        "[00:13] 秘术冲拳的亚索 想爽的第一件 必须出一个毁坏仪式",
+        "[00:00] 秘术冲举 X攻击特效使你的各个技能的冷却时间编减",
+        "[00:00] 兄弟 你亚索都拿到秘术冲拳了 怎么还这样出装啊"
+      ],
+      "timeRange": "00:00-00:32",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "毁坏仪式"
+      ],
+      "creator": "乱斗-不良人",
+      "creators": [
+        "乱斗-不良人"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7625584945931803569"
+      ]
+    }
+  }
+]

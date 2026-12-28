@@ -1,0 +1,5667 @@
+[
+  {
+    "championId": "104",
+    "hero": "格雷福斯",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1Jvgy6WEDP",
+      "name": "【亮出你的剑】亮剑秒杀流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "[全片口播+四源核验] 海斗小助手(2.1万播)：亮剑秒杀流",
+      "coreAugments": [
+        "亮出你的剑"
+      ],
+      "optionalAugments": [
+        "更万用的瞄准镜",
+        "注魔",
+        "回归基本功"
+      ],
+      "coreItemIds": [
+        "6697",
+        "6676",
+        "3031",
+        "3036",
+        "3072"
+      ],
+      "coreStageNote": "前期拿到亮出你的剑后第一件裸出核心装，后续抗不住可补防御装",
+      "situationalItemIds": [
+        "6333",
+        "3143"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "6333",
+          "name": "死亡之舞",
+          "condition": "扛不住时补充防御",
+          "triggerType": "stage",
+          "quote": "[00:57] 后续再跟上多米尼克领主的致意甲和隐血剑 如果扛不住就补个死亡之舞或者兰顿之兆"
+        },
+        {
+          "itemId": "3143",
+          "name": "兰顿之兆",
+          "condition": "扛不住时补充防御",
+          "triggerType": "stage",
+          "quote": "[00:57] 后续再跟上多米尼克领主的致意甲和隐血剑 如果扛不住就补个死亡之舞或者兰顿之兆"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "贴脸把枪管塞进对面嘴里输出，利用亮出你的剑打高额近身爆发",
+      "whenToUse": "抽到【亮出你的剑】· 前期拿到亮出你的剑后第一件裸出核心装，后续抗不住可补防御装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Jvgy6WEDP",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 218.9,
+      "durationSec": 219,
+      "evidenceQuotes": [
+        "[00:38] 这个玩法的核心 就是拿到亮出你的剑 南腔本身手就短 | [00:48] 前期海克斯如果能拿到亮剑 咱们第一剑直接裸狂望 | [00:53] 然后补出收集者和无尽之刃快速滚雪球",
+        "[00:44] 前期海克斯如果能拿到亮剑，咱们第一件直接裸 狂妄，然后补出收集者和无尽之刃快速滚雪球",
+        "[00:55] 后续再跟上大穿甲和饮血剑，如果扛不住就补个 死亡之舞或者兰顿之兆",
+        "[00:00] 海斗男枪抢到底怎么玩才能伤害最大化，是一枪秒 杀的亮剑流，还是满屏大招的多重射击，今天咱 们就来彻底讲透法外狂徒的四大天胡套路，让你 把把乱杀",
+        "[00:22] 众所周知，之前最火的神射法师男枪已经被修复 了，现在拿神射法师根本打不出超额伤害，大家 千万别再踩坑了"
+      ],
+      "timeRange": "00:32-01:14",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "狂妄",
+        "收集者",
+        "无尽之刃",
+        "多米尼克领主的致意",
+        "饮血剑"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Jvgy6WEDP"
+      ]
+    }
+  },
+  {
+    "championId": "104",
+    "hero": "格雷福斯",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1Jvgy6WEDP_b2",
+      "name": "【珠光护手】法爆技能流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(2.1万播)：海斗男枪大的4大玩法，亮剑最强！",
+      "coreAugments": [
+        "珠光护手"
+      ],
+      "optionalAugments": [
+        "注魔",
+        "回归基本功"
+      ],
+      "coreItemIds": [
+        "6676",
+        "3031",
+        "3036",
+        "6696",
+        "3072"
+      ],
+      "coreStageNote": "放弃狂妄改为收集者起手，让Q技能和大招暴击融化脆皮",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "拿到珠光护手后Q技能和大招均可暴击，团战找好时机放好大招秒脆皮",
+      "whenToUse": "抽到【珠光护手】· 放弃狂妄改为收集者起手，让Q技能和大招暴击融化脆皮",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Jvgy6WEDP",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 218.9,
+      "durationSec": 219,
+      "evidenceQuotes": [
+        "[01:15] 第二套是爆发极高的法爆南枪 核心海克斯必须要有珠光护手",
+        "[01:21] 珠光护手 拿到这个之后 南枪的Q技能和大招全都可以暴击 那伤害简直毁天灭地",
+        "[01:29] 装备方面放弃狂妄 直接收集者起手 接着无尽之刃和大穿甲安排上 然后再补个宫里圆湖和银血剑"
+      ],
+      "timeRange": "01:15-01:42",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "无尽之刃",
+        "多米尼克领主的致意",
+        "公理圆弧",
+        "饮血剑"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "💎 珠光法爆"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Jvgy6WEDP"
+      ]
+    }
+  },
+  {
+    "championId": "104",
+    "hero": "格雷福斯",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1Jvgy6WEDP_b3",
+      "name": "多重射击穿甲大招流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(2.1万播)：海斗男枪大的4大玩法，亮剑最强！",
+      "coreAugments": [
+        "多重射击"
+      ],
+      "optionalAugments": [
+        "注魔",
+        "回归基本功"
+      ],
+      "coreItemIds": [
+        "6676",
+        "3031",
+        "3036",
+        "6696",
+        "3142"
+      ],
+      "coreStageNote": "出装思路与法爆流相近，最后补穿甲装拉满大招弹幕伤害",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "配合多重射击让强化大招发射多枚弹丸，找好角度一招清屏",
+      "whenToUse": "抽到【多重射击】· 出装思路与法爆流相近，最后补穿甲装拉满大招弹幕伤害",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Jvgy6WEDP",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 218.9,
+      "durationSec": 219,
+      "evidenceQuotes": [
+        "[01:43] 第三套是视觉效果拉满的多虫 射击穿甲大招流",
+        "[01:47] 只要你拿到了多重射击 南腔强化后的大招 就能直接发射多枚弹弯 拳凭都是你的子弹",
+        "[01:55] 出装思路和法暴流差不多 收集者加上无尽之刃 在配合大穿甲和宫里圆湖 最后补个幽梦之灵 把穿甲拉满"
+      ],
+      "timeRange": "01:43-02:10",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "无尽之刃",
+        "多米尼克领主的致意",
+        "公理圆弧",
+        "幽梦之灵"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Jvgy6WEDP"
+      ]
+    }
+  },
+  {
+    "championId": "104",
+    "hero": "格雷福斯",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1Jvgy6WEDP_b4",
+      "name": "缩小引擎滑板枪流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(2.1万播)：海斗男枪大的4大玩法，亮剑最强！",
+      "coreAugments": [
+        "缩小引擎"
+      ],
+      "optionalAugments": [
+        "注魔",
+        "回归基本功"
+      ],
+      "coreItemIds": [
+        "6676",
+        "3031",
+        "3046",
+        "3036",
+        "3072"
+      ],
+      "coreStageNote": "重点补出幻影之舞提升拉扯，鞋子建议换成水银之靴增加容错",
+      "situationalItemIds": [
+        "3111"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3111",
+          "name": "水银之靴",
+          "condition": "鞋子最好换成水银鞋增加容错",
+          "triggerType": "stage",
+          "quote": "[02:30] 加上大穿甲和影血剑 鞋子最好换成水银鞋 增加容错"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "靠普攻叠加层数提升技能急速，实现无限平A接E技能滑步拉扯",
+      "whenToUse": "抽到【缩小引擎】· 重点补出幻影之舞提升拉扯，鞋子建议换成水银之靴增加容错",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Jvgy6WEDP",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 218.9,
+      "durationSec": 219,
+      "evidenceQuotes": [
+        "[02:11] 最后一套是激动性拉满的滑板枪玩法",
+        "[02:14] 这套需要拿到缩小引擎",
+        "[02:24] 装备上咱们选择收集者和无尽之刃",
+        "[02:27] 重点是要补出一把幻影之舞",
+        "[02:30] 加上大穿甲和影血剑 鞋子最好换成水银鞋 增加容错"
+      ],
+      "timeRange": "02:11-02:41",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "无尽之刃",
+        "幻影之舞",
+        "多米尼克领主的致意",
+        "饮血剑"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Jvgy6WEDP"
+      ]
+    }
+  },
+  {
+    "championId": "11",
+    "hero": "易",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1z6Y36nEef",
+      "name": "【小小的额外帮助】额外帮助特效流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "[全片口播+四源核验] 海斗小助手(3.0万播)：额外帮助特效流",
+      "coreAugments": [
+        "小小的额外帮助"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3153",
+        "3124",
+        "6675"
+      ],
+      "coreStageNote": "三件套固定顺序，强化E后可替换并补装",
+      "situationalItemIds": [
+        "2512",
+        "3073"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "2512",
+          "name": "猎魔人弩箭",
+          "condition": "拿到强化R时替换纳沃利烁刃",
+          "triggerType": "augment",
+          "replaceItem": "纳沃利烁刃",
+          "quote": "[00:33] 要是强化R，就把纳沃利烁刃换成猎魔人弩箭 再补海克斯注力刚壁，追对面一路砍。。"
+        },
+        {
+          "itemId": "3073",
+          "name": "海克斯注力刚壁",
+          "condition": "拿到强化R时额外补出",
+          "triggerType": "augment",
+          "quote": "[00:33] 要是强化R，就把纳沃利烁刃换成猎魔人弩箭 再补海克斯注力刚壁，追对面一路砍。。"
+        }
+      ],
+      "skillOrder": "主W",
+      "skillTip": "强化E开启后增加攻击距离和攻速，配合刷新机制让强化效果几乎全程不断。",
+      "whenToUse": "抽到【小小的额外帮助】· 三件套固定顺序，强化E后可替换并补装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1z6Y36nEef",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 164.9,
+      "durationSec": 165,
+      "evidenceQuotes": [
+        "[00:16] 强化E开启后，会增加攻击距离和攻速，搭配纳沃利烁刃不断刷新，强化效果几乎全程不断。。 | [00:25] 三件套选择破败王者之刃、鬼索的狂暴之刃和纳沃利烁刃。。 | [00:33] 要是强化R，就把纳沃利烁刃换成猎魔人弩箭 再补海克斯注力刚壁，追对面一路砍。。",
+        "[00:41] 这是主W技能的娱乐玩法，核心拿蛋自粉奶昔和 死亡之环，再搭配回归基本功或者会心治疗",
+        "[00:25] 三件套选择破败王者之刃、鬼索的狂暴之刃和纳 沃利烁刃",
+        "[00:33] 要是强化R，就把纳沃利烁刃换成猎魔人弩箭 再补海克斯注力刚壁，追对面一路砍",
+        "[00:00] 海斗里剑圣最离谱的玩法，只要拿到秘术冲拳 技能急速堆到一百三，Q技能就能真正无限放"
+      ],
+      "timeRange": "00:12-00:36",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "破败王者之刃",
+        "鬼索的狂暴之刃",
+        "纳沃利烁刃"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1z6Y36nEef"
+      ]
+    }
+  },
+  {
+    "championId": "11",
+    "hero": "易",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1z6Y36nEef_b2",
+      "name": "蛋白粉念经不死流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(3.0万播)：剑圣在海斗里是绝对的人上人",
+      "coreAugments": [
+        "蛋白粉奶昔",
+        "死亡之环"
+      ],
+      "optionalAugments": [
+        "回归基本功",
+        "会心治疗"
+      ],
+      "coreItemIds": [
+        "6657",
+        "3065",
+        "2502"
+      ],
+      "coreStageNote": "三件套固定顺序，后续按敌方阵容补双抗",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "主W",
+      "skillTip": "主W技能的娱乐玩法，在人堆里反复念经抗伤，伤害不高但极难阵亡。",
+      "whenToUse": "抽到【蛋白粉奶昔 / 死亡之环】· 三件套固定顺序，后续按敌方阵容补双抗",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1z6Y36nEef",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 164.9,
+      "durationSec": 165,
+      "evidenceQuotes": [
+        "[00:41] 这是主W技能的娱乐玩法，核心拿蛋自粉奶昔和 死亡之环，再搭配回归基本功或者会心治疗。。",
+        "[00:50] 三件套选择时光之杖、振奋盔甲和无终恨意，后 面按阵容补双抗。。"
+      ],
+      "timeRange": "00:37-00:58",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "时光之杖",
+        "振奋盔甲",
+        "无终恨意"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1z6Y36nEef"
+      ]
+    }
+  },
+  {
+    "championId": "11",
+    "hero": "易",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1z6Y36nEef_b3",
+      "name": "【升级：无尽之刃】脆皮暴击流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(3.0万播)：剑圣在海斗里是绝对的人上人",
+      "coreAugments": [
+        "升级：无尽之刃"
+      ],
+      "optionalAugments": [
+        "双发快射",
+        "升级：收集者"
+      ],
+      "coreItemIds": [
+        "6676",
+        "3036",
+        "3031"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 口播提及三件套锁定收集者、多米尼克领主的致意和无尽之刃，但未逐一明确第1/第2件先后顺序",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "对面脆皮多时选用，成型后Q技能进场接普攻秒杀脆皮。",
+      "whenToUse": "抽到【升级：无尽之刃】· 顺序不完整（前两件无口播依据） · 口播提及三件套锁定收集者、多米尼克领主的致意和无尽之刃，但未逐一明确第1/第2件先后顺序",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1z6Y36nEef",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 164.9,
+      "durationSec": 165,
+      "evidenceQuotes": [
+        "[01:06] 对面脆皮多时，核心拿升级：无尽之刃，双发快 射和升级：收集者也很好用。。",
+        "[01:11] 三件套 锁定收集者 多米尼克领主的致意和无尽之刃",
+        "[01:14] 装备成型以后，Q技能进场接普攻，真就是一刀 一个小朋友。。"
+      ],
+      "timeRange": "00:58-01:20",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "多米尼克领主的致意",
+        "无尽之刃"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1z6Y36nEef"
+      ]
+    }
+  },
+  {
+    "championId": "11",
+    "hero": "易",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1z6Y36nEef_b4",
+      "name": "秘术冲拳无限Q流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(3.0万播)：剑圣在海斗里是绝对的人上人",
+      "coreAugments": [
+        "秘术冲拳"
+      ],
+      "optionalAugments": [
+        "全凭身法",
+        "面包和黄油",
+        "循环往复",
+        "急速之追求"
+      ],
+      "coreItemIds": [
+        "3508",
+        "3161",
+        "3071"
+      ],
+      "coreStageNote": "三件套固定顺序，回蓝、急速与破甲拉满",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "秘术冲拳每次攻击减少1.25秒冷却，Q技能多次触发攻击特效，技能急速达130可实现无限Q。",
+      "whenToUse": "抽到【秘术冲拳】· 三件套固定顺序，回蓝、急速与破甲拉满",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1z6Y36nEef",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 164.9,
+      "durationSec": 165,
+      "evidenceQuotes": [
+        "[00:00] 海斗里剑圣最离谱的玩法，只要拿到秘术冲拳 技能急速堆到一百三，Q技能就能真正无限放！。",
+        "[01:31] 剑圣一个Q技能能触发六次攻击效果，也就是直接减少七点五秒。。",
+        "[01:39] 三件套先出夺萃之镰、朔极之矛和黑色切割者 回蓝、急速和破甲全部拉满。。",
+        "[01:47] 全凭身法能直接给Q技能提供一百七十五点急 速，面包和黄油、循环往复、急速之追求也能加 快成型。。"
+      ],
+      "timeRange": "01:21-01:58",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "夺萃之镰",
+        "朔极之矛",
+        "黑色切割者"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1z6Y36nEef"
+      ]
+    }
+  },
+  {
+    "championId": "11",
+    "hero": "易",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1z6Y36nEef_b5",
+      "name": "双刀特效流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(3.0万播)：剑圣在海斗里是绝对的人上人",
+      "coreAugments": [
+        "双刀流"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6676",
+        "3153",
+        "3124"
+      ],
+      "coreStageNote": "三件套固定顺序，后续补充攻速与抗性装备",
+      "situationalItemIds": [
+        "3302",
+        "6333"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3302",
+          "name": "界弓",
+          "condition": "三件套后补充攻速与抗性",
+          "triggerType": "stage",
+          "quote": "[02:16] 后面补借弓和死亡之舞 增加攻速抗性 也能避免进场暴毙"
+        },
+        {
+          "itemId": "6333",
+          "name": "死亡之舞",
+          "condition": "三件套后补充抗性并避免进场暴毙",
+          "triggerType": "stage",
+          "quote": "[02:16] 后面补借弓和死亡之舞 增加攻速抗性 也能避免进场暴毙"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "双刀流多触发一次攻击特效，既能减Q冷却又能配合E技能真实伤害切肉，后补界弓与死亡之舞提升容错。",
+      "whenToUse": "抽到【双刀流】· 三件套固定顺序，后续补充攻速与抗性装备",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1z6Y36nEef",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 164.9,
+      "durationSec": 165,
+      "evidenceQuotes": [
+        "[02:04] 双刀流能多触发一次攻击特效，既能减少Q技能 冷却，又能配合E技能的真实伤害疯狂切肉。。",
+        "[02:12] 三件套就是收集者、破败王者之刃和鬼索的狂暴 之刃。。",
+        "[02:16] 后面补借弓和死亡之舞 增加攻速抗性 也能避免进场暴毙"
+      ],
+      "timeRange": "01:58-02:20",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "破败王者之刃",
+        "鬼索的狂暴之刃"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1z6Y36nEef"
+      ]
+    }
+  },
+  {
+    "championId": "119",
+    "hero": "德莱文",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1krYP6iE4e",
+      "name": "回归基本功一刀流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "[全片口播+四源核验] 海斗小助手(5398播)：回归基本功一刀流",
+      "coreAugments": [
+        "回归基本功"
+      ],
+      "optionalAugments": [
+        "亮出你的剑",
+        "旋转至胜",
+        "大力",
+        "巨人杀手"
+      ],
+      "coreItemIds": [
+        "6676",
+        "3031",
+        "3036",
+        "3072",
+        "3508"
+      ],
+      "coreStageNote": "三件套先做暴击与物穿组合，后续再补续航与暴击装",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "普攻出手后斧头落点会向移动方向偏移，接斧需提前走位",
+      "whenToUse": "抽到【回归基本功】· 三件套先做暴击与物穿组合，后续再补续航与暴击装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1krYP6iE4e",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 148.8,
+      "durationSec": 149,
+      "evidenceQuotes": [
+        "[00:19] 第一套，回归基本功一刀流。 | [00:22] 核心必须拿回归基本功，它可以直接增幅Q技能的斧头伤害。 | [00:27] 三件套仙做收集者 无尽之刃 和多米尼克领主的质疑 暴击和乌川一起补齐",
+        "[00:30] 三件套先做收集者，无尽之刃和多米尼克领主的 致意，暴击和物穿一起补齐",
+        "[01:00] 装备还是收集者，无尽之刃和多米尼克领主的致 意，再补公理圆弧加快大招循环",
+        "[00:22] 核心必须拿回归基本功，它可以直接增幅Q技能 的芳头伤害",
+        "[00:37] 升级无尽之刃，亮出你的剑，旋转至胜，大力和 巨人杀手，也都能接若拿"
+      ],
+      "timeRange": "00:19-00:43",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "无尽之刃",
+        "多米尼克领主的致意",
+        "饮血剑",
+        "夺萃之镰"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🚫 回归基本功(禁R)"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1krYP6iE4e"
+      ]
+    }
+  },
+  {
+    "championId": "119",
+    "hero": "德莱文",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1krYP6iE4e_b3",
+      "name": "【亮出你的剑】亮剑德莱文",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(5398播)：一刀秒人的德莱文也太爽了",
+      "coreAugments": [
+        "亮出你的剑"
+      ],
+      "optionalAugments": [
+        "更万用的瞄准镜",
+        "巨人杀手",
+        "灵魂虹吸",
+        "大力"
+      ],
+      "coreItemIds": [
+        "6676",
+        "3031",
+        "3036",
+        "6333"
+      ],
+      "coreStageNote": "前期拿到亮出你的剑可考虑狂妄，接着做三件套，死亡之舞放后补",
+      "situationalItemIds": [
+        "6697"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "6697",
+          "name": "狂妄",
+          "condition": "前期拿到亮出你的剑时可出，来得晚则没必要",
+          "triggerType": "augment",
+          "quote": "[01:16] 前期拿到亮出你的剑 可以出狂妄 来的晚就没必要了"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "搭配海克斯镜片可增加攻击距离，提升接斧与输出手感",
+      "whenToUse": "抽到【亮出你的剑】· 前期拿到亮出你的剑可考虑狂妄，接着做三件套，死亡之舞放后补",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1krYP6iE4e",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 148.8,
+      "durationSec": 149,
+      "evidenceQuotes": [
+        "[01:16] 前期拿到亮出你的剑 可以出狂妄 来的晚就没必要了",
+        "[01:20] 接着做收集者和无尽之刃 再补多米尼克领主的致意",
+        "[01:25] 死亡之舞放在后面补 海克斯镜片可以增加攻击距离 手感也更舒服",
+        "[01:32] 海克斯方面升级无尽之刃 更外用的瞄准镜 巨人杀手 灵魂红夕和大力都能选"
+      ],
+      "timeRange": "01:13-01:39",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "无尽之刃",
+        "多米尼克领主的致意",
+        "死亡之舞"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1krYP6iE4e"
+      ]
+    }
+  },
+  {
+    "championId": "119",
+    "hero": "德莱文",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1krYP6iE4e_b2",
+      "name": "【珠光护手】法爆大招流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(5398播)：一刀秒人的德莱文也太爽了",
+      "coreAugments": [
+        "珠光护手"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6676",
+        "3031",
+        "3036"
+      ],
+      "coreStageNote": "核心装备与第一套一致，按需补减CD大招循环与续航装",
+      "situationalItemIds": [
+        "6696",
+        "3072"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "6696",
+          "name": "公理圆弧",
+          "condition": "加快大招循环",
+          "triggerType": "stage",
+          "quote": "[01:00] 装备还是收集者 无尽之刃 和多米尼克领主的致意 在捕弓里圆弧 加快大招循环"
+        },
+        {
+          "itemId": "3072",
+          "name": "饮血剑",
+          "condition": "需要续航时补出",
+          "triggerType": "stage",
+          "quote": "[01:07] 需要续航 就做引血剑 海克斯镜片最高还能增伤10%"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "珠光护手可让R技能暴击并增幅E技能，但无法增幅本身可暴击的Q普攻",
+      "whenToUse": "抽到【珠光护手】· 核心装备与第一套一致，按需补减CD大招循环与续航装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1krYP6iE4e",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 148.8,
+      "durationSec": 149,
+      "evidenceQuotes": [
+        "[00:44] 第二套 法爆大招流 核心是珠光护手 他能让二技能暴击 一技能也能吃到增幅 伤害非常直接",
+        "[01:00] 装备还是收集者 无尽之刃 和多米尼克领主的致意 在捕弓里圆弧 加快大招循环",
+        "[01:07] 需要续航 就做引血剑 海克斯镜片最高还能增伤10%"
+      ],
+      "timeRange": "00:44-01:12",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "无尽之刃",
+        "多米尼克领主的致意"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "💎 珠光法爆"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1krYP6iE4e"
+      ]
+    }
+  },
+  {
+    "championId": "119",
+    "hero": "德莱文",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1krYP6iE4e_b4",
+      "name": "牙仙子爆穿流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(5398播)：一刀秒人的德莱文也太爽了",
+      "coreAugments": [
+        "牙仙子",
+        "升级：无尽之刃"
+      ],
+      "optionalAugments": [
+        "升级：收集者",
+        "旋转至胜",
+        "巨人杀手",
+        "灵魂虹吸",
+        "大力",
+        "回归基本功"
+      ],
+      "coreItemIds": [
+        "6676",
+        "3031",
+        "3036"
+      ],
+      "coreStageNote": "三件套直接做暴击穿甲核心，后续按局面灵活补装，切忌拿踢踏舞",
+      "situationalItemIds": [
+        "6696",
+        "6699",
+        "3072",
+        "3142"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "6696",
+          "name": "公理圆弧",
+          "condition": "根据局面后续补出",
+          "triggerType": "stage",
+          "quote": "[01:50] 后续根据局面补攻理元湖 殿震窝流剑 饮血剑 或者幽梦之灵"
+        },
+        {
+          "itemId": "6699",
+          "name": "电震涡流剑",
+          "condition": "根据局面后续补出",
+          "triggerType": "stage",
+          "quote": "[01:50] 后续根据局面补攻理元湖 殿震窝流剑 饮血剑 或者幽梦之灵"
+        },
+        {
+          "itemId": "3072",
+          "name": "饮血剑",
+          "condition": "根据局面后续补出",
+          "triggerType": "stage",
+          "quote": "[01:50] 后续根据局面补攻理元湖 殿震窝流剑 饮血剑 或者幽梦之灵"
+        },
+        {
+          "itemId": "3142",
+          "name": "幽梦之灵",
+          "condition": "根据局面后续补出",
+          "triggerType": "stage",
+          "quote": "[01:50] 后续根据局面补攻理元湖 殿震窝流剑 饮血剑 或者幽梦之灵"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "旋转至胜遇见必拿，移速过快会使斧头飞得更远并打乱接斧节奏",
+      "whenToUse": "抽到【牙仙子 / 升级：无尽之刃】· 三件套直接做暴击穿甲核心，后续按局面灵活补装，切忌拿踢踏舞",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1krYP6iE4e",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 148.8,
+      "durationSec": 149,
+      "evidenceQuotes": [
+        "[01:40] 第四套 牙仙子 暴穿流 和心拿升级无尽之刃 三件套直接收集者 无尽之刃和多米尼克领主的质疑",
+        "[01:50] 后续根据局面补攻理元湖 殿震窝流剑 饮血剑 或者幽梦之灵",
+        "[02:03] 最后说两个关键 海克斯 旋转至胜遇到旧拿 Q12都能获得30%的伤害加成",
+        "[02:17] 踢踏舞千万别碰 一速越快 扶子飞的越远 很容易打乱街斧节奏"
+      ],
+      "timeRange": "01:40-02:23",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "无尽之刃",
+        "多米尼克领主的致意"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🦷 牙仙子"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1krYP6iE4e"
+      ]
+    }
+  },
+  {
+    "championId": "13",
+    "hero": "瑞兹",
+    "author": "海斗秘籍小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗秘籍小助手",
+    "card": {
+      "id": "bili_ext_BV1iD4M6sEtg",
+      "name": "【物理转魔法】物转法蓝量转化流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗秘籍小助手",
+      "summary": "[全片口播+四源核验] 海斗秘籍小助手(7396播)：物转法蓝量转化流",
+      "coreAugments": [
+        "物理转魔法"
+      ],
+      "optionalAugments": [
+        "王冠之重",
+        "翻倍时间",
+        "科学狂人",
+        "巫妖大脑",
+        "尤里卡",
+        "急急小子"
+      ],
+      "coreItemIds": [
+        "6657",
+        "3003",
+        "3004",
+        "2501",
+        "3089"
+      ],
+      "coreStageNote": "前期先用时光之杖与大天使之杖发育，大天使叠成炽天使之杖后再买眼泪做魔宗；鞋子前期先留着，最后留一格按情况补防装；眼泪装逐件升级，注意魔宗升级魔切后再买下一滴眼泪做凛冬之临",
+      "situationalItemIds": [
+        "3110",
+        "3119"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3110",
+          "name": "冰霜之心",
+          "condition": "没拿到由心及物且想补蓝量和护甲时考虑",
+          "triggerType": "enemy",
+          "quote": "[01:43] 如果由心给的血量有上限 没拿到由心 想补蓝量和护甲 可以考虑冰霜之心"
+        },
+        {
+          "itemId": "3119",
+          "name": "凛冬之临",
+          "condition": "想让蓝量再带来血量，且等魔宗升级成魔切后再买下一滴眼泪做",
+          "triggerType": "stage",
+          "quote": "[01:49] 想让蓝量再带来血量 可以做领冬之灵 点满后 变成末日寒冬 如果继续做这件眼泪装 要先等魔宗也升级成魔切 再买下一滴眼泪"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "多蹭助攻保王冠层数并防阵亡掉层，用E接Q等不同技能四秒内伤害同一目标叠翻倍时间蓝量，切忌空放技能",
+      "whenToUse": "抽到【物理转魔法】· 前期先用时光之杖与大天使之杖发育，大天使叠成炽天使之杖后再买眼泪做魔宗；鞋子前期先留着，最后留一格按情况补防装；眼泪装逐件升级，注意魔宗升级魔切后再买下一滴眼泪做凛冬之临",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1iD4M6sEtg",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 161.3,
+      "durationSec": 162,
+      "evidenceQuotes": [
+        "[00:07] 在讲拿到物转法以后,装备怎么配? | [01:18] 这就是大家说的左脚踩右脚 前期可以先用时光之杖 大天使发育 拿到物转法 在考虑魔宗和霸王血凯 | [01:26] 大天使跌成痴天使以后 在买下一滴女神类做魔宗 不用把痴天使卖掉 霸王血凯 按额外血量给攻击力 这部分也能被物转法换成法墙",
+        "[01:06] 装备先看魔宗 它按蓝量给攻击力",
+        "拿到物理转魔法后，魔宗、炽天使与瑞兹被动怎么转属性，霸王血铠、冰霜之心和寒冬又该怎么选，这期一起讲清楚",
+        "王冠之重和翻倍时间怎么搭"
+      ],
+      "timeRange": "00:00-02:39",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "时光之杖",
+        "大天使之杖",
+        "魔宗",
+        "霸王血铠",
+        "灭世者的死亡之帽"
+      ],
+      "creator": "海斗秘籍小助手",
+      "creators": [
+        "海斗秘籍小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🔮 需法转物/物转法"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1iD4M6sEtg"
+      ]
+    }
+  },
+  {
+    "championId": "145",
+    "hero": "卡莎",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1hxnU6GENS",
+      "name": "小蜜蜂卡莎",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "[全片口播+四源核验] 海斗小助手(9093播)：小蜜蜂卡莎",
+      "coreAugments": [
+        "小蜜蜂！！！"
+      ],
+      "optionalAugments": [
+        "虚幻武器",
+        "老练狙神",
+        "珠光护手",
+        "回归基本功"
+      ],
+      "coreItemIds": [
+        "4645",
+        "4646",
+        "3135",
+        "3089",
+        "3004",
+        "4628"
+      ],
+      "coreStageNote": "原口播共列7件成装，前6件入固定格，超出件【黯炎火炬】顺延至备选",
+      "situationalItemIds": [
+        "2503"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "2503",
+          "name": "黯炎火炬",
+          "condition": "原口播共列7件成装（原文未给换装条件），超出6格上限，第7件顺延为备选",
+          "triggerType": "overflow",
+          "quote": "[00:33] 魔踪 世界专注 和暗言火炬"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "小蜜蜂让范围内敌人全能触发攻击特效并引爆被动电浆，搭配黯炎火炬打出范围伤害很容易叠满被动。",
+      "whenToUse": "抽到【小蜜蜂！！！】· 原口播共列7件成装，前6件入固定格，超出件【黯炎火炬】顺延至备选",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1hxnU6GENS",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 162.6,
+      "durationSec": 163,
+      "evidenceQuotes": [
+        "[00:14] 第一套﹑小蜜蜂卡沙﹑核心必拿小蜜蜂﹑效果相当于群体版虚幻武器﹑后续搭配虚幻武器﹑老练居神﹑珠光护手﹑和回归基本功。 | [00:28] 初装选择影验 风暴狂泳 虚空之杖 灭世者的死亡之梦 | [00:33] 魔踪 世界专注 和暗言火炬",
+        "[00:24] 出装选择影焰、风暴狂涌、虚空之杖、灭世者的 死亡之帽、魔宗、视界专注和黯炎火炬",
+        "[00:16] 效果相当于群体版虚幻武器",
+        "[00:41] 下班了，打把游 第二套，虚幻武器卡莎"
+      ],
+      "timeRange": "00:14-00:41",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "影焰",
+        "风暴狂涌",
+        "虚空之杖",
+        "灭世者的死亡之帽",
+        "魔宗",
+        "视界专注"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1hxnU6GENS"
+      ]
+    }
+  },
+  {
+    "championId": "145",
+    "hero": "卡莎",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1hxnU6GENS_b3",
+      "name": "物法双修卡莎",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(9093播)：海斗4.0卡莎拿到小蜜蜂也太离谱了",
+      "coreAugments": [
+        "物法皆修"
+      ],
+      "optionalAugments": [
+        "狂热者",
+        "神射法师"
+      ],
+      "coreItemIds": [
+        "3087",
+        "3085",
+        "3302",
+        "4645",
+        "3089",
+        "3146"
+      ],
+      "coreStageNote": "原口播共列9件成装，前6件入固定格，超出件【鬼索的狂暴之刃/魔宗/纳什之牙】顺延至备选",
+      "situationalItemIds": [
+        "3124",
+        "3004",
+        "3115"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3124",
+          "name": "鬼索的狂暴之刃",
+          "condition": "原口播共列9件成装（原文未给换装条件），超出6格上限，第7件顺延为备选",
+          "triggerType": "overflow",
+          "quote": "[01:29] 海克斯科技枪刃 鬼索的狂暴之刃 魔宗和纳什之牙"
+        },
+        {
+          "itemId": "3004",
+          "name": "魔宗",
+          "condition": "原口播共列9件成装（原文未给换装条件），超出6格上限，第8件顺延为备选",
+          "triggerType": "overflow",
+          "quote": "[01:29] 海克斯科技枪刃 鬼索的狂暴之刃 魔宗和纳什之牙"
+        },
+        {
+          "itemId": "3115",
+          "name": "纳什之牙",
+          "condition": "原口播共列9件成装（原文未给换装条件），超出6格上限，第9件顺延为备选",
+          "triggerType": "overflow",
+          "quote": "[01:29] 海克斯科技枪刃 鬼索的狂暴之刃 魔宗和纳什之牙"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "核心物法皆修让普攻不断叠法强，攻速起来后电浆伤害非常高。",
+      "whenToUse": "抽到【物法皆修】· 原口播共列9件成装，前6件入固定格，超出件【鬼索的狂暴之刃/魔宗/纳什之牙】顺延至备选",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1hxnU6GENS",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 162.6,
+      "durationSec": 163,
+      "evidenceQuotes": [
+        "[01:08] 第三套 物法双修卡莎 核心事物法接修 普攻不断叠法墙 殿疆也吃法墙加成",
+        "[01:17] 海克斯再补活力再生 狂热者 和神社法师",
+        "[01:22] 装备选择斯塔提克殿刃 卢安娜的巨峰 借弓 影艳 灭世者的死亡之帽",
+        "[01:29] 海克斯科技枪刃 鬼索的狂暴之刃 魔宗和纳什之牙",
+        "[01:34] 攻速起来以后 殿将伤害非常高"
+      ],
+      "timeRange": "01:08-01:36",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "斯塔缇克电刃",
+        "卢安娜的飓风",
+        "界弓",
+        "影焰",
+        "灭世者的死亡之帽",
+        "海克斯科技枪刃"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1hxnU6GENS"
+      ]
+    }
+  },
+  {
+    "championId": "145",
+    "hero": "卡莎",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1hxnU6GENS_b2",
+      "name": "虚幻武器卡莎",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(9093播)：海斗4.0卡莎拿到小蜜蜂也太离谱了",
+      "coreAugments": [
+        "虚幻武器"
+      ],
+      "optionalAugments": [
+        "物理转魔法",
+        "沃格勒特的巫师帽",
+        "珠光护手",
+        "回归基本功"
+      ],
+      "coreItemIds": [
+        "4645",
+        "3135",
+        "3089",
+        "3004",
+        "4628"
+      ],
+      "coreStageNote": "",
+      "situationalItemIds": [
+        "2510"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "2510",
+          "name": "黄昏与黎明",
+          "condition": "配合虚幻武器让技能命中触发攻击特效",
+          "triggerType": "augment",
+          "quote": "[00:45] 虚幻武器让技能命中也能触发攻击特效 配上黄昏与黎宁"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "虚幻武器让技能命中触发攻击特效，配合黄昏与黎明，一个强化W技能就能引爆电浆远距离收人。",
+      "whenToUse": "抽到【虚幻武器】前 5 件核心必出固定，后续格子按下方对面阵容选",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1hxnU6GENS",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 162.6,
+      "durationSec": 163,
+      "evidenceQuotes": [
+        "[00:45] 虚幻武器让技能命中也能触发攻击特效 配上黄昏与黎宁",
+        "[00:51] 一个强化W技能就能引爆电疆 远距离直接收人",
+        "[00:56] 海克斯补物理转魔法 莫格勒特的巫师梦 珠光护手 和回归基本宫",
+        "[01:02] 装备选择影验 虚空之杖 灭世者的死亡之梦 魔宗和世界专注"
+      ],
+      "timeRange": "00:42-01:07",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "影焰",
+        "虚空之杖",
+        "灭世者的死亡之帽",
+        "魔宗",
+        "视界专注"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🗡️ 虚幻武器"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1hxnU6GENS"
+      ]
+    }
+  },
+  {
+    "championId": "145",
+    "hero": "卡莎",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1hxnU6GENS_b4",
+      "name": "秘术冲拳无限Q",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(9093播)：海斗4.0卡莎拿到小蜜蜂也太离谱了",
+      "coreAugments": [
+        "秘术冲拳"
+      ],
+      "optionalAugments": [
+        "回归基本功",
+        "珠光护手",
+        "虚幻武器",
+        "小蜜蜂！！！",
+        "老练狙神"
+      ],
+      "coreItemIds": [
+        "3004",
+        "3124",
+        "3302",
+        "3115"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据）",
+      "situationalItemIds": [
+        "3085",
+        "2510"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3085",
+          "name": "卢安娜的飓风",
+          "condition": "配合秘术冲拳让分裂箭也触发减冷却",
+          "triggerType": "augment",
+          "quote": "[01:45] 露安娜的巨峰让分裂剑也触发减冷却"
+        },
+        {
+          "itemId": "2510",
+          "name": "黄昏与黎明",
+          "condition": "配合秘术冲拳与卢安娜的飓风提供双倍攻击特效减冷却",
+          "triggerType": "augment",
+          "quote": "[01:49] 再配黄昏与灵灵的双倍攻击特效"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "秘术冲拳配合卢安娜的飓风和黄昏与黎明大幅减冷却不断刷新Q技能，注意必须攻击到目标才生效，别碰扳机炼狱。",
+      "whenToUse": "抽到【秘术冲拳】· 顺序不完整（前两件无口播依据）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1hxnU6GENS",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 162.6,
+      "durationSec": 163,
+      "evidenceQuotes": [
+        "[01:40] 核心是秘术冲拳 普攻可以减少全部技能的冷却",
+        "[01:45] 露安娜的巨峰让分裂剑也触发减冷却",
+        "[01:49] 再配黄昏与灵灵的双倍攻击特效",
+        "[01:57] 不过一定要攻击到目标 空点地板可不会生效",
+        "[02:01] 海克斯再拿回归基本功和珠光护手"
+      ],
+      "timeRange": "01:37-02:36",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "魔宗",
+        "鬼索的狂暴之刃",
+        "界弓",
+        "纳什之牙"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1hxnU6GENS"
+      ]
+    }
+  },
+  {
+    "championId": "17",
+    "hero": "提莫",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV16fgs6KEQE_b2",
+      "name": "虚幻武器特效流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(2.1万播)：海斗里提莫是真毒瘤啊",
+      "coreAugments": [
+        "虚幻武器"
+      ],
+      "optionalAugments": [
+        "纯粹主义者 - 术师",
+        "精怪魔法",
+        "杀戮时间到了"
+      ],
+      "coreItemIds": [
+        "3087",
+        "3115",
+        "2510",
+        "4645",
+        "3135",
+        "3089"
+      ],
+      "coreStageNote": "第一件裸斯塔缇克电刃，随后补纳什之牙、黄昏与黎明，后期补影焰、虚空之杖、灭世者的死亡之帽",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "借斯塔缇克电刃闪电链触发虚幻武器，平A一次给大片敌人挂E技能毒伤",
+      "whenToUse": "抽到【虚幻武器】· 第一件裸斯塔缇克电刃，随后补纳什之牙、黄昏与黎明，后期补影焰、虚空之杖、灭世者的死亡之帽",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV16fgs6KEQE",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 170.3,
+      "durationSec": 171,
+      "evidenceQuotes": [
+        "[00:57] 第二套是虚幻武器 如果拿到了这个海克斯 那就要玩特效流了",
+        "[01:05] 搭配上斯塔提克殿任 你的每一次闪电链都能大范围给对面挂上一技能的毒商",
+        "[01:12] 所以咱们第一件直接裸电任 然后补出纳士之衙和黄昏与黎明",
+        "[01:18] 后期再来饮宴 虚空之杖和灭世者的死亡之梦"
+      ],
+      "timeRange": "00:57-01:25",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "斯塔缇克电刃",
+        "纳什之牙",
+        "黄昏与黎明",
+        "影焰",
+        "虚空之杖",
+        "灭世者的死亡之帽"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "⚡ 需纯粹主义者",
+        "🗡️ 虚幻武器"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV16fgs6KEQE"
+      ]
+    }
+  },
+  {
+    "championId": "17",
+    "hero": "提莫",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV16fgs6KEQE_b3",
+      "name": "秘术冲拳无限致盲流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(2.1万播)：海斗里提莫是真毒瘤啊",
+      "coreAugments": [
+        "秘术冲拳"
+      ],
+      "optionalAugments": [
+        "精怪魔法",
+        "杀戮时间到了"
+      ],
+      "coreItemIds": [
+        "3115",
+        "3085",
+        "3124",
+        "4633",
+        "2510",
+        "3006"
+      ],
+      "coreStageNote": "口播先提纳什之牙与卢安娜的飓风、鬼索的狂暴之刃，再补裂隙制造者、黄昏与黎明及狂战士胫甲",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "Q技能留给靠平A输出的英雄打致盲，不要拿来单纯打伤害",
+      "whenToUse": "抽到【秘术冲拳】· 口播先提纳什之牙与卢安娜的飓风、鬼索的狂暴之刃，再补裂隙制造者、黄昏与黎明及狂战士胫甲",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV16fgs6KEQE",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 170.3,
+      "durationSec": 171,
+      "evidenceQuotes": [
+        "[01:30] 兄弟们 拿到秘术冲拳 一定要试试这套 你只需要出一件 卢安娜的巨峰",
+        "[01:49] 出装上咱们那时之牙和巨峰 直接安排上 再来个鬼所的狂暴之刃 把攻速拉满",
+        "[01:56] 接着补出练习制造者和黄昏与黎明 鞋子记得穿狂战士进甲",
+        "[02:06] 这里还要提醒大家 一个核心细节 题目的Q技能千万别拿来打伤害 一定要留给对面靠平A输出的英雄"
+      ],
+      "timeRange": "01:26-02:16",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "纳什之牙",
+        "卢安娜的飓风",
+        "鬼索的狂暴之刃",
+        "裂隙制造者",
+        "黄昏与黎明",
+        "狂战士胫甲"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "⚡ 需纯粹主义者"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV16fgs6KEQE"
+      ]
+    }
+  },
+  {
+    "championId": "17",
+    "hero": "提莫",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV16fgs6KEQE",
+      "name": "大法师无限蘑菇流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "[全片口播+四源核验] 海斗小助手(2.1万播)：大法师无限蘑菇流",
+      "coreAugments": [
+        "大法师"
+      ],
+      "optionalAugments": [
+        "纯粹主义者 - 术师",
+        "精怪魔法",
+        "杀戮时间到了"
+      ],
+      "coreItemIds": [
+        "2503",
+        "6653",
+        "3118",
+        "4628",
+        "4645"
+      ],
+      "coreStageNote": "前三件为黯炎火炬、兰德里的折磨、残疫，后续补视界专注和影焰",
+      "situationalItemIds": [
+        "3137",
+        "3115",
+        "3100"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3137",
+          "name": "蜕生",
+          "condition": "对面魔抗高",
+          "triggerType": "enemy",
+          "quote": "[00:39] 后续补上世界专注和影验来扩大伤害 如果对面磨抗高就再来个退生"
+        },
+        {
+          "itemId": "3115",
+          "name": "纳什之牙",
+          "condition": "拿到纯粹主义者 - 术师海克斯，将攻速转化为急速",
+          "triggerType": "augment",
+          "quote": "[00:45] 另外 如果你拿到了纯粹主义者术师这个海克斯 还可以直接掏出那时之牙和巫妖之祸 把攻速直接转化成极速"
+        },
+        {
+          "itemId": "3100",
+          "name": "巫妖之祸",
+          "condition": "拿到纯粹主义者 - 术师海克斯，将攻速转化为急速",
+          "triggerType": "augment",
+          "quote": "[00:45] 另外 如果你拿到了纯粹主义者术师这个海克斯 还可以直接掏出那时之牙和巫妖之祸 把攻速直接转化成极速"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "凑够100点技能急速后开W跑图全图无限种蘑菇",
+      "whenToUse": "抽到【大法师】· 前三件为黯炎火炬、兰德里的折磨、残疫，后续补视界专注和影焰",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV16fgs6KEQE",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 170.3,
+      "durationSec": 171,
+      "evidenceQuotes": [
+        "[00:11] 第一套玩法是大法师无限魔鬼﹑只要你拿到大法师这个核心海克斯,思路就非常简单了。 | [00:29] 出装方面 直接暗炎 火炬起手 搭配上兰德里的折磨和残异 | [00:39] 后续补上世界专注和影验来扩大伤害 如果对面磨抗高就再来个退生",
+        "[00:26] 出装方面直接黯炎火炬起手一一搭配上兰德里的 折磨和残疫",
+        "[01:08] 所以咱们第一件直接裸电刃一一然后补出纳什之 牙和黄昏与黎明",
+        "[00:00] 太激动了，一时间忘记大法师刷蘑菇了 海斗里的提莫怎么玩才能让对面彻底破防一一只 要选对海克斯一一你就是真正的折磨王",
+        "[00:09] 第一套玩法是大法师无限蘑菇"
+      ],
+      "timeRange": "00:11-00:56",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "黯炎火炬",
+        "兰德里的折磨",
+        "残疫",
+        "视界专注",
+        "影焰"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "⚡ 需纯粹主义者",
+        "🧙 大法师体系"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV16fgs6KEQE"
+      ]
+    }
+  },
+  {
+    "championId": "202",
+    "hero": "烬",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1oFNp6uETP",
+      "name": "回归基本功一枪秒杀流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "[全片口播+四源核验] 海斗小助手(6.5万播)：回归基本功一枪秒杀流",
+      "coreAugments": [
+        "回归基本功"
+      ],
+      "optionalAugments": [
+        "巨人杀手",
+        "升级：无尽之刃"
+      ],
+      "coreItemIds": [
+        "6676",
+        "3031",
+        "3036",
+        "3009",
+        "3094",
+        "3072"
+      ],
+      "coreStageNote": "前三件固定穿甲暴击装，鞋子选轻灵之靴",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "第四发子弹配合增伤直接秒杀，优先叠物穿、攻击力、移速和全能吸血",
+      "whenToUse": "抽到【回归基本功】· 前三件固定穿甲暴击装，鞋子选轻灵之靴",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1oFNp6uETP",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 109.6,
+      "durationSec": 110,
+      "evidenceQuotes": [
+        "[00:09] 这个套路的核心是回归基本功。 | [00:25] 出装前三件 直接锁定收集者 无尽之刃 还有多米尼克领主的质疑 | [00:35] 鞋子选清零之靴 方便跑图拉扯",
+        "[00:24] 给你一枪 出装前三件直接锁定收集者，无尽之刃，还有多 米尼克领主的致意",
+        "[00:39] 最后再补个疾射火炮增加射程，加个饮血剑直接 化身抽血泵",
+        "[00:08] 23078这什么伤害 这个套路的核心是回归基本功",
+        "[00:47] 海克斯如果还能碰到巨人杀手，或者是升级无尽 之刃，那更是天胡"
+      ],
+      "timeRange": "00:07-00:55",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "无尽之刃",
+        "多米尼克领主的致意",
+        "轻灵之靴",
+        "疾射火炮",
+        "饮血剑"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🚫 回归基本功(禁R)"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1oFNp6uETP"
+      ]
+    }
+  },
+  {
+    "championId": "202",
+    "hero": "烬",
+    "author": "海斗秘籍小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗秘籍小助手",
+    "card": {
+      "id": "bili_ext_BV14jsg6zEoV",
+      "name": "大腕暴击第四枪流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗秘籍小助手",
+      "summary": "[全片口播+四源核验] 海斗秘籍小助手(3.2万播)：大腕暴击第四枪流",
+      "coreAugments": [
+        "大腕"
+      ],
+      "optionalAugments": [
+        "鼓声暴起 低音轰鸣",
+        "命运之武器",
+        "升级：收集者",
+        "升级：无尽之刃",
+        "大力",
+        "逃跑计划",
+        "会心防御",
+        "弹跳蜜蜂",
+        "巨人杀手",
+        "三重射击"
+      ],
+      "coreItemIds": [
+        "6676",
+        "3009",
+        "3031"
+      ],
+      "coreStageNote": "出装先做收集者，鞋子选轻灵之靴，第二件大装做无尽之刃，第三件看最缺什么，后续补射程/穿甲或留一格保命",
+      "situationalItemIds": [
+        "3094",
+        "3036",
+        "3033",
+        "6673"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3094",
+          "name": "疾射火炮",
+          "condition": "对面手太长，平时点不到人时第三件补出",
+          "triggerType": "enemy",
+          "quote": "[02:13] 对面手太长 平时点不到人 就补急受火炮"
+        },
+        {
+          "itemId": "3036",
+          "name": "多米尼克领主的致意",
+          "condition": "能打到人但前排护甲已经起来时先做",
+          "triggerType": "enemy",
+          "quote": "[02:19] 能打到人 但前排护甲已经起来了 就先做多米尼克领主的质疑"
+        },
+        {
+          "itemId": "3033",
+          "name": "凡性的提醒",
+          "condition": "对面回复多且队友没人出重伤时替换(换多米尼克领主的致意)",
+          "triggerType": "enemy",
+          "replaceItem": "多米尼克领主的致意",
+          "quote": "[02:24] 对面回复多 队里又没人出众伤 就换凡兴的提醒"
+        },
+        {
+          "itemId": "6673",
+          "name": "不朽盾弓",
+          "condition": "经常被一套带走时留一格出",
+          "triggerType": "enemy",
+          "quote": "[02:31] 经常被一套带走 就留一格给不朽不朽盾弓"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "队友先摸到人再接W定住，留第四枪安全打残血，别绕前排送命",
+      "whenToUse": "抽到【大腕】· 出装先做收集者，鞋子选轻灵之靴，第二件大装做无尽之刃，第三件看最缺什么，后续补射程/穿甲或留一格保命",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV14jsg6zEoV",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 187.3,
+      "durationSec": 188,
+      "evidenceQuotes": [
+        "[00:14] 我查的国服样本里 48万多局进拿了大万 胜率46.7 比进整体低两个点 想玩第四枪当然可以 别看到大万就锁 | [01:17] 刷到补生暴起 低音轰鸣 我会优先拿 | [02:03] 出装先做收集者 鞋子选清零之靴 第二件大装做无尽之刃",
+        "[01:27] 没刷到补生 可以看命运之武器 他会绑定第一件大装 打暴击就先做收集者",
+        "[02:00] 三重射击也能拿 进这张强化的士Q 会额外瞄准前面两个敌人 出装先做收集者 鞋子选清零之靴 第二件大装做无尽之刃",
+        "烬刷到大腕该不该拿",
+        "00:24 大腕和第四枪"
+      ],
+      "timeRange": "00:00-02:32",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "轻灵之靴",
+        "无尽之刃"
+      ],
+      "creator": "海斗秘籍小助手",
+      "creators": [
+        "海斗秘籍小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV14jsg6zEoV"
+      ]
+    }
+  },
+  {
+    "championId": "21",
+    "hero": "厄运小姐",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1cwYi6WENn",
+      "name": "纯粹主义术师法强流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "[全片口播+四源核验] 海斗小助手(9382播)：纯粹主义术师法强流",
+      "coreAugments": [
+        "纯粹主义者 - 术师"
+      ],
+      "optionalAugments": [
+        "急速之追求",
+        "无限循环往复",
+        "循环往复",
+        "冰寒",
+        "老练狙神",
+        "回归基本功",
+        "炼狱导管",
+        "珠光护手"
+      ],
+      "coreItemIds": [
+        "2503",
+        "6653",
+        "3100"
+      ],
+      "coreStageNote": "先出黯炎火炬与兰德里的折磨，再补巫妖之祸，后续从纳什之牙、影焰、大天使之杖、放血者的诅咒中选择；AP女枪不推荐出瑞莱的冰晶节杖（E技能自带减速不叠加），珠光护手仅利好E技能（Q和R自带暴击）",
+      "situationalItemIds": [
+        "3115",
+        "4645",
+        "3003",
+        "8010"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3115",
+          "name": "纳什之牙",
+          "condition": "巫妖之祸后的后续可选补装之一",
+          "triggerType": "stage",
+          "quote": "[00:47] 后面可以从那时之牙 影验 大天使之杖和放血者的组咒力选择"
+        },
+        {
+          "itemId": "4645",
+          "name": "影焰",
+          "condition": "巫妖之祸后的后续可选补装之一",
+          "triggerType": "stage",
+          "quote": "[00:47] 后面可以从那时之牙 影验 大天使之杖和放血者的组咒力选择"
+        },
+        {
+          "itemId": "3003",
+          "name": "大天使之杖",
+          "condition": "巫妖之祸后的后续可选补装之一",
+          "triggerType": "stage",
+          "quote": "[00:47] 后面可以从那时之牙 影验 大天使之杖和放血者的组咒力选择"
+        },
+        {
+          "itemId": "8010",
+          "name": "放血者的诅咒",
+          "condition": "巫妖之祸后的后续可选补装之一",
+          "triggerType": "stage",
+          "quote": "[00:47] 后面可以从那时之牙 影验 大天使之杖和放血者的组咒力选择"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "开W获得高额攻速并被纯粹主义者 - 术师转化为技能急速，配合E技能持续灼烧压制",
+      "whenToUse": "抽到【纯粹主义者 - 术师】· 先出黯炎火炬与兰德里的折磨，再补巫妖之祸，后续从纳什之牙、影焰、大天使之杖、放血者的诅咒中选择；AP女枪不推荐出瑞莱的冰晶节杖（E技能自带减速不叠加），珠光护手仅利好E技能（Q和R自带暴击）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1cwYi6WENn",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 184.2,
+      "durationSec": 185,
+      "evidenceQuotes": [
+        "[00:18] 第一套,纯粹主义术师法——强流。核心一定是纯粹主义者术师。 | [00:24] 这个海克斯可以把攻速转成技能急速 | [00:41] 出装仙做暗炎火炬和兰德里的折磨",
+        "[00:37] 出装先做黯炎火炬和兰德里的折磨，让E技能持续 灼烧，再补巫妖之祸",
+        "[02:10] 第三件补大天使之杖解决法力问题，后面再用影 提高斩杀，或者补放血者的诅凭、视界专注和 星界驱驰",
+        "[01:05] 巨人杀手负责打前排，渴血补充续航",
+        "[01:32] 大法师 每释放一个技能 女枪释放W技能会减少E技能冷却，释放E技能又 会减少W技能冷却"
+      ],
+      "timeRange": "00:18-00:57",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "黯炎火炬",
+        "兰德里的折磨",
+        "巫妖之祸"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "⚡ 需纯粹主义者 - 术师"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1cwYi6WENn"
+      ]
+    }
+  },
+  {
+    "championId": "21",
+    "hero": "厄运小姐",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1cwYi6WENn_b2",
+      "name": "【升级：无尽之刃】暴穿爆发流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(9382播)：无限E的女枪到底有多离谱",
+      "coreAugments": [
+        "升级：无尽之刃"
+      ],
+      "optionalAugments": [
+        "升级：收集者",
+        "巨人杀手",
+        "渴血"
+      ],
+      "coreItemIds": [
+        "6676",
+        "6696",
+        "3031"
+      ],
+      "coreStageNote": "先拿收集者，再做公理圆弧和无尽之刃构成三件套爆发；视对面前排护甲与容错需求补装",
+      "situationalItemIds": [
+        "3036",
+        "3072",
+        "3814"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3036",
+          "name": "多米尼克领主的致意",
+          "condition": "对面护甲高时补出",
+          "triggerType": "enemy",
+          "quote": "[01:21] 对面护甲 高就补多米尼克领主的质疑"
+        },
+        {
+          "itemId": "3072",
+          "name": "饮血剑",
+          "condition": "想提高容错时可选",
+          "triggerType": "stage",
+          "quote": "[01:24] 想提高容错 可以选择隐血剑或者夜之风刃"
+        },
+        {
+          "itemId": "3814",
+          "name": "夜之锋刃",
+          "condition": "想提高容错时可选",
+          "triggerType": "stage",
+          "quote": "[01:24] 想提高容错 可以选择隐血剑或者夜之锋刃"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "三件套成型后Q和R技能打出高爆发，护甲高补多米尼克领主的致意，补容错选饮血剑或夜之锋刃",
+      "whenToUse": "抽到【升级：无尽之刃】· 先拿收集者，再做公理圆弧和无尽之刃构成三件套爆发；视对面前排护甲与容错需求补装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1cwYi6WENn",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 184.2,
+      "durationSec": 185,
+      "evidenceQuotes": [
+        "[00:58] 第二套 暴穿流 核心海克斯是升级无尽之刃",
+        "[01:11] 出装仙拿收集者 再做宫里圆弧和无尽之刃",
+        "[01:16] 三件套一成型 Q和二技能都能打出非常恐怖的爆发",
+        "[01:21] 对面护甲 高就补多米尼克领主的质疑 想提高容错 可以选择隐血剑或者夜之锋刃"
+      ],
+      "timeRange": "00:58-01:28",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "公理圆弧",
+        "无尽之刃"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "⚡ 需纯粹主义者"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1cwYi6WENn"
+      ]
+    }
+  },
+  {
+    "championId": "21",
+    "hero": "厄运小姐",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1cwYi6WENn_b3",
+      "name": "大法师暴雨流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(9382播)：无限E的女枪到底有多离谱",
+      "coreAugments": [
+        "大法师"
+      ],
+      "optionalAugments": [
+        "尤里卡",
+        "无限循环往复",
+        "循环往复",
+        "缩小引擎",
+        "冰寒",
+        "急速之追求",
+        "老练狙神",
+        "回归基本功",
+        "炼狱导管",
+        "珠光护手"
+      ],
+      "coreItemIds": [
+        "2503",
+        "6653",
+        "3003"
+      ],
+      "coreStageNote": "需将技能急速堆到200点以上；先出黯炎火炬和兰德里的折磨，第三件补大天使之杖解决法力，后续可补影焰、放血者的诅咒、视界专注、星界驱驰",
+      "situationalItemIds": [
+        "4645",
+        "8010",
+        "4628",
+        "4629"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "4645",
+          "name": "影焰",
+          "condition": "第三件大天使之杖后用于提高斩杀的后续补装",
+          "triggerType": "stage",
+          "quote": "[02:08] 后面再用影验提高斩杀或者补放写者的诅咒"
+        },
+        {
+          "itemId": "8010",
+          "name": "放血者的诅咒",
+          "condition": "第三件大天使之杖后的后续补装",
+          "triggerType": "stage",
+          "quote": "[02:08] 后面再用影验提高斩杀或者补放写者的诅咒"
+        },
+        {
+          "itemId": "4628",
+          "name": "视界专注",
+          "condition": "后续可选补装之一",
+          "triggerType": "stage",
+          "quote": "[02:12] 世界专注和新界屈持"
+        },
+        {
+          "itemId": "4629",
+          "name": "星界驱驰",
+          "condition": "后续可选补装之一",
+          "triggerType": "stage",
+          "quote": "[02:12] 世界专注和新界屈持"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "大法师让W与E互相减冷却，技能急速堆到200以上实现E与W互相刷新形成弹幕覆盖",
+      "whenToUse": "抽到【大法师】· 需将技能急速堆到200点以上；先出黯炎火炬和兰德里的折磨，第三件补大天使之杖解决法力，后续可补影焰、放血者的诅咒、视界专注、星界驱驰",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1cwYi6WENn",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 184.2,
+      "durationSec": 185,
+      "evidenceQuotes": [
+        "[01:29] 第三套 也是上线最高的大法师暴雨流 大法师就是绝对核心",
+        "[01:35] 女枪释放W技能会减少E技能冷却 释放E技能又会减少W技能冷却",
+        "[01:47] 不过 这套非常吃鸡能急速 必须堆到200点以上",
+        "[01:59] 装备先出暗炎火炬 和兰德里的折磨 持续伤害直接拉满",
+        "[02:05] 第三件补大天使之杖 解决法力问题"
+      ],
+      "timeRange": "01:29-02:14",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "黯炎火炬",
+        "兰德里的折磨",
+        "大天使之杖"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "⚡ 需纯粹主义者",
+        "🧙 大法师体系"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1cwYi6WENn"
+      ]
+    }
+  },
+  {
+    "championId": "22",
+    "hero": "艾希",
+    "author": "海斗秘籍小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗秘籍小助手",
+    "card": {
+      "id": "bili_ext_BV1zrsq6TECk",
+      "name": "E与R互刷大法师流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗秘籍小助手",
+      "summary": "[全片口播+四源核验] 海斗秘籍小助手(7.6万播)：E与R互刷大法师流",
+      "coreAugments": [
+        "大法师"
+      ],
+      "optionalAugments": [
+        "缩小引擎",
+        "尤里卡",
+        "纯粹主义者 - 术师",
+        "终极循环往复"
+      ],
+      "coreItemIds": [
+        "4005",
+        "3118",
+        "6696",
+        "3158",
+        "4629",
+        "3089"
+      ],
+      "coreStageNote": "三件套做完后若E仍补不回来，补星界驱驰增加普通技能急速；拿到尤里卡后两边也能接上，再补灭世者的死亡之帽提伤害。",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "11-15级先用2级E与2级R；16级想点3级R时提前留点将E升至4级，平时先停4级更省事（满级5级E减R时间会从18秒降到15秒）",
+      "skillTip": "R剩15秒内放E可接上，放E前看R是否在18秒内，别一口气交两层E，连续放时W也先留一留防分走冷却，R优先瞄队友跟得上的目标并注意蓝量。",
+      "whenToUse": "抽到【大法师】· 三件套做完后若E仍补不回来，补星界驱驰增加普通技能急速；拿到尤里卡后两边也能接上，再补灭世者的死亡之帽提伤害。",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1zrsq6TECk",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 210.1,
+      "durationSec": 211,
+      "evidenceQuotes": [
+        "[00:15] 上一剑射完 大招还剩15秒 韩冰一放异 大招直接亮了 再射一剑刚用掉的那层衣又补回来了 | [00:38] 11-15级 先用二级一 二级二 两个基础时间都是80秒 刷到对方就减24秒 | [01:50] 海克斯核心就是大法师 已经拿到的话 金色看缩小引擎 把助攻也能叠急速 死了会掉一部分",
+        "[03:09] 甲点主Q-Q-W 有大点大 没人给你扛 就站在队友旁边用W减速 等有人击你的射程再打",
+        "[03:07] 后面康复假补多米尼克加点主Q副W有大点大",
+        "[02:07] 第一件帝国指令，第二件残疫",
+        "[02:26] 鞋子选明朗之靴 三件做完 一要是还补补回来"
+      ],
+      "timeRange": "00:15-02:40",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "帝国指令",
+        "残疫",
+        "公理圆弧",
+        "明朗之靴",
+        "星界驱驰",
+        "灭世者的死亡之帽"
+      ],
+      "creator": "海斗秘籍小助手",
+      "creators": [
+        "海斗秘籍小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🧙 大法师体系"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1zrsq6TECk"
+      ]
+    }
+  },
+  {
+    "championId": "22",
+    "hero": "艾希",
+    "author": "海斗秘籍小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗秘籍小助手",
+    "card": {
+      "id": "bili_ext_BV1zrsq6TECk_b2",
+      "name": "【通用】未刷到大法师走A流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗秘籍小助手",
+      "summary": "海斗秘籍小助手(7.6万播)：海斗4.0寒冰大法师怎么玩？E和R互刷、加点与出装",
+      "coreAugments": [],
+      "optionalAugments": [
+        "双刀流",
+        "踢踏舞",
+        "更万用的瞄准镜",
+        "暴击律动",
+        "大力"
+      ],
+      "coreItemIds": [
+        "3032",
+        "3085",
+        "3031"
+      ],
+      "coreStageNote": "没刷到大法师时的备选走A路线。",
+      "situationalItemIds": [
+        "3153",
+        "3036"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3153",
+          "name": "破败王者之刃",
+          "condition": "对面大肉多时把破败提到第一件(换育恩塔尔荒野箭)",
+          "triggerType": "enemy",
+          "replaceItem": "育恩塔尔荒野箭",
+          "quote": "[03:04] 对面大肉多 就把破败提到第一件"
+        },
+        {
+          "itemId": "3036",
+          "name": "多米尼克领主的致意",
+          "condition": "对面大肉多、后续补穿甲装时",
+          "triggerType": "enemy",
+          "quote": "[03:04] 对面大肉多 就把破败提到第一件 后面康复甲捕多米尼克"
+        }
+      ],
+      "skillOrder": "主Q副W，有大点大",
+      "skillTip": "队里有人顶就打最近目标先普攻叠满Q再追打；没人扛就站队友旁用W减速等进射程再打，有刺客切则留R挡进场。",
+      "whenToUse": "【通用/保底路线】不挑海克斯 · 没刷到大法师时的备选走A路线。",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1zrsq6TECk",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 210.1,
+      "durationSec": 211,
+      "evidenceQuotes": [
+        "[02:40] 没刷到大法师 我更愿意玩走A",
+        "[02:50] 海瑟看双刀流 或者踢踏舞 想边打边拉开 就拿踢踏舞",
+        "[03:00] 出庄仙 御恩塔尔荒野箭 在巨峰 无尽",
+        "[03:04] 对面大肉多 就把破败提到第一件 后面康复甲捕多米尼克",
+        "[03:09] 甲点主Q-Q-W 有大点大"
+      ],
+      "timeRange": "02:40-03:20",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": true,
+      "coreItems": [
+        "育恩塔尔荒野箭",
+        "卢安娜的飓风",
+        "无尽之刃"
+      ],
+      "creator": "海斗秘籍小助手",
+      "creators": [
+        "海斗秘籍小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "🌐 通用",
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1zrsq6TECk"
+      ]
+    }
+  },
+  {
+    "championId": "222",
+    "hero": "金克丝",
+    "author": "海斗秘籍小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗秘籍小助手",
+    "card": {
+      "id": "bili_ext_BV17wHj6aEui",
+      "name": "【升级：无尽之刃】暴击收割流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗秘籍小助手",
+      "summary": "[全片口播+四源核验] 海斗秘籍小助手(1.1万播)：暴击收割流",
+      "coreAugments": [
+        "升级：无尽之刃",
+        "升级：收集者",
+        "灵魂虹吸"
+      ],
+      "optionalAugments": [
+        "暴击律动",
+        "灵巧",
+        "双刀流"
+      ],
+      "coreItemIds": [
+        "6676",
+        "3031",
+        "3036",
+        "3008",
+        "3153",
+        "3085"
+      ],
+      "coreStageNote": "",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "收集者收残血、虹吸补续航，先稳稳拿到第一次启动，再利用被动拉扯收割",
+      "whenToUse": "抽到【升级：无尽之刃 / 升级：收集者 / 灵魂虹吸】参考本视频实证路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV17wHj6aEui",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 185.0,
+      "durationSec": 186,
+      "evidenceQuotes": [
+        "[00:13] 暴击流，玩的，就是炮炮暴击，启动以后连续收割，核心看升级无尽之刃、升级收集者、和灵魂虹吸 | [00:29] 还能拿暴击律动、灵巧和双刀流 | [00:39] 出装顺序，先出收集者，接无尽之刃，第三件多米尼克领主的致意，然后补暴食胫甲、破败王者之刃，最后卢安娜的飓风",
+        "[01:24] 出装顺序 先出无尽之刃",
+        "[00:00] 金克斯开炮﹑别拿回归基本功﹑炮形态普攻﹑吃不到他的技能增伤﹑还会封印大招﹑暴击﹑特效﹑大招﹑三套海克斯﹑怎么配出装﹑直接看﹑第一套﹑暴击流﹑玩的﹑就是炮炮暴击﹑启动以后连续收割﹑核心看升级无尽之刃﹑升级收",
+        "[00:28] 暴击律动越打攻速越高",
+        "[01:05] 双刀流在攻击时补出次级弩箭"
+      ],
+      "timeRange": "00:09-00:55",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "无尽之刃",
+        "多米尼克领主的致意",
+        "暴食胫甲",
+        "破败王者之刃",
+        "卢安娜的飓风"
+      ],
+      "creator": "海斗秘籍小助手",
+      "creators": [
+        "海斗秘籍小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "⚡ 需纯粹主义者"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV17wHj6aEui"
+      ]
+    }
+  },
+  {
+    "championId": "222",
+    "hero": "金克丝",
+    "author": "海斗秘籍小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗秘籍小助手",
+    "card": {
+      "id": "bili_ext_BV17wHj6aEui_b3",
+      "name": "【大法师】无限大招流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗秘籍小助手",
+      "summary": "海斗秘籍小助手(1.1万播)：海克斯大乱斗金克丝怎么玩？暴击、特效、大招三套玩法与出装",
+      "coreAugments": [
+        "大法师",
+        "纯粹主义者 - 术师",
+        "珠光护手"
+      ],
+      "optionalAugments": [
+        "灵巧",
+        "无限循环往复",
+        "缩小引擎"
+      ],
+      "coreItemIds": [
+        "6697",
+        "3004",
+        "6696",
+        "2512",
+        "3036",
+        "2517"
+      ],
+      "coreStageNote": "末件口播说「最后无穷即可」，结合字幕「最后无穷饥渴」对应无穷饥渴",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "先用W消耗，再找残血和对面扎堆的机会让火箭打出收割，切忌别拿回归基本功",
+      "whenToUse": "抽到【大法师 / 纯粹主义者 - 术师 / 珠光护手】· 末件口播说「最后无穷即可」，结合字幕「最后无穷饥渴」对应无穷饥渴",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV17wHj6aEui",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 185.0,
+      "durationSec": 186,
+      "evidenceQuotes": [
+        "[01:55] 核心看大法师、纯粹主义者 - 术师和珠光护手",
+        "[02:11] 备选看灵巧、无限循环往复和缩小引擎",
+        "[02:26] 出装顺序，狂妄起手，接魔宗，第三件公理圆弧，然后补猎魔人弩箭、多米尼克领主的致意，最后无穷饥渴"
+      ],
+      "timeRange": "01:45-02:53",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "狂妄",
+        "魔宗",
+        "公理圆弧",
+        "猎魔人弩箭",
+        "多米尼克领主的致意",
+        "无穷饥渴"
+      ],
+      "creator": "海斗秘籍小助手",
+      "creators": [
+        "海斗秘籍小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "⚡ 需纯粹主义者 - 术师",
+        "🧙 大法师体系",
+        "💎 珠光法爆"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV17wHj6aEui"
+      ]
+    }
+  },
+  {
+    "championId": "222",
+    "hero": "金克丝",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV19tge67EBB",
+      "name": "【升级：无尽之刃】经典暴击流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "[全片口播+四源核验] 海斗小助手(8787播)：经典暴击流",
+      "coreAugments": [
+        "升级：无尽之刃"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6676",
+        "3031",
+        "3036",
+        "3072",
+        "3006",
+        "3153"
+      ],
+      "coreStageNote": "",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "看到升级：无尽之刃无脑拿，拉满暴击伤害并补足续航与打肉装",
+      "whenToUse": "抽到【升级：无尽之刃】参考本视频实证路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV19tge67EBB",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 131.6,
+      "durationSec": 132,
+      "evidenceQuotes": [
+        "[01:02] 第二种玩法 就是最经典的暴击流 | [01:08] 核心海克斯 看到升级无尽之刃 无脑拿就行 | [01:14] 装备咱们就出 收集者加上无尽 [01:17] 然后再来个大穿甲和银血剑 直接化身抽血蹦 [01:21] 鞋子选攻速鞋 [01:23] 后期打肉补个破败 轻轻松松拿捏",
+        "[00:33] 玩个游戏 市片的感觉 然后再补个无尽之刃和吸血鞋",
+        "[00:46] 要给我 然后再补个破败和命定灰煜",
+        "[00:13] 无需万用瞄准镜射程即可拉扯多数英 当前版本金克丝最爽的套路",
+        "[00:26] 核心海克斯直接锁定暴击飞弹和易损"
+      ],
+      "timeRange": "01:02-01:26",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "无尽之刃",
+        "多米尼克领主的致意",
+        "饮血剑",
+        "狂战士胫甲",
+        "破败王者之刃"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV19tge67EBB"
+      ]
+    }
+  },
+  {
+    "championId": "222",
+    "hero": "金克丝",
+    "author": "海斗秘籍小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗秘籍小助手",
+    "card": {
+      "id": "bili_ext_BV17wHj6aEui_b2",
+      "name": "【双发快射】特效触发流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗秘籍小助手",
+      "summary": "海斗秘籍小助手(1.1万播)：海克斯大乱斗金克丝怎么玩？暴击、特效、大招三套玩法与出装",
+      "coreAugments": [
+        "双发快射",
+        "双刀流",
+        "更万用的瞄准镜"
+      ],
+      "optionalAugments": [
+        "灵巧",
+        "灵魂虹吸",
+        "升级：无尽之刃"
+      ],
+      "coreItemIds": [
+        "3031",
+        "3085",
+        "3008",
+        "3036",
+        "3153"
+      ],
+      "coreStageNote": "末件口播说「最后借功」，原文未明指具体单件成装，按口播前五件顺序提取",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "利用暴击触发更多攻击特效，保持距离连续输出，别为了追残血把自己送进对面脸上",
+      "whenToUse": "抽到【双发快射 / 双刀流 / 更万用的瞄准镜】· 末件口播说「最后借功」，原文未明指具体单件成装，按口播前五件顺序提取",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV17wHj6aEui",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 185.0,
+      "durationSec": 186,
+      "evidenceQuotes": [
+        "[01:01] 核心看双发快射、双刀流和更万用的瞄准镜",
+        "[01:18] 备选看灵巧、灵魂虹吸和升级无尽之刃",
+        "[01:26] 出装顺序，先出无尽之刃，接卢安娜的飓风，第三件暴食胫甲，然后补多米尼克领主的致意、破败王者之刃，最后借功"
+      ],
+      "timeRange": "00:56-01:44",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "无尽之刃",
+        "卢安娜的飓风",
+        "暴食胫甲",
+        "多米尼克领主的致意",
+        "破败王者之刃"
+      ],
+      "creator": "海斗秘籍小助手",
+      "creators": [
+        "海斗秘籍小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "⚡ 需纯粹主义者"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV17wHj6aEui"
+      ]
+    }
+  },
+  {
+    "championId": "222",
+    "hero": "金克丝",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV19tge67EBB_b2",
+      "name": "【珠光护手】法爆穿甲流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(8787播)：海斗里金克斯除了万剑归宗还有这几种玩法",
+      "coreAugments": [
+        "珠光护手"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6676",
+        "6696",
+        "3036",
+        "3031",
+        "6699"
+      ],
+      "coreStageNote": "",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "刚需珠光护手提升技能爆发，技能穿插普攻打脆皮",
+      "whenToUse": "抽到【珠光护手】参考本视频实证出装（共 5 件必出核心装，其余格子局内自由补装）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV19tge67EBB",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 131.6,
+      "durationSec": 132,
+      "evidenceQuotes": [
+        "[01:27] 第三种 则是法爆穿甲流",
+        "[01:30] 这个玩法刚需珠光护手",
+        "[01:35] 装备直接收集者起手 [01:37] 搭配宫里圆湖和大穿甲 [01:40] 再补上无尽和殿震窝流剑"
+      ],
+      "timeRange": "01:27-01:45",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "公理圆弧",
+        "多米尼克领主的致意",
+        "无尽之刃",
+        "电震涡流剑"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "💎 珠光法爆"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV19tge67EBB"
+      ]
+    }
+  },
+  {
+    "championId": "236",
+    "hero": "卢锡安",
+    "author": "海斗秘籍小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗秘籍小助手",
+    "card": {
+      "id": "bili_ext_BV13sWv67EYr",
+      "name": "大腕圣枪洗礼大招流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗秘籍小助手",
+      "summary": "[全片口播+四源核验] 海斗秘籍小助手(2.2万播)：大腕圣枪洗礼大招流",
+      "coreAugments": [
+        "大腕"
+      ],
+      "optionalAugments": [
+        "珠光手镯",
+        "易损",
+        "珠光护手",
+        "亮出你的剑",
+        "升级：无尽之刃",
+        "灵魂虹吸",
+        "大力",
+        "终极循环往复"
+      ],
+      "coreItemIds": [
+        "6676",
+        "6696",
+        "3031"
+      ],
+      "coreStageNote": "鞋子可选狂战士胫甲、明朗之靴或水银之靴；若缺蓝可将首件收集者替换为夺萃之镰",
+      "situationalItemIds": [
+        "3508",
+        "3036",
+        "3033",
+        "6673",
+        "3006"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3508",
+          "name": "夺萃之镰",
+          "condition": "这把老空蓝，放技能接普攻回蓝(换收集者)",
+          "triggerType": "stage",
+          "replaceItem": "收集者",
+          "quote": "[01:55] 要是你这把老空蓝 第一件换夺翠之连 放技能接普攻回蓝"
+        },
+        {
+          "itemId": "3036",
+          "name": "多米尼克领主的致意",
+          "condition": "后面看对面前排护甲已经起来了",
+          "triggerType": "enemy",
+          "quote": "[02:02] 后面看对面 前排护甲已经起来了 就补多米尼克领主的质疑"
+        },
+        {
+          "itemId": "3033",
+          "name": "凡性的提醒",
+          "condition": "对面回血多，队里还缺重伤，穿甲位替换(换多米尼克领主的致意)",
+          "triggerType": "enemy",
+          "replaceItem": "多米尼克领主的致意",
+          "quote": "[02:07] 对面回血多 对力还缺重伤 穿甲位就换繁星的提醒"
+        },
+        {
+          "itemId": "6673",
+          "name": "不朽盾弓",
+          "condition": "每波都被人切",
+          "triggerType": "enemy",
+          "quote": "[02:11] 每波都被人切 可以先补不朽盾攻"
+        },
+        {
+          "itemId": "3006",
+          "name": "狂战士胫甲",
+          "condition": "鞋子可做，攻速也能给大腕转爆伤",
+          "triggerType": "augment",
+          "quote": "[02:17] 鞋子可以做狂战士进甲 攻速也能给大万转爆伤"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "兵线厚时先挪位或等队友控再开大，开大中可用E横着滑调整枪线，技能之间接被动双枪减CD",
+      "whenToUse": "抽到【大腕】· 鞋子可选狂战士胫甲、明朗之靴或水银之靴；若缺蓝可将首件收集者替换为夺萃之镰",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV13sWv67EYr",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 190.2,
+      "durationSec": 191,
+      "evidenceQuotes": [
+        "[00:00] 海斗玩卢西安 刷到大万以后 只有这一张牌能不能走大招流? | [00:41] 金色我优先看珠光手镯 | [00:49] 刷到一损野龙间",
+        "[01:36] 玩大招流，第一件收集者",
+        "[01:55] 第一件换夺萃之镰，放技能接普攻回蓝，",
+        "刷到大腕怎么走大招流",
+        "先看暴击率，再选珠光手镯或易损"
+      ],
+      "timeRange": "00:00-02:25",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "公理圆弧",
+        "无尽之刃"
+      ],
+      "creator": "海斗秘籍小助手",
+      "creators": [
+        "海斗秘籍小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV13sWv67EYr"
+      ]
+    }
+  },
+  {
+    "championId": "4",
+    "hero": "崔斯特",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV15Lgj6YE4c_b3",
+      "name": "【回归基本功】基本功一牌秒人流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(1.8万播)：卡牌拿到回响释放就是质变",
+      "coreAugments": [
+        "回归基本功"
+      ],
+      "optionalAugments": [
+        "老练狙神"
+      ],
+      "coreItemIds": [
+        "3100",
+        "4645",
+        "6655",
+        "3089",
+        "4646",
+        "3135"
+      ],
+      "coreStageNote": "巫妖之祸起手，影焰与卢登的回声紧跟其后，核心三件套后补灭世者的死亡之帽、风暴狂涌、虚空之杖和法师之靴",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "抛弃大招换取35%伤害提升与70技能急速，走位离开老练狙神圈子也可减少W冷却",
+      "whenToUse": "抽到【回归基本功】· 巫妖之祸起手，影焰与卢登的回声紧跟其后，核心三件套后补灭世者的死亡之帽、风暴狂涌、虚空之杖和法师之靴",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV15Lgj6YE4c",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 125.2,
+      "durationSec": 126,
+      "evidenceQuotes": [
+        "[01:13] 第三种也是最暴力的一套 基本功一排秒人流",
+        "[01:29] 出庄直接乌腰之祸起手 饮艳和炉灯紧跟齐后",
+        "[01:33] 核心三件套出来之后 补上大帽和风暴狂勇",
+        "[01:37] 加上虚空之杖和法师之靴"
+      ],
+      "timeRange": "01:13-02:03",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "巫妖之祸",
+        "影焰",
+        "卢登的回声",
+        "灭世者的死亡之帽",
+        "风暴狂涌",
+        "虚空之杖"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🚫 回归基本功(禁R)"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV15Lgj6YE4c"
+      ]
+    }
+  },
+  {
+    "championId": "4",
+    "hero": "崔斯特",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV15Lgj6YE4c",
+      "name": "【珠光护手】法爆烧烤流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "[全片口播+四源核验] 海斗小助手(1.8万播)：法爆烧烤流",
+      "coreAugments": [
+        "珠光护手"
+      ],
+      "optionalAugments": [
+        "老练狙神"
+      ],
+      "coreItemIds": [
+        "2503",
+        "6653",
+        "4645",
+        "3089"
+      ],
+      "coreStageNote": "第一件裸黯炎火炬，随后出兰德里的折磨与影焰，中后期补灭世者的死亡之帽，最后视情况补装",
+      "situationalItemIds": [
+        "123430",
+        "3137",
+        "4628"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "123430",
+          "name": "毁坏仪式",
+          "condition": "中后期最后看情况补",
+          "triggerType": "stage",
+          "quote": "[00:30] 中后期 直接掏出灭世者的死亡之梦 最后看情况补个毁坏仪式 退生或者是世界专注"
+        },
+        {
+          "itemId": "3137",
+          "name": "蜕生",
+          "condition": "中后期最后看情况补",
+          "triggerType": "stage",
+          "quote": "[00:30] 中后期 直接掏出灭世者的死亡之梦 最后看情况补个毁坏仪式 退生或者是世界专注"
+        },
+        {
+          "itemId": "4628",
+          "name": "视界专注",
+          "condition": "中后期最后看情况补",
+          "triggerType": "stage",
+          "quote": "[00:30] 中后期 直接掏出灭世者的死亡之梦 最后看情况补个毁坏仪式 退生或者是世界专注"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "拿到珠光护手让全技能法爆增幅伤害，中后期补齐爆发与功能装",
+      "whenToUse": "抽到【珠光护手】· 第一件裸黯炎火炬，随后出兰德里的折磨与影焰，中后期补灭世者的死亡之帽，最后视情况补装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV15Lgj6YE4c",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 125.2,
+      "durationSec": 126,
+      "evidenceQuotes": [
+        "[00:12] 第一种玩法，是法爆卡牌，核心海克斯，是珠光护手，拿到之后，法爆可以直接增幅全技能伤害，彻底告别刮杀，出装第一件，直接裸一个暗炎火炬，接着把兰德里的折磨和影焰做出来， | [00:30] 中后期 直接掏出灭世者的死亡之梦 最后看情况补个毁坏仪式 退生或者是世界专注",
+        "[00:25] 不是我有点摸不到人啊我靠 出装第一件直接裸一个黯炎火炬，接着把兰德里 的折磨和影焰做出来",
+        "[00:32] 等到了中后期，直接掏出灭世者的死亡之帽，最 后看情况补个毁坏仪式，蜕生或者是视界专注，",
+        "[00:13] 我又来了又来 核心海克斯是珠光护手",
+        "[00:44] 当然对面肉多卢登 动正常出火炬就行 核心海克斯锁定回响施放"
+      ],
+      "timeRange": "00:12-00:40",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "黯炎火炬",
+        "兰德里的折磨",
+        "影焰",
+        "灭世者的死亡之帽"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "💎 珠光法爆"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV15Lgj6YE4c"
+      ]
+    }
+  },
+  {
+    "championId": "4",
+    "hero": "崔斯特",
+    "author": "海斗推荐小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗推荐小助手",
+    "card": {
+      "id": "bili_ext_BV1qCnJ6TEjw",
+      "name": "【灵巧】救场AD攻速流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗推荐小助手",
+      "summary": "[全片口播+四源核验] 海斗推荐小助手(7356播)：救场AD攻速流",
+      "coreAugments": [
+        "灵巧"
+      ],
+      "optionalAugments": [
+        "巨人杀手"
+      ],
+      "coreItemIds": [
+        "3153",
+        "3085",
+        "6672"
+      ],
+      "coreStageNote": "队里没有AD时的救场攻速三件套节奏",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "主E副W",
+      "skillTip": "攻速越高触发特效越勤，配合飓风多打目标，拿巨人杀手克制大体型前排",
+      "whenToUse": "抽到【灵巧】· 队里没有AD时的救场攻速三件套节奏",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1qCnJ6TEjw",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 130.3,
+      "durationSec": 131,
+      "evidenceQuotes": [
+        "[00:12] 第一套,就场 AD 流。对立一个 AD 都没有,卡牌自己顶上。 | [00:18] 和谐海克斯是灵巧,直接摆给 60% 攻速。 | [00:23] 三件套破败﹑巨峰﹑解攻﹑全是攻击特效﹑巨峰一下还能多打两个人。",
+        "[00:29] 加点 主 一副 W 每次 下 评 A 多 一段 伤 害 攻速 越 高 来 的 月 勤",
+        "[00:30] 加点主E副W每次下平A多一段伤害",
+        "[00:59] 卢登的回声 灭世者的死亡之帽 三件套卢登、影焰、大帽",
+        "[00:23] 三件套破败﹑巨峰﹑解攻﹑全是攻击特效﹑巨峰一下还能多打两个人"
+      ],
+      "timeRange": "00:12-00:41",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "破败王者之刃",
+        "卢安娜的飓风",
+        "海妖杀手"
+      ],
+      "creator": "海斗推荐小助手",
+      "creators": [
+        "海斗推荐小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1qCnJ6TEjw"
+      ]
+    }
+  },
+  {
+    "championId": "4",
+    "hero": "崔斯特",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV15Lgj6YE4c_b2",
+      "name": "回响Q丢子流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(1.8万播)：卡牌拿到回响释放就是质变",
+      "coreAugments": [
+        "回响施放"
+      ],
+      "optionalAugments": [
+        "回归基本功",
+        "珠光护手",
+        "老练狙神"
+      ],
+      "coreItemIds": [
+        "6655",
+        "4645",
+        "3089"
+      ],
+      "coreStageNote": "必出卢登的回声触发双次效果，后续跟上影焰与灭世者的死亡之帽，最后视情况补装",
+      "situationalItemIds": [
+        "3137",
+        "2503",
+        "6653"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3137",
+          "name": "蜕生",
+          "condition": "最后看情况补",
+          "triggerType": "stage",
+          "quote": "[00:59] 剩下的装备直接跟上影艳和大帽 最后补个退生加暗炎火剧或者是大面剧"
+        },
+        {
+          "itemId": "2503",
+          "name": "黯炎火炬",
+          "condition": "最后看情况补",
+          "triggerType": "stage",
+          "quote": "[00:59] 剩下的装备直接跟上影艳和大帽 最后补个退生加暗炎火剧或者是大面剧"
+        },
+        {
+          "itemId": "6653",
+          "name": "兰德里的折磨",
+          "condition": "最后看情况补",
+          "triggerType": "stage",
+          "quote": "[00:59] 剩下的装备直接跟上影艳和大帽 最后补个退生加暗炎火剧或者是大面剧"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "强化Q配合回响施放自动再扔一次Q并双触发卢登的回声，团战后排安全丢牌",
+      "whenToUse": "抽到【回响施放】· 必出卢登的回声触发双次效果，后续跟上影焰与灭世者的死亡之帽，最后视情况补装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV15Lgj6YE4c",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 125.2,
+      "durationSec": 126,
+      "evidenceQuotes": [
+        "[00:42] 第二种是回响Q丢子流 核心海克斯锁定回响释放",
+        "[00:52] 装备必须要出炉灯的回升 因为本体Q加上回响的Q可以触发两次炉灯",
+        "[00:59] 剩下的装备直接跟上影焰和大帽 最后补个退生加暗炎火炬或者是大面具"
+      ],
+      "timeRange": "00:42-01:12",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "卢登的回声",
+        "影焰",
+        "灭世者的死亡之帽"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV15Lgj6YE4c"
+      ]
+    }
+  },
+  {
+    "championId": "4",
+    "hero": "崔斯特",
+    "author": "海斗推荐小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗推荐小助手",
+    "card": {
+      "id": "bili_ext_BV1qCnJ6TEjw_b2",
+      "name": "【回归基本功】无大招秒人流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗推荐小助手",
+      "summary": "海斗推荐小助手(7356播)：海斗当前最强丢子,卡牌到底怎么玩?",
+      "coreAugments": [
+        "回归基本功"
+      ],
+      "optionalAugments": [
+        "家园卫士"
+      ],
+      "coreItemIds": [
+        "6655",
+        "4645",
+        "3089"
+      ],
+      "coreStageNote": "封掉大招换技能急速与伤害的三件套节奏",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "躲在队友身后，谁冒头就用黄牌接Q秒杀脆皮，可留意家园卫士提升跑图找位置能力",
+      "whenToUse": "抽到【回归基本功】· 封掉大招换技能急速与伤害的三件套节奏",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1qCnJ6TEjw",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 130.3,
+      "durationSec": 131,
+      "evidenceQuotes": [
+        "[00:42] 第二 套 梅 大招 秒 人 留 核心 海克斯 是 回 归 基本 功",
+        "[00:47] 封 掉 大招 换 来 35% 技能 伤 害 和 70 点 急 速 满 急 Q 不 到 3 秒 一 发 黄 牌 3 秒 半 一 章",
+        "[01:00] 三件套炉灯 影艳 打猫",
+        "[01:04] 在拿个家园位时 没挨打的时候跑得飞快",
+        "[01:10] 打法就一句话 躲在队友身后"
+      ],
+      "timeRange": "00:42-01:17",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "卢登的回声",
+        "影焰",
+        "灭世者的死亡之帽"
+      ],
+      "creator": "海斗推荐小助手",
+      "creators": [
+        "海斗推荐小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🚫 回归基本功(禁R)"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1qCnJ6TEjw"
+      ]
+    }
+  },
+  {
+    "championId": "4",
+    "hero": "崔斯特",
+    "author": "海斗推荐小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗推荐小助手",
+    "card": {
+      "id": "bili_ext_BV1qCnJ6TEjw_b3",
+      "name": "回响施放六牌流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗推荐小助手",
+      "summary": "海斗推荐小助手(7356播)：海斗当前最强丢子,卡牌到底怎么玩?",
+      "coreAugments": [
+        "回响施放"
+      ],
+      "optionalAugments": [
+        "沃格勒特的巫师帽"
+      ],
+      "coreItemIds": [
+        "6655",
+        "4645",
+        "3089"
+      ],
+      "coreStageNote": "依赖回响施放让单次Q触发双份牌阵的高胜率AP爆发路线",
+      "situationalItemIds": [
+        "3157"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3157",
+          "name": "中娅沙漏",
+          "condition": "留意沃格勒特的巫师帽任务要求大帽加中娅",
+          "triggerType": "augment",
+          "quote": "[01:50] 最后说两个海克斯 俄格勒特的巫师帽可以留意任务要大帽加中亚大帽本来就在出庄里"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "开大前先转牌，落地锁黄牌定住后用两轮Q砸出六张牌；避免拿胜率偏低的超负荷",
+      "whenToUse": "抽到【回响施放】· 依赖回响施放让单次Q触发双份牌阵的高胜率AP爆发路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1qCnJ6TEjw",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 130.3,
+      "durationSec": 131,
+      "evidenceQuotes": [
+        "[01:18] 第三套 就是开头那个海克斯 回想施放",
+        "[01:24] Q 本来一次三张牌 拿到回响 鼠标那边会冒出个分身 在原样丢一次 一个Q就是六张牌 伤害一点不打折",
+        "[01:40] 出装还是炉灯 影焰 大冒",
+        "[01:43] 开大之前先转牌 落地所黄牌 定住后牌 两轮Q一起砸过去",
+        "[01:50] 最后说两个海克斯 俄格勒特的巫师帽可以留意任务要大帽加中亚大帽本来就在出庄里"
+      ],
+      "timeRange": "01:18-02:05",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "卢登的回声",
+        "影焰",
+        "灭世者的死亡之帽"
+      ],
+      "creator": "海斗推荐小助手",
+      "creators": [
+        "海斗推荐小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1qCnJ6TEjw"
+      ]
+    }
+  },
+  {
+    "championId": "5",
+    "hero": "赵信",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1Udb56AEHb",
+      "name": "超负荷E技能AP爆发流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "[全片口播+四源核验] 海斗小助手(5858播)：超负荷E技能AP爆发流",
+      "coreAugments": [
+        "超负荷"
+      ],
+      "optionalAugments": [
+        "狂热者",
+        "台风",
+        "神射法师"
+      ],
+      "coreItemIds": [
+        "2510",
+        "3115",
+        "3089",
+        "4633",
+        "3302",
+        "3065"
+      ],
+      "coreStageNote": "三件套固定顺序后补裂隙制造者、界弓，最后补振奋盔甲强化回血",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "主E副W",
+      "skillTip": "E技能突脸接W技能，再刷E技能并开Q技能追着普攻打第二轮爆发",
+      "whenToUse": "抽到【超负荷】· 三件套固定顺序后补裂隙制造者、界弓，最后补振奋盔甲强化回血",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Udb56AEHb",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 205.2,
+      "durationSec": 206,
+      "evidenceQuotes": [
+        "[00:23] 核心必须是超负荷，赵信E技能的法强加成本来就高 | [00:41] 加点记住主E副W连招就是AWAKA3件套推荐黄昏与黎明、纳什之牙加灭世者的死亡之帽 | [00:51] 后面补裂隙制造者和界弓，法强越高，附加伤害越夸张",
+        "[00:41] 加点记住主E-W 研招就是A-Vacchia",
+        "[00:41] 记住主E副W连招就是AWAKA3件套推荐",
+        "[00:41] 三件套推荐黄昏与黎明，纳什之牙，加灭世者的 死亡之帽",
+        "[01:12] 出装先做心之钢撑血量，再 再补鬼索的狂暴之刃提 高攻击频率，第三件选择振奋盔甲放大治疗"
+      ],
+      "timeRange": "00:20-01:04",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "黄昏与黎明",
+        "纳什之牙",
+        "灭世者的死亡之帽",
+        "裂隙制造者",
+        "界弓",
+        "振奋盔甲"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Udb56AEHb"
+      ]
+    }
+  },
+  {
+    "championId": "5",
+    "hero": "赵信",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1Udb56AEHb_b3",
+      "name": "物法皆修无限回血流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(5858播)：物法皆修赵信猛的一",
+      "coreAugments": [
+        "物法皆修"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3084",
+        "2510",
+        "3124",
+        "6333",
+        "3065"
+      ],
+      "coreStageNote": "前三件固定顺序，后续补死亡之舞和振奋盔甲，并按敌方阵容与叠层需求补装",
+      "situationalItemIds": [
+        "3143",
+        "2504",
+        "3087"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3143",
+          "name": "兰顿之兆",
+          "condition": "对面暴击高",
+          "triggerType": "enemy",
+          "quote": "[02:20] 对面暴击高就出兰顿之兆"
+        },
+        {
+          "itemId": "2504",
+          "name": "败魔",
+          "condition": "法术爆发高",
+          "triggerType": "enemy",
+          "quote": "[02:22] 法术爆发高就出败魔"
+        },
+        {
+          "itemId": "3087",
+          "name": "斯塔缇克电刃",
+          "condition": "可多次叠加物法皆修层数，同样可以考虑",
+          "triggerType": "augment",
+          "quote": "[02:24] 斯塔缇克电刃还能多次叠加物法皆修的层数，同样可以考虑"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "利用物法皆修同时吃攻击力与法强加成，高频普攻与技能触发回血与伤害",
+      "whenToUse": "抽到【物法皆修】· 前三件固定顺序，后续补死亡之舞和振奋盔甲，并按敌方阵容与叠层需求补装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Udb56AEHb",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 205.2,
+      "durationSec": 206,
+      "evidenceQuotes": [
+        "[01:51] 赵信本身是物理战士，不浪费物法皆修提供的攻击力，E技能、大招和被动回血又能吃到高额法强加成",
+        "[02:04] 三件套选择心之钢、黄昏与黎明加鬼索的狂暴之刃",
+        "[02:17] 后面补死亡之舞和振奋盔甲",
+        "[02:20] 对面暴击高就出兰顿之兆，法术爆发高就出败魔",
+        "[02:24] 斯塔缇克电刃还能多次叠加物法皆修的层数，同样可以考虑"
+      ],
+      "timeRange": "01:45-02:29",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "心之钢",
+        "黄昏与黎明",
+        "鬼索的狂暴之刃",
+        "死亡之舞",
+        "振奋盔甲"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Udb56AEHb"
+      ]
+    }
+  },
+  {
+    "championId": "5",
+    "hero": "赵信",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1Udb56AEHb_b4",
+      "name": "【升级：无尽之刃】暴穿秒人流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(5858播)：物法皆修赵信猛的一",
+      "coreAugments": [
+        "升级：无尽之刃"
+      ],
+      "optionalAugments": [
+        "双发快射",
+        "灵魂虹吸",
+        "会心防御"
+      ],
+      "coreItemIds": [
+        "6676",
+        "3036",
+        "3031",
+        "6333"
+      ],
+      "coreStageNote": "三件套拉满暴击、穿透与斩杀，第四件补死亡之舞防进场蒸发",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "拿到升级：无尽之刃走秒人路线，三件套补齐暴击穿透斩杀，第四件补死亡之舞保命",
+      "whenToUse": "抽到【升级：无尽之刃】· 三件套拉满暴击、穿透与斩杀，第四件补死亡之舞防进场蒸发",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Udb56AEHb",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 205.2,
+      "durationSec": 206,
+      "evidenceQuotes": [
+        "[02:33] 拿到升级无尽之刃就可以直接走秒人路线",
+        "[02:37] 三件套收集者、多米尼克领主的致意加无尽之刃把暴击、穿透和斩杀全部拉满",
+        "[02:45] 第四件补死亡之舞，避免进场之后直接蒸发",
+        "[02:49] 双发快射、灵魂虹吸和会心防御都能继续加强这套玩法"
+      ],
+      "timeRange": "02:30-02:54",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "多米尼克领主的致意",
+        "无尽之刃",
+        "死亡之舞"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Udb56AEHb"
+      ]
+    }
+  },
+  {
+    "championId": "5",
+    "hero": "赵信",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1Udb56AEHb_b2",
+      "name": "蛋白粉奶昔回血站撸流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(5858播)：物法皆修赵信猛的一",
+      "coreAugments": [
+        "蛋白粉奶昔"
+      ],
+      "optionalAugments": [
+        "回归基本功",
+        "台风"
+      ],
+      "coreItemIds": [
+        "3084",
+        "3124",
+        "3065"
+      ],
+      "coreStageNote": "前三件固定顺序，第四件起根据敌方阵容在多款防御装中选择",
+      "situationalItemIds": [
+        "2504",
+        "6665",
+        "6333",
+        "3075"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "2504",
+          "name": "败魔",
+          "condition": "根据对面阵容选择（法术爆发/AP威胁）",
+          "triggerType": "enemy",
+          "quote": "[01:22] 后面根据对面阵容，在败魔、千变者贾修、死亡之舞和荆棘之甲里面选"
+        },
+        {
+          "itemId": "6665",
+          "name": "千变者贾修",
+          "condition": "根据对面阵容选择",
+          "triggerType": "enemy",
+          "quote": "[01:22] 后面根据对面阵容，在败魔、千变者贾修、死亡之舞和荆棘之甲里面选"
+        },
+        {
+          "itemId": "6333",
+          "name": "死亡之舞",
+          "condition": "根据对面阵容选择",
+          "triggerType": "enemy",
+          "quote": "[01:22] 后面根据对面阵容，在败魔、千变者贾修、死亡之舞和荆棘之甲里面选"
+        },
+        {
+          "itemId": "3075",
+          "name": "荆棘之甲",
+          "condition": "根据对面阵容选择",
+          "triggerType": "enemy",
+          "quote": "[01:22] 后面根据对面阵容，在败魔、千变者贾修、死亡之舞和荆棘之甲里面选"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "没有花活，贴住对手不停普攻，第一轮不被秒即可靠回血抬满血线",
+      "whenToUse": "抽到【蛋白粉奶昔】· 前三件固定顺序，第四件起根据敌方阵容在多款防御装中选择",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Udb56AEHb",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 205.2,
+      "durationSec": 206,
+      "evidenceQuotes": [
+        "[01:08] 核心海克斯蛋白粉奶昔直接巨额增幅赵信的被动回血",
+        "[01:14] 出装先做心之钢撑血量，再补鬼索的狂暴之刃提高攻击频率，第三件选择振奋盔甲放大治疗",
+        "[01:22] 后面根据对面阵容，在败魔、千变者贾修、死亡之舞和荆棘之甲里面选",
+        "[01:37] 再搭配回归基本功或者台风，对面会发现打了半天赵信的血条居然越打越多"
+      ],
+      "timeRange": "01:05-01:44",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "心之钢",
+        "鬼索的狂暴之刃",
+        "振奋盔甲"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Udb56AEHb"
+      ]
+    }
+  },
+  {
+    "championId": "5",
+    "hero": "赵信",
+    "author": "海斗秘籍小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗秘籍小助手",
+    "card": {
+      "id": "bili_ext_BV1kjxy68EwH",
+      "name": "小蜜蜂AP特效续航流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗秘籍小助手",
+      "summary": "[全片口播+四源核验] 海斗秘籍小助手(3.9万播)：小蜜蜂AP特效续航流",
+      "coreAugments": [
+        "小蜜蜂！！！"
+      ],
+      "optionalAugments": [
+        "物法皆修",
+        "双刀流"
+      ],
+      "coreItemIds": [
+        "2510",
+        "3087"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 从黄昏与黎明、斯塔缇克电刃方向起步，后续视持续普攻与抗压情况补装，非固定连出三件输出",
+      "situationalItemIds": [
+        "3124",
+        "3065",
+        "3143",
+        "4633"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3124",
+          "name": "鬼索的狂暴之刃",
+          "condition": "后面能持续普攻时再考虑",
+          "triggerType": "stage",
+          "quote": "[01:03] 后面能持续普攻再考虑羊刀"
+        },
+        {
+          "itemId": "3065",
+          "name": "振奋盔甲",
+          "condition": "进场扛不住、魔法伤害多且想加强回血和护盾",
+          "triggerType": "enemy",
+          "quote": "[01:09] 魔法伤害多又想加强回血和护盾可以看振奋"
+        },
+        {
+          "itemId": "3143",
+          "name": "兰顿之兆",
+          "condition": "进场扛不住且普攻暴击压力大",
+          "triggerType": "enemy",
+          "quote": "[01:14] 暴击压力大可以看蓝盾"
+        },
+        {
+          "itemId": "4633",
+          "name": "裂隙制造者",
+          "condition": "想靠裂隙补持续作战且能先跟英雄打起来叠满",
+          "triggerType": "stage",
+          "quote": "[01:15] 想靠裂隙补持续作战也要先跟英雄打起来叠满后才有全能吸血"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "小蜜蜂准备好后先用W刺中英雄打出蜂巢，等队友跟进或对面关键控制交后再进场接普攻",
+      "whenToUse": "抽到【小蜜蜂！！！】· 顺序不完整（前两件无口播依据） · 从黄昏与黎明、斯塔缇克电刃方向起步，后续视持续普攻与抗压情况补装，非固定连出三件输出",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1kjxy68EwH",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 193.9,
+      "durationSec": 194,
+      "evidenceQuotes": [
+        "[00:07] 第一套小蜜蜂AP赵信拿到这张就可以考虑法强加攻击特效的出装 | [00:46] 装备可以从黄昏与黎明电刀这个方向起步 | [01:03] 后面能持续普攻再考虑羊刀已经进场扛不住就先补防装不用非得连着出三件输出",
+        "[00:45] 和攻击特效装备比较大 装备可以从黄昏与黎明",
+        "[00:47] 装备可以从黄昏与黎明电刀这个方向起步",
+        "小蜜蜂AP看攻击特效与续航，秘术冲拳靠持续普攻接技能，将他们放倒倒倒先盯住同一个目标",
+        "普通AP赵信、多强化与历史秘冲画面仅作玩法示意，不是小蜜蜂触发或精确回血的受控实测，不保证无限击飞或固定回血量"
+      ],
+      "timeRange": "00:07-01:57",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "黄昏与黎明",
+        "斯塔缇克电刃"
+      ],
+      "creator": "海斗秘籍小助手",
+      "creators": [
+        "海斗秘籍小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1kjxy68EwH"
+      ]
+    }
+  },
+  {
+    "championId": "5",
+    "hero": "赵信",
+    "author": "海斗秘籍小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗秘籍小助手",
+    "card": {
+      "id": "bili_ext_BV1kjxy68EwH_b2",
+      "name": "秘术冲拳战士半肉流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗秘籍小助手",
+      "summary": "海斗秘籍小助手(3.9万播)：海斗4.0赵信怎么选？小蜜蜂AP与两套近战思路",
+      "coreAugments": [
+        "秘术冲拳"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6610"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 从焚天战士半肉出装考虑，补攻速前先确保能站住并持续普攻",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "先稳定打完一轮技能，等技能冷却转好再接下一轮，切勿无脑冲进人群被控死",
+      "whenToUse": "抽到【秘术冲拳】· 顺序不完整（前两件无口播依据） · 从焚天战士半肉出装考虑，补攻速前先确保能站住并持续普攻",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1kjxy68EwH",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 193.9,
+      "durationSec": 194,
+      "evidenceQuotes": [
+        "[01:58] 第二套秘术冲拳普攻命中能减少技能冷却",
+        "[02:09] 这套可以从焚天的战士半肉出装考虑补攻速之前先看能不能站住"
+      ],
+      "timeRange": "01:58-02:26",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "焚天"
+      ],
+      "creator": "海斗秘籍小助手",
+      "creators": [
+        "海斗秘籍小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1kjxy68EwH"
+      ]
+    }
+  },
+  {
+    "championId": "51",
+    "hero": "凯特琳",
+    "author": "海斗秘籍小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗秘籍小助手",
+    "card": {
+      "id": "bili_ext_BV1Ndpj6JEsD_b3",
+      "name": "【珠光护手】技能法爆流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗秘籍小助手",
+      "summary": "海斗秘籍小助手(1.0万播)：海克斯大乱斗女警怎么玩？超远射程、暴击、技能法爆三套玩法",
+      "coreAugments": [
+        "珠光护手",
+        "升级：无尽之刃",
+        "亮出你的剑"
+      ],
+      "optionalAugments": [
+        "大力",
+        "牙仙子",
+        "有始有终"
+      ],
+      "coreItemIds": [
+        "6676",
+        "6697",
+        "3031",
+        "6699",
+        "3036",
+        "6696"
+      ],
+      "coreStageNote": "02:51-03:00口播“前三剑出收集者 狂妄 无尽之刃 接下来补电镇窝流剑 多米尼克领主的致意 最后出宫里延伏”，按原句顺序提取六件成装",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "先等队友控制再找Q和爆头机会，大招用来收残血；拿到亮出你的剑会牺牲普攻射程换属性，需更重技能命中与进退时机。",
+      "whenToUse": "抽到【珠光护手 / 升级：无尽之刃 / 亮出你的剑】· 02:51-03:00口播“前三剑出收集者 狂妄 无尽之刃 接下来补电镇窝流剑 多米尼克领主的致意 最后出宫里延伏”，按原句顺序提取六件成装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Ndpj6JEsD",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 210.0,
+      "durationSec": 210,
+      "evidenceQuotes": [
+        "[02:02] 第三套 技能法爆流 主打Q和大招的爆发",
+        "[02:06] 核心看珠光护手 升级无尽之刃和亮出你的剑",
+        "[02:37] 被选看大力 牙仙子 和游使有中",
+        "[02:51] 出装方面 前三剑出收集者",
+        "[02:53] 狂妄"
+      ],
+      "timeRange": "02:02-03:08",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "狂妄",
+        "无尽之刃",
+        "电震涡流剑",
+        "多米尼克领主的致意",
+        "公理圆弧"
+      ],
+      "creator": "海斗秘籍小助手",
+      "creators": [
+        "海斗秘籍小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "💎 珠光法爆"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Ndpj6JEsD"
+      ]
+    }
+  },
+  {
+    "championId": "51",
+    "hero": "凯特琳",
+    "author": "海斗秘籍小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗秘籍小助手",
+    "card": {
+      "id": "bili_ext_BV1Ndpj6JEsD",
+      "name": "【更万用的瞄准镜】超远射程流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗秘籍小助手",
+      "summary": "[全片口播+四源核验] 海斗秘籍小助手(1.0万播)：超远射程流",
+      "coreAugments": [
+        "更万用的瞄准镜",
+        "最万用的瞄准镜",
+        "万用瞄准镜"
+      ],
+      "optionalAugments": [
+        "暴击飞弹",
+        "升级：无尽之刃",
+        "易损"
+      ],
+      "coreItemIds": [
+        "6676",
+        "3031",
+        "2523",
+        "3036",
+        "3153"
+      ],
+      "coreStageNote": "前几件固定节奏按口播报出（00:56~01:05口播“出手几者 无尽之刃 暴时竞假 接下来补海克斯竞骗 C44 多米尼克领主的质疑 最后出破败王者之刃”，其中第3件“暴时竞假”疑似听写同音词/口误，严格按口播原句顺序核验）",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "利用额外攻击距离站在队友后方消耗并接爆头，对面交突进时往后拉，切忌贴脸站撸。",
+      "whenToUse": "抽到【更万用的瞄准镜 / 最万用的瞄准镜 / 万用瞄准镜】· 前几件固定节奏按口播报出（00:56~01:05口播“出手几者 无尽之刃 暴时竞假 接下来补海克斯竞骗 C44 多米尼克领主的质疑 最后出破败王者之刃”，其中第3件“暴时竞假”疑似听写同音词/口误，严格按口播原句顺序核验）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Ndpj6JEsD",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 210.0,
+      "durationSec": 210,
+      "evidenceQuotes": [
+        "[00:24] 第一套 超远射程流 主打你能点到对面 对面却不好摸到你 | [00:28] 核心优先找秒准镜系列 更万用的秒准镜 最万用的秒准镜和万用秒准镜 | [00:34] 拿到哪张就先用哪张 不用非得凑齐三个",
+        "第二套的出装排序 排错了 不好意思各位 狂妄应该放在第一件出的 然后收集者第二件",
+        "[00:56] 出装方面 前三件出手几者 无尽之刃",
+        "[00:42] 备选看暴击飞弹、升级无尽之刃和易损",
+        "[01:14] 核心看升级无尽之刃、灵魂虹吸和双刀流"
+      ],
+      "timeRange": "00:24-01:13",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "无尽之刃",
+        "海克斯镜片 C44",
+        "多米尼克领主的致意",
+        "破败王者之刃"
+      ],
+      "creator": "海斗秘籍小助手",
+      "creators": [
+        "海斗秘籍小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Ndpj6JEsD"
+      ]
+    }
+  },
+  {
+    "championId": "51",
+    "hero": "凯特琳",
+    "author": "海斗秘籍小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗秘籍小助手",
+    "card": {
+      "id": "bili_ext_BV1Ndpj6JEsD_b2",
+      "name": "【升级：无尽之刃】常规暴击流（提前无尽）",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗秘籍小助手",
+      "summary": "海斗秘籍小助手(1.0万播)：海克斯大乱斗女警怎么玩？超远射程、暴击、技能法爆三套玩法",
+      "coreAugments": [
+        "升级：无尽之刃",
+        "灵魂虹吸",
+        "双刀流"
+      ],
+      "optionalAugments": [
+        "更万用的瞄准镜",
+        "灵巧",
+        "连拨击锤"
+      ],
+      "coreItemIds": [
+        "3031"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 提前拿到“升级：无尽之刃”时的提前出无尽节奏路线（口播未单独重报完整六件顺序，仅明确无尽之刃提前做）",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "提前做出无尽之刃以尽早吃满升级无尽海克斯收益，在安全位置持续普攻与接爆头。",
+      "whenToUse": "抽到【升级：无尽之刃 / 灵魂虹吸 / 双刀流】· 顺序不完整（前两件无口播依据） · 提前拿到“升级：无尽之刃”时的提前出无尽节奏路线（口播未单独重报完整六件顺序，仅明确无尽之刃提前做）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Ndpj6JEsD",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 210.0,
+      "durationSec": 210,
+      "evidenceQuotes": [
+        "[01:48] 不过 如果提前拿到升级无尽 就把无尽提前做",
+        "[01:52] 别机械等到最后一件 才能早点利用海克斯收益"
+      ],
+      "timeRange": "01:48-01:55",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "无尽之刃"
+      ],
+      "creator": "海斗秘籍小助手",
+      "creators": [
+        "海斗秘籍小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Ndpj6JEsD"
+      ]
+    }
+  },
+  {
+    "championId": "54",
+    "hero": "墨菲特",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1oK466yEKn_b3",
+      "name": "【小丑学院】AP自爆流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(6385播)：新版海斗4.0石头人推荐3套玩法",
+      "coreAugments": [
+        "小丑学院"
+      ],
+      "optionalAugments": [
+        "俯冲轰炸",
+        "珠光护手",
+        "尤里卡",
+        "终极刷新",
+        "有始有终",
+        "大师铸就"
+      ],
+      "coreItemIds": [
+        "3118",
+        "4645",
+        "4646",
+        "3089",
+        "3135",
+        "3020"
+      ],
+      "coreStageNote": "鞋子选择法师之靴，按口播顺序组合法穿与法强爆发装",
+      "situationalItemIds": [
+        "3152"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3152",
+          "name": "海克斯科技火箭腰带",
+          "condition": "对面有女妖面纱时用来破盾",
+          "triggerType": "enemy",
+          "quote": "[01:46] 对面有女妖 可以出海克斯科技火箭腰带破盾"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "走高爆发AP路线，对面有女妖时用火箭腰带破盾",
+      "whenToUse": "抽到【小丑学院】· 鞋子选择法师之靴，按口播顺序组合法穿与法强爆发装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1oK466yEKn",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 153.6,
+      "durationSec": 154,
+      "evidenceQuotes": [
+        "[01:32] 然后是 AP 自暴流 核心海克斯小丑学院",
+        "[01:37] 装备搭配残异 影艳 风暴狂泳 在结合灭世者的死亡之梦和虚空之杖 邪子选择法师之靴",
+        "[01:46] 对面有女妖 可以出海克斯科技火箭腰带破盾",
+        "[01:50] 其他海克斯 可以考虑辅充轰炸 珠光护手和有离卡",
+        "[01:55] 也能搭配终极刷新 游士有中 大师助救"
+      ],
+      "timeRange": "01:32-01:58",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "残疫",
+        "影焰",
+        "风暴狂涌",
+        "灭世者的死亡之帽",
+        "虚空之杖",
+        "法师之靴"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1oK466yEKn"
+      ]
+    }
+  },
+  {
+    "championId": "54",
+    "hero": "墨菲特",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1oK466yEKn",
+      "name": "装甲冲击流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "[全片口播+四源核验] 海斗小助手(6385播)：装甲冲击流",
+      "coreAugments": [
+        "装甲冲击"
+      ],
+      "optionalAugments": [
+        "鼓声暴起 低音轰鸣",
+        "保持坚定",
+        "豪猪"
+      ],
+      "coreItemIds": [
+        "6665",
+        "3075",
+        "3110",
+        "3143",
+        "3742"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 无严格先后顺序，按对局需求搭配护甲装，后期缺伤害补穿透装",
+      "situationalItemIds": [
+        "3036",
+        "6662"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3036",
+          "name": "多米尼克领主的致意",
+          "condition": "后期缺伤害，提高装甲冲击伤害",
+          "triggerType": "stage",
+          "quote": "[00:46] 后期缺伤害 就补多敏一颗灵主的质疑 提高装甲冲击的伤害"
+        },
+        {
+          "itemId": "6662",
+          "name": "冰脉护手",
+          "condition": "作为备选装备替换/补充",
+          "triggerType": "stage",
+          "quote": "[00:46] 并卖护手也能作为备选"
+        }
+      ],
+      "skillOrder": "主W副E",
+      "skillTip": "有被动护盾时W技能护甲加成更高，第一波带盾进场优先打对面法术输出英雄",
+      "whenToUse": "抽到【装甲冲击】· 顺序不完整（前两件无口播依据） · 无严格先后顺序，按对局需求搭配护甲装，后期缺伤害补穿透装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1oK466yEKn",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 153.6,
+      "durationSec": 154,
+      "evidenceQuotes": [
+        "[00:09] 先讲装甲冲击流，核心就是装甲冲击。 | [00:25] 加点主W技能﹑负义技能。 | [00:28] 这里注意一个细节 有被动护盾时 W技能的护甲加成更高",
+        "[00:23] 直接雪球上去 加点主W技能，副E技能",
+        "[00:38] 装备可以搭配干变者费修和荆棘之甲，再结合冰 霜之心、兰顿之兆、亡者的板甲来选",
+        "[01:02] 出装围绕心之钢、海克斯注力刚壁来搭配，破败 王者之刃和猎魔人箭也是核心装备",
+        "[00:08] 这腕豪 先讲装甲冲击流，核心就是装甲冲击"
+      ],
+      "timeRange": "00:09-00:58",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "千变者贾修",
+        "荆棘之甲",
+        "冰霜之心",
+        "兰顿之兆",
+        "亡者的板甲"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1oK466yEKn"
+      ]
+    }
+  },
+  {
+    "championId": "54",
+    "hero": "墨菲特",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1oK466yEKn_b2",
+      "name": "【小小的额外帮助】通臂拳石头人",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(6385播)：新版海斗4.0石头人推荐3套玩法",
+      "coreAugments": [
+        "小小的额外帮助"
+      ],
+      "optionalAugments": [
+        "鼓声暴起 低音轰鸣",
+        "歌利亚巨人",
+        "钢化你心",
+        "重量级打击手"
+      ],
+      "coreItemIds": [
+        "3084",
+        "3153",
+        "2512"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 围绕心之钢与海克斯注力刚壁搭配，破败与猎魔人弩箭为核心装，其余位置灵活选择",
+      "situationalItemIds": [
+        "6333",
+        "3748",
+        "6662"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "6333",
+          "name": "死亡之舞",
+          "condition": "其他位置考虑补充",
+          "triggerType": "stage",
+          "quote": "[01:12] 其他位置可以考虑死亡之舞 巨型九头蛇或者兵脉护手"
+        },
+        {
+          "itemId": "3748",
+          "name": "巨型九头蛇",
+          "condition": "其他位置考虑补充",
+          "triggerType": "stage",
+          "quote": "[01:12] 其他位置可以考虑死亡之舞 巨型九头蛇或者兵脉护手"
+        },
+        {
+          "itemId": "6662",
+          "name": "冰脉护手",
+          "condition": "其他位置考虑补充",
+          "triggerType": "stage",
+          "quote": "[01:12] 其他位置可以考虑死亡之舞 巨型九头蛇或者兵脉护手"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "锻体关注冷却缩减、攻速、物穿、移速和抗性",
+      "whenToUse": "抽到【小小的额外帮助】· 顺序不完整（前两件无口播依据） · 围绕心之钢与海克斯注力刚壁搭配，破败与猎魔人弩箭为核心装，其余位置灵活选择",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1oK466yEKn",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 153.6,
+      "durationSec": 154,
+      "evidenceQuotes": [
+        "[00:59] 接着是通避拳石头人 核心认准小小的额外帮助",
+        "[01:04] 出装围绕心之钢 海克斯助力钢臂来搭配",
+        "[01:08] 破败王者之刃和猎魔人鲁剑也是核心装备",
+        "[01:12] 其他位置可以考虑死亡之舞 巨型九头蛇或者兵脉护手",
+        "[01:18] 海克斯除了核心 还可以选鼓声暴起 低音轰鸣 哥利亚巨人 在考虑钢化你心和重量级打击手"
+      ],
+      "timeRange": "00:59-01:31",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "心之钢",
+        "破败王者之刃",
+        "猎魔人弩箭"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1oK466yEKn"
+      ]
+    }
+  },
+  {
+    "championId": "54",
+    "hero": "墨菲特",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1oK466yEKn_b4",
+      "name": "【终极刷新】连续撞人坦克流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(6385播)：新版海斗4.0石头人推荐3套玩法",
+      "coreAugments": [
+        "终极刷新",
+        "登峰造极境"
+      ],
+      "optionalAugments": [
+        "山脉龙魂",
+        "全凭身法"
+      ],
+      "coreItemIds": [
+        "2504",
+        "3065"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 走坦克出装，未列出完整固定六神装顺序，侧重魔抗、护盾与减CD",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "用R技能击杀重置R冷却最多连放两次，配合终极刷新可连放三次；W技能可吃全凭身法冷却缩减",
+      "whenToUse": "抽到【终极刷新 / 登峰造极境】· 顺序不完整（前两件无口播依据） · 走坦克出装，未列出完整固定六神装顺序，侧重魔抗、护盾与减CD",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1oK466yEKn",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 153.6,
+      "durationSec": 154,
+      "evidenceQuotes": [
+        "[01:59] 最后说一个连续撞人的玩法",
+        "[02:01] 终极刷新 能让你连撞两次",
+        "[02:04] 灯锋造极镜 则是用R技能击杀敌人就重置R的冷却",
+        "[02:11] 再配合终极刷新 可以连放三次",
+        "[02:14] 走坦克出装 还可以考虑山脉龙魂 配合被动和败魔 提高抗奏能力 再用振奋增加护盾厚度"
+      ],
+      "timeRange": "01:59-02:27",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "败魔",
+        "振奋盔甲"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1oK466yEKn"
+      ]
+    }
+  },
+  {
+    "championId": "63",
+    "hero": "布兰德",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1A23B61E1m_b2",
+      "name": "吃过路兵破绽流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(6920播)：除了炼狱导管，火男还有这几种玩法",
+      "coreAugments": [
+        "吃过路兵"
+      ],
+      "optionalAugments": [
+        "超凡邪恶",
+        "终极唤醒",
+        "术士果汁盒"
+      ],
+      "coreItemIds": [
+        "2503",
+        "6653",
+        "8010",
+        "4633",
+        "4645",
+        "3089"
+      ],
+      "coreStageNote": "黯炎火炬与兰德里的折磨起手，后续依次补齐",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "被动灼烧可无视破绽方向触发吃过路兵，大范围技能打爆人群破绽",
+      "whenToUse": "抽到【吃过路兵】· 黯炎火炬与兰德里的折磨起手，后续依次补齐",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1A23B61E1m",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 196.2,
+      "durationSec": 197,
+      "evidenceQuotes": [
+        "[00:39] 第二种是吃过路兵玩法。火男的被动着烧可以无视破绽方向触发吃过路兵这个海克斯,直接强行触发。",
+        "[00:55] 出装推荐暗炎火炬和大面具起手",
+        "[00:59] 接着出放写者的詛咒和裂锡制造者",
+        "[01:02] 最后补伤影焰和大帽子 轻轻松松秒杀全场"
+      ],
+      "timeRange": "00:39-01:05",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "黯炎火炬",
+        "兰德里的折磨",
+        "放血者的诅咒",
+        "裂隙制造者",
+        "影焰",
+        "灭世者的死亡之帽"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1A23B61E1m"
+      ]
+    }
+  },
+  {
+    "championId": "63",
+    "hero": "布兰德",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1A23B61E1m_b3",
+      "name": "炽燃利息经济碾压流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(6920播)：除了炼狱导管，火男还有这几种玩法",
+      "coreAugments": [
+        "炽燃利息"
+      ],
+      "optionalAugments": [
+        "超凡邪恶",
+        "终极唤醒",
+        "术士果汁盒"
+      ],
+      "coreItemIds": [
+        "2503",
+        "6653",
+        "3116",
+        "4645",
+        "3089",
+        "3135"
+      ],
+      "coreStageNote": "利用最大生命值灼烧高频跳钱，前期三件套后补后期高法强装",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "被动最大生命值灼烧高频触发炽燃利息快速攒钱，靠装备压制打伤害",
+      "whenToUse": "抽到【炽燃利息】· 利用最大生命值灼烧高频跳钱，前期三件套后补后期高法强装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1A23B61E1m",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 196.2,
+      "durationSec": 197,
+      "evidenceQuotes": [
+        "[01:06] 第三种是池然利息玩法",
+        "[01:15] 而火男的被动可是最大生命值灼烧 那跳前的速度简直离谱 直接经济领先 暴打原始人",
+        "[01:23] 出装思路就是暗岩火剧 大面具和冰杖 后期补上影焰 大帽子和法穿暴 靠装备硬伤害灌死对面"
+      ],
+      "timeRange": "01:06-01:31",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "黯炎火炬",
+        "兰德里的折磨",
+        "瑞莱的冰晶节杖",
+        "影焰",
+        "灭世者的死亡之帽",
+        "虚空之杖"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1A23B61E1m"
+      ]
+    }
+  },
+  {
+    "championId": "63",
+    "hero": "布兰德",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1A23B61E1m_b4",
+      "name": "狙神飞星高频触发流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(6920播)：除了炼狱导管，火男还有这几种玩法",
+      "coreAugments": [
+        "狙神飞星"
+      ],
+      "optionalAugments": [
+        "超凡邪恶",
+        "终极唤醒",
+        "术士果汁盒"
+      ],
+      "coreItemIds": [
+        "2503",
+        "6653",
+        "3116",
+        "4645"
+      ],
+      "coreStageNote": "先出双烧再补冰杖与影焰",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "单技能命中与三环引爆均可触发飞星，飞星命中再挂灼烧",
+      "whenToUse": "抽到【狙神飞星】· 先出双烧再补冰杖与影焰",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1A23B61E1m",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 196.2,
+      "durationSec": 197,
+      "evidenceQuotes": [
+        "[01:32] 第四种就是居神飞行玩法 核心海克斯直接拿居神飞行",
+        "[01:38] 火男一个技能命中就能触发两次飞星",
+        "[01:49] 装备方面咱们先出暗炎火剧和大面剧",
+        "[01:53] 然后再补个冰杖和影焰 伤害直接拉满"
+      ],
+      "timeRange": "01:32-01:56",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "黯炎火炬",
+        "兰德里的折磨",
+        "瑞莱的冰晶节杖",
+        "影焰"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1A23B61E1m"
+      ]
+    }
+  },
+  {
+    "championId": "63",
+    "hero": "布兰德",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1A23B61E1m_b5",
+      "name": "法爆易损双暴秒杀流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(6920播)：除了炼狱导管，火男还有这几种玩法",
+      "coreAugments": [
+        "易损",
+        "珠光护手"
+      ],
+      "optionalAugments": [
+        "超凡邪恶",
+        "终极唤醒",
+        "术士果汁盒"
+      ],
+      "coreItemIds": [
+        "2503",
+        "6653",
+        "3116",
+        "4645"
+      ],
+      "coreStageNote": "必须走双烧流，再补冰杖与影焰强化暴击伤害",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "配合易损与珠光护手让持续伤害暴击，影焰加持打出高额爆发",
+      "whenToUse": "抽到【易损 / 珠光护手】· 必须走双烧流，再补冰杖与影焰强化暴击伤害",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1A23B61E1m",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 196.2,
+      "durationSec": 197,
+      "evidenceQuotes": [
+        "[01:57] 第五种是法暴一损暴杀流",
+        "[01:59] 整个体系的核心就是一损和珠光护手",
+        "[02:15] 装备必出暗炎火炬和大面具 必须走双烧流 然后再出冰杖和影焰"
+      ],
+      "timeRange": "01:57-02:26",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "黯炎火炬",
+        "兰德里的折磨",
+        "瑞莱的冰晶节杖",
+        "影焰"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "💎 珠光法爆"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1A23B61E1m"
+      ]
+    }
+  },
+  {
+    "championId": "63",
+    "hero": "布兰德",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1A23B61E1m",
+      "name": "炼狱导管无限火力流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "[全片口播+四源核验] 海斗小助手(6920播)：炼狱导管无限火力流",
+      "coreAugments": [
+        "炼狱导管"
+      ],
+      "optionalAugments": [
+        "超凡邪恶",
+        "终极唤醒",
+        "术士果汁盒"
+      ],
+      "coreItemIds": [
+        "2503",
+        "6653"
+      ],
+      "coreStageNote": "双烧持续灼烧契合减冷却机制",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "技能挂上灼烧持续缩减冷却，团战烧到多名敌人实现高频循环",
+      "whenToUse": "抽到【炼狱导管】· 双烧持续灼烧契合减冷却机制",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1A23B61E1m",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 196.2,
+      "durationSec": 197,
+      "evidenceQuotes": [
+        "[00:13] 第一种是超级无敌的的炼狱导管火南 和心事炼狱导管。 | [00:18] 拿到它之后 既能只要打中敌人挂上灼烧 就能不断缩减冷却时间。 | [00:31] 装备必须要出暗炎火炬和大面具,这两件装备能提供持续着烧,完美气和减冷却机制。",
+        "[00:30] 装备必须要出黯炎火炬和大面具，这两件装备能 提供持续灼烧，完美契合减冷却机制",
+        "[00:59] 出装推荐黯炎火炬和大面具起手，接着出放血者 的谊凭和裂隙制造者，最后补上影焰和大帽子 轻轻松松秒杀全场",
+        "[00:10] 第一种是超级无敌的的炼狱导管火男，核心是炼 狱导管",
+        "[00:39] 第二种是吃过路兵玩法，火男的被动灼烧可以无 视破绽方向触发吃过路兵这个海克斯，直接强行"
+      ],
+      "timeRange": "00:12-00:38",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "黯炎火炬",
+        "兰德里的折磨"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1A23B61E1m"
+      ]
+    }
+  },
+  {
+    "championId": "67",
+    "hero": "薇恩",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1obNz6sEfP",
+      "name": "【双刀流】高频攻击特效三环流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "[全片口播+四源核验] 海斗小助手(7119播)：高频攻击特效三环流",
+      "coreAugments": [
+        "双刀流",
+        "连拨击锤"
+      ],
+      "optionalAugments": [
+        "虚幻武器"
+      ],
+      "coreItemIds": [
+        "3124",
+        "3153",
+        "3302",
+        "6665",
+        "3072"
+      ],
+      "coreStageNote": "中后期仇恨高易被集火，不建议全出输出",
+      "situationalItemIds": [
+        "2510"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "2510",
+          "name": "黄昏与黎明",
+          "condition": "拿到虚幻武器时配合Q和E附加特效打出瞬间三环",
+          "triggerType": "augment",
+          "quote": "[03:01] 遇到虚幻武器也必须拿下，Q和E技能都能附加特效，配合黄昏与黎明一个QA就能瞬间打爆三环"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "围绕W三环真伤打高频特效，拿双刀流或连拨击锤后中后期补贾修与饮血剑提升容错",
+      "whenToUse": "抽到【双刀流 / 连拨击锤】· 中后期仇恨高易被集火，不建议全出输出",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1obNz6sEfP",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 195.4,
+      "durationSec": 196,
+      "evidenceQuotes": [
+        "[00:18] 咱们今天的第一套超爽玩法，叫做高频攻击特效三环流。 | [00:24] 核心海克斯你只要拿到双刀流，或者连拨击锤。 | [00:45] 出装方面，羊刀和破败是绝对的灵魂。",
+        "[00:49] 然后再补个界弓增加双穿",
+        "[01:18] 装备直接掏出花晓之剑，再搭配败魔和干变者费",
+        "[00:20] 核心海克斯你只要拿到双刀流一一或者连拨击",
+        "[00:29] 连拨击锤能让你一发平A触发五次攻击特效，配 合双刀流，你A一下就能直接打出好几个三环被"
+      ],
+      "timeRange": "00:18-01:08",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "鬼索的狂暴之刃",
+        "破败王者之刃",
+        "界弓",
+        "千变者贾修",
+        "饮血剑"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1obNz6sEfP"
+      ]
+    }
+  },
+  {
+    "championId": "67",
+    "hero": "薇恩",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1obNz6sEfP_b2",
+      "name": "蛋白粉奶昔花剑流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(7119播)：薇恩在海斗里绝对是T1级别的英雄",
+      "coreAugments": [
+        "蛋白粉奶昔"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "124011",
+        "2504",
+        "6665"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 手速慢不想走A时适用，全抗性肉装站桩与团队续航兼顾",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "拿到蛋白粉奶昔后转花晓之剑与抗性装，减少走A依赖并兼顾自身抗性与队友治疗",
+      "whenToUse": "抽到【蛋白粉奶昔】· 顺序不完整（前两件无口播依据） · 手速慢不想走A时适用，全抗性肉装站桩与团队续航兼顾",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1obNz6sEfP",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 195.4,
+      "durationSec": 196,
+      "evidenceQuotes": [
+        "[01:08] 如果你手速慢不想走A，那第二套蛋白粉花剑流绝对是你的福音。",
+        "[01:14] 只要你拿到了蛋白粉奶昔这个海克斯，咱们直接转变思路。",
+        "[01:19] 装备直接掏出花晓之剑，再搭配败魔和千变者贾修。",
+        "[01:24] 有蛋白粉在，你可以放心大胆的出全抗性肉桩，不仅又肉又有输出，甚至还能狂奶队友。"
+      ],
+      "timeRange": "01:08-01:36",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "花晓之剑",
+        "败魔",
+        "千变者贾修"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1obNz6sEfP"
+      ]
+    }
+  },
+  {
+    "championId": "777",
+    "hero": "永恩",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV13wbd6nEBV_b2",
+      "name": "升级无尽暴击流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(1.2万播)：永恩拿到秘术冲拳就是无敌",
+      "coreAugments": [
+        "升级：无尽之刃"
+      ],
+      "optionalAugments": [
+        "珠光护手"
+      ],
+      "coreItemIds": [
+        "3032",
+        "3031",
+        "3153",
+        "3072",
+        "3036",
+        "6333"
+      ],
+      "coreStageNote": "先出育恩塔尔荒野箭和无尽之刃，后续补破败王者之刃、饮血剑、多米尼克领主的致意、死亡之舞与振奋盔甲",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【升级：无尽之刃】· 先出育恩塔尔荒野箭和无尽之刃，后续补破败王者之刃、饮血剑、多米尼克领主的致意、死亡之舞与振奋盔甲",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV13wbd6nEBV",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 151.1,
+      "durationSec": 152,
+      "evidenceQuotes": [
+        "[00:50] 只要拿到海克斯升级无尽之刃 普通攻击附带的额外暴击伤害瞬间拉满",
+        "[01:04] 出装仙出御恩塔尔荒野箭 和无尽之刃 后面补上破败王者之刃 引血剑增加吸血续航 在搭配多米尼克领主的致意",
+        "[01:15] 死亡之舞 和振奋盔甲 不仅伤害高的离谱 一刀下去血条瞬间吸满"
+      ],
+      "timeRange": "00:43-01:20",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "育恩塔尔荒野箭",
+        "无尽之刃",
+        "破败王者之刃",
+        "饮血剑",
+        "多米尼克领主的致意",
+        "死亡之舞"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV13wbd6nEBV"
+      ]
+    }
+  },
+  {
+    "championId": "777",
+    "hero": "永恩",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV13wbd6nEBV",
+      "name": "秘术冲拳无限吹风流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "[全片口播+四源核验] 海斗小助手(1.2万播)：秘术冲拳无限吹风流",
+      "coreAugments": [
+        "秘术冲拳"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3032",
+        "123430",
+        "6333",
+        "3153",
+        "3065"
+      ],
+      "coreStageNote": "第一件必出育恩塔尔荒野箭，随后按口播衔接毁坏仪式、死亡之舞、破败王者之刃与振奋盔甲",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "利用平A和视为普攻的Q技能减冷却，将Q冷却缩减到1.33秒实现持续狂Q吹风",
+      "whenToUse": "抽到【秘术冲拳】· 第一件必出育恩塔尔荒野箭，随后按口播衔接毁坏仪式、死亡之舞、破败王者之刃与振奋盔甲",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV13wbd6nEBV",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 151.1,
+      "durationSec": 152,
+      "evidenceQuotes": [
+        "[00:14] 有秘术冲拳时 凭A能减所有技能1.25秒的冷却 | [00:23] 只要把Q技能的冷却 缩短到1.33秒 就能在场上狂Q无限吹风。 | [00:29] 出装第一件 必须出荒野箭 毁坏仪式加死物 配合无限Q 直接无限刷护盾剪伤",
+        "[00:30] 出装第一件必须出荒野箭、毁坏仪式加死物，配 合无限Q直接无限刷护盾减伤",
+        "[01:08] 出装先出育恩塔尔荒野箭和无尽之刃，后面补上 破败王者之刃、饮血剑增加吸血续航，再搭配多 米尼克领主的致意、死亡之舞和振奋盔甲，不仅 伤害高的离谱，一刀下去血条瞬间吸满",
+        "[00:00] 秘术冲拳拿下法爆 永恩在大乱斗里拿到这个海克斯到底有多离谱 吹风根本停不下来",
+        "[00:08] 先说当下最顶的SS级套路....秘术冲拳无限吹风"
+      ],
+      "timeRange": "00:09-00:42",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "育恩塔尔荒野箭",
+        "毁坏仪式",
+        "死亡之舞",
+        "破败王者之刃",
+        "振奋盔甲"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV13wbd6nEBV"
+      ]
+    }
+  },
+  {
+    "championId": "81",
+    "hero": "伊泽瑞尔",
+    "author": "海斗秘籍小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗秘籍小助手",
+    "card": {
+      "id": "bili_ext_BV1vfHe6jE7H",
+      "name": "【亮出你的剑】亮剑穿甲流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗秘籍小助手",
+      "summary": "[全片口播+四源核验] 海斗秘籍小助手(2.7万播)：亮剑穿甲流",
+      "coreAugments": [
+        "亮出你的剑",
+        "牙仙子",
+        "升级：耀光"
+      ],
+      "optionalAugments": [
+        "回归基本功",
+        "威能之追求"
+      ],
+      "coreItemIds": [
+        "3508",
+        "3004",
+        "3153",
+        "3161",
+        "3008",
+        "3036"
+      ],
+      "coreStageNote": "注意回归基本功会封印大招，威能之追求需看强化技能",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "亮剑拿属性，牙仙子叠穿透，配合咒刃用Q持续打伤害，能拉扯别硬贴脸",
+      "whenToUse": "抽到【亮出你的剑 / 牙仙子 / 升级：耀光】· 注意回归基本功会封印大招，威能之追求需看强化技能",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1vfHe6jE7H",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 188.4,
+      "durationSec": 189,
+      "evidenceQuotes": [
+        "[00:14] 先看亮出你的剑 牙仙子升级耀光 | [00:40] 备选可以看回归基本功 威能之追求和质变 | [00:53] 出装顺序 先出夺萃之镰 接魔宗破败 王者之刃 再补朔极之矛 暴食静甲 最后多米尼克领主的致意",
+        "[02:41] 出装顺序 先出夺萃之镰",
+        "[00:30] 双击的简 永久叠穿甲和法穿 把每一轮消耗都变成成长 升级药光 强化重任的伤害和回血 配合EZ的Q 持续消耗 也能补续航 被选可以看回归基本功 威能之追求和智变冷彩接 注意 回归基本功会封印大招 威能之追求",
+        "[00:00] 亮剑穿甲、无限大招、法爆飞弹",
+        "[00:09] 核心先看亮出你的剑、牙仙子、升级耀光"
+      ],
+      "timeRange": "00:10-01:09",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "夺萃之镰",
+        "魔宗",
+        "破败王者之刃",
+        "朔极之矛",
+        "暴食胫甲",
+        "多米尼克领主的致意"
+      ],
+      "creator": "海斗秘籍小助手",
+      "creators": [
+        "海斗秘籍小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "⚡ 需纯粹主义者",
+        "🦷 牙仙子"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1vfHe6jE7H"
+      ]
+    }
+  },
+  {
+    "championId": "81",
+    "hero": "伊泽瑞尔",
+    "author": "海斗秘籍小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗秘籍小助手",
+    "card": {
+      "id": "bili_ext_BV1vfHe6jE7H_b2",
+      "name": "【大法师】无限大招流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗秘籍小助手",
+      "summary": "海斗秘籍小助手(2.7万播)：海克斯大乱斗EZ怎么玩？亮剑穿甲、大招循环、法爆三套玩法",
+      "coreAugments": [
+        "大法师",
+        "缩小引擎",
+        "牙仙子"
+      ],
+      "optionalAugments": [
+        "纯粹主义者 - 术师",
+        "无限循环往复"
+      ],
+      "coreItemIds": [
+        "3003",
+        "3004",
+        "4645",
+        "3089",
+        "3118",
+        "4628"
+      ],
+      "coreStageNote": "阵亡会损失缩小引擎层数，需靠穿插技能循环冷却而非单纯站着等大招",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "释放技能后穿插基础技能循环冷却，靠参团叠缩小引擎层数并注意保命不送层数",
+      "whenToUse": "抽到【大法师 / 缩小引擎 / 牙仙子】· 阵亡会损失缩小引擎层数，需靠穿插技能循环冷却而非单纯站着等大招",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1vfHe6jE7H",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 188.4,
+      "durationSec": 189,
+      "evidenceQuotes": [
+        "[01:12] 核心看大法师搭配缩小引擎和牙仙子",
+        "[01:46] 备选可以看纯粹主义者术师和无限循环往复",
+        "[01:51] 出装顺序 先出大天使之杖 接魔宗影焰 然后补灭世者的死亡之帽残翼 最后世界专注"
+      ],
+      "timeRange": "01:10-02:06",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "大天使之杖",
+        "魔宗",
+        "影焰",
+        "灭世者的死亡之帽",
+        "残疫",
+        "视界专注"
+      ],
+      "creator": "海斗秘籍小助手",
+      "creators": [
+        "海斗秘籍小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "⚡ 需纯粹主义者",
+        "🧙 大法师体系",
+        "🦷 牙仙子"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1vfHe6jE7H"
+      ]
+    }
+  },
+  {
+    "championId": "81",
+    "hero": "伊泽瑞尔",
+    "author": "海斗秘籍小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗秘籍小助手",
+    "card": {
+      "id": "bili_ext_BV1vfHe6jE7H_b3",
+      "name": "【珠光护手】法爆飞弹流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗秘籍小助手",
+      "summary": "海斗秘籍小助手(2.7万播)：海克斯大乱斗EZ怎么玩？亮剑穿甲、大招循环、法爆三套玩法",
+      "coreAugments": [
+        "珠光护手",
+        "暴击飞弹",
+        "易损"
+      ],
+      "optionalAugments": [
+        "亮出你的剑",
+        "升级：无尽之刃",
+        "升级：耀光"
+      ],
+      "coreItemIds": [
+        "3508",
+        "3004",
+        "3031",
+        "3036",
+        "3008",
+        "2523"
+      ],
+      "coreStageNote": "E技能优先留作调整走位，切勿为贪伤害交进人群；后续按已有海克斯和装备补装",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "珠光护手让技能暴击，暴击飞弹与易损放大技能及装备效果暴击，WQ打爆发并留E保位",
+      "whenToUse": "抽到【珠光护手 / 暴击飞弹 / 易损】· E技能优先留作调整走位，切勿为贪伤害交进人群；后续按已有海克斯和装备补装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1vfHe6jE7H",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 188.4,
+      "durationSec": 189,
+      "evidenceQuotes": [
+        "[02:10] 第三套法爆流核心看珠光护手 暴击飞弹和易损",
+        "[02:36] 备选看亮出你的剑 升级无尽之刃和升级耀光",
+        "[02:43] 出装顺序 先出夺萃之镰 接魔宗 无尽之刃 再补多米尼克领主的致意暴食静甲 最后海克斯镜片C44"
+      ],
+      "timeRange": "02:07-03:01",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "夺萃之镰",
+        "魔宗",
+        "无尽之刃",
+        "多米尼克领主的致意",
+        "暴食胫甲",
+        "海克斯镜片 C44"
+      ],
+      "creator": "海斗秘籍小助手",
+      "creators": [
+        "海斗秘籍小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "⚡ 需纯粹主义者",
+        "💎 珠光法爆"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1vfHe6jE7H"
+      ]
+    }
+  },
+  {
+    "championId": "875",
+    "hero": "瑟提",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1ri3u6fE1j",
+      "name": "【钢化你心】一拳超人血攻流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "[全片口播+四源核验] 海斗小助手(1.6万播)：一拳超人血攻流",
+      "coreAugments": [
+        "钢化你心",
+        "坦克引擎"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3084",
+        "2501",
+        "3083",
+        "3065",
+        "3161"
+      ],
+      "coreStageNote": "装备首推心之钢，随后按顺序出装，最后一件二选一",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "贴脸砸出满豪意值W，一拳瞬秒满血坦克",
+      "whenToUse": "抽到【钢化你心 / 坦克引擎】· 装备首推心之钢，随后按顺序出装，最后一件二选一",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1ri3u6fE1j",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 150.2,
+      "durationSec": 151,
+      "evidenceQuotes": [
+        "[00:20] 第一种是一拳超人﹑核心海克斯你﹑一定要拿到任务刚化你心﹑再加上坦克引擎。 | [00:36] 咱们装备手推心之钢 然后出霸王血凯 | [00:40] 再补上狂徒凯甲和振奋盔甲",
+        "[00:38] 不过问题不尖 咱们装备首推心之钢，然后出霸王血铠，再补上 狂徒铠甲和振奋盔甲",
+        "[01:00] 因为珠 以咱们 出装直接锁定多米尼克领主的致意，然后再补上 无尽之刃，这俩绝对是超级核心装备，能直接提 供高额的穿透和暴击伤害，然后再出朔极之矛和 死亡之舞就行了",
+        "[00:00] 海斗腕豪瑟提怎么才能打出最离谱的伤害，是一 发满血五干真伤直接毁天灭地，还是连环抱摔实 现无限大招....今天这四种最强套路，你只要学 会其中一种，就能轻松打出全场最佳",
+        "[00:08] 海斗腕豪瑟提怎么才能打出最离谱的伤害，是一 发满血五干真伤直接毁天灭地，还是连环抱摔实 现无限大招.....今天这四种最强套路，你只要学 会其中一种，就能轻松打出全场最佳"
+      ],
+      "timeRange": "00:20-00:52",
+      "riskFlags": [],
+      "coreSlotChoices": [
+        {
+          "slotIndex": 4,
+          "primaryItemId": "3161",
+          "primaryName": "朔极之矛",
+          "altItemId": "3748",
+          "altName": "巨型九头蛇",
+          "note": "最后一件二选一"
+        }
+      ],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "心之钢",
+        "霸王血铠",
+        "狂徒铠甲",
+        "振奋盔甲",
+        "朔极之矛"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1ri3u6fE1j"
+      ]
+    }
+  },
+  {
+    "championId": "875",
+    "hero": "瑟提",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1ri3u6fE1j_b3",
+      "name": "牙仙子无限大招流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(1.6万播)：暴击穿甲流才是海斗腕豪的正确打开方式！",
+      "coreAugments": [
+        "牙仙子"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6697",
+        "6696",
+        "3008",
+        "6699",
+        "3036"
+      ],
+      "coreStageNote": "第一件裸狂妄，第二件补公理圆弧，中后期顺势出后续装备",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "配合公理圆弧被动参与击杀返还大招冷却，人群中见人就抱",
+      "whenToUse": "抽到【牙仙子】· 第一件裸狂妄，第二件补公理圆弧，中后期顺势出后续装备",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1ri3u6fE1j",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 150.2,
+      "durationSec": 151,
+      "evidenceQuotes": [
+        "[01:32] 它的核心 就是拿到牙仙子这个海克斯 直接提供高额的物理穿透",
+        "[01:38] 出装上面 咱们第一件直接裸个狂妄",
+        "[01:41] 第二件在补上宫里圆湖",
+        "[01:43] 中后棋顺势掏出暴势镜甲和电镇窝流剑 最后补格多米尼克领主的质疑"
+      ],
+      "timeRange": "01:29-02:02",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "狂妄",
+        "公理圆弧",
+        "暴食胫甲",
+        "电震涡流剑",
+        "多米尼克领主的致意"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🦷 牙仙子"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1ri3u6fE1j"
+      ]
+    }
+  },
+  {
+    "championId": "875",
+    "hero": "瑟提",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1ri3u6fE1j_b4",
+      "name": "【巨人杀手】纯粹穿甲流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(1.6万播)：暴击穿甲流才是海斗腕豪的正确打开方式！",
+      "coreAugments": [
+        "巨人杀手"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6697",
+        "6696",
+        "6333",
+        "3036",
+        "3814"
+      ],
+      "coreStageNote": "建议第一件和第二件先出狂妄搭配公理圆弧，再按顺序补装",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "打前排不刮痧，补夜之锋刃提升容错切脆皮",
+      "whenToUse": "抽到【巨人杀手】· 建议第一件和第二件先出狂妄搭配公理圆弧，再按顺序补装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1ri3u6fE1j",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 150.2,
+      "durationSec": 151,
+      "evidenceQuotes": [
+        "[02:06] 核心海克斯 直接锁定巨人杀手 打前排完全不刮杀",
+        "[02:11] 这套玩法建议第一件和第二件 先出狂妄搭配宫女圆狐",
+        "[02:16] 然后再出死亡之舞和多米尼克领主的致意",
+        "[02:20] 最后再补个夜之风刃 用来溶错 脆皮简直不要太简单"
+      ],
+      "timeRange": "02:03-02:24",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "狂妄",
+        "公理圆弧",
+        "死亡之舞",
+        "多米尼克领主的致意",
+        "夜之锋刃"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1ri3u6fE1j"
+      ]
+    }
+  },
+  {
+    "championId": "875",
+    "hero": "瑟提",
+    "author": "海斗小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗小助手",
+    "card": {
+      "id": "bili_ext_BV1ri3u6fE1j_b2",
+      "name": "【珠光护手】法爆爆穿黑科技流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗小助手",
+      "summary": "海斗小助手(1.6万播)：暴击穿甲流才是海斗腕豪的正确打开方式！",
+      "coreAugments": [
+        "珠光护手"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3036",
+        "3031",
+        "3161",
+        "6333"
+      ],
+      "coreStageNote": "拿到珠光护手开启，按口播顺序出装",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "W技能和大招吃满法术暴击增幅，一二连招融化对手",
+      "whenToUse": "抽到【珠光护手】· 拿到珠光护手开启，按口播顺序出装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1ri3u6fE1j",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 150.2,
+      "durationSec": 151,
+      "evidenceQuotes": [
+        "[00:56] 宝宝穿流 只有你拿到了珠光护手,就能开启这一套黑科技",
+        "[01:02] 因为珠光护手能让你的技能打出暴击,所以咱们出装直接锁定多米尼克灵主的质疑,然后再补上无尽之刃",
+        "[01:11] 这俩绝对是超级核心装备,能直接提供高额的穿透和暴击伤害,然后再出朔极之矛和死亡之舞就行了"
+      ],
+      "timeRange": "00:53-01:28",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "多米尼克领主的致意",
+        "无尽之刃",
+        "朔极之矛",
+        "死亡之舞"
+      ],
+      "creator": "海斗小助手",
+      "creators": [
+        "海斗小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "💎 珠光法爆"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1ri3u6fE1j"
+      ]
+    }
+  },
+  {
+    "championId": "901",
+    "hero": "斯莫德",
+    "author": "海斗秘籍小助手",
+    "fans": null,
+    "status": "batch_helper_blocked",
+    "retryable": false,
+    "reason": "批产营销号拦截: 海斗秘籍小助手",
+    "card": {
+      "id": "bili_ext_BV1izWL6NEzs",
+      "name": "【叠角龙】夺萃朔极暴击叠层流",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗秘籍小助手",
+      "summary": "[全片口播+四源核验] 海斗秘籍小助手(2.0万播)：夺萃朔极暴击叠层流",
+      "coreAugments": [
+        "叠角龙"
+      ],
+      "optionalAugments": [
+        "虹吸",
+        "易损",
+        "升级：无尽之刃",
+        "小蜜蜂！！！",
+        "更万用的瞄准镜",
+        "缩小引擎",
+        "珠光护手",
+        "无限循环往复",
+        "大腕",
+        "回归基本功"
+      ],
+      "coreItemIds": [
+        "3508",
+        "3161",
+        "3031"
+      ],
+      "coreStageNote": "第一件必出夺萃之镰，第二件看情况出朔极之矛或无尽之刃，三件套按敌方护甲调整；未提鞋子或出门装",
+      "situationalItemIds": [
+        "3036",
+        "3033"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3036",
+          "name": "多米尼克领主的致意",
+          "condition": "对面前排已经开始堆护甲时走夺萃之镰+无尽之刃+多米尼克领主的致意三件套(换朔极之矛)",
+          "triggerType": "enemy",
+          "replaceItem": "朔极之矛",
+          "quote": "[02:56] 对面前牌已经开始堆甲 就走西兰刀 无尽之刃 多米尼克领主的质疑"
+        },
+        {
+          "itemId": "3033",
+          "name": "凡性的提醒",
+          "condition": "队里缺重伤时把穿甲装替换为凡性的提醒(换多米尼克领主的致意)",
+          "triggerType": "enemy",
+          "replaceItem": "多米尼克领主的致意",
+          "quote": "[03:01] 对理缺重伤 那个穿甲未换繁兴的提醒"
+        }
+      ],
+      "skillOrder": "主Q副W",
+      "skillTip": "留E躲雪球与保命拉开，别当进场技能交，25层/125层/225层分别强化群伤、身后溅射与最大生命值真伤斩杀",
+      "whenToUse": "抽到【叠角龙】· 第一件必出夺萃之镰，第二件看情况出朔极之矛或无尽之刃，三件套按敌方护甲调整；未提鞋子或出门装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1izWL6NEzs",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 195.8,
+      "durationSec": 196,
+      "evidenceQuotes": [
+        "[01:27] 开局刷到 我会优先哪 拿了以后 原本别一层的地方能叠两层 | [02:05] 想让一口Q更疼 我更喜欢珠光护手 | [02:17] 想多打几轮技能 就看无限循环往复",
+        "[00:55] 平时 主Q负W 一留着夺血球和突进",
+        "[00:56] 平时主Q副WE留着躲雪球和突进开团",
+        "[02:27] 第一件我一般出夺萃之镰",
+        "[02:45] 拿到珠光 想了一口的伤害早点起来 就先做无尽之刃 三件套要怎么搭"
+      ],
+      "timeRange": "01:26-03:14",
+      "riskFlags": [],
+      "coreSlotChoices": [
+        {
+          "slotIndex": 1,
+          "primaryItemId": "3161",
+          "primaryName": "朔极之矛",
+          "altItemId": "3031",
+          "altName": "无尽之刃",
+          "note": "第二件视局势/是否拿珠光护手选择"
+        }
+      ],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "夺萃之镰",
+        "朔极之矛",
+        "无尽之刃"
+      ],
+      "creator": "海斗秘籍小助手",
+      "creators": [
+        "海斗秘籍小助手"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1izWL6NEzs"
+      ]
+    }
+  }
+]

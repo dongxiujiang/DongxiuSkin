@@ -1,0 +1,30 @@
+{
+  "frozen_commit": "c7427b1",
+  "seed": 2026122210,
+  "pool_size": 52,
+  "excluded_tuned": [
+    "BV16typztEey",
+    "BV1A8ty6zEtm",
+    "BV1LgJK6bE4S",
+    "BV1QJUYzEEgJ",
+    "BV1Wya369Eww",
+    "BV1bbygzuEyR",
+    "BV1ga1az6ELj",
+    "BV1mRHy6fE8C",
+    "BV1r8xt62E8h",
+    "BV1y9CvzNELF"
+  ],
+  "sampled_bvids": [
+    "BV1dkpn6CEwX",
+    "BV1XCak6REWU",
+    "BV1Sgnb6DEQr",
+    "BV1sLRnBNE3r",
+    "BV1CbTv6dEoq",
+    "BV1pqY16nEJ6",
+    "BV1uiPKzoE7y",
+    "BV1nbgb6GEbd",
+    "BV15VLo6REV8",
+    "BV1gUnf6TE3Q"
+  ],
+  "drawn_at": "2026-12-22 21:24:49"
+}

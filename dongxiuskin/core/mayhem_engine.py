@@ -1097,7 +1097,29 @@ class DongxiuSkinMayhemEngine:
             )
 
         # 0) 优先载入抖音/B站与社区真实爆火黑科技库 (trending_playstyles.json，防上游覆盖)
-        for combo in (self.store.trending_playstyles.get(cid) or []):
+        # 同时支持跨英雄通用定位流派（如 role:enchanter 软辅通用流派，选到任意奶盾软辅自动浮现）
+        _ENCHANTER_CIDS = frozenset({
+            "16", "117", "37", "40", "267", "902", "147", "43", "350",
+            "44", "427", "888", "25", "99", "432", "143", "497", "26", "61",
+        })
+        _trending_combos: list[dict[str, Any]] = list(self.store.trending_playstyles.get(cid) or [])
+        _seen_tids = {str(c.get("id") or "") for c in _trending_combos if c.get("id")}
+        _role_keys: list[str] = []
+        if cid in _ENCHANTER_CIDS:
+            _role_keys.append("role:enchanter")
+        _champ_roles = [str(r).lower() for r in ((self.store.champions.get(cid) or {}).get("roles") or [])]
+        if "support" in _champ_roles:
+            _role_keys.append("role:support")
+        for _rk in _role_keys:
+            for _rc in (self.store.trending_playstyles.get(_rk) or []):
+                _rid = str(_rc.get("id") or "")
+                if _rid and _rid in _seen_tids:
+                    continue
+                if _rid:
+                    _seen_tids.add(_rid)
+                _trending_combos.append(_rc)
+
+        for combo in _trending_combos:
             c_id = str(combo.get("id") or f"trending_{len(styles)}")
             c_name = str(combo.get("name") or "抖音·B站热门")
             platform = str(combo.get("platform") or "抖音·B站热门")

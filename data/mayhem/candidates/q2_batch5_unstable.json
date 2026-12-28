@@ -1,0 +1,107 @@
+[
+  {
+    "cid": "222",
+    "hero": "金克丝",
+    "video_id": "BV1y4sG6zE2w",
+    "author": "太农712",
+    "title": "无线r金克丝，全屏导弹怕不怕",
+    "source_url": "https://www.bilibili.com/video/BV1y4sG6zE2w",
+    "reason": "卡#1固定装备集合不一致",
+    "diff": {
+      "run1_count": 1,
+      "run2_count": 1,
+      "mismatches": [
+        {
+          "cardIndex": 0,
+          "field": "coreItems",
+          "run1": [
+            "狂妄",
+            "公理圆弧",
+            "多米尼克领主的致意",
+            "无尽之刃",
+            "猎魔人弩箭"
+          ],
+          "run2": [
+            "狂妄",
+            "公理圆弧",
+            "多米尼克领主的致意",
+            "无尽之刃"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cid": "875",
+    "hero": "瑟提",
+    "video_id": "BV1gUnf6TE3Q",
+    "author": "太农712",
+    "title": "针插垫就是爆穿腕豪的答案！",
+    "source_url": "https://www.bilibili.com/video/BV1gUnf6TE3Q",
+    "reason": "存在空提取结果 (run1=0, run2=1)",
+    "diff": {
+      "run1_count": 0,
+      "run2_count": 1,
+      "mismatches": []
+    }
+  },
+  {
+    "cid": "875",
+    "hero": "瑟提",
+    "video_id": "BV1aBp26VE4w",
+    "author": "太农712",
+    "title": "无限EW腕豪就算了，还有一个贪欲束缚？？",
+    "source_url": "https://www.bilibili.com/video/BV1aBp26VE4w",
+    "reason": "卡#1固定装备集合不一致；卡#1必需符文不一致",
+    "diff": {
+      "run1_count": 1,
+      "run2_count": 1,
+      "mismatches": [
+        {
+          "cardIndex": 0,
+          "field": "coreItems",
+          "run1": [
+            "狂妄",
+            "朔极之矛",
+            "霸王血铠",
+            "无穷饥渴",
+            "黑色切割者"
+          ],
+          "run2": [
+            "狂妄",
+            "朔极之矛",
+            "霸王血铠",
+            "无穷饥渴",
+            "斯特拉克的挑战护手",
+            "黑色切割者"
+          ]
+        },
+        {
+          "cardIndex": 0,
+          "field": "coreAugments",
+          "run1": [
+            "贪欲束缚"
+          ],
+          "run2": [
+            "大法师",
+            "贪欲束缚"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cid": "51",
+    "hero": "凯特琳",
+    "video_id": "BV12vWG6gEY9",
+    "author": "太农712",
+    "title": "大腕女警的核心是爆头，成数倍增加的伤害",
+    "source_url": "https://www.bilibili.com/video/BV12vWG6gEY9",
+    "reason": "存在空提取结果 (run1=1, run2=0)",
+    "diff": {
+      "run1_count": 1,
+      "run2_count": 0,
+      "mismatches": []
+    }
+  }
+]

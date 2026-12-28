@@ -1,0 +1,1311 @@
+[
+  {
+    "championId": "110",
+    "hero": "韦鲁斯",
+    "author": "抖音主播",
+    "fans": null,
+    "status": "author_missing",
+    "retryable": true,
+    "reason": "作者信息缺失/未抓到",
+    "card": {
+      "id": "dy_ext_7719734715858554131",
+      "name": "【大力】核弹穿刺AD流",
+      "platform": "抖音实证",
+      "hotTag": "🎵 抖音主播",
+      "summary": "[全片口播+四源核验] 抖音视频实证：核弹穿刺AD流",
+      "coreAugments": [
+        "大力",
+        "牙仙子",
+        "珠光护手",
+        "单曲红人"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3031",
+        "3036",
+        "2517"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据；口播提“无穷即”=无穷饥渴，“红青雨”=多米尼克领主的致意，“巨杀”=巨人杀手，HUD辅证出现“多米尼克领主的致意”）",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "依靠高额AD加成Q技能配合技能暴击、技能急速转增伤与双穿实现一箭秒杀",
+      "whenToUse": "抽到【大力 / 牙仙子 / 珠光护手】· 顺序不完整（前两件无口播依据；口播提“无穷即”=无穷饥渴，“红青雨”=多米尼克领主的致意，“巨杀”=巨人杀手，HUD辅证出现“多米尼克领主的致意”）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7719734715858554131",
+      "transcriptSource": "asr+ocr+hud+llm",
+      "transcribedDurationSec": 188.6,
+      "durationSec": 0,
+      "evidenceQuotes": [
+        "[00:12] 而维鲁斯卡全相对干净 遇到这几个海克斯一定要爽完一把AD流 | [00:16] 简直比AD流还暴力 铃色开局来了大力 | [00:19] 直接拿 七级又来了牙仙子 维鲁斯Q有153%高额攻击力加成",
+        "[00:29] 并且Q技能cd快 这让我们前期能平凡打牙 并且我们是混上英雄 所以牙仙子提供的误穿法穿都不会浪费",
+        "[01:19] 再做出无穷即可增加极速 极速再通过单曲红人增加伤害 并且后续断体极速也能通过单曲红人增加",
+        "对局底部HUD实穿识别：多米尼克领主的致意",
+        "[00:13] 银色开局来了大力直接拿 升级+3"
+      ],
+      "timeRange": "00:00-03:00",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "无尽之刃",
+        "多米尼克领主的致意",
+        "无穷饥渴"
+      ],
+      "creator": "抖音主播",
+      "creators": [
+        "抖音主播"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🦷 牙仙子",
+        "💎 珠光法爆"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7719734715858554131"
+      ]
+    }
+  },
+  {
+    "championId": "119",
+    "hero": "德莱文",
+    "author": "抖音主播",
+    "fans": null,
+    "status": "author_missing",
+    "retryable": true,
+    "reason": "作者信息缺失/未抓到",
+    "card": {
+      "id": "dy_ext_7702089340050465636_b2",
+      "name": "珠光手镯大招秒杀流（抖音主播）",
+      "platform": "抖音实证",
+      "hotTag": "🎵 抖音主播",
+      "summary": "UP主(视频实证)：",
+      "coreAugments": [
+        "珠光护手",
+        "珠光手镯"
+      ],
+      "optionalAugments": [
+        "牙仙子",
+        "旋转至胜",
+        "大力"
+      ],
+      "coreItemIds": [
+        "6697",
+        "6676",
+        "6696",
+        "3031",
+        "3036",
+        "2517"
+      ],
+      "coreStageNote": "口播“攻力圆弧”对应白名单公理圆弧，“无穷”为无穷饥渴；熟练度不够可拿火狐凑数",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "R技能丢得准即可，配合公理圆弧减大招CD打出高额爆发",
+      "whenToUse": "抽到【珠光护手 / 珠光手镯】· 口播“攻力圆弧”对应白名单公理圆弧，“无穷”为无穷饥渴；熟练度不够可拿火狐凑数",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7702089340050465636",
+      "transcriptSource": "asr+ocr+llm",
+      "transcribedDurationSec": 95.6,
+      "durationSec": 0,
+      "evidenceQuotes": [
+        "[00:44] 第二套玩法 珠光手镯大招秒杀流",
+        "[00:47] 核心海克斯 珠光护手 珠光手镯",
+        "[01:00] 其他海克斯推荐 巨杀 牙仙子 游史友中 升级武技 旋转之盛 大力",
+        "[01:11] 装备推荐 狂妄 收集者 攻力圆弧 无尽 大穿 无穷即可",
+        "[01:15] 配合攻力圆弧的大招CD减少 成型就是最强丢丢怪"
+      ],
+      "timeRange": "00:44-01:33",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "狂妄",
+        "收集者",
+        "公理圆弧",
+        "无尽之刃",
+        "多米尼克领主的致意",
+        "无穷饥渴"
+      ],
+      "creator": "抖音主播",
+      "creators": [
+        "抖音主播"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "💎 珠光法爆"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7702089340050465636"
+      ]
+    }
+  },
+  {
+    "championId": "119",
+    "hero": "德莱文",
+    "author": "抖音主播",
+    "fans": null,
+    "status": "author_missing",
+    "retryable": true,
+    "reason": "作者信息缺失/未抓到",
+    "card": {
+      "id": "dy_ext_7715092799989900010",
+      "name": "【珠光护手】大招秒人流",
+      "platform": "抖音实证",
+      "hotTag": "🎵 抖音主播",
+      "summary": "[全片口播+四源核验] 抖音视频实证：大招秒人流",
+      "coreAugments": [
+        "珠光护手",
+        "珠光手镯"
+      ],
+      "optionalAugments": [
+        "大腕",
+        "牙仙子",
+        "奥术公理",
+        "旋转至胜",
+        "升级：收集者"
+      ],
+      "coreItemIds": [
+        "6676",
+        "3031",
+        "3036",
+        "6696",
+        "2512",
+        "2517"
+      ],
+      "coreStageNote": "严格按口播推荐顺序排列6件成装，大腕加双珠光配合该套出装可大幅提升大招伤害",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "依靠高额额外攻击力加成配合双珠光打出超高大招伤害",
+      "whenToUse": "抽到【珠光护手 / 珠光手镯】· 严格按口播推荐顺序排列6件成装，大腕加双珠光配合该套出装可大幅提升大招伤害",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7715092799989900010",
+      "transcriptSource": "asr+ocr+llm",
+      "transcribedDurationSec": 98.8,
+      "durationSec": 0,
+      "evidenceQuotes": [
+        "[00:15] 第一套玩法就是大招秒人流。 | [00:21] 配合双珠光一个R技能可以打5000点伤害非常夸张。 | [00:25] 海克斯推荐 珠光护手 大腕 登峰造极镜 珠光手镯 牙仙子 暴术公里 旋转之圣 大力 升级收集者",
+        "[01:04] 装备选择：收集者、无尽、大穿、C44、绿又、无穷饥渴",
+        "[01:07] 装备选择 收集者 五进 大穿 C44 绿叉 无穷机壳",
+        "[00:26] 牙仙子 珠光手镯 奥术公理 旋转至胜 奥数公里、旋转致胜、大力 升级收集者",
+        "[00:21] 配合双珠光一个R技能可以打5000点伤害非常夸张"
+      ],
+      "timeRange": "00:15-00:44",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "无尽之刃",
+        "多米尼克领主的致意",
+        "公理圆弧",
+        "猎魔人弩箭",
+        "无穷饥渴"
+      ],
+      "creator": "抖音主播",
+      "creators": [
+        "抖音主播"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "💎 珠光法爆"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7715092799989900010"
+      ]
+    }
+  },
+  {
+    "championId": "145",
+    "hero": "卡莎",
+    "author": "抖音主播",
+    "fans": null,
+    "status": "author_missing",
+    "retryable": true,
+    "reason": "作者信息缺失/未抓到",
+    "card": {
+      "id": "dy_ext_7715765996719708530",
+      "name": "小蜜蜂电刀魔宗流",
+      "platform": "抖音实证",
+      "hotTag": "🎵 抖音主播",
+      "summary": "[全片口播+四源核验] 抖音视频实证：小蜜蜂电刀魔宗流",
+      "coreAugments": [
+        "小蜜蜂！！！"
+      ],
+      "optionalAugments": [
+        "虚幻武器"
+      ],
+      "coreItemIds": [
+        "4645",
+        "3087",
+        "3004"
+      ],
+      "coreStageNote": "核心三件套按口播顺序排列，后续纯叠法强与技能急速，魔宗同时提供W与蜂巢额外攻击力加成并可进化Q技能",
+      "situationalItemIds": [
+        "2510",
+        "3135"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "2510",
+          "name": "黄昏与黎明",
+          "condition": "拿到虚幻武器后补出黄昏与黎明",
+          "triggerType": "augment",
+          "quote": "[00:27] 幻造只有虚幻武器 你就可以补过黄昏与黎鸣"
+        },
+        {
+          "itemId": "3135",
+          "name": "虚空之杖",
+          "condition": "核心三件套后纯叠法强和CD时补出法穿装备",
+          "triggerType": "stage",
+          "quote": "[00:30] 其他的纯别法墙和CD [00:32] 一个W脆皮也能直接美掉"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "小蜜蜂配合电刀连锁闪电挂满被动层数，魔宗补足AD并进化Q，后续叠法强与CD靠W秒脆皮",
+      "whenToUse": "抽到【小蜜蜂！！！】· 核心三件套按口播顺序排列，后续纯叠法强与技能急速，魔宗同时提供W与蜂巢额外攻击力加成并可进化Q技能",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7715765996719708530",
+      "transcriptSource": "asr+ocr+icon+llm",
+      "transcribedDurationSec": 55.9,
+      "durationSec": 0,
+      "evidenceQuotes": [
+        "[00:13] 所以电刀是必不可少的 | [00:15] 电刀的连锁闪电给最多七个刺激目标再挂一次攻击特效 | [00:21] 出装核心三件套、影验、电刀、膜踪",
+        "[00:21] 出装核心三件套、影验、电刀、膜踪",
+        "[00:39] 魔宗的攻击力一处喂W、一处喂",
+        "画面装备贴图识别：黄昏与黎明 + 虚空之杖",
+        "[00:13] 这样的话只要被小蜜蜂电到的"
+      ],
+      "timeRange": "00:00-00:53",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "影焰",
+        "斯塔缇克电刃",
+        "魔宗"
+      ],
+      "creator": "抖音主播",
+      "creators": [
+        "抖音主播"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7715765996719708530"
+      ]
+    }
+  },
+  {
+    "championId": "145",
+    "hero": "卡莎",
+    "author": "抖音主播",
+    "fans": null,
+    "status": "author_missing",
+    "retryable": true,
+    "reason": "作者信息缺失/未抓到",
+    "card": {
+      "id": "dy_ext_7713815557749246586",
+      "name": "小蜜蜂电刀流卡莎",
+      "platform": "抖音实证",
+      "hotTag": "🎵 抖音主播",
+      "summary": "[全片口播+四源核验] 抖音视频实证：小蜜蜂电刀流卡莎",
+      "coreAugments": [
+        "小蜜蜂！！！"
+      ],
+      "optionalAugments": [
+        "虚幻武器"
+      ],
+      "coreItemIds": [
+        "3087"
+      ],
+      "coreStageNote": "顺序不完整（仅明确电刀及虚幻武器换装，其余成装顺序无完整报序）",
+      "situationalItemIds": [
+        "3115"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3115",
+          "name": "纳什之牙",
+          "condition": "拿到虚幻武器时将电刀换为纳什之牙(换斯塔缇克电刃)",
+          "triggerType": "augment",
+          "replaceItem": "斯塔缇克电刃",
+          "quote": "[00:26] 实测这套伤害最高 并且E能进化保命 虚幻武器玩法是电刀换黄香"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "利用小蜜蜂触发特效快速叠满被动层数，兼顾W加成与Q、E技能进化",
+      "whenToUse": "抽到【小蜜蜂！！！】· 顺序不完整（仅明确电刀及虚幻武器换装，其余成装顺序无完整报序）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7713815557749246586",
+      "transcriptSource": "asr+ocr+icon+llm",
+      "transcribedDurationSec": 38.3,
+      "durationSec": 0,
+      "evidenceQuotes": [
+        "[00:05] 古兔啊 兄弟 你看小蜜蜂建设的敌军 全都是四层电僵 | [00:15] 哎 你看这件装备 当小蜜蜂出发时 它能为制作七名的人 再施压一丝攻击特要 | [00:26] 实测这套伤害最高 并且E能进化保命 虚幻武器玩法是电刀换黄香",
+        "[00:26] 实测这套伤害最高 并且E能进化保命 虚幻武器玩法是电刀换黄香",
+        "画面装备贴图识别：纳什之牙",
+        "[00:00] 不是你小蜜蜂卡沙 海处折腾装备呢"
+      ],
+      "timeRange": "00:00-00:37",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "斯塔缇克电刃"
+      ],
+      "creator": "抖音主播",
+      "creators": [
+        "抖音主播"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7713815557749246586"
+      ]
+    }
+  },
+  {
+    "championId": "145",
+    "hero": "卡莎",
+    "author": "抖音主播",
+    "fans": null,
+    "status": "author_missing",
+    "retryable": true,
+    "reason": "作者信息缺失/未抓到",
+    "card": {
+      "id": "dy_ext_7715293876428690618",
+      "name": "小蜜蜂连锁电枪魔宗流",
+      "platform": "抖音实证",
+      "hotTag": "🎵 抖音主播",
+      "summary": "[全片口播+四源核验] 抖音视频实证：小蜜蜂连锁电枪魔宗流",
+      "coreAugments": [
+        "小蜜蜂！！！"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3004"
+      ],
+      "coreStageNote": "顺序不完整（仅明确提及魔宗必出，其余未明确先后顺序）",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "配合小蜜蜂效果W命中目标后，可让附近敌方目标叠满被动电枪伤害，魔宗可助力Q与W进化并兼顾追击或打宝。",
+      "whenToUse": "抽到【小蜜蜂！！！】· 顺序不完整（仅明确提及魔宗必出，其余未明确先后顺序）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7715293876428690618",
+      "transcriptSource": "asr+ocr+llm",
+      "transcribedDurationSec": 41.8,
+      "durationSec": 0,
+      "evidenceQuotes": [
+        "[00:15] 错了 小蜜蜂的卡沙一定要出这件装备 | [00:17] 它可以给最多7个目标挂上供应特效 | [00:20] 加上小蜜蜂的44公斤特效W只要达到人",
+        "[00:32] 所以魔宗是必出的",
+        "[00:00] 不是 你小蜜蜂的卡沙 这出的啥装备呀",
+        "[00:11] 这我没记错的话 小蜜蜂就44公斤特效吧"
+      ],
+      "timeRange": "00:00-00:40",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "魔宗"
+      ],
+      "creator": "抖音主播",
+      "creators": [
+        "抖音主播"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7715293876428690618"
+      ]
+    }
+  },
+  {
+    "championId": "21",
+    "hero": "厄运小姐",
+    "author": "抖音主播",
+    "fans": null,
+    "status": "author_missing",
+    "retryable": true,
+    "reason": "作者信息缺失/未抓到",
+    "card": {
+      "id": "dy_ext_7721278986870339685",
+      "name": "纯粹主义者AP流",
+      "platform": "抖音实证",
+      "hotTag": "🎵 抖音主播",
+      "summary": "[全片口播+四源核验] 抖音视频实证：纯粹主义者AP流",
+      "coreAugments": [
+        "纯粹主义者 - 术师",
+        "珠光护手"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3115",
+        "3100"
+      ],
+      "coreStageNote": "顺序不完整（仅明确提及纳什之牙、巫妖之祸及珠光护手必出，未说明第1/第2件先后顺序；反例提醒勿出瑞莱的冰晶节杖）",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "利用纯粹主义者 - 术师将攻速转化为技能急速并搭配珠光护手叠高技能急速，厄运小姐自身已有40%减速无需再出瑞莱的冰晶节杖",
+      "whenToUse": "抽到【纯粹主义者 - 术师 / 珠光护手】· 顺序不完整（仅明确提及纳什之牙、巫妖之祸及珠光护手必出，未说明第1/第2件先后顺序；反例提醒勿出瑞莱的冰晶节杖）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7721278986870339685",
+      "transcriptSource": "asr+ocr+llm",
+      "transcribedDurationSec": 50.2,
+      "durationSec": 0,
+      "evidenceQuotes": [
+        "[00:06] 错了兄弟,纯粹主义者的女枪一定要出这套装备。 | [00:09] 其中,纳什不仅自带15的技能急速,所提供的50%攻速可以通过纯粹主义者转为32.5的技能急速。 | [00:17] 收益非常高,然后是巫妖,自带10点的技能急速,放完技能后所提供的50%攻速,也可以通过纯粹主义者转号为32.5的技能cd。",
+        "[00:09] 其中,纳什不仅自带15的技能急速,所提供的50%攻速可以通过纯粹主义者转为32.5的技能急速",
+        "[00:17] 收益非常高,然后是巫妖,自带10点的技能急速,放完技能后所提供的50%攻速,也可以通过纯粹主义者转号为32.5的技能cd",
+        "[00:00] 不是兄弟,你纯粹主义者的女枪怎么还出这套装备啊",
+        "[00:06] 错了兄弟,纯粹主义者的女枪一定要出这套装备"
+      ],
+      "timeRange": "00:00-00:48",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "纳什之牙",
+        "巫妖之祸"
+      ],
+      "creator": "抖音主播",
+      "creators": [
+        "抖音主播"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "⚡ 需纯粹主义者 - 术师",
+        "💎 珠光法爆"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7721278986870339685"
+      ]
+    }
+  },
+  {
+    "championId": "30",
+    "hero": "卡尔萨斯",
+    "author": "抖音主播",
+    "fans": null,
+    "status": "author_missing",
+    "retryable": true,
+    "reason": "作者信息缺失/未抓到",
+    "card": {
+      "id": "dy_ext_7687246009801965558",
+      "name": "【纯粹主义者 - 术师】无限大招居家办公死歌",
+      "platform": "抖音实证",
+      "hotTag": "🎵 抖音主播",
+      "summary": "[全片口播+四源核验] 抖音视频实证：无限大招居家办公死歌",
+      "coreAugments": [
+        "纯粹主义者 - 术师"
+      ],
+      "optionalAugments": [
+        "作弊：我能回城！",
+        "尤里卡",
+        "无限循环往复",
+        "大法师",
+        "科学狂人",
+        "超凡邪恶",
+        "循环往复"
+      ],
+      "coreItemIds": [
+        "2503",
+        "6653",
+        "4645",
+        "3089",
+        "3135",
+        "4628"
+      ],
+      "coreStageNote": "配合海克斯可大幅压低大招CD，后续找急速或超凡邪恶进一步缩短冷却",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "前期合理阵亡蹭助攻与补兵经济，清兵线守塔并利用高频大招压制",
+      "whenToUse": "抽到【纯粹主义者 - 术师】· 配合海克斯可大幅压低大招CD，后续找急速或超凡邪恶进一步缩短冷却",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7687246009801965558",
+      "transcriptSource": "asr+ocr+llm",
+      "transcribedDurationSec": 88.2,
+      "durationSec": 0,
+      "evidenceQuotes": [
+        "[00:00] 这是海斗中每个死鸽玩家的梦想﹑无限大招居家办公死鸽﹑这套玩法是最简单也是最容易成型的﹑死鸽而技能的极限CD是10.7秒﹑核心海克斯一定要有纯粹主义者树施这个海克斯﹑没有树施的情况下﹑哪怕500技能急速大招也要20多秒﹑彩色海克斯选择﹑有离卡﹑无限循环往复﹑大招工具人﹑大法师﹑科学狂人﹑金色海克斯选择﹑超",
+        "[00:30] 加速士 装备建议这么做 火剧 面具 领验 帽子 法穿 世界专注",
+        "[00:26] 灭世者的死亡之帽 虚空之杖 火炬、面具、影焰、帽子、法穿、世界专著",
+        "[00:13] 彩色海克斯选择：尤里卡、无限循环往复、大招工具人 大法师、科学狂人",
+        "[00:39] 大法师 纯粹主义者－术师 大法师+术士主装备选择这么出"
+      ],
+      "timeRange": "00:00-00:43",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "黯炎火炬",
+        "兰德里的折磨",
+        "影焰",
+        "灭世者的死亡之帽",
+        "虚空之杖",
+        "视界专注"
+      ],
+      "creator": "抖音主播",
+      "creators": [
+        "抖音主播"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "⚡ 需纯粹主义者 - 术师"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7687246009801965558"
+      ]
+    }
+  },
+  {
+    "championId": "30",
+    "hero": "卡尔萨斯",
+    "author": "抖音主播",
+    "fans": null,
+    "status": "author_missing",
+    "retryable": true,
+    "reason": "作者信息缺失/未抓到",
+    "card": {
+      "id": "dy_ext_7687246009801965558_b2",
+      "name": "大法师术士极限CD流",
+      "platform": "抖音实证",
+      "hotTag": "🎵 抖音主播",
+      "summary": "UP主(视频实证)：",
+      "coreAugments": [
+        "大法师",
+        "纯粹主义者 - 术师"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3118",
+        "4645",
+        "3100",
+        "3115",
+        "3089",
+        "3135"
+      ],
+      "coreStageNote": "技能急速高、极限大招CD更短但前期伤害偏低，成型后可替换部分装备补输出，大后期找攻速与急速",
+      "situationalItemIds": [
+        "6653",
+        "2503"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "6653",
+          "name": "兰德里的折磨",
+          "condition": "成型后补伤害替换(换纳什之牙)",
+          "triggerType": "stage",
+          "replaceItem": "纳什之牙",
+          "quote": "[00:59] 成型后 可以把纳什和乌妖换成面具和火具来补书出"
+        },
+        {
+          "itemId": "2503",
+          "name": "黯炎火炬",
+          "condition": "成型后补伤害替换(换巫妖之祸)",
+          "triggerType": "stage",
+          "replaceItem": "巫妖之祸",
+          "quote": "[00:59] 成型后 可以把纳什和乌妖换成面具和火具来补书出"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "高急速下频繁使用W与R技能，前期积极进场阵亡蹭助攻与线补发育",
+      "whenToUse": "抽到【大法师 / 纯粹主义者 - 术师】· 技能急速高、极限大招CD更短但前期伤害偏低，成型后可替换部分装备补输出，大后期找攻速与急速",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7687246009801965558",
+      "transcriptSource": "asr+ocr+llm",
+      "transcribedDurationSec": 88.2,
+      "durationSec": 0,
+      "evidenceQuotes": [
+        "[00:44] 大法师 加速士主 装备选择这么出",
+        "[00:46] 残异 影验 乌妖 纳什 帽子 法穿 技能急速达到280点",
+        "[00:51] W技能和R技能就可以胡耍了",
+        "[00:53] 这套玩法更极限一点 可以做到无限大招",
+        "[00:56] 但是伤害欠缺 大后期可以断体找攻速和急速"
+      ],
+      "timeRange": "00:44-01:24",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "残疫",
+        "影焰",
+        "巫妖之祸",
+        "纳什之牙",
+        "灭世者的死亡之帽",
+        "虚空之杖"
+      ],
+      "creator": "抖音主播",
+      "creators": [
+        "抖音主播"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "⚡ 需纯粹主义者 - 术师",
+        "🧙 大法师体系"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7687246009801965558"
+      ]
+    }
+  },
+  {
+    "championId": "51",
+    "hero": "凯特琳",
+    "author": "抖音主播",
+    "fans": null,
+    "status": "author_missing",
+    "retryable": true,
+    "reason": "作者信息缺失/未抓到",
+    "card": {
+      "id": "dy_ext_7721280899202977060",
+      "name": "【珠光护手】大招核弹流",
+      "platform": "抖音实证",
+      "hotTag": "🎵 抖音主播",
+      "summary": "[全片口播+四源核验] 抖音视频实证：大招核弹流",
+      "coreAugments": [
+        "珠光护手",
+        "珠光手镯"
+      ],
+      "optionalAugments": [
+        "大力",
+        "升级：无尽之刃",
+        "大腕",
+        "玻璃大炮",
+        "终极刷新"
+      ],
+      "coreItemIds": [
+        "6676",
+        "3031",
+        "3036",
+        "6696"
+      ],
+      "coreStageNote": "三件暴击穿甲装配合珠光手镯凑齐100%暴击率，后续补冷却与爆发装备",
+      "situationalItemIds": [
+        "3046",
+        "6697"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3046",
+          "name": "幻影之舞",
+          "condition": "拿到冷彩海克斯大腕（将75%攻速转化为暴击伤害）后可出绿叉",
+          "triggerType": "augment",
+          "quote": "[00:47] 它还能将75%的攻速转化为暴击伤害 [00:50] 所以拿到大万之后 [00:54] 多打几枪 你出绿茶是为了让这一枪打得更疼"
+        },
+        {
+          "itemId": "6697",
+          "name": "狂妄",
+          "condition": "没拿到大腕时继续走暴击穿甲路线，后续补上狂妄",
+          "triggerType": "augment",
+          "quote": "[00:57] 如果没拿到大万 就继续走暴击穿甲路线 后续补上狂妄"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "超远距离大招点名脆皮，尽量锁定走位脱节的脆皮，避免被高血量前排挡枪。",
+      "whenToUse": "抽到【珠光护手 / 珠光手镯】· 三件暴击穿甲装配合珠光手镯凑齐100%暴击率，后续补冷却与爆发装备",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7721280899202977060",
+      "transcriptSource": "asr+ocr+llm",
+      "transcribedDurationSec": 91.1,
+      "durationSec": 0,
+      "evidenceQuotes": [
+        "[00:12] 想玩这套玩法 能踩海克斯 优先选择珠光护手 | [00:15] 金色优先选择绑定R技能的珠光手镯 | [00:24] 装备优先选择收集者无尽之刃和打穿甲",
+        "[01:04] 装备补上公理圆弧",
+        "[00:24] 装备优先选择收集者无尽之刃和打穿甲",
+        "[00:51] 如果没拿到大腕 选择了无效目标，请重新选择有效自标",
+        "[00:12] 想玩这套玩法 能踩海克斯 优先选择珠光护手"
+      ],
+      "timeRange": "00:00-01:29",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "无尽之刃",
+        "多米尼克领主的致意",
+        "公理圆弧"
+      ],
+      "creator": "抖音主播",
+      "creators": [
+        "抖音主播"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "💎 珠光法爆"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7721280899202977060"
+      ]
+    }
+  },
+  {
+    "championId": "55",
+    "hero": "卡特琳娜",
+    "author": "抖音主播",
+    "fans": null,
+    "status": "author_missing",
+    "retryable": true,
+    "reason": "作者信息缺失/未抓到",
+    "card": {
+      "id": "dy_ext_7720638501183704371",
+      "name": "【伤不过三】公式化特效流",
+      "platform": "抖音实证",
+      "hotTag": "🎵 抖音主播",
+      "summary": "[全片口播+四源核验] 抖音视频实证：公式化特效流",
+      "coreAugments": [
+        "伤不过三"
+      ],
+      "optionalAugments": [
+        "小丑学院",
+        "物法皆修",
+        "虚幻武器",
+        "牙仙子",
+        "命运之武器",
+        "终极不可阻挡",
+        "大师铸就",
+        "魔法转物理"
+      ],
+      "coreItemIds": [
+        "6672",
+        "6333"
+      ],
+      "coreStageNote": "前3件为公式化出装，先出海妖杀手，次补小提亚马特合成过渡/组件，再合死亡之舞；口播提及“小提亚马特”属过渡组件，不占成装格。",
+      "situationalItemIds": [
+        "3153",
+        "3302"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3153",
+          "name": "破败王者之刃",
+          "condition": "根据对局情况后续补装",
+          "triggerType": "enemy",
+          "quote": "[00:54] 最后根据对局情况 补破敗劇酒借弓就可以了"
+        },
+        {
+          "itemId": "3302",
+          "name": "界弓",
+          "condition": "根据对局情况后续补装（口播“剧酒借弓”对应“界弓”）",
+          "triggerType": "enemy",
+          "quote": "[00:54] 最后根据对局情况 补破敗劇酒借弓就可以了"
+        }
+      ],
+      "skillOrder": "主Q · 有R点R",
+      "skillTip": "注意进场时机，大招打满特效伤害并拿助攻刷新小技能穿梭收割。",
+      "whenToUse": "抽到【伤不过三】· 前3件为公式化出装，先出海妖杀手，次补小提亚马特合成过渡/组件，再合死亡之舞；口播提及“小提亚马特”属过渡组件，不占成装格。",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7720638501183704371",
+      "transcriptSource": "asr+ocr+hud+llm",
+      "transcribedDurationSec": 146.6,
+      "durationSec": 0,
+      "evidenceQuotes": [
+        "[00:03] 卡特玩家现在基本上全是出特效流的 | [00:49] 因此 装备上先出海妖 再来一个小提亚马特 接着合成死亡之舞 增加容错 | [00:54] 最后根据对局情况 补破敗劇酒借弓就可以了",
+        "[00:14] 生瓦之后我发现还有好多卡特玩家是主Q负义的",
+        "[00:49] 因此 装备上先出海妖 再来一个小提亚马特 接着合成死亡之舞 增加容错",
+        "[00:54] 最后根据对局情况 补破敗劇酒借弓就可以了",
+        "[01:04] 伤不过三 但当你以为是薇恩这类特效英雄拿到它效果 很高的时候"
+      ],
+      "timeRange": "00:00-02:22",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "海妖杀手",
+        "死亡之舞"
+      ],
+      "creator": "抖音主播",
+      "creators": [
+        "抖音主播"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7720638501183704371"
+      ]
+    }
+  },
+  {
+    "championId": "63",
+    "hero": "布兰德",
+    "author": "抖音主播",
+    "fans": null,
+    "status": "author_missing",
+    "retryable": true,
+    "reason": "作者信息缺失/未抓到",
+    "card": {
+      "id": "dy_ext_7711216330724794058",
+      "name": "炼狱导管功能肉流",
+      "platform": "抖音实证",
+      "hotTag": "🎵 抖音主播",
+      "summary": "[全片口播+四源核验] 抖音视频实证：炼狱导管功能肉流",
+      "coreAugments": [
+        "炼狱导管"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3116",
+        "6665"
+      ],
+      "coreStageNote": "顺序不完整（口播仅提及功能向与全肉方向，硬字幕贴图显示瑞莱的冰晶节杖与千变者贾修，冰杖非必需且缺蓝可换时光之杖）",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "技能法强加成低且手不算长，主打功能性与全肉坦度维持生存以打持续技能与灼烧",
+      "whenToUse": "抽到【炼狱导管】· 顺序不完整（口播仅提及功能向与全肉方向，硬字幕贴图显示瑞莱的冰晶节杖与千变者贾修，冰杖非必需且缺蓝可换时光之杖）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7711216330724794058",
+      "transcriptSource": "asr+ocr+icon+llm",
+      "transcribedDurationSec": 36.6,
+      "durationSec": 0,
+      "evidenceQuotes": [
+        "[00:11] 中色楼之 火男的四个技能 法强加成都很低 | [00:17] 特别是拿了链鱼导馆 出装更有讲究 那我应该怎么出装呢 | [00:28] 所以装面就来这套 主打功能性",
+        "[00:14] 所以像帽子影烟这种装备 完全没必要",
+        "[00:26] 这套冰杖没邢么重要 缺蓝2可换时光杖",
+        "画面装备贴图识别：千变者贾修",
+        "[00:13] 炼狱导管 你的技能会施加一层可叠加的灼烧，持续造 成魔法伤害"
+      ],
+      "timeRange": "00:00-00:35",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "瑞莱的冰晶节杖",
+        "千变者贾修"
+      ],
+      "creator": "抖音主播",
+      "creators": [
+        "抖音主播"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7711216330724794058"
+      ]
+    }
+  },
+  {
+    "championId": "67",
+    "hero": "薇恩",
+    "author": "抖音主播",
+    "fans": null,
+    "status": "author_missing",
+    "retryable": true,
+    "reason": "作者信息缺失/未抓到",
+    "card": {
+      "id": "dy_ext_7721242492456144182",
+      "name": "伤不过三高攻速打肉流",
+      "platform": "抖音实证",
+      "hotTag": "🎵 抖音主播",
+      "summary": "[全片口播+四源核验] 抖音视频实证：伤不过三高攻速打肉流",
+      "coreAugments": [
+        "伤不过三"
+      ],
+      "optionalAugments": [
+        "双刀流",
+        "连锁反应"
+      ],
+      "coreItemIds": [
+        "6672",
+        "3153"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 第1件决定买海妖杀手则需第一件出且不出鬼索的狂暴之刃（文中口播称“借工/羊刀”），后续偏重容错抗性与全能吸血",
+      "situationalItemIds": [
+        "3091",
+        "6697"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3091",
+          "name": "智慧末刃",
+          "condition": "补容错抗性或面对火男、韦鲁斯等输出时",
+          "triggerType": "enemy",
+          "quote": "[08:35] 来个借工 瞎装备的话在出什么来个智慧末刃怎么样 有感觉吗 兄弟"
+        },
+        {
+          "itemId": "6697",
+          "name": "狂妄",
+          "condition": "作为后期补装选项之一（博主认为实际强度一般）",
+          "triggerType": "stage",
+          "quote": "[10:01] 最后一个装备出什么 兄弟们 狂妄不厉害 狂妄狂那个装备其实不狠"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "利用高频攻速快速触发W三环真实伤害融化前排坦克，对阵多手长丢子阵容时拉扯受限",
+      "whenToUse": "抽到【伤不过三】· 顺序不完整（前两件无口播依据） · 第1件决定买海妖杀手则需第一件出且不出鬼索的狂暴之刃（文中口播称“借工/羊刀”），后续偏重容错抗性与全能吸血",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7721242492456144182",
+      "transcriptSource": "asr+ocr+llm",
+      "transcribedDurationSec": 994.4,
+      "durationSec": 0,
+      "evidenceQuotes": [
+        "[01:27] 那就买海妖吧 然后海妖这个装备要跟兄弟们讲一下 如果你决定要买 你就要第一件出 你知道吧 就不出借工了 | [01:42] 然后下个装备的话出破败 可兄弟们破败没毛病得整个破败啊 这也合不了羊刀啊 兄弟 | [06:53] 伤不过三 温温怪兽 小蜜蜂 攻速三点七五 就是这把如果对面全是后排 我玩不了 但",
+        "[01:28] 然后海妖这个装备要跟兄弟们讲一下",
+        "[01:42] 然后下个装备的话出破败 可兄弟们破败没毛病得整个破败啊",
+        "[00:00] 从围生化童人（生化意人我诞起来E（技分配：QWE）一WeGame 海克斯伤不过三",
+        "[00:13] 重开已可用：NSuS已核检测到，在其从伍有人被击有，其已处于非 达120份 海克斯伤不过三 重开投通已开始"
+      ],
+      "timeRange": "00:00-16:31",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "海妖杀手",
+        "破败王者之刃"
+      ],
+      "creator": "抖音主播",
+      "creators": [
+        "抖音主播"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7721242492456144182"
+      ]
+    }
+  },
+  {
+    "championId": "81",
+    "hero": "伊泽瑞尔",
+    "author": "抖音主播",
+    "fans": null,
+    "status": "author_missing",
+    "retryable": true,
+    "reason": "作者信息缺失/未抓到",
+    "card": {
+      "id": "dy_ext_7715834946367005331",
+      "name": "【大腕】大招AP核爆流",
+      "platform": "抖音实证",
+      "hotTag": "🎵 抖音主播",
+      "summary": "[全片口播+四源核验] 抖音视频实证：大招AP核爆流",
+      "coreAugments": [
+        "大腕",
+        "珠光护手",
+        "珠光手镯"
+      ],
+      "optionalAugments": [
+        "王冠之重",
+        "牙仙子"
+      ],
+      "coreItemIds": [
+        "3100",
+        "3118",
+        "2512",
+        "3031",
+        "3003",
+        "3089"
+      ],
+      "coreStageNote": "玩大招流选大天使之杖不要出魔宗；大招AP加成110%，实测伤害比魔宗高200点",
+      "situationalItemIds": [
+        "6696"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "6696",
+          "name": "公理圆弧",
+          "condition": "抽到牙仙子且达成30颗牙齿后可出公理圆弧快速刷新大招",
+          "triggerType": "augment",
+          "quote": "[00:43] 牙仙子达成30克牙齿后可以出攻力猿狐快速刷新大招"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "利用大腕将攻速转化为暴击伤害联动双珠光，靠高AD和110%AP加成的大招秒人",
+      "whenToUse": "抽到【大腕 / 珠光护手 / 珠光手镯】· 玩大招流选大天使之杖不要出魔宗；大招AP加成110%，实测伤害比魔宗高200点",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7715834946367005331",
+      "transcriptSource": "asr+ocr+llm",
+      "transcribedDurationSec": 83.2,
+      "durationSec": 0,
+      "evidenceQuotes": [
+        "[00:10] 只要拿到大腕加双珠光海克斯的其中一个就能达到一而秒人效果。 | [00:27] 核心海克斯就是大万 珠光护手 珠光手镯 | [00:30] 海克斯搭配推荐 低音轰鸣 释放技能后提供200%攻速",
+        "[00:47] 核暴流装备选择 乌妖 惨异 猎魔人怒剑 无尽 大天使 帽子",
+        "[00:51] 玩大招流的EZ选大天使之仗不要出魔宗",
+        "[01:04] 到大腕和珠光手镯的概率很大，哪怕没有大招，小技能伤害也很",
+        "[00:10] 只要拿到大腕加双珠光海克斯的其中一个就能达到一而秒人效果"
+      ],
+      "timeRange": "00:00-01:20",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "巫妖之祸",
+        "残疫",
+        "猎魔人弩箭",
+        "无尽之刃",
+        "大天使之杖",
+        "灭世者的死亡之帽"
+      ],
+      "creator": "抖音主播",
+      "creators": [
+        "抖音主播"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "💎 珠光法爆"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7715834946367005331"
+      ]
+    }
+  },
+  {
+    "championId": "81",
+    "hero": "伊泽瑞尔",
+    "author": "抖音主播",
+    "fans": null,
+    "status": "author_missing",
+    "retryable": true,
+    "reason": "作者信息缺失/未抓到",
+    "card": {
+      "id": "dy_ext_7715414113971819633",
+      "name": "珠光暴击双魔切流",
+      "platform": "抖音实证",
+      "hotTag": "🎵 抖音主播",
+      "summary": "[全片口播+四源核验] 抖音视频实证：珠光暴击双魔切流",
+      "coreAugments": [
+        "珠光护手"
+      ],
+      "optionalAugments": [
+        "珠光手镯"
+      ],
+      "coreItemIds": [
+        "3003",
+        "3004",
+        "3031",
+        "3508"
+      ],
+      "coreStageNote": "顺序不完整（口播仅明确魔宗、大天使之杖、无尽之刃、夺萃之镰四件必出及先后提及顺序）",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "Q、W、E、R具备高额物法双加成，利用魔宗与大天使按蓝量转AD/AP并靠无尽与夺萃之镰强化珠光护手暴击伤害",
+      "whenToUse": "抽到【珠光护手】· 顺序不完整（口播仅明确魔宗、大天使之杖、无尽之刃、夺萃之镰四件必出及先后提及顺序）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7715414113971819633",
+      "transcriptSource": "asr+ocr+icon+llm",
+      "transcribedDurationSec": 35.6,
+      "durationSec": 0,
+      "evidenceQuotes": [
+        "[00:10] 首先,现在的EZ,Q 达六一R都有着高核的物法双加成 | [00:14] 所以大天使跟魔宗是必出的 | [00:16] 最关键的一点是,魔宗和大天使都可以根据蓝量来提升攻击力和法墙",
+        "[00:14] 所以大天使跟魔宗是必出的",
+        "[00:25] 其中无尽可以增加珠光的伤害也是必出的",
+        "画面装备贴图识别：夺萃之镰 + 影焰",
+        "[00:00] 不是兄弟,你珠光护手的EZ这出的啥装备啊"
+      ],
+      "timeRange": "00:00-00:32",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "大天使之杖",
+        "魔宗",
+        "无尽之刃",
+        "夺萃之镰"
+      ],
+      "creator": "抖音主播",
+      "creators": [
+        "抖音主播"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "💎 珠光法爆"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7715414113971819633"
+      ]
+    }
+  },
+  {
+    "championId": "901",
+    "hero": "斯莫德",
+    "author": "抖音主播",
+    "fans": null,
+    "status": "author_missing",
+    "retryable": true,
+    "reason": "作者信息缺失/未抓到",
+    "card": {
+      "id": "dy_ext_7713593068909485035",
+      "name": "【叠角龙】经济叠层爆发流",
+      "platform": "抖音实证",
+      "hotTag": "🎵 抖音主播",
+      "summary": "[全片口播+四源核验] 抖音视频实证：经济叠层爆发流",
+      "coreAugments": [
+        "叠角龙",
+        "升级：收集者"
+      ],
+      "optionalAugments": [
+        "珠光护手",
+        "秘术冲拳",
+        "弹跳蜜蜂",
+        "升级：无尽之刃",
+        "老练狙神",
+        "会心防御",
+        "逃跑计划"
+      ],
+      "coreItemIds": [
+        "6676",
+        "3508",
+        "3008",
+        "3031",
+        "3036",
+        "2517"
+      ],
+      "coreStageNote": "守护者之刃+长剑出门；225层被动后可将收集者和鞋子换掉",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "25层前刮残血小兵稳经济，25层后用技能消耗敌方英雄叠层数",
+      "whenToUse": "抽到【叠角龙 / 升级：收集者】· 守护者之刃+长剑出门；225层被动后可将收集者和鞋子换掉",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7713593068909485035",
+      "transcriptSource": "asr+ocr+icon+llm",
+      "transcribedDurationSec": 82.7,
+      "durationSec": 0,
+      "evidenceQuotes": [
+        "[00:08] 想玩好小火龙,记住经济永远比层数重要。 | [00:18] 装备选择守护者之刃加常见出门站立拉满。 | [00:24] 单排情况下 队友一般不会让兵线 如果也没人头就会彻底坐牢 所以优先出收集者去拿经济",
+        "[00:13] 不屈之枪 圣枪游侠 装备选择守护者之刃+长剑出门战力拉满",
+        "[00:24] 单排情况下 队友一般不会让兵线 如果也没人头就会彻底坐牢 所以优先出收集者去拿经济",
+        "画面装备贴图识别：夺萃之镰 + 疾射火炮",
+        "[00:51] 叠角龙 升级：收集者 银色推荐：叠角龙、 升级收集者、会心防御、法转物、逃跑计划"
+      ],
+      "timeRange": "00:00-01:20",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "夺萃之镰",
+        "暴食胫甲",
+        "无尽之刃",
+        "多米尼克领主的致意",
+        "无穷饥渴"
+      ],
+      "creator": "抖音主播",
+      "creators": [
+        "抖音主播"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7713593068909485035"
+      ]
+    }
+  },
+  {
+    "championId": "901",
+    "hero": "斯莫德",
+    "author": "抖音主播",
+    "fans": null,
+    "status": "author_missing",
+    "retryable": true,
+    "reason": "作者信息缺失/未抓到",
+    "card": {
+      "id": "dy_ext_7721267071430036770",
+      "name": "命运之武器起手流",
+      "platform": "抖音实证",
+      "hotTag": "🎵 抖音主播",
+      "summary": "[全片口播+四源核验] 抖音视频实证：命运之武器起手流",
+      "coreAugments": [
+        "命运之武器"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3031"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 拿到命运之武器时首件绑定无尽之刃，再接常规出装",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "首件直接做无尽之刃衔接后续常规装备",
+      "whenToUse": "抽到【命运之武器】· 顺序不完整（前两件无口播依据） · 拿到命运之武器时首件绑定无尽之刃，再接常规出装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7721267071430036770",
+      "transcriptSource": "asr+ocr+icon+llm",
+      "transcribedDurationSec": 214.4,
+      "durationSec": 0,
+      "evidenceQuotes": [
+        "[02:11] 另外手轮拿到命运之武器 直接第一件绑无穷机壳 | [02:14] 在接常规装",
+        "[01:43] 第三件大穿甲打穿前排",
+        "[01:32] 前三件所死夺脆之连 无尽之刃和大穿甲",
+        "画面装备贴图识别：夺萃之镰",
+        "[02:21] 比如循环往复、面包和黄油"
+      ],
+      "timeRange": "02:11-02:14",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "无尽之刃"
+      ],
+      "creator": "抖音主播",
+      "creators": [
+        "抖音主播"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7721267071430036770"
+      ]
+    }
+  }
+]

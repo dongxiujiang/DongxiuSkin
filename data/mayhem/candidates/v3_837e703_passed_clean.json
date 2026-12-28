@@ -1,0 +1,1143 @@
+{
+  "104": [
+    {
+      "id": "bili_ext_BV1Uz6qBQE5U",
+      "name": "【通用】常规狂妄暴击流",
+      "platform": "B站实证",
+      "hotTag": "📺 Hylon",
+      "summary": "[全片口播+四源核验] Hylon(3.2万播)：常规狂妄暴击流",
+      "coreAugments": [],
+      "optionalAugments": [
+        "回归基本功",
+        "巨人杀手",
+        "最万用的瞄准镜",
+        "珠光护手",
+        "吸血习性",
+        "一板一眼",
+        "灵魂虹吸",
+        "升级：无尽之刃",
+        "升级：狂妄",
+        "关键暴击",
+        "会心治疗",
+        "面包和奶酪",
+        "作弊：我能回城！",
+        "升级：收集者",
+        "炼狱龙魂",
+        "残暴之力",
+        "大力",
+        "逃跑计划",
+        "暗影疾奔",
+        "快中求稳",
+        "会心防御",
+        "防护面纱"
+      ],
+      "coreItemIds": [
+        "6697",
+        "6676",
+        "3031",
+        "3036"
+      ],
+      "coreStageNote": "顺风常规出装，第一件狂妄接收集者、无尽之刃、多米尼克领主的致意；满暴击需靠符文或锻体；若无吸血符文补吸血装，有吸血符文补防御装",
+      "situationalItemIds": [
+        "3072",
+        "3074",
+        "6333",
+        "3111",
+        "3047",
+        "3143"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3072",
+          "name": "饮血剑",
+          "condition": "海克斯未拿到吸血类符文时补吸血装",
+          "triggerType": "augment",
+          "quote": "[02:45] 后续如果我们的海克斯没拿到吸血类的符文 就补一个吸血装备"
+        },
+        {
+          "itemId": "3074",
+          "name": "贪欲九头蛇",
+          "condition": "第一件出吸血装时优先级更高，属性全面且溅射助前期刷钱",
+          "triggerType": "stage",
+          "quote": "[04:12] 如果是第一页初 得太遇的优势线级更高一点 因为太遇的属性很全面 剑兽的效果也可以帮助我们在亲戚 收到更多的钱"
+        },
+        {
+          "itemId": "6333",
+          "name": "死亡之舞",
+          "condition": "拿到吸血类符文后格子富裕时补防御装",
+          "triggerType": "augment",
+          "quote": "[02:49] 如果拿到了吸血类符文就补一个防御装备即可"
+        },
+        {
+          "itemId": "3111",
+          "name": "水银之靴",
+          "condition": "常规搭配防御装备，兼顾双抗与韧性",
+          "triggerType": "stage",
+          "quote": "[03:54] 我们唯一认准的防御招魅只有死亡之舞 加水银鞋 既有双趟 也有韧性"
+        },
+        {
+          "itemId": "3047",
+          "name": "铁板靴",
+          "condition": "对面AD多且控制少时替换水银之靴",
+          "triggerType": "enemy",
+          "replaceItem": "水银之靴",
+          "quote": "[04:00] 如果对面A地多 且没什么控制的话 不把水银鞋换成不假型"
+        },
+        {
+          "itemId": "3143",
+          "name": "兰顿之兆",
+          "condition": "格子够用且仍需一件防装时按敌方阵容选择",
+          "triggerType": "enemy",
+          "quote": "[04:05] 此外 如果还需要一件防装并且格子够用的话 可以根据对面阵容闪得蓝盾 阵盾 冰星等"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "拿到回归基本功时注意6级和11级别加到R技能，前卫等海克斯无法减少大招CD",
+      "whenToUse": "【通用/保底路线】不挑海克斯 · 顺风常规出装，第一件狂妄接收集者、无尽之刃、多米尼克领主的致意；满暴击需靠符文或锻体；若无吸血符文补吸血装，有吸血符文补防御装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Uz6qBQE5U",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 278.2,
+      "durationSec": 279,
+      "evidenceQuotes": [
+        "[02:37] 初中后面主要介绍一下常规的暴酸流 初中剩余是第一天做恐望 然后出兽机者 无尽 穿甲弓这三件暴击装备 | [02:45] 后续如果我们的海克斯没拿到吸血类的符文 就补一个吸血装备 如果拿到了吸血类符文就补一个防御装备即可",
+        "[02:33] 出装顺序是第一件做狂妄",
+        "[02:41] 然后出兽机者 无尽 穿甲弓这三件暴击装备",
+        "所有顾外改击度会模转化为 2.一板一眼",
+        "[03:29] 或者会心治疗的时候"
+      ],
+      "timeRange": "02:37-03:06",
+      "riskFlags": [
+        "soft_title_risk"
+      ],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": true,
+      "coreItems": [
+        "狂妄",
+        "收集者",
+        "无尽之刃",
+        "多米尼克领主的致意"
+      ],
+      "creator": "Hylon",
+      "creators": [
+        "Hylon"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 33248,
+      "prerequisiteTags": [
+        "🌐 通用",
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Uz6qBQE5U"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1Uz6qBQE5U_b3",
+      "name": "【回归基本功】续航抗压优先吸血装",
+      "platform": "B站实证",
+      "hotTag": "📺 Hylon",
+      "summary": "Hylon(3.2万播)：海克斯大乱斗【男枪】全方位攻略教程",
+      "coreAugments": [
+        "回归基本功",
+        "会心治疗"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3072",
+        "6676",
+        "3031",
+        "3036"
+      ],
+      "coreStageNote": "拿到回归基本功或会心治疗、前期被Poke难受或生存压力大时，优先出吸血装备再补收集者、无尽之刃、多米尼克领主的致意",
+      "situationalItemIds": [
+        "3074"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3074",
+          "name": "贪欲九头蛇",
+          "condition": "第一件出吸血装且需前期清线刷钱时可选贪欲九头蛇(换饮血剑)",
+          "triggerType": "stage",
+          "replaceItem": "饮血剑",
+          "quote": "[04:12] 如果是第一页初 得太遇的优势线级更高一点 因为太遇的属性很全面 剑兽的效果也可以帮助我们在亲戚 收到更多的钱"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "优先出吸血装避免浪费回归基本功或会心治疗的额外治疗效果，并缓解前期Poke压力",
+      "whenToUse": "抽到【回归基本功 / 会心治疗】· 拿到回归基本功或会心治疗、前期被Poke难受或生存压力大时，优先出吸血装备再补收集者、无尽之刃、多米尼克领主的致意",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Uz6qBQE5U",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 278.2,
+      "durationSec": 279,
+      "evidenceQuotes": [
+        "[03:33] 那最后一套装备就是再拿回回击本宫或者灰烬治疗的时候 先要优先诸系列装备 然后再补收机者无尽和大穿",
+        "[03:45] 如此之外 前击被POP的比较难受 或是胜存压力大 也可以选择这套出装"
+      ],
+      "timeRange": "03:33-03:50",
+      "riskFlags": [
+        "soft_title_risk"
+      ],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "饮血剑",
+        "收集者",
+        "无尽之刃",
+        "多米尼克领主的致意"
+      ],
+      "creator": "Hylon",
+      "creators": [
+        "Hylon"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 33248,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🚫 回归基本功(禁R)"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Uz6qBQE5U"
+      ]
+    },
+    {
+      "id": "bili_ext_BV1Uz6qBQE5U_b2",
+      "name": "升级无尽优先出装",
+      "platform": "B站实证",
+      "hotTag": "📺 Hylon",
+      "summary": "Hylon(3.2万播)：海克斯大乱斗【男枪】全方位攻略教程",
+      "coreAugments": [
+        "升级：无尽之刃"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3031",
+        "6676",
+        "3036"
+      ],
+      "coreStageNote": "开局拿到升级：无尽之刃时调整顺序，优先出无尽之刃再补收集者与多米尼克领主的致意",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "抽到升级：无尽之刃时优先做出无尽之刃再接后续暴击装",
+      "whenToUse": "抽到【升级：无尽之刃】· 开局拿到升级：无尽之刃时调整顺序，优先出无尽之刃再补收集者与多米尼克领主的致意",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Uz6qBQE5U",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 278.2,
+      "durationSec": 279,
+      "evidenceQuotes": [
+        "[03:25] 当然如果我们开去拿到是升级无尽职任 则需要改变一下出荡设计 优先除无尽 然后再补收机者冲断弓"
+      ],
+      "timeRange": "03:25-03:33",
+      "riskFlags": [
+        "soft_title_risk"
+      ],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "无尽之刃",
+        "收集者",
+        "多米尼克领主的致意"
+      ],
+      "creator": "Hylon",
+      "creators": [
+        "Hylon"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 33248,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Uz6qBQE5U"
+      ]
+    }
+  ],
+  "157": [
+    {
+      "id": "bili_ext_BV1Wya369Eww",
+      "name": "牙仙子法爆AP踏前斩流",
+      "platform": "B站实证",
+      "hotTag": "📺 许小年Aink",
+      "summary": "[全片口播+四源核验] 许小年Aink(44.6万播)：牙仙子法爆AP踏前斩流",
+      "coreAugments": [
+        "牙仙子",
+        "珠光护手"
+      ],
+      "optionalAugments": [
+        "有始有终",
+        "秘术冲拳",
+        "闪现向前"
+      ],
+      "coreItemIds": [
+        "4645",
+        "3031"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据，仅明确提及影焰与第三件无尽之刃）",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "叠几层踏前斩后接EQ秒杀目标，无需依赖斩钢闪",
+      "whenToUse": "抽到【牙仙子 / 珠光护手】· 顺序不完整（前两件无口播依据，仅明确提及影焰与第三件无尽之刃）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Wya369Eww",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 153.8,
+      "durationSec": 154,
+      "evidenceQuotes": [
+        "[00:06] 开局拿下有时有终。 | [00:09] 这把牙仙子法爆AP锁，杀人只需要一个踏浅斩。 | [00:39] 叠几层踏钳斩配合影焰，打牙轻轻松松",
+        "[00:38] 几层踏前新配合影焰，打牙轻轻松松",
+        "[01:40] 第三件直接掏出无尽伤害迎来制变 雪球命中死割 踏前斩踩到脆皮就是上千伤害",
+        "[00:08] 把牙仙子法爆ap索，杀人只需要一个踏前",
+        "[01:56] 没闪了那就享个闪现向前吧"
+      ],
+      "timeRange": "00:00-02:32",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "影焰",
+        "无尽之刃"
+      ],
+      "creator": "许小年Aink",
+      "creators": [
+        "许小年Aink"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🦷 牙仙子",
+        "💎 珠光法爆"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Wya369Eww"
+      ]
+    },
+    {
+      "id": "dy_ext_7714559831487494267",
+      "name": "【秘术冲拳】秘冲亚索的正确玩法出装",
+      "platform": "抖音实证",
+      "hotTag": "🎵 联盟张三",
+      "summary": "[全片口播+四源核验] 联盟张三(1.6万播)：秘冲亚索的正确玩法出装",
+      "coreAugments": [
+        "秘术冲拳"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3046",
+        "123430"
+      ],
+      "coreStageNote": "绿叉起手配合秘术冲拳尽快凑足攻速打出无限Q；若6级前买了幻影之舞，可补一个短剑后续合成破败王者之刃",
+      "situationalItemIds": [
+        "3153"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3153",
+          "name": "破败王者之刃",
+          "condition": "6级前买了幻影之舞，可补一个短剑后续合成破败王者之刃",
+          "triggerType": "stage",
+          "quote": "[00:33] 如果6级之前买了缘叉 可补一个短剑后续合破败"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "秘术冲拳亚索需攻速达标才能高频刷Q，优先幻影之舞起手接毁坏仪式叠盾，以无限Q转化为持续护盾。",
+      "whenToUse": "抽到【秘术冲拳】· 绿叉起手配合秘术冲拳尽快凑足攻速打出无限Q；若6级前买了幻影之舞，可补一个短剑后续合成破败王者之刃",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7714559831487494267",
+      "transcriptSource": "asr+ocr+icon+llm",
+      "transcribedDurationSec": 38.3,
+      "durationSec": 38,
+      "evidenceQuotes": [
+        "[00:28] 诶 时间绿叉起手 七级就能打出无限q | [00:31] 玩是第二件直接出毁坏仪式 对于秘书牙素来说 | [00:34] 无限q就等于无限盾",
+        "[00:33] 如果6级之前买了缘叉 可补一个短剑后续合破败",
+        "[00:31] 玩是第二件直接出毁坏仪式 对于秘书牙素来说",
+        "秘冲亚索的正确玩法出装 #海克斯大乱斗#英雄联盟音乐赛季#秘术冲拳 #海斗音乐季#LOL创作学院",
+        "[00:00] 秘术冲拳 攻击特效使你的各个技能的冷却时问给减 疾风剑豪"
+      ],
+      "timeRange": "00:00-00:35",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "幻影之舞",
+        "毁坏仪式"
+      ],
+      "creator": "联盟张三",
+      "creators": [
+        "联盟张三"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7714559831487494267"
+      ]
+    }
+  ],
+  "17": [
+    {
+      "id": "bili_ext_BV18XJ36NE2p",
+      "name": "【通用】无CD海克斯电刀攻速流",
+      "platform": "B站实证",
+      "hotTag": "📺 以小冬",
+      "summary": "[全片口播+四源核验] 以小冬(12.4万播)：无CD海克斯电刀攻速流",
+      "coreAugments": [],
+      "optionalAugments": [
+        "虚幻武器",
+        "夺金",
+        "战争交响乐",
+        "神射法师",
+        "逃跑计划"
+      ],
+      "coreItemIds": [
+        "3087",
+        "3115",
+        "3135",
+        "3008",
+        "3089"
+      ],
+      "coreStageNote": "出门守护者之刃加小黄书；三件套后补暴食胫甲；非被切得受不了则优先出灭世者的死亡之帽（帽子大于中娅沙漏大于影焰）",
+      "situationalItemIds": [
+        "3157",
+        "4645"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3157",
+          "name": "中娅沙漏",
+          "condition": "被敌方切入/刺客切得受不了时，优先级高于灭世者的死亡之帽",
+          "triggerType": "enemy",
+          "replaceItem": "灭世者的死亡之帽",
+          "quote": "[00:16] 剩下的装备 帽子 大于沙漏 大于影焰 [00:19] 不是被切的受不了了 都优先做帽子"
+        },
+        {
+          "itemId": "4645",
+          "name": "影焰",
+          "condition": "顺风/常规补装排序低于灭世者的死亡之帽与中娅沙漏",
+          "triggerType": "stage",
+          "quote": "[00:16] 剩下的装备 帽子 大于沙漏 大于影焰"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "有电刀后A第一只小兵毒死后排、压低前排半血，环境差等电刀好了A一下，也可隐身蹲草抓落单ADC接AQ秒杀。",
+      "whenToUse": "【通用/保底路线】不挑海克斯 · 出门守护者之刃加小黄书；三件套后补暴食胫甲；非被切得受不了则优先出灭世者的死亡之帽（帽子大于中娅沙漏大于影焰）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV18XJ36NE2p",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 105.4,
+      "durationSec": 106,
+      "evidenceQuotes": [
+        "[00:03] 那没有CAD 海克斯 千万不要再玩蘑菇流T-MODE了 | [00:07] 出门守护者之刃加小皇书 | [00:09] 第一件电刀 第二件纳石 第三件法专棒",
+        "[00:08] 第二件纳什",
+        "[00:15] 剩下的装备帽子大干沙漏大干影焰",
+        "[01:16] 循环往复 尤里卡 科学狂人 蘑菇流只推荐刷到循环往复",
+        "[00:46] 拿到虚幻武器是天狐"
+      ],
+      "timeRange": "00:00-01:17",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": true,
+      "coreItems": [
+        "斯塔缇克电刃",
+        "纳什之牙",
+        "虚空之杖",
+        "暴食胫甲",
+        "灭世者的死亡之帽"
+      ],
+      "creator": "以小冬",
+      "creators": [
+        "以小冬"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 37997,
+      "prerequisiteTags": [
+        "🌐 通用",
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV18XJ36NE2p"
+      ]
+    },
+    {
+      "id": "bili_ext_BV18XJ36NE2p_b2",
+      "name": "【循环往复】高CD海克斯蘑菇流",
+      "platform": "B站实证",
+      "hotTag": "📺 以小冬",
+      "summary": "以小冬(12.4万播)：海斗2分钟第20期：提莫 硬玩蘑菇纯垃圾！",
+      "coreAugments": [
+        "循环往复",
+        "尤里卡",
+        "科学狂人"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "2503",
+        "6653",
+        "3135",
+        "3008",
+        "3089"
+      ],
+      "coreStageNote": "仅在刷到提供巨额CD海克斯时考虑；出门守护者之刃加小黄书，跳过残疫，后续按口播报出的火炬、面具、法穿棒、血鞋、帽子推进",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "已有巨额CD海克斯故不买残疫，直接出黯炎火炬提高伤害与清兵速度，缺蓝可先挂女神之泪大后期卖掉。",
+      "whenToUse": "抽到【循环往复 / 尤里卡 / 科学狂人】· 仅在刷到提供巨额CD海克斯时考虑；出门守护者之刃加小黄书，跳过残疫，后续按口播报出的火炬、面具、法穿棒、血鞋、帽子推进",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV18XJ36NE2p",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 105.4,
+      "durationSec": 106,
+      "evidenceQuotes": [
+        "[01:18] 蘑菇流 只推荐刷到循环网附 游历卡 科学狂人等提供巨额CD的海克斯时才考虑",
+        "[01:23] 同样是出门守护者之刃加小黄书提升前期战斗力",
+        "[01:27] 然后不要买残异 直接 火炬 炼炬 打穿棒 血鞋 脸 帽子",
+        "[01:40] 那蓝实在不够就挂一滴眼泪 大后期再卖掉",
+        "[01:43] 需要重伤的话就不买鞋子"
+      ],
+      "timeRange": "01:17-01:44",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "黯炎火炬",
+        "兰德里的折磨",
+        "虚空之杖",
+        "暴食胫甲",
+        "灭世者的死亡之帽"
+      ],
+      "creator": "以小冬",
+      "creators": [
+        "以小冬"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 37997,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV18XJ36NE2p"
+      ]
+    }
+  ],
+  "202": [
+    {
+      "id": "bili_ext_BV1zzUyB5E3G",
+      "name": "【面包和奶酪】无限种花「烬」究极陷阱流!!海克斯大乱斗",
+      "platform": "B站实证",
+      "hotTag": "📺 安逸天晴",
+      "summary": "[全片口播+四源核验] 安逸天晴(3.6万播)：无限种花「烬」究极陷阱流!!海克斯大乱斗",
+      "coreAugments": [
+        "面包和奶酪"
+      ],
+      "optionalAugments": [
+        "尤里卡",
+        "裁决使",
+        "魔法转物理"
+      ],
+      "coreItemIds": [
+        "4645",
+        "4628",
+        "3089",
+        "3135"
+      ],
+      "coreStageNote": "",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "依靠一技能配合减CD与法强装备高频种花铺场打伤害。",
+      "whenToUse": "抽到【面包和奶酪】参考本视频实证出装（共 4 件必出核心装，其余格子局内自由补装）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1zzUyB5E3G",
+      "transcriptSource": "asr+ocr+llm",
+      "transcribedDurationSec": 289.6,
+      "durationSec": 290,
+      "evidenceQuotes": [
+        "[00:04] 像主包这把 海克斯摇到 油理卡 裁决时 我能回程 | [00:08] 一技能面包和奶酪 出装走法墙路线 | [00:11] 大帽子 影焰 世界专注 法穿帐 冷却悬",
+        "[00:11] 大帽子 影焰 世界专注 法穿帐 冷却悬",
+        "[00:00] 【裁决使】",
+        "[00:08] 一技能面包和奶酪 出装走法墙路线"
+      ],
+      "timeRange": "00:00-01:01",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "影焰",
+        "视界专注",
+        "灭世者的死亡之帽",
+        "虚空之杖"
+      ],
+      "creator": "安逸天晴",
+      "creators": [
+        "安逸天晴"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1zzUyB5E3G"
+      ]
+    },
+    {
+      "id": "bili_ext_BV19AGa6CEBJ",
+      "name": "【踢踏舞】大乱斗16w攻击的烬什么含金量",
+      "platform": "B站实证",
+      "hotTag": "📺 太农712",
+      "summary": "[全片口播+四源核验] 太农712(106.1万播)：大乱斗16w攻击的烬什么含金量",
+      "coreAugments": [
+        "踢踏舞"
+      ],
+      "optionalAugments": [
+        "地狱三头犬",
+        "属性叠属性！"
+      ],
+      "coreItemIds": [
+        "3085",
+        "3087",
+        "3008"
+      ],
+      "coreStageNote": "严格按口播「飓风电刀吸血鞋」先后顺序排列；踢踏舞与暴击移速、攻速互相转化，配合高额攻击力叠加实现指数级面板攀升",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "利用踢踏舞将移速转攻速、暴击移速与攻速互相联动，配合高额攻击力让面板指数级飙升",
+      "whenToUse": "抽到【踢踏舞】· 严格按口播「飓风电刀吸血鞋」先后顺序排列；踢踏舞与暴击移速、攻速互相转化，配合高额攻击力叠加实现指数级面板攀升",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV19AGa6CEBJ",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 146.8,
+      "durationSec": 147,
+      "evidenceQuotes": [
+        "[00:45] 可以介绍一下转换 首先是踢踏舞跌跌的移数 | [00:56] 然后通过踢踏舞将移数转换为攻速 | [01:02] 攻速移数 左脚踩右脚 直接让攻击力进行飙升",
+        "[01:07] 出装直接飓风电刀吸血鞋",
+        "[00:51] 幻影之舞 A一枪暴击之后触发丛刃",
+        "[00:44] 首先是踢踏舞叠加的移速",
+        "[00:36] 拿下属性叠属性 凑齐二字的防守击斑"
+      ],
+      "timeRange": "00:00-02:23",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "卢安娜的飓风",
+        "斯塔缇克电刃",
+        "暴食胫甲"
+      ],
+      "creator": "太农712",
+      "creators": [
+        "太农712"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "💃 踢踏舞"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV19AGa6CEBJ"
+      ]
+    }
+  ],
+  "22": [
+    {
+      "id": "bili_ext_BV1T7ywz1EMb",
+      "name": "CD或大法师成型AP转型",
+      "platform": "B站实证",
+      "hotTag": "📺 以小冬",
+      "summary": "[全片口播+四源核验] 以小冬(11.0万播)：CD或大法师成型AP转型",
+      "coreAugments": [
+        "大法师"
+      ],
+      "optionalAugments": [
+        "无限循环往复",
+        "尤里卡",
+        "科学狂人",
+        "循环往复",
+        "缩小引擎",
+        "终极循环往复",
+        "纯粹主义者 - 术师"
+      ],
+      "coreItemIds": [
+        "3118",
+        "4005",
+        "3137",
+        "4628"
+      ],
+      "coreStageNote": "CD足够高或拿到大法师后卖掉身上AD装备转型AP",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "主Q副E · 点4级E准备转大法师",
+      "skillTip": "拿到高CD或大法师后卖掉全身装备转AP出装，开局不要硬玩AP",
+      "whenToUse": "抽到【大法师】· CD足够高或拿到大法师后卖掉身上AD装备转型AP",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1T7ywz1EMb",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 95.6,
+      "durationSec": 96,
+      "evidenceQuotes": [
+        "[00:09] 首先要明确 无限大埃西只需要两种海克斯 一是高cd 二是大法师 | [00:24] 再就是纯粹术式 建议是已经有了cd海克斯以后再考虑 不要开局就拿 | [01:10] 在cd足够高或者来了大法师以后再把浑身上下的装备卖掉开始变异",
+        "[00:45] 技能加点上主Q-负义 主Q保证前期强度",
+        "[00:45] 加点上呢主Q副E主Q保证前期强度",
+        "[00:55] 出装上就按出门守护者战锤加长剑",
+        "[01:00] 后续 黄野线 大穿 镜片 吸血鞋 巨峰 无尽的顺序来出"
+      ],
+      "timeRange": "00:09-01:21",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "残疫",
+        "帝国指令",
+        "蜕生",
+        "视界专注"
+      ],
+      "creator": "以小冬",
+      "creators": [
+        "以小冬"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 37997,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🧙 大法师体系"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1T7ywz1EMb"
+      ]
+    }
+  ],
+  "236": [
+    {
+      "id": "bili_ext_BV1HhCTz7ETY",
+      "name": "【珠光手镯】未胡雷霆战机稳健顺序",
+      "platform": "B站实证",
+      "hotTag": "📺 以小冬",
+      "summary": "[全片口播+四源核验] 以小冬(5.9万播)：未胡雷霆战机稳健顺序",
+      "coreAugments": [
+        "珠光手镯",
+        "大腕",
+        "易损"
+      ],
+      "optionalAugments": [
+        "灵魂虹吸",
+        "科学狂人",
+        "大力"
+      ],
+      "coreItemIds": [
+        "6676",
+        "3036",
+        "3031",
+        "3008",
+        "6696",
+        "2517"
+      ],
+      "coreStageNote": "出门守护者之刃加长剑三件套，前两个海克斯未往雷霆战机靠拢时将公理圆弧往后放",
+      "situationalItemIds": [
+        "3508"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3508",
+          "name": "夺萃之镰",
+          "condition": "对面前排非常多且需要打技能循环(换收集者)",
+          "triggerType": "enemy",
+          "replaceItem": "收集者",
+          "quote": "[00:35] 除非对面前排非常多，也是要打技能循环，才会考虑把收集者换成吸蓝刀"
+        }
+      ],
+      "skillOrder": "主Q · 三级学E后副W",
+      "skillTip": "先W再R触发被动追着扫，三级E降蓝耗后再副W提移速",
+      "whenToUse": "抽到【珠光手镯 / 大腕 / 易损】· 出门守护者之刃加长剑三件套，前两个海克斯未往雷霆战机靠拢时将公理圆弧往后放",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1HhCTz7ETY",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 93.6,
+      "durationSec": 94,
+      "evidenceQuotes": [
+        "[00:07] 第二件元湖是非常需要海克斯支撑的 | [00:21] 那如果像我一样前两个海克斯长这样，那就把元湖往后放一放吧 | [00:25] 按照出门守护者之任家常见三剑套，收集者、达川、胡锡加吸血鞋，然后再圆湖加无穷即可",
+        "[01:10] 技能加点上 最优势主Q 然后三级异以后FW",
+        "[01:10] 技能加点上最优是主Q然后三级E以后副W",
+        "[00:27] 三件套收集者大穿无尽加吸血鞋",
+        "[00:43] 那就把出装顺序改为收集者 圆湖 无锡 吸血鞋 达川 无穷即可"
+      ],
+      "timeRange": "00:00-00:39",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "多米尼克领主的致意",
+        "无尽之刃",
+        "暴食胫甲",
+        "公理圆弧",
+        "无穷饥渴"
+      ],
+      "creator": "以小冬",
+      "creators": [
+        "以小冬"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 37997,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1HhCTz7ETY"
+      ]
+    }
+  ],
+  "30": [
+    {
+      "id": "dy_ext_7573910795587751178",
+      "name": "【通用】灵体开E烫后排流",
+      "platform": "抖音实证",
+      "hotTag": "🎵 乱斗老江(LOL海克斯大乱斗攻略)",
+      "summary": "[全片口播+四源核验] 乱斗老江(LOL海克斯大乱斗攻略)(5170播)：灵体开E烫后排流",
+      "coreAugments": [],
+      "optionalAugments": [
+        "俯冲轰炸",
+        "小丑学院",
+        "不祥契约",
+        "逃跑计划",
+        "终极刷新",
+        "玻璃大炮",
+        "巨人杀手",
+        "夺金",
+        "炼狱导管",
+        "巫师式思考",
+        "有始有终",
+        "冰寒",
+        "魔法飞弹"
+      ],
+      "coreItemIds": [
+        "2503",
+        "4645",
+        "3116",
+        "6653",
+        "3135"
+      ],
+      "coreStageNote": "不出鞋子（依靠闪现和雪球进场）；第三件视阵容决定先补800重伤小件再做瑞莱的冰晶节杖",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "主E副Q",
+      "skillTip": "雪球带兵线往后排扔，死后灵体开E往人堆走烫人，活着少开Q和R以免影响走位或浪费时间",
+      "whenToUse": "【通用/保底路线】不挑海克斯 · 不出鞋子（依靠闪现和雪球进场）；第三件视阵容决定先补800重伤小件再做瑞莱的冰晶节杖",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7573910795587751178",
+      "transcriptSource": "asr+ocr+icon+llm",
+      "transcribedDurationSec": 277.6,
+      "durationSec": 276,
+      "evidenceQuotes": [
+        "[00:00] 现版本最强英雄 百分百胜率 亮剑南枪导管火男 在他面前都是弟弟：不吃海克斯 不吃操作的上分机器：他就是曾被誉为独留的死哥：卡尔薩斯 | [01:56] 因此我们的加点推荐主义复权打法上也要围绕异技能展开出装和海克斯我放后面了 | [02:36] 出装思路第一件做暗炎火炬",
+        "[01:50] 因此我们的加点推荐主E副Q",
+        "出装思路第一件做黯炎火炬",
+        "[02:53] 第二件做影验 增加大量法墙法穿 同时辅充轰炸 魔法飞弹等真伤海克斯 也可以吃到影验的加成",
+        "[03:55] 终极刷新可以选但不是最优选"
+      ],
+      "timeRange": "00:00-04:25",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": true,
+      "coreItems": [
+        "黯炎火炬",
+        "影焰",
+        "瑞莱的冰晶节杖",
+        "兰德里的折磨",
+        "虚空之杖"
+      ],
+      "creator": "乱斗老江(LOL海克斯大乱斗攻略)",
+      "creators": [
+        "乱斗老江(LOL海克斯大乱斗攻略)"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "🌐 通用",
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7573910795587751178"
+      ]
+    }
+  ],
+  "54": [
+    {
+      "id": "bili_ext_BV1VYw8zFE8F",
+      "name": "【地狱三头犬】猎魔弩箭满爆三拳流",
+      "platform": "B站实证",
+      "hotTag": "📺 安逸天晴",
+      "summary": "[全片口播+四源核验] 安逸天晴(9.7万播)：猎魔弩箭满爆三拳流",
+      "coreAugments": [
+        "地狱三头犬",
+        "神圣干预",
+        "飞身踢"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "2512",
+        "6676",
+        "3031",
+        "3036"
+      ],
+      "coreStageNote": "起手猎魔人弩箭，随后依次补收集者、无尽之刃、多米尼克领主的致意凑满暴击",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "大招进场后开W普攻秒杀，衔接连招打出爆发",
+      "whenToUse": "抽到【地狱三头犬 / 神圣干预 / 飞身踢】· 起手猎魔人弩箭，随后依次补收集者、无尽之刃、多米尼克领主的致意凑满暴击",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1VYw8zFE8F",
+      "transcriptSource": "asr+ocr+llm",
+      "transcribedDurationSec": 135.7,
+      "durationSec": 136,
+      "evidenceQuotes": [
+        "[00:00] 为什么说石头人要玩ID?看主包这吧!你就懂了!起手猎魔人鲁剑,接着收集者无尽大穿甲,凑齐满爆,搭配海克斯地狱三头拳神圣甘玉飞身体,三大神通加持,算准无敌时间,直接弹射起步大招,创过去。 | [00:22] 接着开打不牛,用从刃触发强攻,帮帮三拳秒杀,就问你怎么等?优势定然在我。那话不多说,接下来,便随为",
+        "起手猎魔人鲁剑,接着收集者无尽大穿甲,凑齐满爆,搭配海克斯地狱三头拳神圣甘玉飞身体,三大神通加持,算准无敌时间,直接弹射起步大招,创过去",
+        "[00:14] 搭配海克斯地狱三头犬一神圣干预→飞身踢"
+      ],
+      "timeRange": "00:00-00:35",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "猎魔人弩箭",
+        "收集者",
+        "无尽之刃",
+        "多米尼克领主的致意"
+      ],
+      "creator": "安逸天晴",
+      "creators": [
+        "安逸天晴"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1VYw8zFE8F"
+      ]
+    }
+  ],
+  "67": [
+    {
+      "id": "bili_ext_BV1JbUszgEMy",
+      "name": "【伤不过三】薇恩?!A30下100%生命值真实伤害",
+      "platform": "B站实证",
+      "hotTag": "📺 安逸天晴",
+      "summary": "[全片口播+四源核验] 安逸天晴(3.6万播)：薇恩?!A30下100%生命值真实伤害",
+      "coreAugments": [
+        "伤不过三",
+        "鼓声暴起 低音轰鸣"
+      ],
+      "optionalAugments": [
+        "双刀流"
+      ],
+      "coreItemIds": [
+        "3302",
+        "3008"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 肉装路线，口播提到了界弓、兰顿或败魔、暴食胫甲（硬字幕为界弓、兰顿或者败魔、暴食腔甲），口播报出顺序未完整列出所有前几件",
+      "situationalItemIds": [
+        "3143",
+        "2504"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3143",
+          "name": "兰顿之兆",
+          "condition": "口播提到兰顿或者败魔（根据对局/敌方情况选择）",
+          "triggerType": "enemy",
+          "quote": "[00:30] 刀 甲修 借弓 蓝盾 或者 败魔 暴时竞甲 贩肉微恩"
+        },
+        {
+          "itemId": "2504",
+          "name": "败魔",
+          "condition": "口播提到兰顿或者败魔（根据对局/敌方情况选择）",
+          "triggerType": "enemy",
+          "quote": "[00:30] 刀 甲修 借弓 蓝盾 或者 败魔 暴时竞甲 贩肉微恩"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "先A小兵叠两层羊刀（或触发黄昏黎明相关节奏），再A敌方英雄触发三环10%最大生命值真实伤害",
+      "whenToUse": "抽到【伤不过三 / 鼓声暴起 低音轰鸣】· 顺序不完整（前两件无口播依据） · 肉装路线，口播提到了界弓、兰顿或败魔、暴食胫甲（硬字幕为界弓、兰顿或者败魔、暴食腔甲），口播报出顺序未完整列出所有前几件",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1JbUszgEMy",
+      "transcriptSource": "asr+ocr+llm",
+      "transcribedDurationSec": 150.3,
+      "durationSec": 151,
+      "evidenceQuotes": [
+        "[00:00] 什么叫做镇山的虎﹑VN﹑众所周知﹑VN这个英雄 放在拳连萌来看 机智极其特别﹑拳出肉都能打出超高徐区﹑无视任何护甲﹑这全得意于他的打不牛技能被动﹑每三下连续攻击造成10% 最大生命值的真实伤害﹑所以对于任何敌方英雄来说﹑连续攻击其30下 就能打出100%真实伤害 | [00:30] 刀 甲修 借弓 蓝盾",
+        "[00:30] 界弓、兰顿或者败魔、暴食腔甲",
+        "[00:35] 实战中先A小兵叠两层羊刀 在一个秋触发黄昏黎明",
+        "[00:08] 这全得益于她的W技能被动 鼓声暴起 海克斯 下一击加伤·加速 伤不过三 三环再炸%真伤 玩法要点",
+        "[00:45] 伤不过三、鼓声等等"
+      ],
+      "timeRange": "00:00-01:06",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "界弓",
+        "暴食胫甲"
+      ],
+      "creator": "安逸天晴",
+      "creators": [
+        "安逸天晴"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1JbUszgEMy"
+      ]
+    }
+  ],
+  "81": [
+    {
+      "id": "bili_ext_BV1QJUYzEEgJ",
+      "name": "珠光暴击AP流",
+      "platform": "B站实证",
+      "hotTag": "📺 夜陨zz",
+      "summary": "[全片口播+四源核验] 夜陨zz(15.8万播)：珠光暴击AP流",
+      "coreAugments": [
+        "珠光护手",
+        "珠光手镯"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "123430",
+        "3031",
+        "4628",
+        "3135",
+        "3089",
+        "3100"
+      ],
+      "coreStageNote": "开局拿到珠光护手或珠光手镯；法爆EZ不留格子出眼泪，直接出毁坏仪式+无尽之刃凑95%暴击率避免卖吸蓝刀亏钱",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "舍弃打前排能力换取对后排极致爆发，打战士阵容更强势，大招瞄准后排且注意规避战刺切入与高续航阵容",
+      "whenToUse": "抽到【珠光护手 / 珠光手镯】· 开局拿到珠光护手或珠光手镯；法爆EZ不留格子出眼泪，直接出毁坏仪式+无尽之刃凑95%暴击率避免卖吸蓝刀亏钱",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1QJUYzEEgJ",
+      "transcriptSource": "asr+ocr+llm",
+      "transcribedDurationSec": 270.6,
+      "durationSec": 271,
+      "evidenceQuotes": [
+        "[02:10] 然后我们来讲开局拿到珠光护手或者珠光手桌下的出装 | [02:59] 所以我建议是 AP-EZ 直接出盾书无尽 两件装备95暴击率 成型更快的同时 也避免了后期卖西兰刀换巫妖的亏损 | [03:09] 那后续依然是世纪人主 法穿棒 大帽 巫妖 法暴EJ是没有格子出眼泪的 那样只会拖慢你的成型速度",
+        "[00:27] 有良心点的 会先出巫妖摩切再转一批",
+        "[00:34] 实际上 不管是残影还是影验还是巫妖都不是APEZ需要的核心装备",
+        "[01:15] 那我们现在来讲 在没有珠光护手的情况下",
+        "[02:10] 然后我们来讲开局拿到珠光护手或者珠光手桌下的出装 那海斗相反的那双 选对海克斯就是最重要的"
+      ],
+      "timeRange": "02:10-04:28",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "毁坏仪式",
+        "无尽之刃",
+        "视界专注",
+        "虚空之杖",
+        "灭世者的死亡之帽",
+        "巫妖之祸"
+      ],
+      "creator": "夜陨zz",
+      "creators": [
+        "夜陨zz"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "💎 珠光法爆"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1QJUYzEEgJ"
+      ]
+    }
+  ],
+  "901": [
+    {
+      "id": "bili_ext_BV1r8xt62E8h",
+      "name": "易损暴击Q原理",
+      "platform": "B站实证",
+      "hotTag": "📺 安逸天晴",
+      "summary": "[全片口播+四源核验] 安逸天晴(15.3万播)：易损暴击Q原理",
+      "coreAugments": [
+        "易损"
+      ],
+      "optionalAugments": [
+        "珠光护手"
+      ],
+      "coreItemIds": [
+        "3508"
+      ],
+      "coreStageNote": "顺序不完整（口播仅明确提到夺萃之镰，未说明第1件及先后顺序；时间轴HUD辅证出现疾射火炮、朔极之矛、无尽之刃）",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "Q技能配合易损与夺萃之镰叠加暴击率，触发夺萃之镰装备伤害暴击，搭配攻速转暴击伤害效果打出高额爆发。",
+      "whenToUse": "抽到【易损】· 顺序不完整（口播仅明确提到夺萃之镰，未说明第1件及先后顺序；时间轴HUD辅证出现疾射火炮、朔极之矛、无尽之刃）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1r8xt62E8h",
+      "transcriptSource": "asr+ocr+hud+llm",
+      "transcribedDurationSec": 138.0,
+      "durationSec": 139,
+      "evidenceQuotes": [
+        "[00:24] 小火龙只需秋技能加异损 加夺翠之连加满暴击率 | [00:29] 即可实现秋技能的百分百暴击 有此得出结论 | [00:48] 实际上小火龙施放秋技能时",
+        "[00:49] 只是夺萃之镰的",
+        "对局底部HUD实穿识别：疾射火炮 + 朔极之矛 + 无尽之刃",
+        "[00:00] 小火龙拿了【易损】后",
+        "[00:35] +满爆=棱彩阶珠光护手"
+      ],
+      "timeRange": "00:00-01:20",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "夺萃之镰"
+      ],
+      "creator": "安逸天晴",
+      "creators": [
+        "安逸天晴"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1r8xt62E8h"
+      ]
+    }
+  ]
+}

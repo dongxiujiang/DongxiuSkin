@@ -1,0 +1,56 @@
+[
+  {
+    "cid": "67",
+    "hero": "薇恩",
+    "video_id": "BV1JbUszgEMy",
+    "publishDate": "2026-12-21",
+    "author": "安逸天晴",
+    "reason": "卡#1固定装备集合不一致；卡#1必需符文不一致",
+    "diff": {
+      "run1_count": 1,
+      "run2_count": 1,
+      "mismatches": [
+        {
+          "cardIndex": 0,
+          "field": "coreItems",
+          "run1": [
+            "鬼索的狂暴之刃",
+            "千变者贾修",
+            "界弓",
+            "兰顿之兆",
+            "暴食胫甲"
+          ],
+          "run2": [
+            "界弓",
+            "兰顿之兆",
+            "暴食胫甲"
+          ]
+        },
+        {
+          "cardIndex": 0,
+          "field": "coreAugments",
+          "run1": [
+            "伤不过三"
+          ],
+          "run2": [
+            "伤不过三",
+            "鼓声暴起 低音轰鸣"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "cid": "145",
+    "hero": "卡莎",
+    "video_id": "BV1ga1az6ELj",
+    "publishDate": "2026-12-01",
+    "author": "Hylon",
+    "reason": "存在空提取结果 (run1=0, run2=1)",
+    "diff": {
+      "run1_count": 0,
+      "run2_count": 1,
+      "mismatches": []
+    }
+  }
+]

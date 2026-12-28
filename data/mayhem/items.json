@@ -1006,7 +1006,6 @@
       "嚎哭深渊",
       "召唤师峡谷"
     ],
-    "types": [],
     "into": [
       "3157"
     ]
@@ -4982,7 +4981,7 @@
     "id": "3041",
     "name": "梅贾的窃魂卷",
     "icon": "https://game.gtimg.cn/images/lol/act/img/item/3041.png",
-    "category": "component",
+    "category": "complete_equipment",
     "total": 1500,
     "tags": [],
     "maps": [
@@ -11487,7 +11486,7 @@
     "id": "772045",
     "name": "洞察红宝石",
     "icon": "https://game.gtimg.cn/images/lol/act/img/item/772045.png",
-    "category": "component",
+    "category": "complete_equipment",
     "total": 1700,
     "tags": [],
     "maps": [
@@ -12435,7 +12434,7 @@
     "id": "773092",
     "name": "极冰碎片",
     "icon": "https://game.gtimg.cn/images/lol/act/img/item/773092.png",
-    "category": "component",
+    "category": "complete_equipment",
     "total": 1600,
     "tags": [],
     "maps": [

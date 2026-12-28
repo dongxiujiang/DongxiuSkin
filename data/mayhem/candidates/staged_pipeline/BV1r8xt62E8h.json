@@ -1,0 +1,60 @@
+{
+  "video_id": "BV1r8xt62E8h",
+  "title": "海斗科研「小火龙」易损暴击Q原理?!",
+  "author": "安逸天晴",
+  "publish_date": "2026-11-02",
+  "champion_name": "斯莫德",
+  "elapsed_sec": 8.07,
+  "stage1_transcript": {
+    "spoken_line_count": 29,
+    "ocr_line_count": 1,
+    "duration_sec": 139,
+    "pasted_item_names": [],
+    "hud_item_names": [],
+    "spoken_transcript": "[00:00] 众所周知,小火龙拿了一损后,使用秋技能是无法暴击的。\n[00:05] 它只能作用于碟满二二五层后的超级着热龙溪的真实伤害着烧。\n[00:11] 因为一损这个海克斯的作用,就是让装备效果和持续伤害效果暴击。\n[00:15] 那有没有办法让小火龙的秋技能也暴击呢?\n[00:19] 在与科研组的尼古丁真同志研究了以古戈尔年后,得出结论。\n[00:24] 小火龙只需秋技能加异损 加夺翠之连加满暴击率\n[00:29] 即可实现秋技能的百分百暴击 有此得出结论\n[00:32] 异损加能触发攻击特效的技能\n[00:35] 加一件攻击特效装备加满暴 等于盟采接珠光护手\n[00:39] 正要信高采烈把这个消息告诉宝宝们时\n[00:41] 主报发现这个组合的暴击 虽然是个委暴击\n[00:44] 因为伤害数值对不上号\n[00:46] 系统把多段伤害结合起来呈现\n[00:48] 实际上小火龙施放秋技能时\n[00:51] 只是夺脆之连的装备伤害触发了暴击\n[00:54] 不过 问题不大\n[00:55] 只要再摇一个冷采级大瓦\n[00:57] 攻速转 暴击伤害\n[00:59] 如此一来 这一个秋季能下去\n[01:01] 三千加伤害 直接秒脆皮\n[01:03] 行 那么认可一损小火龙的弹幕打\n[01:06] 认可 不认可地打出全片尖加\n[01:08] 好了 话不多说\n[01:09] 如果你也尝试这套玩法\n[01:11] 不说九成吧\n[01:12] 五成胜率也是有的\n[01:13] 接下来就看几个片段感受一下\n[01:15] 一损大瓦小火龙 如何力挽狂蓝\n[01:18] 拯救队友与水深火热",
+    "burned_in_ocr": "[00:00] 小火龙拿了【易损】后。[00:07] 超级灼热龙息】的真实伤害灼。[00:14] 让小火龙的Q技能也暴击呢？。[00:21] 得出结论。[00:28] 即可实现Q技能的百分百暴击。[00:35] +满爆=棱彩阶珠光护手。[00:42] 因为伤害数值对不上号。[00:49] 只是夺萃之镰的。[00:56] 攻速转暴击伤害。[01:03] 的弹幕打认可。[01:10] 五成胜率也是有的。[01:16] 拯救队友于水深火热"
+  },
+  "stage2_admission": {
+    "admitted": false,
+    "category": "mechanism_or_trivia",
+    "reason": "标题和全片核心聚焦于小火龙Q技能与“易损”海克斯的伤害触发与伪暴击原理测试，且未给出系统的完整成装出装顺序。",
+    "evidence_quotes": [
+      "[00:15] 那有没有办法让小火龙的秋技能也暴击呢?",
+      "[00:41] 主报发现这个组合的暴击 虽然是个委暴击 因为伤害数值对不上号 系统把多段伤害结合起来呈现"
+    ],
+    "gates": {
+      "freshness": {
+        "admitted": true,
+        "status": "fresh",
+        "retryable": false,
+        "publishDate": "2026-11-02",
+        "reason": "发布日期 2026-11-02 晚于门槛 2026-06-22"
+      },
+      "mechanism_or_trivia_rule": {
+        "triggered": false,
+        "reason": ""
+      },
+      "single_match_rule": {
+        "triggered": false,
+        "reason": ""
+      },
+      "verbal_item_count": 2
+    },
+    "llm_judgment": {
+      "admitted": false,
+      "category": "mechanism_or_trivia",
+      "reason": "标题和全片核心聚焦于小火龙Q技能与“易损”海克斯的伤害触发与伪暴击原理测试，且未给出系统的完整成装出装顺序。",
+      "evidence_quotes": [
+        "[00:15] 那有没有办法让小火龙的秋技能也暴击呢?",
+        "[00:41] 主报发现这个组合的暴击 虽然是个委暴击 因为伤害数值对不上号 系统把多段伤害结合起来呈现"
+      ]
+    }
+  },
+  "stage3_timeline_nodes": null,
+  "stage4_route_catalog": null,
+  "stage5_route_extractions_initial": null,
+  "stage6_omission_audit_initial": null,
+  "stage6_repair_round": null,
+  "stage5_route_extractions_final": null,
+  "stage6_omission_audit_final": null
+}

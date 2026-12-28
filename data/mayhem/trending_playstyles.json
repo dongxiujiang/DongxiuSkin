@@ -2668,7 +2668,11 @@
       "summary": "无鞋双烧公式死歌",
       "coreAugments": [],
       "optionalAugments": [],
-      "coreItemIds": [],
+      "coreItemIds": [
+        "2503",
+        "6653",
+        "4645"
+      ],
       "coreItems": [
         "黯炎火炬",
         "兰德里的折磨",
@@ -2942,7 +2946,11 @@
         "升级：无尽之刃"
       ],
       "optionalAugments": [],
-      "coreItemIds": [],
+      "coreItemIds": [
+        "3032",
+        "3085",
+        "3031"
+      ],
       "coreItems": [
         "育恩塔尔荒野箭",
         "多米尼克领主的致意",
@@ -2990,7 +2998,11 @@
       "summary": "11级未拿到升级：无尽之刃时",
       "coreAugments": [],
       "optionalAugments": [],
-      "coreItemIds": [],
+      "coreItemIds": [
+        "3032",
+        "3085",
+        "3031"
+      ],
       "coreItems": [
         "育恩塔尔荒野箭",
         "多米尼克领主的致意",
@@ -3886,6 +3898,52 @@
     }
   ],
   "200": [
+    {
+      "id": "dy_7722395842862678906_belveth_crown",
+      "name": "【王冠之重】攻转血天帝流",
+      "platform": "抖音视频实证",
+      "hotTag": "海斗4.0天帝",
+      "summary": "李玉芬(1.4万播)：80层紫罗兰真实形态常驻，心之钢+狂徒+血铠+裂隙制造者配合王冠之重攻转血闭环",
+      "coreAugments": [
+        "王冠之重"
+      ],
+      "optionalAugments": [
+        "歌利亚巨人",
+        "科学狂人",
+        "泰坦的坚决",
+        "男爵之手",
+        "坦克引擎"
+      ],
+      "coreItems": [
+        "心之钢",
+        "狂徒铠甲",
+        "霸王血铠",
+        "裂隙制造者"
+      ],
+      "coreItemIds": [
+        "3084",
+        "3083",
+        "2501",
+        "4633"
+      ],
+      "coreStageNote": "核心四件套：心之钢+狂徒铠甲+霸王血铠+裂隙制造者；80层紫罗兰后保持真实形态常驻直到阵亡，形态一断循环卡死",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "真实形态下将150%额外攻击力与150%法强折算最大生命值，再喂给霸王血铠与王冠之重循环放大。",
+      "whenToUse": "卑尔维斯刷到「王冠之重」时",
+      "whenNotToUse": "",
+      "sourceUrl": "https://v.douyin.com/4d1MJAnGQAI/",
+      "sourceUrls": [
+        "https://v.douyin.com/4d1MJAnGQAI/"
+      ],
+      "creator": "李玉芬（海克斯大乱斗）",
+      "creators": [
+        "李玉芬（海克斯大乱斗）"
+      ],
+      "creatorCount": 1,
+      "userVerified": true
+    },
     {
       "id": "bili_ext_BV177ev67Evg",
       "name": "【双发快射】秘术冲拳·卑尔维斯实证套路",
@@ -6348,6 +6406,53 @@
   ],
   "6": [
     {
+      "id": "dy_7722576563190943026_urgot_bee",
+      "name": "【弹跳蜜蜂】撒币流厄加特",
+      "platform": "抖音视频实证",
+      "hotTag": "冷门黑科技",
+      "summary": "福星维克：W满级0CD无限开关W触发弹跳蜜蜂狂叠层数，半肉高输出",
+      "coreAugments": [
+        "弹跳蜜蜂"
+      ],
+      "optionalAugments": [
+        "重量级打击手",
+        "屹立不倒"
+      ],
+      "coreItems": [
+        "心之钢",
+        "霸王血铠",
+        "斯特拉克的挑战护手",
+        "黑色切割者",
+        "千变者贾修",
+        "巨型九头蛇"
+      ],
+      "coreItemIds": [
+        "3084",
+        "2501",
+        "3053",
+        "3071",
+        "6665",
+        "3748"
+      ],
+      "coreStageNote": "画面实证半肉输出六件套；W需满级0CD无限开关触发弹跳蜜蜂",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "主W",
+      "skillTip": "W满级0秒CD且视为技能，无限开关W让每发平A触发弹跳蜜蜂叠层。",
+      "whenToUse": "厄加特刷到「弹跳蜜蜂」时",
+      "whenNotToUse": "",
+      "sourceUrl": "https://v.douyin.com/Qr4YOBOUrwU/",
+      "sourceUrls": [
+        "https://v.douyin.com/Qr4YOBOUrwU/"
+      ],
+      "creator": "福星维克（皇帝电竞9.9）",
+      "creators": [
+        "福星维克（皇帝电竞9.9）"
+      ],
+      "creatorCount": 1,
+      "userVerified": true
+    },
+    {
       "id": "bili_ext_BV17NUgz8EYj",
       "name": "以防你不知道，厄加特拿罪恶快感可以边开边喷",
       "platform": "B站实证",
@@ -6358,12 +6463,18 @@
         "回归基本功",
         "珠光护手"
       ],
-      "optionalAugments": [],
-      "coreItemIds": [
-        "126697",
-        "6676"
+      "optionalAugments": [
+        "牙仙子"
       ],
-      "coreStageNote": "",
+      "coreItemIds": [
+        "6697",
+        "3031",
+        "6676",
+        "3036",
+        "6699",
+        "6695"
+      ],
+      "coreStageNote": "先开W再开火箭，飞行期间持续打被动与W伤害，且联动炼狱扳机与珠光护手；完整爆伤六件套",
       "situationalItemIds": [],
       "situationalOptions": [],
       "skillOrder": "",
@@ -6383,7 +6494,11 @@
       ],
       "coreItems": [
         "狂妄",
-        "收集者"
+        "无尽之刃",
+        "收集者",
+        "多米尼克领主的致意",
+        "电震涡流剑",
+        "巨蛇之牙"
       ],
       "creator": "太农712",
       "creators": [
@@ -6397,7 +6512,8 @@
         "💎 珠光法爆"
       ],
       "sourceUrls": [
-        "https://www.bilibili.com/video/BV17NUgz8EYj"
+        "https://www.bilibili.com/video/BV17NUgz8EYj",
+        "https://v.douyin.com/Qr4YOBOUrwU/"
       ],
       "userVerified": false
     }
@@ -10113,6 +10229,58 @@
   ],
   "143": [
     {
+      "id": "dy_7722416838575340489_zyra_heal",
+      "name": "【虚幻武器】奶人流婕拉",
+      "platform": "抖音视频实证",
+      "hotTag": "抖音爆火",
+      "summary": "海斗观察员(3.1万播)：拿到虚幻武器后每朵花独立触发花晓之剑高频奶队友",
+      "coreAugments": [
+        "虚幻武器"
+      ],
+      "optionalAugments": [
+        "仆从大师",
+        "大法师",
+        "缩小引擎",
+        "无限循环往复",
+        "炼狱导管",
+        "终极唤醒",
+        "灵魄炸弹"
+      ],
+      "coreItems": [
+        "大天使之杖",
+        "花晓之剑",
+        "耳语头环",
+        "月石再生器",
+        "流水法杖",
+        "黎明核心"
+      ],
+      "coreItemIds": [
+        "3003",
+        "4011",
+        "2526",
+        "6617",
+        "6616",
+        "6621"
+      ],
+      "coreStageNote": "固定出装顺序：大天使→花晓之剑→耳语头环→月石再生器→流水法杖→黎明核心",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "拿到虚幻武器后，婕拉种下的每一朵花都独立触发花晓之剑回血，几十个单位同时奶队友。",
+      "whenToUse": "婕拉刷到「虚幻武器」时",
+      "whenNotToUse": "",
+      "sourceUrl": "https://v.douyin.com/ngcqrhPAZOY/",
+      "sourceUrls": [
+        "https://v.douyin.com/ngcqrhPAZOY/"
+      ],
+      "creator": "海斗观察员",
+      "creators": [
+        "海斗观察员"
+      ],
+      "creatorCount": 1,
+      "userVerified": true
+    },
+    {
       "id": "bili_ext_BV1D6UFzRECh",
       "name": "【大法师】包种不包赢",
       "platform": "B站实证",
@@ -10784,7 +10952,11 @@
       "summary": "开局未拿到CD类海克斯时走AD路线",
       "coreAugments": [],
       "optionalAugments": [],
-      "coreItemIds": [],
+      "coreItemIds": [
+        "2503",
+        "6653",
+        "3089"
+      ],
       "coreItems": [
         "收集者",
         "公理圆弧",
@@ -15992,7 +16164,11 @@
       "summary": "双烧冰杖火男",
       "coreAugments": [],
       "optionalAugments": [],
-      "coreItemIds": [],
+      "coreItemIds": [
+        "2503",
+        "6653",
+        "3116"
+      ],
       "coreItems": [
         "黯炎火炬",
         "兰德里的折磨",
@@ -17866,7 +18042,11 @@
         "针插垫"
       ],
       "optionalAugments": [],
-      "coreItemIds": [],
+      "coreItemIds": [
+        "3084",
+        "2501",
+        "3083"
+      ],
       "coreItems": [
         "狂妄",
         "收集者",
@@ -18545,6 +18725,168 @@
         "https://www.bilibili.com/video/BV15smABSENC"
       ],
       "userVerified": false
+    }
+  ],
+  "role:enchanter": [
+    {
+      "id": "dy_7722368995441118474_butterfly",
+      "name": "【迷人的蝴蝶】软辅4雕像输出流",
+      "platform": "抖音视频实证",
+      "hotTag": "通用软辅",
+      "summary": "大汉只是个外号(6.7万播)：前期4个禁忌雕像过渡，中后期补法穿杖；刷到蛋白粉奶昔全卖转双抗套",
+      "coreAugments": [],
+      "optionalAugments": [
+        "蛋白粉奶昔"
+      ],
+      "coreItems": [
+        "黎明核心",
+        "流水法杖",
+        "米凯尔的祝福",
+        "虚空之杖"
+      ],
+      "coreItemIds": [
+        "6621",
+        "6616",
+        "3222",
+        "3135"
+      ],
+      "coreStageNote": "前期买且只买4个禁忌雕像过渡；刷到纯粹主义者必补花晓之剑；刷到蛋白粉奶昔装备全卖转双抗：千变者贾修+自然之力+反伤刺甲+冰霜之心+黎明核心+虚空之杖",
+      "situationalItemIds": [
+        "4011",
+        "6665",
+        "4401",
+        "3110"
+      ],
+      "situationalOptions": [
+        {
+          "item": "花晓之剑",
+          "trigger_type": "augment",
+          "condition": "刷到纯粹主义者时必出"
+        },
+        {
+          "item": "千变者贾修",
+          "trigger_type": "augment",
+          "condition": "刷到蛋白粉奶昔装备全卖转双抗套"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "迷人的蝴蝶为魔法伤害，第五六件必补法穿杖；不要盲目买6个雕像卡格子。",
+      "whenToUse": "任意奶盾软辅刷到「迷人的蝴蝶」时",
+      "whenNotToUse": "",
+      "sourceUrl": "https://v.douyin.com/fYQH2tFs09g/",
+      "sourceUrls": [
+        "https://v.douyin.com/fYQH2tFs09g/"
+      ],
+      "creator": "大汉只是个外号",
+      "creators": [
+        "大汉只是个外号"
+      ],
+      "creatorCount": 1,
+      "userVerified": true
+    },
+    {
+      "id": "dy_7722368995441118474_faith",
+      "name": "【信念者的强化】软辅6雕像斩杀流",
+      "platform": "抖音视频实证",
+      "hotTag": "通用软辅",
+      "summary": "大汉只是个外号(6.7万播)：前期6个禁忌雕像拉满治疗强度，刷到蛋白粉奶昔全卖转双抗冲击极高斩杀线",
+      "coreAugments": [
+        "信念者的强化"
+      ],
+      "optionalAugments": [
+        "蛋白粉奶昔"
+      ],
+      "coreItems": [
+        "月石再生器",
+        "耳语头环",
+        "流水法杖",
+        "米凯尔的祝福",
+        "炽热香炉",
+        "黎明核心"
+      ],
+      "coreItemIds": [
+        "6617",
+        "2526",
+        "6616",
+        "3222",
+        "3504",
+        "6621"
+      ],
+      "coreStageNote": "前期直接买6个禁忌雕像；约80%治疗强度≈20%斩杀线；刷到蛋白粉奶昔全卖转双抗：千变者贾修+自然之力+反伤刺甲+冰霜之心+黎明核心+败魔",
+      "situationalItemIds": [
+        "6665",
+        "4401",
+        "3110",
+        "2504"
+      ],
+      "situationalOptions": [
+        {
+          "item": "千变者贾修",
+          "trigger_type": "augment",
+          "condition": "刷到蛋白粉奶昔装备全卖转双抗套冲击高斩杀"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "仅英雄普攻/技能/持续伤害可触发斩杀，魔法飞弹与日炎不触发，优先给持续伤害队友挂奶/盾。",
+      "whenToUse": "任意奶盾软辅刷到「信念者的强化」时",
+      "whenNotToUse": "",
+      "sourceUrl": "https://v.douyin.com/fYQH2tFs09g/",
+      "sourceUrls": [
+        "https://v.douyin.com/fYQH2tFs09g/"
+      ],
+      "creator": "大汉只是个外号",
+      "creators": [
+        "大汉只是个外号"
+      ],
+      "creatorCount": 1,
+      "userVerified": true
+    },
+    {
+      "id": "dy_7722368995441118474_spiritbomb",
+      "name": "【灵魄炸弹】软辅远程充能流",
+      "platform": "抖音视频实证",
+      "hotTag": "通用软辅",
+      "summary": "大汉只是个外号(6.7万播)：救赎主动+耳语头环(歌之权冠)持续回血远程给灵魄炸弹充能",
+      "coreAugments": [
+        "灵魄炸弹"
+      ],
+      "optionalAugments": [
+        "终极唤醒",
+        "大法师"
+      ],
+      "coreItems": [
+        "救赎",
+        "耳语头环",
+        "月石再生器",
+        "流水法杖",
+        "黎明核心",
+        "米凯尔的祝福"
+      ],
+      "coreItemIds": [
+        "3107",
+        "2526",
+        "6617",
+        "6616",
+        "6621",
+        "3222"
+      ],
+      "coreStageNote": "救赎与耳语头环（叠满转歌之权冠）最关键，均可高频给灵魄炸弹充能且无视距离释放",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "救赎主动和耳语头环叠满后的持续回血都能触发灵魄炸弹充能。",
+      "whenToUse": "任意奶盾软辅刷到「灵魄炸弹」时",
+      "whenNotToUse": "",
+      "sourceUrl": "https://v.douyin.com/fYQH2tFs09g/",
+      "sourceUrls": [
+        "https://v.douyin.com/fYQH2tFs09g/"
+      ],
+      "creator": "大汉只是个外号",
+      "creators": [
+        "大汉只是个外号"
+      ],
+      "creatorCount": 1,
+      "userVerified": true
     }
   ]
 }

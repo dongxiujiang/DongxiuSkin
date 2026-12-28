@@ -1,0 +1,761 @@
+{
+  "results": {
+    "BV14jsg6zEoV": {
+      "ok": true,
+      "error_code": "",
+      "retryable": false,
+      "error": "",
+      "transcript_source": "asr+subtitle+ocr+llm",
+      "entries": [
+        {
+          "id": "bili_ext_BV14jsg6zEoV",
+          "name": "大腕暴击第四枪流",
+          "platform": "B站实证",
+          "hotTag": "📺 海斗秘籍小助手",
+          "summary": "[全片口播+四源核验] 海斗秘籍小助手(3.2万播)：大腕暴击第四枪流",
+          "coreAugments": [
+            "大腕"
+          ],
+          "optionalAugments": [
+            "鼓声暴起 低音轰鸣",
+            "命运之武器",
+            "升级：无尽之刃",
+            "大力",
+            "逃跑计划",
+            "会心防御",
+            "弹跳蜜蜂",
+            "巨人杀手",
+            "三重射击"
+          ],
+          "coreItemIds": [
+            "6676",
+            "3009",
+            "3031"
+          ],
+          "coreStageNote": "前两件固定为收集者、轻灵之靴，第三件出无尽之刃，后续按缺口补装",
+          "situationalItemIds": [
+            "3094",
+            "3036",
+            "3033",
+            "6673"
+          ],
+          "situationalOptions": [
+            {
+              "itemId": "3094",
+              "name": "疾射火炮",
+              "condition": "对面手太长，平时点不到人，第三件或后续补加射程普攻",
+              "triggerType": "enemy",
+              "quote": "[02:13] 对面手太长 平时点不到人 就补急受火炮"
+            },
+            {
+              "itemId": "3036",
+              "name": "多米尼克领主的致意",
+              "condition": "能打到人但敌方前排护甲起来了，第三件或后续补穿甲",
+              "triggerType": "enemy",
+              "quote": "[02:19] 能打到人 但前排护甲已经起来了 就先做多米尼克领主的质疑"
+            },
+            {
+              "itemId": "3033",
+              "name": "凡性的提醒",
+              "condition": "对面回复多且队友没人出重伤，换做重伤弓(换多米尼克领主的致意)",
+              "triggerType": "enemy",
+              "replaceItem": "多米尼克领主的致意",
+              "quote": "[02:24] 对面回复多 队里又没人出众伤 就换凡兴的提醒"
+            },
+            {
+              "itemId": "6673",
+              "name": "不朽盾弓",
+              "condition": "经常被对面一套带走，留一格补保命盾",
+              "triggerType": "enemy",
+              "quote": "[02:31] 经常被一套带走 就留一格给不朽不朽盾弓"
+            }
+          ],
+          "skillOrder": "",
+          "skillTip": "先看能否安全普攻开枪再拿大腕，队友先手接W定住，切忌为贪第四枪突进送命。",
+          "whenToUse": "抽到【大腕】· 前两件固定为收集者、轻灵之靴，第三件出无尽之刃，后续按缺口补装",
+          "whenNotToUse": "",
+          "sourceUrl": "https://www.bilibili.com/video/BV14jsg6zEoV",
+          "transcriptSource": "asr+subtitle+ocr+llm",
+          "transcribedDurationSec": 187.3,
+          "durationSec": 188,
+          "evidenceQuotes": [
+            "[00:02] 我先看这把能不能上去开枪。队友能顶住 我能在后面打一轮 这张牌可以拿。 | [02:06] 出装先做收集者 鞋子选清零之靴 第二件大装做无尽之刃 | [02:11] 第三件 看你最缺什么",
+            "[01:27] 没刷到补生 可以看命运之武器 他会绑定第一件大装 打暴击就先做收集者",
+            "[02:00] 三重射击也能拿 进这张强化的士Q 会额外瞄准前面两个敌人 出装先做收集者 鞋子选清零之靴 第二件大装做无尽之刃",
+            "烬刷到大腕该不该拿",
+            "00:24 大腕和第四枪"
+          ],
+          "timeRange": "00:00-02:33",
+          "riskFlags": [],
+          "coreSlotChoices": [],
+          "orderIncomplete": false,
+          "isUniversalRoute": false,
+          "coreItems": [
+            "收集者",
+            "轻灵之靴",
+            "无尽之刃"
+          ],
+          "creator": "海斗秘籍小助手",
+          "creators": [
+            "海斗秘籍小助手"
+          ],
+          "creatorCount": 1,
+          "creatorFans": 0,
+          "prerequisiteTags": [
+            "✓ 无纯粹主义可用"
+          ],
+          "sourceUrls": [
+            "https://www.bilibili.com/video/BV14jsg6zEoV"
+          ]
+        }
+      ]
+    },
+    "BV1A8ty6zEtm": {
+      "ok": true,
+      "error_code": "",
+      "retryable": false,
+      "error": "",
+      "transcript_source": "asr+subtitle+ocr+hud+llm",
+      "entries": [
+        {
+          "id": "bili_ext_BV1A8ty6zEtm",
+          "name": "秘术冲拳快成型流",
+          "platform": "B站实证",
+          "hotTag": "📺 榴莲龟龟敲可爱",
+          "summary": "[全片口播+四源核验] 榴莲龟龟敲可爱(15.7万播)：秘术冲拳快成型流",
+          "coreAugments": [
+            "秘术冲拳"
+          ],
+          "optionalAugments": [
+            "生机迸发",
+            "升级：贪欲九头蛇"
+          ],
+          "coreItemIds": [
+            "3046",
+            "123430",
+            "6333",
+            "3036"
+          ],
+          "coreStageNote": "出门必出守护者撑前期强度，绿叉便宜且不用出鞋子以更快做出第三件死亡之舞；多米尼克领主的致意可晚点出但必须出",
+          "situationalItemIds": [
+            "3032",
+            "3153",
+            "3031"
+          ],
+          "situationalOptions": [
+            {
+              "itemId": "3032",
+              "name": "育恩塔尔荒野箭",
+              "condition": "未拿到秘术冲拳时替换绿叉以补充更高数值(换幻影之舞)",
+              "triggerType": "augment",
+              "replaceItem": "幻影之舞",
+              "quote": "[00:22] 而当没拿到秘术冲拳时：就算快速三件套了也会面临数级不够的问题：所以这时就得把绿叉换成 [00:30] 运动书迹更高的荒野箭"
+            },
+            {
+              "itemId": "3153",
+              "name": "破败王者之刃",
+              "condition": "最后一件缺输出时补出",
+              "triggerType": "stage",
+              "quote": "[02:20] 最后一件爱戏求补 缺秀出补破败或无尽"
+            },
+            {
+              "itemId": "3031",
+              "name": "无尽之刃",
+              "condition": "最后一件缺输出时补出",
+              "triggerType": "stage",
+              "quote": "[02:20] 最后一件爱戏求补 缺秀出补破败或无尽"
+            }
+          ],
+          "skillOrder": "出毁坏仪式主E副Q，不出则主Q副E",
+          "skillTip": "拿到秘术冲拳后尽快把Q冷却压到1.33秒，装备成型前避免轻易往对面脸上E",
+          "whenToUse": "抽到【秘术冲拳】· 出门必出守护者撑前期强度，绿叉便宜且不用出鞋子以更快做出第三件死亡之舞；多米尼克领主的致意可晚点出但必须出",
+          "whenNotToUse": "",
+          "sourceUrl": "https://www.bilibili.com/video/BV1A8ty6zEtm",
+          "transcriptSource": "asr+subtitle+ocr+hud+llm",
+          "transcribedDurationSec": 155.9,
+          "durationSec": 156,
+          "evidenceQuotes": [
+            "[00:10] 首先出绿叉是为了快速成型：拿了秘冲后我们的重要任务就是把Q压到1.33秒：而绿叉不仅便宜还不用出鞋子：能更快地做出第三件死亡 | [01:30] 装备方面 出门一定要守护者 | [01:54] 出手护脚后可以直接盾书 我可连续挺喜欢直接盾书的",
+            "[00:53] 出毁坏仪式主E副Q不出则主Q副E",
+            "[00:08] 首先出绿叉是为了快速成型",
+            "[01:57] 但我看路人亚索第一件直接荒野箭再盾书也挺不错",
+            "[00:31] 拿到秘冲后攻速达标直接爽"
+          ],
+          "timeRange": "00:00-01:02, 01:30-02:27",
+          "riskFlags": [
+            "soft_title_risk"
+          ],
+          "coreSlotChoices": [],
+          "orderIncomplete": false,
+          "isUniversalRoute": false,
+          "coreItems": [
+            "幻影之舞",
+            "毁坏仪式",
+            "死亡之舞",
+            "多米尼克领主的致意"
+          ],
+          "creator": "榴莲龟龟敲可爱",
+          "creators": [
+            "榴莲龟龟敲可爱"
+          ],
+          "creatorCount": 1,
+          "creatorFans": 0,
+          "prerequisiteTags": [
+            "✓ 无纯粹主义可用"
+          ],
+          "sourceUrls": [
+            "https://www.bilibili.com/video/BV1A8ty6zEtm"
+          ]
+        },
+        {
+          "id": "bili_ext_BV1A8ty6zEtm_b2",
+          "name": "【通用】无秘术冲拳荒野箭路线",
+          "platform": "B站实证",
+          "hotTag": "📺 榴莲龟龟敲可爱",
+          "summary": "榴莲龟龟敲可爱(15.7万播)：海斗英雄池扩容计划-72 亚索",
+          "coreAugments": [],
+          "optionalAugments": [
+            "生机迸发",
+            "升级：贪欲九头蛇"
+          ],
+          "coreItemIds": [
+            "3032",
+            "123430",
+            "6333",
+            "3036"
+          ],
+          "coreStageNote": "出门必出守护者；若无秘术冲拳则将绿叉替换为育恩塔尔荒野箭，想先伤害先出荒野箭、想先容错先出毁坏仪式，之后接死亡之舞与必出多米尼克领主的致意",
+          "situationalItemIds": [
+            "3046",
+            "3153",
+            "3031"
+          ],
+          "situationalOptions": [
+            {
+              "itemId": "3046",
+              "name": "幻影之舞",
+              "condition": "拿到秘术冲拳且追求便宜快速成型、不用出鞋时替换(换育恩塔尔荒野箭)",
+              "triggerType": "augment",
+              "replaceItem": "育恩塔尔荒野箭",
+              "quote": "[00:10] 首先出绿叉是为了快速成型：拿了秘冲后我们的重要任务就是把Q压到1.33秒：而绿叉不仅便宜还不用出鞋子：能更快地做出第三件死亡"
+            },
+            {
+              "itemId": "3153",
+              "name": "破败王者之刃",
+              "condition": "最后一件缺输出时补出",
+              "triggerType": "stage",
+              "quote": "[02:20] 最后一件爱戏求补 缺秀出补破败或无尽"
+            },
+            {
+              "itemId": "3031",
+              "name": "无尽之刃",
+              "condition": "最后一件缺输出时补出",
+              "triggerType": "stage",
+              "quote": "[02:20] 最后一件爱戏求补 缺秀出补破败或无尽"
+            }
+          ],
+          "skillOrder": "出毁坏仪式主E副Q，不出则主Q副E",
+          "skillTip": "未拿秘术冲拳时仅靠攻速达标伤害仍不足，需用荒野箭补足数值并稳健发育",
+          "whenToUse": "【通用/保底路线】不挑海克斯 · 出门必出守护者；若无秘术冲拳则将绿叉替换为育恩塔尔荒野箭，想先伤害先出荒野箭、想先容错先出毁坏仪式，之后接死亡之舞与必出多米尼克领主的致意",
+          "whenNotToUse": "",
+          "sourceUrl": "https://www.bilibili.com/video/BV1A8ty6zEtm",
+          "transcriptSource": "asr+subtitle+ocr+hud+llm",
+          "transcribedDurationSec": 155.9,
+          "durationSec": 156,
+          "evidenceQuotes": [
+            "[00:22] 而当没拿到秘术冲拳时：就算快速三件套了也会面临数级不够的问题：所以这时就得把绿叉换成 [00:30] 运动书迹更高的荒野箭",
+            "[01:58] 但我看路人亚索第一件直接荒野箭在盾书也挺不错 [02:02] 看喜好吧 详细消害的先出荒野箭 详细农错的先盾书",
+            "[02:07] 出完这两件后再接着出死亡 由于大招能提供穿透 [02:12] 大穿可以晚点出 但大穿必须出",
+            "[02:20] 最后一件爱戏求补 缺秀出补破败或无尽 缺容错补抗性或牺牲"
+          ],
+          "timeRange": "00:22-00:37, 01:01-01:05, 01:58-02:27",
+          "riskFlags": [
+            "soft_title_risk"
+          ],
+          "coreSlotChoices": [],
+          "orderIncomplete": false,
+          "isUniversalRoute": true,
+          "coreItems": [
+            "育恩塔尔荒野箭",
+            "毁坏仪式",
+            "死亡之舞",
+            "多米尼克领主的致意"
+          ],
+          "creator": "榴莲龟龟敲可爱",
+          "creators": [
+            "榴莲龟龟敲可爱"
+          ],
+          "creatorCount": 1,
+          "creatorFans": 0,
+          "prerequisiteTags": [
+            "🌐 通用",
+            "✓ 无纯粹主义可用"
+          ],
+          "sourceUrls": [
+            "https://www.bilibili.com/video/BV1A8ty6zEtm"
+          ]
+        }
+      ]
+    },
+    "BV1yhxF6GEvR": {
+      "ok": false,
+      "error_code": "",
+      "retryable": false,
+      "error": "单套路证据自检拒收：missing_required_augment；missing_required_augment",
+      "transcript_source": "asr+subtitle+ocr+llm",
+      "entries": []
+    },
+    "BV1hxnU6GENS": {
+      "ok": true,
+      "error_code": "",
+      "retryable": false,
+      "error": "",
+      "transcript_source": "asr+subtitle+ocr+llm",
+      "entries": [
+        {
+          "id": "bili_ext_BV1hxnU6GENS",
+          "name": "小蜜蜂范围电浆流",
+          "platform": "B站实证",
+          "hotTag": "📺 海斗小助手",
+          "summary": "[全片口播+四源核验] 海斗小助手(9093播)：小蜜蜂范围电浆流",
+          "coreAugments": [
+            "小蜜蜂！！！"
+          ],
+          "optionalAugments": [
+            "虚幻武器",
+            "老练狙神",
+            "珠光护手",
+            "回归基本功"
+          ],
+          "coreItemIds": [
+            "4645",
+            "4646",
+            "3135",
+            "3089",
+            "3004",
+            "4628"
+          ],
+          "coreStageNote": "原口播共列7件成装，前6件入固定格，超出件【黯炎火炬】顺延至备选",
+          "situationalItemIds": [
+            "2503"
+          ],
+          "situationalOptions": [
+            {
+              "itemId": "2503",
+              "name": "黯炎火炬",
+              "condition": "原口播共列7件成装，超出6格上限，第7件顺延为备选",
+              "triggerType": "overflow",
+              "quote": "[00:14] 第一套﹑小蜜蜂卡沙﹑核心必拿小蜜蜂﹑效果相当于群体版虚幻武器﹑后续搭配虚幻武器﹑老练居神﹑珠光护手﹑和回归基本功。"
+            }
+          ],
+          "skillOrder": "",
+          "skillTip": "小蜜蜂让范围内敌人全触发攻击特效，配合黯炎火炬打出范围伤害很容易叠满被动引爆电浆。",
+          "whenToUse": "抽到【小蜜蜂！！！】· 原口播共列7件成装，前6件入固定格，超出件【黯炎火炬】顺延至备选",
+          "whenNotToUse": "",
+          "sourceUrl": "https://www.bilibili.com/video/BV1hxnU6GENS",
+          "transcriptSource": "asr+subtitle+ocr+llm",
+          "transcribedDurationSec": 162.6,
+          "durationSec": 163,
+          "evidenceQuotes": [
+            "[00:14] 第一套﹑小蜜蜂卡沙﹑核心必拿小蜜蜂﹑效果相当于群体版虚幻武器﹑后续搭配虚幻武器﹑老练居神﹑珠光护手﹑和回归基本功。 | [00:28] 初装选择影验 风暴狂泳 虚空之杖 灭世者的死亡之梦 | [00:33] 魔踪 世界专注 和暗言火炬",
+            "[00:24] 出装选择影焰、风暴狂涌、虚空之杖、灭世者的 死亡之帽、魔宗、视界专注和黯炎火炬",
+            "[00:16] 效果相当于群体版虚幻武器",
+            "[00:41] 下班了，打把游 第二套，虚幻武器卡莎"
+          ],
+          "timeRange": "00:14-00:41",
+          "riskFlags": [],
+          "coreSlotChoices": [],
+          "orderIncomplete": false,
+          "isUniversalRoute": false,
+          "coreItems": [
+            "影焰",
+            "风暴狂涌",
+            "虚空之杖",
+            "灭世者的死亡之帽",
+            "魔宗",
+            "视界专注"
+          ],
+          "creator": "海斗小助手",
+          "creators": [
+            "海斗小助手"
+          ],
+          "creatorCount": 1,
+          "creatorFans": 0,
+          "prerequisiteTags": [
+            "✓ 无纯粹主义可用"
+          ],
+          "sourceUrls": [
+            "https://www.bilibili.com/video/BV1hxnU6GENS"
+          ]
+        },
+        {
+          "id": "bili_ext_BV1hxnU6GENS_b2",
+          "name": "物法双修攻速电浆流",
+          "platform": "B站实证",
+          "hotTag": "📺 海斗小助手",
+          "summary": "海斗小助手(9093播)：海斗4.0卡莎拿到小蜜蜂也太离谱了",
+          "coreAugments": [
+            "物法皆修"
+          ],
+          "optionalAugments": [
+            "狂热者",
+            "神射法师"
+          ],
+          "coreItemIds": [
+            "3087",
+            "3085",
+            "3302",
+            "4645",
+            "3089",
+            "3146"
+          ],
+          "coreStageNote": "原口播共列9件成装，前6件入固定格，超出件【鬼索的狂暴之刃/魔宗/纳什之牙】顺延至备选",
+          "situationalItemIds": [
+            "3124",
+            "3004",
+            "3115"
+          ],
+          "situationalOptions": [
+            {
+              "itemId": "3124",
+              "name": "鬼索的狂暴之刃",
+              "condition": "原口播共列9件成装，超出6格上限，第7件顺延为备选",
+              "triggerType": "overflow",
+              "quote": "[01:08] 第三套 物法双修卡莎 核心事物法接修 普攻不断叠法墙 殿疆也吃法墙加成"
+            },
+            {
+              "itemId": "3004",
+              "name": "魔宗",
+              "condition": "原口播共列9件成装，超出6格上限，第8件顺延为备选",
+              "triggerType": "overflow",
+              "quote": "[01:08] 第三套 物法双修卡莎 核心事物法接修 普攻不断叠法墙 殿疆也吃法墙加成"
+            },
+            {
+              "itemId": "3115",
+              "name": "纳什之牙",
+              "condition": "原口播共列9件成装，超出6格上限，第9件顺延为备选",
+              "triggerType": "overflow",
+              "quote": "[01:08] 第三套 物法双修卡莎 核心事物法接修 普攻不断叠法墙 殿疆也吃法墙加成"
+            }
+          ],
+          "skillOrder": "",
+          "skillTip": "普攻不断叠法强，电浆吃法强加成，攻速起来后电浆伤害很高。",
+          "whenToUse": "抽到【物法皆修】· 原口播共列9件成装，前6件入固定格，超出件【鬼索的狂暴之刃/魔宗/纳什之牙】顺延至备选",
+          "whenNotToUse": "",
+          "sourceUrl": "https://www.bilibili.com/video/BV1hxnU6GENS",
+          "transcriptSource": "asr+subtitle+ocr+llm",
+          "transcribedDurationSec": 162.6,
+          "durationSec": 163,
+          "evidenceQuotes": [
+            "[01:08] 第三套 物法双修卡莎 核心事物法接修 普攻不断叠法墙 殿疆也吃法墙加成",
+            "[01:17] 海克斯再补活力再生 狂热者 和神社法师",
+            "[01:22] 装备选择斯塔提克殿刃 卢安娜的巨峰 借弓 影艳 灭世者的死亡之帽",
+            "[01:29] 海克斯科技枪刃 鬼索的狂暴之刃 魔宗和纳什之牙",
+            "[01:34] 攻速起来以后 殿将伤害非常高"
+          ],
+          "timeRange": "01:08-01:36",
+          "riskFlags": [],
+          "coreSlotChoices": [],
+          "orderIncomplete": false,
+          "isUniversalRoute": false,
+          "coreItems": [
+            "斯塔缇克电刃",
+            "卢安娜的飓风",
+            "界弓",
+            "影焰",
+            "灭世者的死亡之帽",
+            "海克斯科技枪刃"
+          ],
+          "creator": "海斗小助手",
+          "creators": [
+            "海斗小助手"
+          ],
+          "creatorCount": 1,
+          "creatorFans": 0,
+          "prerequisiteTags": [
+            "✓ 无纯粹主义可用"
+          ],
+          "sourceUrls": [
+            "https://www.bilibili.com/video/BV1hxnU6GENS"
+          ]
+        }
+      ]
+    }
+  },
+  "retryable_queue": [],
+  "content_rejects": [
+    {
+      "video_id": "BV1yhxF6GEvR",
+      "source_url": "https://www.bilibili.com/video/BV1yhxF6GEvR",
+      "error_code": "content_rejected",
+      "error": "单套路证据自检拒收：missing_required_augment；missing_required_augment",
+      "retryable": false
+    }
+  ],
+  "paused": false,
+  "BV14jsg6zEoV": {
+    "ok": true,
+    "error_code": "",
+    "retryable": false,
+    "error": "",
+    "transcript_source": "asr+subtitle+ocr+llm",
+    "is_universal_route": false,
+    "order_incomplete": false,
+    "card_count": 1,
+    "cards": [
+      {
+        "name": "大腕暴击第四枪流",
+        "coreAugments": [
+          "大腕"
+        ],
+        "coreItems": [
+          "收集者(收集者)",
+          "轻灵之靴(轻灵之靴)",
+          "无尽之刃(无尽之刃)"
+        ],
+        "coreSlotChoices": [],
+        "situationalOptions": [
+          {
+            "itemId": "3094",
+            "name": "疾射火炮",
+            "condition": "对面手太长，平时点不到人，第三件补",
+            "triggerType": "enemy",
+            "quote": "[02:13] 对面手太长 平时点不到人 就补急受火炮"
+          },
+          {
+            "itemId": "3036",
+            "name": "多米尼克领主的致意",
+            "condition": "能打到人但前排护甲已经起来，第三件先做",
+            "triggerType": "enemy",
+            "quote": "[02:19] 能打到人 但前排护甲已经起来了 就先做多米尼克领主的质疑"
+          },
+          {
+            "itemId": "3033",
+            "name": "凡性的提醒",
+            "condition": "对面回复多且队友没人出重伤，换凡性的提醒(换多米尼克领主的致意)",
+            "triggerType": "enemy",
+            "replaceItem": "多米尼克领主的致意",
+            "quote": "[02:24] 对面回复多 队里又没人出众伤 就换凡兴的提醒"
+          },
+          {
+            "itemId": "6673",
+            "name": "不朽盾弓",
+            "condition": "经常被一套带走，留一格给不朽盾弓",
+            "triggerType": "enemy",
+            "quote": "[02:31] 经常被一套带走 就留一格给不朽不朽盾弓"
+          }
+        ],
+        "coreStageNote": "出装先做收集者，鞋子选轻灵之靴，第二件大装做无尽之刃，第三件看最缺什么，后续补射程、穿甲或留一格不朽盾弓",
+        "riskFlags": [],
+        "evidenceQuotes": [
+          "[00:00] 海斗完尽 刷到大万 到底拿不拿? | [02:06] 出装先做收集者 鞋子选清零之靴 第二件大装做无尽之刃 | [02:11] 第三件 看你最缺什么",
+          "[01:27] 没刷到补生 可以看命运之武器 他会绑定第一件大装 打暴击就先做收集者",
+          "[02:00] 三重射击也能拿 进这张强化的士Q 会额外瞄准前面两个敌人 出装先做收集者 鞋子选清零之靴 第二件大装做无尽之刃",
+          "烬刷到大腕该不该拿",
+          "00:24 大腕和第四枪"
+        ]
+      }
+    ]
+  },
+  "BV1A8ty6zEtm": {
+    "ok": true,
+    "error_code": "",
+    "retryable": false,
+    "error": "",
+    "transcript_source": "asr+subtitle+ocr+hud+llm",
+    "is_universal_route": false,
+    "order_incomplete": false,
+    "card_count": 1,
+    "cards": [
+      {
+        "name": "秘术冲拳绿叉快成型",
+        "coreAugments": [
+          "秘术冲拳"
+        ],
+        "coreItems": [
+          "幻影之舞",
+          "毁坏仪式",
+          "死亡之舞",
+          "多米尼克领主的致意"
+        ],
+        "coreSlotChoices": [],
+        "situationalOptions": [
+          {
+            "itemId": "3153",
+            "name": "破败王者之刃",
+            "condition": "最后一件缺输出时补",
+            "triggerType": "stage",
+            "quote": "[02:20] 最后一件爱戏求补 缺秀出补破败或无尽"
+          },
+          {
+            "itemId": "3031",
+            "name": "无尽之刃",
+            "condition": "最后一件缺输出时补",
+            "triggerType": "stage",
+            "quote": "[02:20] 最后一件爱戏求补 缺秀出补破败或无尽"
+          }
+        ],
+        "coreStageNote": "出门守护者，不用出鞋子",
+        "riskFlags": [
+          "soft_title_risk"
+        ]
+      }
+    ]
+  },
+  "BV1yhxF6GEvR": {
+    "ok": false,
+    "error_code": "",
+    "retryable": false,
+    "error": "单套路证据自检拒收：missing_required_augment；missing_required_augment",
+    "transcript_source": "asr+subtitle+ocr+llm",
+    "is_universal_route": false,
+    "order_incomplete": false,
+    "card_count": 0,
+    "cards": []
+  },
+  "BV1hxnU6GENS": {
+    "ok": true,
+    "error_code": "",
+    "retryable": false,
+    "error": "",
+    "transcript_source": "asr+subtitle+ocr+llm",
+    "is_universal_route": false,
+    "order_incomplete": false,
+    "card_count": 4,
+    "cards": [
+      {
+        "name": "小蜜蜂范围电浆流",
+        "coreAugments": [
+          "小蜜蜂！！！"
+        ],
+        "coreItems": [
+          "影焰",
+          "风暴狂涌",
+          "虚空之杖",
+          "灭世者的死亡之帽",
+          "魔宗",
+          "视界专注"
+        ],
+        "coreSlotChoices": [],
+        "situationalOptions": [
+          {
+            "itemId": "2503",
+            "name": "黯炎火炬",
+            "condition": "原口播共列7件成装，超出6格上限，第7件顺延为备选",
+            "triggerType": "overflow",
+            "quote": "[00:00] 卡沙拿到小蜜蜂﹑到底有多离谱﹑范围内的敌人 全能触发攻击特效﹑被动殿疆 跟着一起引爆﹑团战伤害非常夸张﹑每天分享一个海斗英雄玩法﹑记得点个关注。"
+          }
+        ],
+        "coreStageNote": "原口播共列7件成装，前6件入固定格，超出件【黯炎火炬】顺延至备选",
+        "riskFlags": []
+      },
+      {
+        "name": "物法双修攻速电浆流",
+        "coreAugments": [
+          "物法皆修"
+        ],
+        "coreItems": [
+          "斯塔缇克电刃",
+          "卢安娜的飓风",
+          "界弓",
+          "影焰",
+          "灭世者的死亡之帽",
+          "海克斯科技枪刃"
+        ],
+        "coreSlotChoices": [],
+        "situationalOptions": [
+          {
+            "itemId": "3124",
+            "name": "鬼索的狂暴之刃",
+            "condition": "原口播共列9件成装，超出6格上限，第7件顺延为备选",
+            "triggerType": "overflow",
+            "quote": "[01:08] 第三套 物法双修卡莎 核心事物法接修 普攻不断叠法墙 殿疆也吃法墙加成"
+          },
+          {
+            "itemId": "3004",
+            "name": "魔宗",
+            "condition": "原口播共列9件成装，超出6格上限，第8件顺延为备选",
+            "triggerType": "overflow",
+            "quote": "[01:08] 第三套 物法双修卡莎 核心事物法接修 普攻不断叠法墙 殿疆也吃法墙加成"
+          },
+          {
+            "itemId": "3115",
+            "name": "纳什之牙",
+            "condition": "原口播共列9件成装，超出6格上限，第9件顺延为备选",
+            "triggerType": "overflow",
+            "quote": "[01:08] 第三套 物法双修卡莎 核心事物法接修 普攻不断叠法墙 殿疆也吃法墙加成"
+          }
+        ],
+        "coreStageNote": "原口播共列9件成装，前6件入固定格，超出件【鬼索的狂暴之刃/魔宗/纳什之牙】顺延至备选",
+        "riskFlags": []
+      },
+      {
+        "name": "虚幻武器远程引爆流",
+        "coreAugments": [
+          "虚幻武器"
+        ],
+        "coreItems": [
+          "影焰",
+          "虚空之杖",
+          "灭世者的死亡之帽",
+          "魔宗",
+          "视界专注"
+        ],
+        "coreSlotChoices": [],
+        "situationalOptions": [
+          {
+            "itemId": "2510",
+            "name": "黄昏与黎明",
+            "condition": "搭配虚幻武器让技能命中触发攻击特效并引爆电浆",
+            "triggerType": "augment",
+            "quote": "[00:45] 虚幻武器让技能命中也能触发攻击特效 配上黄昏与黎宁"
+          }
+        ],
+        "coreStageNote": "",
+        "riskFlags": []
+      },
+      {
+        "name": "秘术冲拳无限Q技能流",
+        "coreAugments": [
+          "秘术冲拳"
+        ],
+        "coreItems": [
+          "魔宗",
+          "鬼索的狂暴之刃",
+          "界弓",
+          "纳什之牙"
+        ],
+        "coreSlotChoices": [],
+        "situationalOptions": [
+          {
+            "itemId": "3085",
+            "name": "卢安娜的飓风",
+            "condition": "配合秘术冲拳让分裂箭触发减冷却",
+            "triggerType": "augment",
+            "quote": "[01:45] 露安娜的巨峰让分裂剑也触发减冷却"
+          },
+          {
+            "itemId": "2510",
+            "name": "黄昏与黎明",
+            "condition": "配合秘术冲拳触发双倍攻击特效减冷却",
+            "triggerType": "augment",
+            "quote": "[01:49] 再配黄昏与灵灵的双倍攻击特效"
+          }
+        ],
+        "coreStageNote": "",
+        "riskFlags": []
+      }
+    ]
+  },
+  "7716784523606194085": {
+    "ok": false,
+    "error_code": "",
+    "retryable": false,
+    "error": "单套路证据自检拒收：missing_required_augment",
+    "transcript_source": "asr+ocr",
+    "is_universal_route": false,
+    "order_incomplete": false,
+    "card_count": 0,
+    "cards": []
+  }
+}

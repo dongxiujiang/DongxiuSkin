@@ -51,7 +51,7 @@ _SR_ONLY_TITLE_RE = re.compile(r"(上单|打野|中单|下路|辅助|韩服|欧�
 _ARAM_MODE_HINT_RE = re.compile(r"(海克斯|海斗|大乱斗|符文大乱斗|乱斗|极地)")
 _MULTI_OVERVIEW_BAN_RE = re.compile(
     r"(云顶|金铲铲|铲子|羁绊|手游|吃鸡|三星四费|三星五费|小程序|"
-    r"合集|十大|排行|梯度|全英雄|全位置|通用出装|公式出装|各个位置|"
+    r"十大|排行|梯度|全位置|"
     r"更新公告|大更新|热补丁|线下解说|决赛|符文怎么用|海克斯怎么选|全符文|"
     r"人品局鉴赏|人品局|皮肤优化|皮肤鉴赏|新皮肤|背景故事|双城之战|双城2|语音台词)"
 )
@@ -962,6 +962,16 @@ class DongxiuSkinMayhemVideoExtractor:
         self._name_to_item_id = self._build_item_name_index()
         self._pinyin_to_items = self._build_item_pinyin_index()
         self._valid_aug_names = {str(v.get("name") or "") for v in store.augments.values() if v.get("name")}
+        self._py6_to_items: dict[str, set[str]] = {}
+        for _nm in self._name_to_item_id:
+            _k6 = _to_pinyin_key(_nm)[:6]
+            if len(_k6) == 6:
+                self._py6_to_items.setdefault(_k6, set()).add(_nm)
+        self._py6_to_augs: dict[str, set[str]] = {}
+        for _ag in self._valid_aug_names:
+            _k6a = _to_pinyin_key(_ag)[:6]
+            if len(_k6a) == 6:
+                self._py6_to_augs.setdefault(_k6a, set()).add(_ag)
         self._sorted_aug_names = sorted(self._valid_aug_names, key=len, reverse=True)
         self._unrecognized_seen: set[str] = set()
 
@@ -1152,6 +1162,10 @@ class DongxiuSkinMayhemVideoExtractor:
                 apk = _to_pinyin_key(al)
                 if len(apk) >= 5 and apk in raw_text_pinyin:
                     return True
+        # 口播省字兜底：仅当 6 位拼音前缀唯一指向本装备时命中（防 暗影/虚空 等前缀撞车）
+        if len(full_py) >= 8 and self._py6_to_items.get(full_py[:6]) == {std_name}:
+            if full_py[:6] in raw_text_pinyin:
+                return True
         return False
 
     def _aug_has_text_evidence(self, aug_name: str, raw_text: str, raw_text_pinyin: str) -> bool:
@@ -1175,6 +1189,9 @@ class DongxiuSkinMayhemVideoExtractor:
         full_py = _to_pinyin_key(base if len(base) >= 3 else an)
         if len(full_py) >= 5 and full_py in raw_text_pinyin:
             return True
+        if len(full_py) >= 8 and self._py6_to_augs.get(full_py[:6]) == {an}:
+            if full_py[:6] in raw_text_pinyin:
+                return True
         return False
 
     def _item_only_in_swap_clauses(self, std_name: str, raw_text: str, pasted_names: list[str]) -> bool:
@@ -1632,7 +1649,8 @@ class DongxiuSkinMayhemVideoExtractor:
 
         mid_start_idx = max(0, len(frame_files) // 3)
         late_start_idx = max(0, len(frame_files) - 4)
-        pasted_stride = max(2, len(frame_files) // 5)
+        # 逐帧扫描画面贴图装备（单帧仅 ~40ms），避免 2~3 秒短展示的出装条被跨步漏检
+        pasted_stride = 1 if len(frame_files) <= 28 else max(2, len(frame_files) // 14)
 
         try:
             for f_idx, fp in enumerate(frame_files):
@@ -1988,8 +2006,9 @@ class DongxiuSkinMayhemVideoExtractor:
             sit_options = [o for o in sit_options if o["itemId"] not in set(item_ids)]
         item_names = [str((self.store.items.get(i) or {}).get("name") or i) for i in item_ids]
 
-        # 硬红线：若全片口播 + 简介 + 置顶 + 硬字幕一件正向装备都没讲，即使 HUD 拍到装备也一律直接拒绝！
-        if not verbal_item_ids:
+        # 视觉取证放行：口播无装备依据且贴图 >=3 件合法成装时继续拆解；纠偏/反面教材类标题排除
+        _is_corrective_video = bool(re.search(r"(在干嘛|误区|别出|不要出|纠偏|避坑)", title or ""))
+        if not verbal_item_ids and (len(set(visual_item_ids or [])) < 3 or _is_corrective_video):
             return VideoExtractionResult(
                 ok=False,
                 source_url=source_url,
@@ -2136,7 +2155,10 @@ class DongxiuSkinMayhemVideoExtractor:
                     retryable=True,
                 )
             if refined:
-                if refined.get("is_valid_single_hero_build") is False:
+                _has_usable_builds = isinstance(refined.get("builds"), list) and any(
+                    isinstance(b, dict) and len(b.get("core_items") or []) >= 3 for b in refined["builds"]
+                )
+                if refined.get("is_valid_single_hero_build") is False and not _has_usable_builds:
                     rej = str(refined.get("reject_reason") or "非单英雄海斗出装教学").strip()
                     return VideoExtractionResult(
                         ok=False,
@@ -2285,6 +2307,16 @@ class DongxiuSkinMayhemVideoExtractor:
                     if strict_err:
                         self._log_build_rejection(video_id, b_title, "item_resolve_failed", strict_err)
                         return None, strict_err
+                    # 视觉取证反哺：排除反面教材装与纠偏视频，仅补口播/LLM 漏列的贴图官方成装
+                    if not re.search(r"(在干嘛|误区|别出|不要出|纠偏|避坑)", title or ""):
+                        for _vn in (pasted_names or []):
+                            if len(b_iids) >= 6:
+                                break
+                            _viid, _vstd, _ = self.resolve_item_strict(_vn, video_id=video_id, context=b_title)
+                            if _viid and _viid not in b_iids and _viid not in sit_id_set and _vstd not in negated_names:
+                                b_iids.append(_viid)
+                                b_inames.append(_vstd)
+                                risk_flags.append("visual_core_backfill:" + _vstd)
                     if not b_iids:
                         self._log_build_rejection(video_id, b_title, "empty_core_items", "核心装备为空")
                         return None, "empty_core_items"
@@ -2478,18 +2510,20 @@ class DongxiuSkinMayhemVideoExtractor:
                             if s_std not in sit_conflict_names:
                                 sit_conflict_names.append(s_std)
                         filtered_sits_input.append(s_raw)
-                    if sit_conflict_names:
-                        detail = f"换装条件装备误入固定格(与situational_options冲突): {','.join(sit_conflict_names)}"
-                        self._log_build_rejection(video_id, b_title, "swap_item_in_core", detail)
-                        return None, detail
-                    swap_only_in_core = [
+                    _conflict_names = set(sit_conflict_names) | {
                         nm for nm in b_inames
                         if self._item_only_in_swap_clauses(nm, raw_ev_text, pasted_names)
-                    ]
-                    if swap_only_in_core:
-                        detail = f"换装条件装备误入固定格(原文仅出现于换装句式): {','.join(swap_only_in_core)}"
-                        self._log_build_rejection(video_id, b_title, "swap_item_in_core", detail)
-                        return None, detail
+                    }
+                    if _conflict_names:
+                        _kept = [(i, n) for i, n in zip(b_iids, b_inames) if n not in _conflict_names]
+                        if len(_kept) >= MIN_FIXED_CORE_ITEMS:
+                            b_iids = [x[0] for x in _kept]
+                            b_inames = [x[1] for x in _kept]
+                            risk_flags.append("swap_conflict_removed:" + ",".join(sorted(_conflict_names)))
+                        else:
+                            detail = f"剔除换装冲突件后核心装不足{MIN_FIXED_CORE_ITEMS}件: {','.join(sorted(_conflict_names))}"
+                            self._log_build_rejection(video_id, b_title, "swap_item_in_core", detail)
+                            return None, detail
                     raw_sits = self._parse_situational_options_from_llm(
                         filtered_sits_input,
                         set(b_iids) | slot_alt_set,
@@ -2590,6 +2624,8 @@ class DongxiuSkinMayhemVideoExtractor:
                         self._log_build_rejection(video_id, b_title, "single_match_commentary", sm_reason)
                         return None, f"single_match_commentary:{sm_reason}"
                     return {
+                        "role": str(b_obj.get("role") or "").strip(),
+                        "champion_name": str(b_obj.get("champion_name") or "").strip(),
                         "style_name": b_title,
                         "time_range": str(b_obj.get("time_range") or "").strip()[:40],
                         "core_augments": b_req,
@@ -2612,7 +2648,7 @@ class DongxiuSkinMayhemVideoExtractor:
 
                 verified_builds: list[dict[str, Any]] = []
                 rejected_reasons: list[str] = []
-                for b_raw in raw_builds[:5]:
+                for b_raw in raw_builds[:8]:
                     if not isinstance(b_raw, dict):
                         continue
                     vb, rj = _verify_single_build(b_raw)
@@ -3353,14 +3389,13 @@ class DongxiuSkinMayhemVideoExtractor:
             "   - **顺序不完整标记（`order_incomplete`）**：若博主口播并未说明第 1 件/第 2 件是什么（例如只说「中期配合影焰、第三件出无尽」），**必须设 `order_incomplete: true`** 并在 `core_stage_note` 注明「顺序不完整（前两件无口播依据）」，绝不能把中期装备伪装成第 1 件！\n"
             "   - 出门过渡装（守护者战锤/守护者之刃/守护者法球/守护者号角）及“舍弃鞋子/不出鞋”不要占 `core_items` 格子，统一简明写入 `core_stage_note`。\n"
             "   - 严禁提取中途卖掉换掉的过渡装、敌方装备、主播警告别出的反例陷阱装。\n"
-            "4. 【同英雄多流派拆卡 vs 单套路分章节防误拆铁律】：只有当同一条视频围绕目标英雄讲解了 2~4 套**真正独立成型的不同流派**（例如「AP Poke 流」vs「AD 暴击流」，或「A核心海克斯完整路线」vs「B核心海克斯完整路线」）时，才在 `builds` 数组中拆成多个独立对象，且每个对象必须填齐对应的 `time_range`、本路线专属 `required_augments`、`core_stage_note` 与 `evidence_quotes`。**严禁把同一套路的“片头引子/第1件对比段”与“后半段完整出装顺序/海克斯分章节讲解”误拆成两条残缺的 build！** 若视频前半段只对比了第1件二选一（如某海克斯出A、没拿到换B），后半段（如 01:30 之后）才依次报出第2~4件完整成装，必须**合并为同一套完整出装**，把全片讲到的第1~6件固定成装按顺序收全并把第1件差异写入 `core_slot_choices`，绝不允许按章节把第2~4件核心装切丢！\n"
-            "5. 国服海斗黑话与同音字强制对照：盾书/盾叔/遁数/毁灭仪式=毁坏仪式（注意：在亚索/永恩/绿叉/护盾语境下“暴击书/暴击数”=毁坏仪式，在AP法师语境下“暴击书”=影焰），15(出装语境)/死舞=死亡之舞，绿叉/率差=幻影之舞，大穿/轻语=多米尼克领主的致意，重伤弓=凡性的提醒，绿甲/真分=振奋盔甲，蓝盾=兰顿之兆，水银(非鞋)=水银弯刀，荒野剑/荒野箭/幻眼剑=育恩塔尔荒野箭，推推棒=海克斯科技火箭腰带，帽子/大帽=灭世者的死亡之帽，法穿/法穿棒=虚空之杖，影焰=影焰，黑火/火炬=黯炎火炬，面具=兰德里的折磨，钢=心之钢，迅刃=纳沃利烁刃，公理=公理圆弧；彗星治疗/灰形治疗=会心治疗，暗影积分=暗影疾奔，秘冲/密冲/秘书冲拳/秘书同学=秘术冲拳，交响乐=战争交响乐，魔转物=魔法转物理，物转法=物理转魔法，大老婆/大脑和=大法师，居家办公=作弊：我能回城！。\n"
+            "4. 【多流派/多英雄/通用职业拆卡 vs 单套路分章节防误拆铁律】：当视频讲解了 2~6 套**真正独立成型的不同流派**（含同一英雄双路线、多英雄合集、role:enchanter 通用软辅；每套 build 可填 champion_name 或 role）（例如「AP Poke 流」vs「AD 暴击流」，或「A核心海克斯完整路线」vs「B核心海克斯完整路线」）时，才在 `builds` 数组中拆成多个独立对象，且每个对象必须填齐对应的 `time_range`、本路线专属 `required_augments`、`core_stage_note` 与 `evidence_quotes`。**严禁把同一套路的“片头引子/第1件对比段”与“后半段完整出装顺序/海克斯分章节讲解”误拆成两条残缺的 build！** 若视频前半段只对比了第1件二选一（如某海克斯出A、没拿到换B），后半段（如 01:30 之后）才依次报出第2~4件完整成装，必须**合并为同一套完整出装**，把全片讲到的第1~6件固定成装按顺序收全并把第1件差异写入 `core_slot_choices`，绝不允许按章节把第2~4件核心装切丢！\n"
+            "5. 国服海斗黑话与同音字强制对照：盾书/盾叔/遁数/毁灭仪式=毁坏仪式（注意：在亚索/永恩/绿叉/护盾语境下“暴击书/暴击数”=毁坏仪式，在AP法师语境下“暴击书”=影焰），15(出装语境)/死舞=死亡之舞，绿叉/率差=幻影之舞，大穿/轻语=多米尼克领主的致意，重伤弓=凡性的提醒，绿甲/真分=振奋盔甲，蓝盾=兰顿之兆，水银(非鞋)=水银弯刀，荒野剑/荒野箭/幻眼剑=育恩塔尔荒野箭，推推棒=海克斯科技火箭腰带，帽子/大帽=灭世者的死亡之帽，法穿/法穿棒=虚空之杖，影焰=影焰，黑火/火炬=黯炎火炬，面具=兰德里的折磨，钢/新之缸=心之钢，霸王血凯=霸王血铠，练习制造者=裂隙制造者，儿与头环/儿女投环/割之拳冠=耳语头环，花小之剑/花巧之剑=花晓之剑，迅刃=纳沃利烁刃，公理=公理圆弧；彗星治疗/灰形治疗=会心治疗，暗影积分=暗影疾奔，秘冲/密冲/秘书冲拳/秘书同学=秘术冲拳，交响乐=战争交响乐，魔转物=魔法转物理，物转法=物理转魔法，大老婆/大脑和=大法师，王关之众/王冠之中=王冠之重，蛋卵粉奶昔=蛋白粉奶昔，弹跳密封=弹跳蜜蜂，最恶快感=罪恶快感，电瘀班机=炼狱扳机，违规基本功=回归基本功，异力步岛=屹立不倒，太坦的坚决=泰坦的坚决，居家办公=作弊：我能回城！。\n"
             "6. 技能加点（严禁推测）：同时检查口播转写（源2）与画面硬字幕OCR（源3）及简介（源1），只要任意一处明确提到加点或主升技能（含对阵分支，如“主Q副E”“主W”“长手多主E副W / 近战多主E副Q”、“只学1级E · 主Q”），必须准确提取并写入 `skill_order`；若所有来源均未提及加点，必须留空字符串 \"\"，严禁凭常识自行推测！\n"
-            "7. 质量准入与容忍边界（只收教学推荐，拒收单局实况与机制科普/伤害测试）：**只收录「英雄与符文搭配形成玩法」的结构化出装教学推荐视频**！凡属：\n"
-            "   - 单局实况录像、针对某一局随机刷到的符文做的局内解说/娱乐爽局（如「宝宝我们今天来玩XX」「这把开局拿下XX」「第三件直接掏出无尽」等第一人称单局复盘）；\n"
-            "   - **机制原理讲解、伤害测试/数值对比、冷知识科普、技能/装备触发机制科研**（未给出完整成装出装顺序教学）；\n"
-            "   - 金铲铲/云顶、搞笑剧情/唱歌、纯操作集锦、或口播+简介+硬字幕全程未讲具体成装顺序的视频；\n"
-            "   **一律设 `is_valid_single_hero_build: false` 并在 `reject_reason` 注明原因**！\n\n"
+            "7. 质量准入与容忍边界（只收教学推荐，拒收单局实况与纯科普/伤害测试）：**只收录「英雄与符文搭配形成玩法」的结构化出装教学推荐视频**！\n"
+            "   - **放行核心闭环流派**：只要明确指定单一英雄或通用职业（如 role:enchanter 软辅通用） + 至少 1 个核心海克斯 + 明确给出 ≥3 件核心成装（例如「核心四件套：心之钢+狂徒+血铠+裂隙制造者」，即使视频同时讲解了攻转血/属性循环原理，也必须判定为有效单英雄玩法教学 `is_valid_single_hero_build: true`），或【源4 画面贴图识别】已检出 ≥2 件成装配合口播海克斯玩法，均应放行提取！\n"
+            "   - 凡属单局实况录像/娱乐爽局（如「宝宝我们今天来玩XX」「这把开局拿下XX」）、纯伤害测试/数值对比且未给出 ≥3 件核心成装的机制科普、金铲铲/云顶、搞笑剧情/唱歌、纯操作集锦：\n"
+            "   **仅在全片无任何成型出装教学时设 `is_valid_single_hero_build: false` 并在 `reject_reason` 注明原因**！\n\n"
             f"参考英雄：{cname or '未知'}\n"
             f"视频标题：{title}\n"
             f"【源1 视频简介与UP主置顶省流】：{description or '无'}\n"
@@ -4498,11 +4533,14 @@ def build_creator_playstyle_entries(
                 skill_tip=str(eb.get("skill_tip") or ""),
                 evidence_quotes=list(eb.get("evidence_quotes") or []),
                 time_range=str(eb.get("time_range") or ""),
-                risk_flags=list(getattr(r, "risk_flags", None) or []),
+                risk_flags=list(getattr(r, "risk_flags", None) or []) + (
+                    ["role:" + str(eb.get("role") or "").strip().removeprefix("role:")]
+                    if str(eb.get("role") or "").strip().startswith("role:") else []
+                ),
                 core_slot_choices=list(eb.get("core_slot_choices") or []),
                 conditional_build_orders=list(eb.get("conditional_build_orders") or []),
                 order_incomplete=bool(eb.get("order_incomplete")),
-                is_universal_route=bool(eb.get("is_universal_route")),
+                is_universal_route=bool(eb.get("is_universal_route")) or str(eb.get("role") or "").startswith("role:"),
                 route_condition=str(eb.get("route_condition") or ""),
                 published_date=str(getattr(r, "published_date", "") or ""),
             )
@@ -5473,7 +5511,8 @@ _MECHANISM_TRIVIA_BODY_RE = re.compile(
     r"木桩.{0,10}测|冷知识|机制原理|科普一下|到底能不能触发|能不能触发.{0,8}机制|实验一下|做个测试)"
 )
 _FULL_BUILD_GUIDE_RE = re.compile(
-    r"(?:出装公式|出装顺序|出装教学|完整出装|六神装|第一件.{0,60}第二件.{0,60}第三件)"
+    r"(?:出装公式|出装顺序|出装教学|完整出装|六神装|后期神装|核心[三四五六3456]件|核心出装|"
+    r"出装就来这套|装备就来这套|第二件合成|三大.{0,4}玩法|第一件.{0,60}第二件.{0,60}第三件)"
 )
 
 
@@ -5512,7 +5551,7 @@ def _is_mechanism_or_trivia_video(
     has_full_guide = bool(_FULL_BUILD_GUIDE_RE.search(combined))
     if _MECHANISM_TRIVIA_TITLE_RE.search(t) and not has_full_guide:
         return True, "标题为机制原理/伤害测试/知识科普类（非完整出装教学）"
-    body_hits = _MECHANISM_TRIVIA_BODY_RE.findall(body)
+    body_hits = list(dict.fromkeys(_MECHANISM_TRIVIA_BODY_RE.findall(body)))
     if len(body_hits) >= 2 and not has_full_guide:
         return True, f"正文为机制测试/伤害对比/科普类（命中：{','.join(body_hits[:2])}）"
     if re.search(r"(?:科研|机制|触发|叠层|上限|原理)", t) and len(body_hits) >= 1 and not has_full_guide:

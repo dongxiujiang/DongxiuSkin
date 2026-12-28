@@ -1,0 +1,3393 @@
+[
+  {
+    "championId": "104",
+    "hero": "格雷福斯",
+    "author": "无敌北勺",
+    "fans": 1377,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 1377 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1EVn86BEiT",
+      "name": "大腕一枪暴伤流",
+      "platform": "B站实证",
+      "hotTag": "📺 无敌北勺",
+      "summary": "[全片口播+四源核验] 无敌北勺(2.6万播)：大腕一枪暴伤流",
+      "coreAugments": [
+        "大腕"
+      ],
+      "optionalAugments": [
+        "牙仙子",
+        "升级：无尽之刃",
+        "屹立不倒",
+        "大力",
+        "魔法转物理"
+      ],
+      "coreItemIds": [
+        "3032",
+        "3031",
+        "3036",
+        "3046",
+        "3095",
+        "2517"
+      ],
+      "coreStageNote": "口播按顺序报出六件神装（硬字幕第4件为绿叉即幻影之舞）",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "大腕转化攻速为暴击伤害，贴脸暴击秒杀前排",
+      "whenToUse": "抽到【大腕】· 口播按顺序报出六件神装（硬字幕第4件为绿叉即幻影之舞）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1EVn86BEiT",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 97.4,
+      "durationSec": 98,
+      "evidenceQuotes": [
+        "[00:05] 第一个是是大万一枪溜南腔﹑彩色海克斯大万获得35%暴击伤害和25%攻击力﹑并且将75%的攻击速度转化成暴击伤害 | [00:22] 大力罚转物﹑神庄推荐﹑荒野箭﹑无 | [00:35] 一个贴脸暴击5000加的血量﹑万选蒙多也扛不住两枪的伤害",
+        "[00:00] 这是海斗4.0两个必玩的A.D英雄德莱文和南腔﹑只要选对海克斯就能上演血条消失术﹑第一个是大万一枪溜南腔﹑彩色海克斯大万获得35%暴击伤害和25%攻击力﹑并且将75%的攻击速度转化成暴击伤害﹑六神南腔轻松",
+        "[01:14] 装备选择 收集者 狂妄 无尽 大穿 公里圆湖 无穷即可",
+        "[00:07] 彩色海克斯大腕获得35%暴击伤害和25%攻击力",
+        "[00:28] 这套装备完美适合大腕这个海克斯，暴伤能拉到150%"
+      ],
+      "timeRange": "00:00-00:39",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "育恩塔尔荒野箭",
+        "无尽之刃",
+        "多米尼克领主的致意",
+        "幻影之舞",
+        "岚切",
+        "无穷饥渴"
+      ],
+      "creator": "无敌北勺",
+      "creators": [
+        "无敌北勺"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1EVn86BEiT"
+      ]
+    }
+  },
+  {
+    "championId": "104",
+    "hero": "格雷福斯",
+    "author": "恒少爷加里奥",
+    "fans": 3280,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 3280 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1gLGs6pEjX",
+      "name": "【神射法师】解锁海斗男枪多种流派，学会你的男枪直接质变",
+      "platform": "B站实证",
+      "hotTag": "📺 恒少爷加里奥",
+      "summary": "[全片口播+四源核验] 恒少爷加里奥(3.2万播)：解锁海斗男枪多种流派，学会你的男枪直接质变",
+      "coreAugments": [
+        "神射法师"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3036",
+        "3115",
+        "123430",
+        "3089"
+      ],
+      "coreStageNote": "仅开局刷出神射法师才玩；前期先囤四个大棒再优先合帽子，后续依次补大穿甲、纳什之牙、毁坏仪式，剩下两个大棒合成金身与女妖（口播/字幕“金身”与“精神”为听写同音，白名单无“金身”与“女妖”单字或独立成装，仅保留白名单标准成装）",
+      "situationalItemIds": [
+        "3157"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3157",
+          "name": "中娅沙漏",
+          "condition": "前期囤四个大棒后，用剩下两个大棒合成防御/保命装（口播/字幕称“金身”，白名单对应中娅沙",
+          "triggerType": "stage",
+          "quote": "[02:15] 剩下两个大棒再合成精神与女妖"
+        }
+      ],
+      "skillOrder": "主W副E",
+      "skillTip": "神射法师将法强折算为普攻额外物理伤害，多发弹丸与暴击可放大额外法强收益",
+      "whenToUse": "抽到【神射法师】· 仅开局刷出神射法师才玩；前期先囤四个大棒再优先合帽子，后续依次补大穿甲、纳什之牙、毁坏仪式，剩下两个大棒合成金身与女妖（口播/字幕“金身”与“精神”为听写同音，白名单无“金身”与“女妖”单字或独立成装，仅保留白名单标准成装）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1gLGs6pEjX",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 165.6,
+      "durationSec": 166,
+      "evidenceQuotes": [
+        "[01:37] 首先注意审设法师这套体系 只有开局刷出该强化强能弯 | [02:08] 因此出装前期可以先囤四个大棒 然后先优先合成帽子 | [02:12] 后续依次补齐大穿甲 那使之涯 毁坏仪式",
+        "[02:15] 剩下两个大棒再合成精神与女妖 既能加点同步调整为主W负义",
+        "[02:18] 技能加点同步调整为主W副E",
+        "[02:13] 剩下的两根大棒再合成金身与女妖",
+        "[01:20] 常关出装如图所示 开军拿到亮界的话 优先做出狂妄 后续再补食物"
+      ],
+      "timeRange": "01:33-02:19",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "多米尼克领主的致意",
+        "纳什之牙",
+        "毁坏仪式",
+        "灭世者的死亡之帽"
+      ],
+      "creator": "恒少爷加里奥",
+      "creators": [
+        "恒少爷加里奥"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1gLGs6pEjX"
+      ]
+    }
+  },
+  {
+    "championId": "11",
+    "hero": "易",
+    "author": "路小非L",
+    "fans": 388,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 388 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1Bwnc6pEGJ",
+      "name": "有秘术冲拳薄纱流",
+      "platform": "B站实证",
+      "hotTag": "📺 路小非L",
+      "summary": "[全片口播+四源核验] 路小非L(4.3万播)：有秘术冲拳薄纱流",
+      "coreAugments": [
+        "秘术冲拳"
+      ],
+      "optionalAugments": [
+        "全凭身法",
+        "终极九头蛇",
+        "终极唤醒",
+        "双刀流",
+        "急速之追求",
+        "易损",
+        "升级：无尽之刃",
+        "有始有终",
+        "逃跑计划",
+        "狂热者",
+        "会心防御",
+        "灵巧",
+        "唯快不破"
+      ],
+      "coreItemIds": [
+        "3508",
+        "2517",
+        "3036",
+        "6333",
+        "3161",
+        "3153"
+      ],
+      "coreStageNote": "有秘术冲拳时的成装顺序，含容错装应对伪无敌落地真空期",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "残血启动后利用Q和R高机动游龙，注意Q落地容错",
+      "whenToUse": "抽到【秘术冲拳】· 有秘术冲拳时的成装顺序，含容错装应对伪无敌落地真空期",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Bwnc6pEGJ",
+      "transcriptSource": "asr+subtitle+icon+llm",
+      "transcribedDurationSec": 126.1,
+      "durationSec": 127,
+      "evidenceQuotes": [
+        "[00:44] 正常情况下根据是否有秘术冲拳分为两套出装 | [00:48] 有秘术冲拳时成装顺序为西兰刀 无穷击渴 清雨 死舞 青龙刀 破败 | [00:54] 之所以需要容错装饰因为剑圣的无限Q是伪无敌 与无限WC血鬼不同",
+        "[00:20] 迅刃是剑圣的无用装备",
+        "[00:48] 有秘术冲拳时成装顺序为西兰刀 无穷击渴 清雨 死舞 青龙刀 破败",
+        "哪怕有虚幻武器,剑圣的Q也无法触发训认的被动效果",
+        "[00:41] 所以除非敌方五个大肉不然不做考虑 正常情况下根据是否有秘术冲拳分为两套出装"
+      ],
+      "timeRange": "00:44-01:36",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "夺萃之镰",
+        "无穷饥渴",
+        "多米尼克领主的致意",
+        "死亡之舞",
+        "朔极之矛",
+        "破败王者之刃"
+      ],
+      "creator": "路小非L",
+      "creators": [
+        "路小非L"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Bwnc6pEGJ"
+      ]
+    }
+  },
+  {
+    "championId": "11",
+    "hero": "易",
+    "author": "追随的追随",
+    "fans": 135,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 135 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1Gto4BuEYy",
+      "name": "【双刀流】【剑圣】海斗剑圣出装、选海实战干货完整版",
+      "platform": "B站实证",
+      "hotTag": "📺 追随的追随",
+      "summary": "[全片口播+四源核验] 追随的追随(4.9万播)：【剑圣】海斗剑圣出装、选海实战干货完整版",
+      "coreAugments": [
+        "双刀流"
+      ],
+      "optionalAugments": [
+        "秘术冲拳",
+        "终极唤醒",
+        "最终形态",
+        "飞身踢",
+        "小丑学院",
+        "灵巧"
+      ],
+      "coreItemIds": [
+        "6672",
+        "3153",
+        "3124",
+        "3302",
+        "6333"
+      ],
+      "coreStageNote": "核心装备选出两件后补生存装死亡之舞，随后再补攻速和生存",
+      "situationalItemIds": [
+        "6676"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "6676",
+          "name": "收集者",
+          "condition": "有人喜欢出收集者也可以，最好第一件或第二件就出",
+          "triggerType": "stage",
+          "quote": "[02:49] 有人喜欢出收集者也可以 [02:51] 最好第一件或第二件就出"
+        }
+      ],
+      "skillOrder": "主Q副E 或 副E主Q 或 QE对点 · 一级W · 有大加大",
+      "skillTip": "双刀流配合攻击特效与雪球进场，Q规避伤害后落地秒W减伤持续收割",
+      "whenToUse": "抽到【双刀流】· 核心装备选出两件后补生存装死亡之舞，随后再补攻速和生存",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Gto4BuEYy",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 225.7,
+      "durationSec": 226,
+      "evidenceQuotes": [
+        "[02:39] 攻速特效流 核心装备 海妖杀手 破败 阳刀 借弓 选出两件后补生存 生存装死舞 | [02:47] 然后再补攻速和生存 有人喜欢出收集者也可以 | [02:51] 最好第一件或第二件就出",
+        "[01:35] 技能加点主Q负义 或负义主Q 或QE对比",
+        "[01:36] 加点主Q副E或副E主Q或QE对点",
+        "[02:25] 比较好的就是 收集者 林巧等 装备选择",
+        "[02:29] 第一件装备做收集者 第二件或第三件补攻速或者无尽"
+      ],
+      "timeRange": "02:39-02:53",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "海妖杀手",
+        "破败王者之刃",
+        "鬼索的狂暴之刃",
+        "界弓",
+        "死亡之舞"
+      ],
+      "creator": "追随的追随",
+      "creators": [
+        "追随的追随"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1Gto4BuEYy"
+      ]
+    }
+  },
+  {
+    "championId": "110",
+    "hero": "韦鲁斯",
+    "author": "胖丁的麦克疯",
+    "fans": 3238,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 3238 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1rjCyzHERv",
+      "name": "【神射法师】一个视频提升海斗韦鲁斯玩家整体水平",
+      "platform": "B站实证",
+      "hotTag": "📺 胖丁的麦克疯",
+      "summary": "[全片口播+四源核验] 胖丁的麦克疯(3.1万播)：一个视频提升海斗韦鲁斯玩家整体水平",
+      "coreAugments": [
+        "神射法师"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3115"
+      ],
+      "coreStageNote": "顺序不完整（口播仅说明拿到神射法师优先出纳什之牙，未给出后续完整固定出装顺序）",
+      "situationalItemIds": [
+        "3087",
+        "2510"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3087",
+          "name": "斯塔缇克电刃",
+          "condition": "用于A兵线安全挂一层被动消耗",
+          "triggerType": "stage",
+          "quote": "[01:47] 出电刀可以安全的叠一层被动 可以理解成AP线给对面挂被动 这样能做到安全消耗"
+        },
+        {
+          "itemId": "2510",
+          "name": "黄昏与黎明",
+          "condition": "仅拿到虚幻武器时才出",
+          "triggerType": "augment",
+          "quote": "[01:53] 然后是黄昏黎明这个装备 主播认为只有拿到虚幻武器时才出"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "拿到神射法师优先出纳什之牙兼顾AP技能爆发与平A站撸，贴墙或突脸反制时放R伤害极高",
+      "whenToUse": "抽到【神射法师】· 顺序不完整（口播仅说明拿到神射法师优先出纳什之牙，未给出后续完整固定出装顺序）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1rjCyzHERv",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 143.4,
+      "durationSec": 144,
+      "evidenceQuotes": [
+        "[01:22] 除了小蜜蜂拿神射法师也可以改变玩法 | [01:25] 拿到神设法师 优先出那时之牙 | [01:37] 既能体会到AP的技能伤害 又能回归本质战鹿",
+        "[01:25] 拿到神设法师 优先出那时之牙",
+        "[01:47] 出电刀可以安全的叠一层被动 可以理解成AP线给对面挂被动",
+        "[00:43] 先说最胡的一定是我们的小蜜蜂大人",
+        "[01:12] 其实有了小蜜蜂就不需要cd海克斯了"
+      ],
+      "timeRange": "01:22-02:21",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "纳什之牙"
+      ],
+      "creator": "胖丁的麦克疯",
+      "creators": [
+        "胖丁的麦克疯"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1rjCyzHERv"
+      ]
+    }
+  },
+  {
+    "championId": "119",
+    "hero": "德莱文",
+    "author": "无敌北勺",
+    "fans": 1377,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 1377 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1QBxc6xEYj",
+      "name": "大腕一刀流",
+      "platform": "B站实证",
+      "hotTag": "📺 无敌北勺",
+      "summary": "[全片口播+四源核验] 无敌北勺(3.8万播)：大腕一刀流",
+      "coreAugments": [
+        "大腕"
+      ],
+      "optionalAugments": [
+        "回归基本功",
+        "升级：无尽之刃",
+        "旋转至胜",
+        "大力"
+      ],
+      "coreItemIds": [
+        "6676",
+        "3031",
+        "3036",
+        "3046",
+        "3095",
+        "2517"
+      ],
+      "coreStageNote": "后续找攻速碎片提升暴击伤害",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "W技能开启后自带高额攻速加成配合大腕打暴击伤害，不会接斧头的新手把Q技能当成一次强化伤害一刀秒人即可",
+      "whenToUse": "抽到【大腕】· 后续找攻速碎片提升暴击伤害",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1QBxc6xEYj",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 95.7,
+      "durationSec": 96,
+      "evidenceQuotes": [
+        "[00:17] 而大万这个海克斯是将1%的攻速转化成0.67%的暴击伤害，后面能做到200%暴伤，一刀下去四前雪 | [00:30] 双倍选择 收集者 无尽 大穿 绿叉 蓝窃 无穷即可 | [00:35] 后面断体找攻速碎片提升暴击伤害",
+        "[01:09] 装备推荐：狂妄、收集者、公里圆殖、无尽、大穿、无穷饥渴",
+        "[00:30] 大力装备选择收集者无尽大穿绿叉岚",
+        "[00:07] 第一种玩法，大腕一刀流",
+        "[00:27] 克斯优先选择：大脱，亮剑、回归基本功、升级无尽、旋转致胜、大"
+      ],
+      "timeRange": "00:00-00:43",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "无尽之刃",
+        "多米尼克领主的致意",
+        "幻影之舞",
+        "岚切",
+        "无穷饥渴"
+      ],
+      "creator": "无敌北勺",
+      "creators": [
+        "无敌北勺"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1QBxc6xEYj"
+      ]
+    }
+  },
+  {
+    "championId": "119",
+    "hero": "德莱文",
+    "author": "无敌北勺",
+    "fans": 1377,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 1377 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1QBxc6xEYj_b2",
+      "name": "珠光手镯大招秒杀流",
+      "platform": "B站实证",
+      "hotTag": "📺 无敌北勺",
+      "summary": "无敌北勺(3.8万播)：海斗4.0德莱文两套玩法:大腕一刀流+珠光手镯大招流！公式化玩法思路，不会接斧都能主宰对局！",
+      "coreAugments": [
+        "珠光护手",
+        "珠光手镯"
+      ],
+      "optionalAugments": [
+        "牙仙子",
+        "有始有终",
+        "升级：无尽之刃",
+        "旋转至胜",
+        "大力"
+      ],
+      "coreItemIds": [
+        "6697",
+        "6676",
+        "6696",
+        "3031",
+        "3036",
+        "2517"
+      ],
+      "coreStageNote": "配合公理圆弧减少大招CD",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "拿到珠光护手和珠光手镯让大招暴击并造成双倍伤害，R技能丢准即可打出高额秒杀伤害",
+      "whenToUse": "抽到【珠光护手 / 珠光手镯】· 配合公理圆弧减少大招CD",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1QBxc6xEYj",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 95.7,
+      "durationSec": 96,
+      "evidenceQuotes": [
+        "[00:47] 核心海克斯珠光护手珠光手镯，这两个海克斯拿到能让大招暴击并造成双倍伤害",
+        "[01:11] 装备推荐 狂妄 收集者 攻力圆弧 无尽 大穿 无穷即可",
+        "[01:15] 配合攻力圆弧的大招cd减少 成型就是最强丢丢怪"
+      ],
+      "timeRange": "00:44-01:18",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "狂妄",
+        "收集者",
+        "公理圆弧",
+        "无尽之刃",
+        "多米尼克领主的致意",
+        "无穷饥渴"
+      ],
+      "creator": "无敌北勺",
+      "creators": [
+        "无敌北勺"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "💎 珠光法爆"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1QBxc6xEYj"
+      ]
+    }
+  },
+  {
+    "championId": "119",
+    "hero": "德莱文",
+    "author": "北山月先生",
+    "fans": 475,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 475 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1qbsP6KEF1",
+      "name": "4.0弹跳蜜蜂普攻流",
+      "platform": "B站实证",
+      "hotTag": "📺 北山月先生",
+      "summary": "[全片口播+四源核验] 北山月先生(1555播)：4.0弹跳蜜蜂普攻流",
+      "coreAugments": [
+        "弹跳蜜蜂"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "6676",
+        "3031"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 弹跳蜜蜂通常在前两个海克斯出现，侧重前中期节奏；第一件收集者，第二、三件为无尽之刃和穿甲装，后续优先补满100%暴击再选穿甲装",
+      "situationalItemIds": [
+        "3508"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3508",
+          "name": "夺萃之镰",
+          "condition": "若想通过耀光与回蓝频繁刷W技能来配合弹跳蜜蜂弹跳，也可选择夺萃之镰，但作者更推荐收集者配",
+          "triggerType": "stage",
+          "quote": "[04:26] 为什么不出西南刀呢 我需要复明不是不冷出可以出 只要能找到自己的理由就行"
+        }
+      ],
+      "skillOrder": "主Q副W",
+      "skillTip": "德莱文仅6级前缺蓝，第一件收集者配合穿甲更利于滚雪球，也可用夺萃之镰频繁刷W",
+      "whenToUse": "抽到【弹跳蜜蜂】· 顺序不完整（前两件无口播依据） · 弹跳蜜蜂通常在前两个海克斯出现，侧重前中期节奏；第一件收集者，第二、三件为无尽之刃和穿甲装，后续优先补满100%暴击再选穿甲装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1qbsP6KEF1",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 308.4,
+      "durationSec": 309,
+      "evidenceQuotes": [
+        "[03:52] 好的 我们第二个来说下坦恰避风 首先这个海克斯只会出现在前两个 | [04:02] 我依旧推荐第一件收集者 为什么不出新兰道这个方面会说 第二 第三是无尽和穿甲 | [04:09] 如果没推完或者对面不投降 剩下优先将暴击补到100 然后再去选择穿甲装备",
+        "[00:58] 技能主Q-4W 召唤是技能带闪现雪霄",
+        "[00:59] 主Q副W召唤师技能带闪现",
+        "[01:25] 收集者带穿甲 带爆击 物仪式第一件",
+        "[01:46] 这下两件装备中分别是无尽和一件穿甲装备"
+      ],
+      "timeRange": "03:50-05:01",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "无尽之刃"
+      ],
+      "creator": "北山月先生",
+      "creators": [
+        "北山月先生"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1qbsP6KEF1"
+      ]
+    }
+  },
+  {
+    "championId": "120",
+    "hero": "赫卡里姆",
+    "author": "乱斗陀螺王-今井",
+    "fans": 2380,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 2380 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1uzez6UENz",
+      "name": "无限循环实现器刮刮乐",
+      "platform": "B站实证",
+      "hotTag": "📺 乱斗陀螺王-今井",
+      "summary": "[全片口播+四源核验] 乱斗陀螺王-今井(37.9万播)：无限循环实现器刮刮乐",
+      "coreAugments": [
+        "无限循环往复",
+        "急急小子",
+        "面包和黄油"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "2522"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 视频片段无具体固定成装出装顺序",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "先叠两层被动开启大招并配合实现器持续刮伤敌人",
+      "whenToUse": "抽到【无限循环往复 / 急急小子 / 面包和黄油】· 顺序不完整（前两件无口播依据） · 视频片段无具体固定成装出装顺序",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1uzez6UENz",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 21.0,
+      "durationSec": 21,
+      "evidenceQuotes": [
+        "[00:00] 这就是无限循环罔腐搭配实现器的人马! | [00:03] 先立两层被盗 | [00:04] 开启大招! 开实现器!",
+        "[00:00] 这就是无限循环罔腐搭配实现器的人马",
+        "无限循环往复+急急小子+面包黄油Q"
+      ],
+      "timeRange": "00:00-00:18",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "实现器"
+      ],
+      "creator": "乱斗陀螺王-今井",
+      "creators": [
+        "乱斗陀螺王-今井"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1uzez6UENz"
+      ]
+    }
+  },
+  {
+    "championId": "136",
+    "hero": "奥瑞利安索尔",
+    "author": "Phoenix10175",
+    "fans": 433,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 433 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1e1TxzAED3",
+      "name": "【珠光护手】大乱斗龙王：刚需和必须冰杖法穿",
+      "platform": "B站实证",
+      "hotTag": "📺 Phoenix10175",
+      "summary": "[全片口播+四源核验] Phoenix10175(1.6万播)：大乱斗龙王：刚需和必须冰杖法穿",
+      "coreAugments": [
+        "珠光护手",
+        "大法师"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3116",
+        "6653",
+        "3003",
+        "8010",
+        "3083"
+      ],
+      "coreStageNote": "出门推荐女神之泪+守护者法球，无需出时光之杖；前5件固定为瑞莱的冰晶节杖、兰德里的折磨、大天使之杖、放血者的诅咒、狂徒铠甲（需配合小天赋两个成长生命值凑足2000生命值触发狂徒）",
+      "situationalItemIds": [
+        "4645",
+        "6665"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "4645",
+          "name": "影焰",
+          "condition": "最后一件想补输出时",
+          "triggerType": "stage",
+          "quote": "[01:36] 最后一件可以据出输出 补个隐验 出个假修 紫色龙王"
+        },
+        {
+          "itemId": "6665",
+          "name": "千变者贾修",
+          "condition": "最后一件想补输出时",
+          "triggerType": "stage",
+          "quote": "[01:36] 最后一件可以据出输出 补个隐验 出个假修 紫色龙王"
+        }
+      ],
+      "skillOrder": "主Q副W",
+      "skillTip": "E技能放塔前防兵线进塔，W可重置Q冷却且击杀刷新、再按可中断防飞脸，稳拖后期守线。",
+      "whenToUse": "抽到【珠光护手 / 大法师】· 出门推荐女神之泪+守护者法球，无需出时光之杖；前5件固定为瑞莱的冰晶节杖、兰德里的折磨、大天使之杖、放血者的诅咒、狂徒铠甲（需配合小天赋两个成长生命值凑足2000生命值触发狂徒）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1e1TxzAED3",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 481.3,
+      "durationSec": 482,
+      "evidenceQuotes": [
+        "[00:18] 我没出时光了,但我出门装的话没买好。[00:22] 充分装你最好自己 女神类加守护者法球 | [00:35] 你出冰杖面具 还有个放学者组的血量加成900 [00:46] 小天赋 点两个成长生命值 加狂徒 能凑合装备的2000生命值 | [00:56] 最好不要像我这样 女神内加守护者法球出门 加点主Q",
+        "[00:56] 最好不要像我这样 女神内加守护者法球出门 加点主Q负W",
+        "[01:01] 加守护者法球出门就加点的话就主Q副W",
+        "现在的狂徒自带给血量，两件套就能触发了，不用特意几件血量装备",
+        "但是龙王只要有法穿冰杖，其他任何装备只要有用都可以出"
+      ],
+      "timeRange": "00:00-07:53",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "瑞莱的冰晶节杖",
+        "兰德里的折磨",
+        "大天使之杖",
+        "放血者的诅咒",
+        "狂徒铠甲"
+      ],
+      "creator": "Phoenix10175",
+      "creators": [
+        "Phoenix10175"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🧙 大法师体系",
+        "💎 珠光法爆"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1e1TxzAED3"
+      ]
+    }
+  },
+  {
+    "championId": "157",
+    "hero": "亚索",
+    "author": "无敌北勺",
+    "fans": 1377,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 1377 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1qwsx6PEhv",
+      "name": "【弹跳蜜蜂】万金油公式化游龙流",
+      "platform": "B站实证",
+      "hotTag": "📺 无敌北勺",
+      "summary": "[全片口播+四源核验] 无敌北勺(12.1万播)：万金油公式化游龙流",
+      "coreAugments": [
+        "弹跳蜜蜂",
+        "鼓声暴起 低音轰鸣"
+      ],
+      "optionalAugments": [
+        "秘术冲拳",
+        "战争交响乐",
+        "双刀流",
+        "史上最大雪球",
+        "灵魂虹吸",
+        "升级：无尽之刃",
+        "狂徒豪气",
+        "闪现向前",
+        "易损",
+        "屹立不倒",
+        "暗影疾奔",
+        "会心防御",
+        "虹吸",
+        "升级：死亡之舞",
+        "魔法转物理",
+        "灵巧"
+      ],
+      "coreItemIds": [
+        "3032",
+        "3006",
+        "123430",
+        "6333",
+        "3153",
+        "3036"
+      ],
+      "coreStageNote": "两件套后强势；毁坏仪式不要第一件出；无尽在海斗对亚索提升小，非对面五脆皮基本不出",
+      "situationalItemIds": [
+        "3143",
+        "3065",
+        "3031"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3143",
+          "name": "兰顿之兆",
+          "condition": "后期替换攻速鞋增加坦度(换狂战士胫甲)",
+          "triggerType": "stage",
+          "replaceItem": "狂战士胫甲",
+          "quote": "[01:10] 后期可以把攻速鞋换成蓝盾或绿甲增加坦度"
+        },
+        {
+          "itemId": "3065",
+          "name": "振奋盔甲",
+          "condition": "后期替换攻速鞋增加坦度(换狂战士胫甲)",
+          "triggerType": "stage",
+          "replaceItem": "狂战士胫甲",
+          "quote": "[01:10] 后期可以把攻速鞋换成蓝盾或绿甲增加坦度"
+        },
+        {
+          "itemId": "3031",
+          "name": "无尽之刃",
+          "condition": "对面五个脆皮的情况下考虑",
+          "triggerType": "enemy",
+          "quote": "[01:13] 最关键的一点 无尽这件装备在海斗中对亚索的提升很小 [01:17] 如果不是对面五个脆皮的情况下 基本不用住"
+        }
+      ],
+      "skillOrder": "主E副Q",
+      "skillTip": "叠四层E技能，七级前敌方英雄低于300血量即为斩杀线",
+      "whenToUse": "抽到【弹跳蜜蜂 / 鼓声暴起 低音轰鸣】· 两件套后强势；毁坏仪式不要第一件出；无尽在海斗对亚索提升小，非对面五脆皮基本不出",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1qwsx6PEhv",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 98.3,
+      "durationSec": 99,
+      "evidenceQuotes": [
+        "[00:42] 弹跳密封和古生暴起刷到一定要拿 压索至胜率最高的使用者 | [00:57] 装备推荐 荒野箭 攻速鞋 毁坏仪式 死亡 破摆 大穿 | [01:02] 毁坏仪式不要第一剑出 前期战力很低 刷盾效果也不好",
+        "[01:18] 英雄技能加点推荐：主E副Q",
+        "[00:57] 装备推荐：荒野箭、攻速鞋、毁坏仪式、死舞、破败、大",
+        "[01:04] 野剑和绿又都可以第一件出，荒野箭后面更厉害前期绿叉属性",
+        "[00:21] 色推荐：秘术冲拳、弹跳蜜蜂、巨杀、战争交乐、双刀流 史上最大雪球"
+      ],
+      "timeRange": "00:00-01:36",
+      "riskFlags": [],
+      "coreSlotChoices": [
+        {
+          "slotIndex": 0,
+          "primaryItemId": "3032",
+          "primaryName": "育恩塔尔荒野箭",
+          "altItemId": "3046",
+          "altName": "幻影之舞",
+          "note": "首件二选一：荒野箭后面更厉害，前期绿叉属性更强"
+        }
+      ],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "育恩塔尔荒野箭",
+        "狂战士胫甲",
+        "毁坏仪式",
+        "死亡之舞",
+        "破败王者之刃",
+        "多米尼克领主的致意"
+      ],
+      "creator": "无敌北勺",
+      "creators": [
+        "无敌北勺"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1qwsx6PEhv"
+      ]
+    }
+  },
+  {
+    "championId": "157",
+    "hero": "亚索",
+    "author": "一个老九",
+    "fans": 11926,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 11926 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1HGHP6TEhy",
+      "name": "【鼓声暴起 低音轰鸣】亚索最强黄金海克斯，放弃攻速即可爆C全场",
+      "platform": "B站实证",
+      "hotTag": "📺 一个老九",
+      "summary": "[全片口播+四源核验] 一个老九(19.2万播)：亚索最强黄金海克斯，放弃攻速即可爆C全场",
+      "coreAugments": [
+        "鼓声暴起 低音轰鸣"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "123430",
+        "6333",
+        "3031",
+        "3072"
+      ],
+      "coreStageNote": "拿到该海克斯后舍弃攻速装，第一件裸出毁坏仪式，第二件出死亡之舞（不出幻影之舞），后期补充无尽之刃、饮血剑等装备",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "放技能将攻速提升至2.5左右让Q降至1.33秒极限CD，依靠毁坏仪式与死亡之舞联动在团战中高频刷盾游龙",
+      "whenToUse": "抽到【鼓声暴起 低音轰鸣】· 拿到该海克斯后舍弃攻速装，第一件裸出毁坏仪式，第二件出死亡之舞（不出幻影之舞），后期补充无尽之刃、饮血剑等装备",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1HGHP6TEhy",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 278.2,
+      "durationSec": 279,
+      "evidenceQuotes": [
+        "[00:02] 当亚索难得鼓声 冒起 低音后鸣时 记住 一点攻速都不要出 | [00:27] 装备顺其第一件 裸盾书 前期QCD 1.13秒的亚索 | [00:34] 第二季演出 死亡 不出幻影之舞 脱节奏",
+        "有此海克斯不出攻速，早出盾书死舞快速成型",
+        "[00:43] 可以除之最强时期 后驱正常补书 无尽 隐医学等 装备即可成型",
+        "[00:47] 然后这个海克斯感觉比以前的会心治疗压处还要强 看不到避选",
+        "[00:48] 感觉比以前的会心治疗亚索还要强"
+      ],
+      "timeRange": "00:00-00:52",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "毁坏仪式",
+        "死亡之舞",
+        "无尽之刃",
+        "饮血剑"
+      ],
+      "creator": "一个老九",
+      "creators": [
+        "一个老九"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1HGHP6TEhy"
+      ]
+    }
+  },
+  {
+    "championId": "157",
+    "hero": "亚索",
+    "author": "逗逗辅助",
+    "fans": 3553,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 3553 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV12unV6KE2V",
+      "name": "【秘术冲拳】海斗暴击流亚索",
+      "platform": "B站实证",
+      "hotTag": "📺 逗逗辅助",
+      "summary": "[全片口播+四源核验] 逗逗辅助(4542播)：海斗暴击流亚索",
+      "coreAugments": [
+        "秘术冲拳",
+        "魔法转物理"
+      ],
+      "optionalAugments": [
+        "狂热者",
+        "暴击飞弹",
+        "灵魂虹吸"
+      ],
+      "coreItemIds": [
+        "3032",
+        "123430",
+        "6333"
+      ],
+      "coreStageNote": "出门装推荐暴风大剑；鞋子在狂战士胫甲（侧重前中期）和暴食胫甲（侧重后期）中选择；核心装按口播顺序为育恩塔尔荒野箭、毁坏仪式、死亡之舞",
+      "situationalItemIds": [
+        "3046",
+        "3031",
+        "3036",
+        "3072",
+        "6673"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3046",
+          "name": "幻影之舞",
+          "condition": "后续对伤害优先级高",
+          "triggerType": "stage",
+          "quote": "[01:25] 后续推荐装备件上涂 对伤害优限极高就走绿叉 无尽 红穿或者绿叉等"
+        },
+        {
+          "itemId": "3031",
+          "name": "无尽之刃",
+          "condition": "后续对伤害优先级高",
+          "triggerType": "stage",
+          "quote": "[01:25] 后续推荐装备件上涂 对伤害优限极高就走绿叉 无尽 红穿或者绿叉等"
+        },
+        {
+          "itemId": "3036",
+          "name": "多米尼克领主的致意",
+          "condition": "后续对伤害优先级高",
+          "triggerType": "stage",
+          "quote": "[01:25] 后续推荐装备件上涂 对伤害优限极高就走绿叉 无尽 红穿或者绿叉等"
+        },
+        {
+          "itemId": "3072",
+          "name": "饮血剑",
+          "condition": "后续对保命优先级高",
+          "triggerType": "stage",
+          "quote": "[01:32] 对保命优先级高就睡银 银鞋 盾弓那一磨刀的"
+        },
+        {
+          "itemId": "6673",
+          "name": "不朽盾弓",
+          "condition": "后续对保命优先级高",
+          "triggerType": "stage",
+          "quote": "[01:32] 对保命优先级高就睡银 银鞋 盾弓那一磨刀的"
+        }
+      ],
+      "skillOrder": "主E副Q",
+      "skillTip": "主E更飘逸且加快叠毁坏仪式的速度，不推荐主Q副E（胜率低3%）；召唤师技能推荐闪现加标记。",
+      "whenToUse": "抽到【秘术冲拳 / 魔法转物理】· 出门装推荐暴风大剑；鞋子在狂战士胫甲（侧重前中期）和暴食胫甲（侧重后期）中选择；核心装按口播顺序为育恩塔尔荒野箭、毁坏仪式、死亡之舞",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV12unV6KE2V",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 224.4,
+      "durationSec": 225,
+      "evidenceQuotes": [
+        "[00:25] 第一 装备 出门装推荐丹瓜包封大剑 | [00:28] 蟹子双 弓术鞋和细血鞋力选择 弓术鞋侧众前中期 细血鞋侧众后期 | [00:35] 和星庄推荐 荒野箭甲 毁坏仪式 加死亡之舞",
+        "[03:11] 不推荐主Q副E的原因是，低于主E副Q胜率3%",
+        "[01:19] 推荐第三件死舞的理由： 死舞的流血伤害可以被毁坏仪式刷出来的护盾抵消掉一部分 等于你既有减伤，又有盾去吃掉后续的持续伤害",
+        "[01:25] 后续推荐装备件上涂 对伤害优限极高就走绿叉 无尽 红穿或者绿叉等 对保命优限极高就睡银 银鞋 盾弓那一磨刀的",
+        "亚索的Q是带冷却的普攻 秘术冲拳，暴击飞弹，灵魂虹吸都是沿着这条线咬进来的"
+      ],
+      "timeRange": "00:00-03:42",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "育恩塔尔荒野箭",
+        "毁坏仪式",
+        "死亡之舞"
+      ],
+      "creator": "逗逗辅助",
+      "creators": [
+        "逗逗辅助"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🔮 需法转物/物转法"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV12unV6KE2V"
+      ]
+    }
+  },
+  {
+    "championId": "157",
+    "hero": "亚索",
+    "author": "帅气的冬哥啊",
+    "fans": 291,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 291 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV19xpg6yEGm",
+      "name": "秘术冲拳亚索 太需要操作了",
+      "platform": "B站实证",
+      "hotTag": "📺 帅气的冬哥啊",
+      "summary": "[全片口播+四源核验] 帅气的冬哥啊(5.2万播)：秘术冲拳亚索 太需要操作了",
+      "coreAugments": [
+        "秘术冲拳"
+      ],
+      "optionalAugments": [
+        "会心治疗",
+        "大法师"
+      ],
+      "coreItemIds": [
+        "123430",
+        "6333",
+        "3046"
+      ],
+      "coreStageNote": "",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "",
+      "whenToUse": "抽到【秘术冲拳】参考本视频实证出装（共 3 件必出核心装，其余格子局内自由补装）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV19xpg6yEGm",
+      "transcriptSource": "asr+subtitle+llm",
+      "transcribedDurationSec": 28.6,
+      "durationSec": 29,
+      "evidenceQuotes": [
+        "[00:00] 联盟海克斯大乱斗出装加点教学：毁坏仪式、盾书、死亡之舞、幻影之舞、会心治疗、秘术冲拳、大法师、纯粹主义者。",
+        "[00:00] 联盟海克斯大乱斗出装加点教学：毁坏仪式、盾书、死亡之舞、幻影之舞、会心治疗、秘术冲拳、大法师、纯粹主义者",
+        "兄弟们，怪不得都喜欢玩秘术冲拳亚索，这也太爽了吧，亚索秘术冲拳配合什么海克斯最强"
+      ],
+      "timeRange": "00:00-00:17",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "毁坏仪式",
+        "死亡之舞",
+        "幻影之舞"
+      ],
+      "creator": "帅气的冬哥啊",
+      "creators": [
+        "帅气的冬哥啊"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "⚡ 需纯粹主义者"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV19xpg6yEGm"
+      ]
+    }
+  },
+  {
+    "championId": "157",
+    "hero": "亚索",
+    "author": "乱斗研究生",
+    "fans": 1825,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 1825 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1FvCXzGEzc",
+      "name": "【弹跳蜜蜂】亚索：海斗高等英雄",
+      "platform": "B站实证",
+      "hotTag": "📺 乱斗研究生",
+      "summary": "[全片口播+四源核验] 乱斗研究生(22.3万播)：亚索：海斗高等英雄",
+      "coreAugments": [
+        "弹跳蜜蜂",
+        "鼓声暴起 低音轰鸣"
+      ],
+      "optionalAugments": [
+        "秘术冲拳"
+      ],
+      "coreItemIds": [
+        "123430",
+        "6333"
+      ],
+      "coreStageNote": "拿到鼓声暴起 低音轰鸣后无需额外堆攻速装即可将Q冷却压至1.33秒，快速出完毁坏仪式与死亡之舞",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "释放技能后用Q稳定触发弹跳蜜蜂实现远程消耗与三倍伤害，配合鼓声暴起 低音轰鸣的攻速和移速快速成型",
+      "whenToUse": "抽到【弹跳蜜蜂 / 鼓声暴起 低音轰鸣】· 拿到鼓声暴起 低音轰鸣后无需额外堆攻速装即可将Q冷却压至1.33秒，快速出完毁坏仪式与死亡之舞",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1FvCXzGEzc",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 65.8,
+      "durationSec": 66,
+      "evidenceQuotes": [
+        "[00:03] 属实实至名归 除了秘术 冲拳 | [00:11] 简直是为他良身定制 弹跳密封与祖生 抱起低音轰鸣 | [00:17] 弹跳密封 释放技能后 下一次普攻 会弹跳至距离最近的地步 亚索的QQ可以稳定触发密封伤害 直接翻三倍",
+        "[00:52] 这样就能快速出完毁坏仪式死舞这两件核心装备",
+        "[00:14] 弹跳蜜蜂与鼓声暴起 低音轰鸣",
+        "[00:03] 属实实至名归 除了秘术 冲拳"
+      ],
+      "timeRange": "00:00-01:03",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "毁坏仪式",
+        "死亡之舞"
+      ],
+      "creator": "乱斗研究生",
+      "creators": [
+        "乱斗研究生"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1FvCXzGEzc"
+      ]
+    }
+  },
+  {
+    "championId": "157",
+    "hero": "亚索",
+    "author": "江阳海斗",
+    "fans": 54,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 54 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1kKnt6vErV",
+      "name": "鼓声暴起AP混伤流",
+      "platform": "B站实证",
+      "hotTag": "📺 江阳海斗",
+      "summary": "[全片口播+四源核验] 江阳海斗(4754播)：鼓声暴起AP混伤流",
+      "coreAugments": [
+        "鼓声暴起 低音轰鸣"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "123430"
+      ],
+      "coreStageNote": "前期先做毁坏仪式，利用Q接普攻快速叠满三层效果并吃满AP加成",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "放完技能接普攻附带额外魔法伤害与爆发移速，亚索一个Q接下一刀可直接吃满三层效果",
+      "whenToUse": "抽到【鼓声暴起 低音轰鸣】· 前期先做毁坏仪式，利用Q接普攻快速叠满三层效果并吃满AP加成",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1kKnt6vErV",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 45.8,
+      "durationSec": 46,
+      "evidenceQuotes": [
+        "[00:22] 亚索永恩一个Tue 下一刀直接吃满三层效果。 | [00:27] 所以 前期先做毁坏仪式 也就是毁坏仪式 | [00:30] 暴击加打强 而这个海克斯 伤害还是AP",
+        "[00:26] 前期先做毁坏仪式"
+      ],
+      "timeRange": "00:00-00:43",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "毁坏仪式"
+      ],
+      "creator": "江阳海斗",
+      "creators": [
+        "江阳海斗"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1kKnt6vErV"
+      ]
+    }
+  },
+  {
+    "championId": "157",
+    "hero": "亚索",
+    "author": "LOL阿阳哥搞笑王子",
+    "fans": 2176,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 2176 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1zUx46yEBx",
+      "name": "装甲冲击肉坦流",
+      "platform": "B站实证",
+      "hotTag": "📺 LOL阿阳哥搞笑王子",
+      "summary": "[全片口播+四源核验] LOL阿阳哥搞笑王子(1819播)：装甲冲击肉坦流",
+      "coreAugments": [
+        "装甲冲击"
+      ],
+      "optionalAugments": [
+        "歌利亚巨人",
+        "小蜜蜂！！！"
+      ],
+      "coreItemIds": [
+        "6333",
+        "6665",
+        "3075"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 口播将核心三件套（死亡之舞、千变者贾修、荆棘之甲）与后期补装置于同一套灵活肉坦路线中，未严格区分前几件先后顺序",
+      "situationalItemIds": [
+        "6662",
+        "2502",
+        "3068"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "6662",
+          "name": "冰脉护手",
+          "condition": "后期补装，增加减速与坦度",
+          "triggerType": "stage",
+          "quote": "[01:01] 后期补上兵权 无中恨意和日言"
+        },
+        {
+          "itemId": "2502",
+          "name": "无终恨意",
+          "condition": "后期补装，提升团战持续伤害与生存",
+          "triggerType": "stage",
+          "quote": "[01:01] 后期补上兵权 无中恨意和日言"
+        },
+        {
+          "itemId": "3068",
+          "name": "日炎圣盾",
+          "condition": "后期补装，补充持续AOE伤害与坦度",
+          "triggerType": "stage",
+          "quote": "[01:01] 后期补上兵权 无中恨意和日言"
+        }
+      ],
+      "skillOrder": "主E · 有R点R",
+      "skillTip": "首拿装甲冲击配合Q与龙卷风高频触发伤害，满级Q冷却极短，补足肉装提升站场与减速拉扯。",
+      "whenToUse": "抽到【装甲冲击】· 顺序不完整（前两件无口播依据） · 口播将核心三件套（死亡之舞、千变者贾修、荆棘之甲）与后期补装置于同一套灵活肉坦路线中，未严格区分前几件先后顺序",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1zUx46yEBx",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 74.9,
+      "durationSec": 75,
+      "evidenceQuotes": [
+        "[00:17] 这把咱们第一个符文选装甲冲击,放技能就能触发高额物理伤害。 | [00:28] 第二个符文 拿下哥利亚巨人 增加我们高额的血量 | [00:34] 第三个符文 拿下小蜜蜂 不仅有高额的魔法伤害",
+        "[00:22] 亚索连招最简单就是EQ也能1A满级E技能",
+        "[00:58] 和新三件套死亡之舞 鲜变折 假修和反假",
+        "[00:59] 千变者甲修和反甲",
+        "[00:16] 这把咱们第一个符文选装甲冲击"
+      ],
+      "timeRange": "00:00-01:13",
+      "riskFlags": [
+        "soft_author_risk"
+      ],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "死亡之舞",
+        "千变者贾修",
+        "荆棘之甲"
+      ],
+      "creator": "LOL阿阳哥搞笑王子",
+      "creators": [
+        "LOL阿阳哥搞笑王子"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1zUx46yEBx"
+      ]
+    }
+  },
+  {
+    "championId": "157",
+    "hero": "亚索",
+    "author": "山青摆烂头子",
+    "fans": 52,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 52 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1zd4A61ELq",
+      "name": "关键暴击盾书攻速流",
+      "platform": "B站实证",
+      "hotTag": "📺 山青摆烂头子",
+      "summary": "[全片文本+语义核验] 山青摆烂头子(958播)：关键暴击盾书攻速流",
+      "coreAugments": [
+        "关键暴击",
+        "狂热者",
+        "灵魂虹吸"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "123430"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 视频简介与口播提及核心搭配为关键暴击+狂热者+灵魂虹吸及毁坏仪式加攻速装，未给出具体逐件出装顺序或替换条件",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "两件套后配合毁坏仪式与攻速装靠高额护盾冲进人堆一打多",
+      "whenToUse": "抽到【关键暴击 / 狂热者 / 灵魂虹吸】· 顺序不完整（前两件无口播依据） · 视频简介与口播提及核心搭配为关键暴击+狂热者+灵魂虹吸及毁坏仪式加攻速装，未给出具体逐件出装顺序或替换条件",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1zd4A61ELq",
+      "transcriptSource": "metadata_only+llm",
+      "transcribedDurationSec": 115.6,
+      "durationSec": 116,
+      "evidenceQuotes": [
+        "[00:00] 2026/11/02亚索 本局音乐城邦：小蜜蜂 本局海克斯搭配：关键暴击+狂热者+灵魂虹吸 亚索是当之无愧的海斗胜率第一英雄，有专属装备盾书太赖了",
+        "亚索是当之无愧的海斗胜率第一英雄，有专属装备盾书太赖了",
+        "本局音乐城邦：小蜜蜂",
+        "本局海克斯搭配：关键暴击+狂热者+灵魂虹吸"
+      ],
+      "timeRange": "00:00-全程",
+      "riskFlags": [
+        "soft_author_risk"
+      ],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "毁坏仪式"
+      ],
+      "creator": "山青摆烂头子",
+      "creators": [
+        "山青摆烂头子"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1zd4A61ELq"
+      ]
+    }
+  },
+  {
+    "championId": "157",
+    "hero": "亚索",
+    "author": "榴莲龟龟敲可爱",
+    "fans": 17447,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 17447 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1A8ty6zEtm",
+      "name": "【秘术冲拳】秘冲速Q压制流",
+      "platform": "B站实证",
+      "hotTag": "📺 榴莲龟龟敲可爱",
+      "summary": "[全片口播+四源核验] 榴莲龟龟敲可爱(15.7万播)：秘冲速Q压制流",
+      "coreAugments": [
+        "秘术冲拳"
+      ],
+      "optionalAugments": [
+        "生机迸发",
+        "升级：贪欲九头蛇"
+      ],
+      "coreItemIds": [
+        "3046",
+        "123430",
+        "6333",
+        "3036"
+      ],
+      "coreStageNote": "出门守护者装备撑前期强度，绿叉便宜且可不买鞋更快出第三件死亡之舞；拿秘术冲拳走此路线（注：口播“先出荒野箭再毁坏仪式”与“先毁坏仪式再荒野箭”为路人/个人喜好前后顺序差异，主格按口播“首先出绿叉……做出守护者后可以直接盾书……出完这两件后再接着出死舞”排列）",
+      "situationalItemIds": [
+        "3032",
+        "3153",
+        "3031"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3032",
+          "name": "育恩塔尔荒野箭",
+          "condition": "没拿到秘术冲拳、需要更高数值时，把绿叉换成荒野箭(换幻影之舞)",
+          "triggerType": "augment",
+          "replaceItem": "幻影之舞",
+          "quote": "[00:22] 而当没拿到秘冲时：就算快速三件套了也会面临数级不够的问题：所以这时就得把绿叉换成[00:30] 运动书迹更高的荒野箭"
+        },
+        {
+          "itemId": "3153",
+          "name": "破败王者之刃",
+          "condition": "最后一件按需补装，缺输出/秀操作时补破败王者之刃",
+          "triggerType": "enemy",
+          "quote": "[02:20] 最后一件爱戏求补 缺秀出补破败或无尽 缺容错补抗性或牺牲"
+        },
+        {
+          "itemId": "3031",
+          "name": "无尽之刃",
+          "condition": "最后一件按需补装，缺输出/秀操作时补无尽之刃",
+          "triggerType": "enemy",
+          "quote": "[02:20] 最后一件爱戏求补 缺秀出补破败或无尽 缺容错补抗性或牺牲"
+        }
+      ],
+      "skillOrder": "出毁坏仪式主E副Q，不出则主Q副E",
+      "skillTip": "拿秘术冲拳把Q压到1.33秒，装备成型前别无脑脸E进场",
+      "whenToUse": "抽到【秘术冲拳】· 出门守护者装备撑前期强度，绿叉便宜且可不买鞋更快出第三件死亡之舞；拿秘术冲拳走此路线（注：口播“先出荒野箭再毁坏仪式”与“先毁坏仪式再荒野箭”为路人/个人喜好前后顺序差异，主格按口播“首先出绿叉……做出守护者后可以直接盾书……出完这两件后再接着出死舞”排列）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1A8ty6zEtm",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 155.9,
+      "durationSec": 156,
+      "evidenceQuotes": [
+        "[00:10] 首先出绿叉是为了快速成形：拿了秘冲后我们的重要任务就是把Q压到1.33秒：而绿叉不仅便宜还不用出鞋子：能更快地做出第三件死亡 | [01:30] 装备方面 出门一定要守护者 | [01:54] 出手护脚后可以直接盾书 我可连续挺喜欢直接盾书的",
+        "[00:53] 出毁坏仪式主E副Q不出则主Q副E",
+        "[00:08] 首先出绿叉是为了快速成型",
+        "[01:57] 但我看路人亚索第一件直接荒野箭再盾书也挺不错",
+        "[00:31] 拿到秘冲后攻速达标直接爽"
+      ],
+      "timeRange": "00:00-02:25",
+      "riskFlags": [
+        "soft_title_risk"
+      ],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "幻影之舞",
+        "毁坏仪式",
+        "死亡之舞",
+        "多米尼克领主的致意"
+      ],
+      "creator": "榴莲龟龟敲可爱",
+      "creators": [
+        "榴莲龟龟敲可爱"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1A8ty6zEtm"
+      ]
+    }
+  },
+  {
+    "championId": "157",
+    "hero": "亚索",
+    "author": "榴莲龟龟敲可爱",
+    "fans": 17447,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 17447 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1A8ty6zEtm_b2",
+      "name": "【通用】无秘冲高数值荒野箭流",
+      "platform": "B站实证",
+      "hotTag": "📺 榴莲龟龟敲可爱",
+      "summary": "榴莲龟龟敲可爱(15.7万播)：海斗英雄池扩容计划-72 亚索",
+      "coreAugments": [],
+      "optionalAugments": [
+        "生机迸发",
+        "升级：贪欲九头蛇"
+      ],
+      "coreItemIds": [
+        "3032",
+        "123430",
+        "6333",
+        "3036"
+      ],
+      "coreStageNote": "没拿到秘术冲拳时的稳健/保底路线，仅攻速达标不够，需补更高数值的育恩塔尔荒野箭；出门守护者撑前期，随后接毁坏仪式、死亡之舞与必出多米尼克领主的致意",
+      "situationalItemIds": [
+        "3046",
+        "3153",
+        "3031"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3046",
+          "name": "幻影之舞",
+          "condition": "拿到秘术冲拳且追求便宜快速三件套时改回绿叉(换育恩塔尔荒野箭)",
+          "triggerType": "augment",
+          "replaceItem": "育恩塔尔荒野箭",
+          "quote": "[00:10] 首先出绿叉是为了快速成形：拿了秘冲后我们的重要任务就是把Q压到1.33秒：而绿叉不仅便宜还不用出鞋子：能更快地做出第三件死亡"
+        },
+        {
+          "itemId": "3153",
+          "name": "破败王者之刃",
+          "condition": "最后一件按需补装，缺输出时补破败王者之刃",
+          "triggerType": "enemy",
+          "quote": "[02:20] 最后一件爱戏求补 缺秀出补破败或无尽 缺容错补抗性或牺牲"
+        },
+        {
+          "itemId": "3031",
+          "name": "无尽之刃",
+          "condition": "最后一件按需补装，缺输出时补无尽之刃",
+          "triggerType": "enemy",
+          "quote": "[02:20] 最后一件爱戏求补 缺秀出补破败或无尽 缺容错补抗性或牺牲"
+        }
+      ],
+      "skillOrder": "出毁坏仪式主E副Q，不出则主Q副E",
+      "skillTip": "没拿秘术冲拳时只靠攻速不够，需更高数值装备并注意前期别盲目E脸",
+      "whenToUse": "【通用/保底路线】不挑海克斯 · 没拿到秘术冲拳时的稳健/保底路线，仅攻速达标不够，需补更高数值的育恩塔尔荒野箭；出门守护者撑前期，随后接毁坏仪式、死亡之舞与必出多米尼克领主的致意",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1A8ty6zEtm",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 155.9,
+      "durationSec": 156,
+      "evidenceQuotes": [
+        "[00:22] 而当没拿到秘冲时：就算快速三件套了也会面临数级不够的问题：所以这时就得把绿叉换成[00:30] 运动书迹更高的荒野箭",
+        "[00:33] 拿到秘术冲拳后攻速达标直接闯 没拿到秘术冲拳的话[00:36] 只是攻速达标还圆圆不够 除了结束",
+        "[02:07] 出完这两件后再接着出死亡 由于大招能提供穿透[02:12] 大穿可以晚点出 但大穿必须出",
+        "[02:20] 最后一件爱戏求补 缺秀出补破败或无尽 缺容错补抗性或牺牲"
+      ],
+      "timeRange": "00:22-02:25",
+      "riskFlags": [
+        "soft_title_risk"
+      ],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": true,
+      "coreItems": [
+        "育恩塔尔荒野箭",
+        "毁坏仪式",
+        "死亡之舞",
+        "多米尼克领主的致意"
+      ],
+      "creator": "榴莲龟龟敲可爱",
+      "creators": [
+        "榴莲龟龟敲可爱"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "🌐 通用",
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1A8ty6zEtm"
+      ]
+    }
+  },
+  {
+    "championId": "21",
+    "hero": "厄运小姐",
+    "author": "晚风乱斗",
+    "fans": 11901,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 11901 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1bbygzuEyR",
+      "name": "【通用】无CD保底暴击流",
+      "platform": "B站实证",
+      "hotTag": "📺 晚风乱斗",
+      "summary": "[全片口播+四源核验] 晚风乱斗(40.2万播)：无CD保底暴击流",
+      "coreAugments": [],
+      "optionalAugments": [
+        "三重射击",
+        "弹跳蜜蜂",
+        "关键暴击",
+        "有始有终",
+        "鼓声暴起 低音轰鸣",
+        "大力",
+        "逃跑计划"
+      ],
+      "coreItemIds": [
+        "6676",
+        "6696",
+        "3036",
+        "3008",
+        "3031",
+        "2517"
+      ],
+      "coreStageNote": "开局拿不到CD类海克斯时的稳健保底路线；出门守护者加长剑（不想出可不出），第五件卖掉守护者出无穷饥渴",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "首要任务找机会放个好R，A人记得AQA并配合E减速，压塔注意左右轮流A",
+      "whenToUse": "【通用/保底路线】不挑海克斯 · 开局拿不到CD类海克斯时的稳健保底路线；出门守护者加长剑（不想出可不出），第五件卖掉守护者出无穷饥渴",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1bbygzuEyR",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 67.2,
+      "durationSec": 68,
+      "evidenceQuotes": [
+        "[00:06] 但是开局拿不到CD 类 海克斯才是常态 硬玩 AP 是鬼剑仇 拿不到就老老实实出 AD | [00:33] 出装方面 攻士出装 守护者加长剑 对面出守护者你不出 你一定打不过他 | [00:38] 第一剑收集者 第二剑圆弧 第三剑穿甲弓 鞋子吸血鞋 第四剑无尽 前面这几剑是固定的 第五剑卖掉守护者 出无",
+        "第一件收集者，第二件圆弧，第三件穿甲弓，鞋子吸血鞋，第四件无尽，第五件无穷饥渴",
+        "[00:49] 棱彩有：亮剑 三重射击Q，弹跳蜜蜂等",
+        "[00:53] 关键暴击 有始有终 黄金有： 给暴击的 鼓声暴起，有始有终等"
+      ],
+      "timeRange": "00:06-01:04",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": true,
+      "coreItems": [
+        "收集者",
+        "公理圆弧",
+        "多米尼克领主的致意",
+        "暴食胫甲",
+        "无尽之刃",
+        "无穷饥渴"
+      ],
+      "creator": "晚风乱斗",
+      "creators": [
+        "晚风乱斗"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "🌐 通用",
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1bbygzuEyR"
+      ]
+    }
+  },
+  {
+    "championId": "21",
+    "hero": "厄运小姐",
+    "author": "榴莲龟龟敲可爱",
+    "fans": 17447,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 17447 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1bcoyBSE9w",
+      "name": "【大法师】大乱斗英雄池扩容计划-63 ap女枪",
+      "platform": "B站实证",
+      "hotTag": "📺 榴莲龟龟敲可爱",
+      "summary": "[全片口播+四源核验] 榴莲龟龟敲可爱(8.7万播)：大乱斗英雄池扩容计划-63 ap女枪",
+      "coreAugments": [
+        "大法师"
+      ],
+      "optionalAugments": [
+        "老练狙神",
+        "魔法飞弹",
+        "尤里卡"
+      ],
+      "coreItemIds": [
+        "6653",
+        "4645"
+      ],
+      "coreStageNote": "顺序不完整（口播提及兰德里的折磨、影焰及与灭世者的死亡之帽二选一，但未给出完整前几件先后顺序）",
+      "situationalItemIds": [
+        "3089"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3089",
+          "name": "灭世者的死亡之帽",
+          "condition": "拿到尤里卡后，挑一件换帽子（挑谁看个人选择）",
+          "triggerType": "augment",
+          "quote": "[03:15] 当然你要是拿到了有利卡 那就挑一件换帽子 挑谁看个人选择"
+        }
+      ],
+      "skillOrder": "主E副W（学不学Q无所谓，副W加移速即可）",
+      "skillTip": "核心靠CD与技能特效灼烧联动，拿到大法师后将鼠标放对面身上猛按EW互刷，打不过时退守塔旁草丛清线",
+      "whenToUse": "抽到【大法师】· 顺序不完整（口播提及兰德里的折磨、影焰及与灭世者的死亡之帽二选一，但未给出完整前几件先后顺序）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1bcoyBSE9w",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 227.7,
+      "durationSec": 228,
+      "evidenceQuotes": [
+        "[00:55] 叶甲结束 直接进入正题 首先加点方面逐一副W | [01:07] 海克斯方面 先拿优先级最高的大法师 CD没有可以断 大法师没有就真没有了 | [01:27] 如果拿不到大法师就拿CD,CD也拿不到在拿下魔法飞弹那类的消害海克斯",
+        "[00:55] 叶甲结束 直接进入正题 首先加点方面逐一副W",
+        "[01:00] EP留久不过任何生物包括破罗 学不学Q都久不过 副W加一速即可",
+        "[03:02] 影焰的装备特效和法穿都可以 与灼烧产生不错的联动",
+        "[03:02] 那我们就在影焰和大帽里选影焰"
+      ],
+      "timeRange": "00:00-03:46",
+      "riskFlags": [
+        "soft_title_risk"
+      ],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "兰德里的折磨",
+        "影焰"
+      ],
+      "creator": "榴莲龟龟敲可爱",
+      "creators": [
+        "榴莲龟龟敲可爱"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🧙 大法师体系"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1bcoyBSE9w"
+      ]
+    }
+  },
+  {
+    "championId": "22",
+    "hero": "艾希",
+    "author": "海克斯教练",
+    "fans": 378,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 378 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1E3sr6VE6w_b2",
+      "name": "大法师泉水火箭流",
+      "platform": "B站实证",
+      "hotTag": "📺 海克斯教练",
+      "summary": "海克斯教练(9.2万播)：玩寒冰想赌大法师，千万别出门裸买章节！海斗寒冰与凯南出装公式",
+      "coreAugments": [
+        "大法师"
+      ],
+      "optionalAugments": [
+        "缩小引擎",
+        "纯粹主义者 - 术师"
+      ],
+      "coreItemIds": [
+        "4005",
+        "3118",
+        "6696",
+        "3008"
+      ],
+      "coreStageNote": "中期刷到大法师也可卖AD装转此路线；顺序不完整（仅报出帝国指令、残疫、公理圆弧、暴食胫甲）",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "靠探视野短冷却空放刷大招，配合缩小引擎和纯粹主义者 - 术师叠急速，成型后在泉水无限射火箭。",
+      "whenToUse": "抽到【大法师】· 中期刷到大法师也可卖AD装转此路线；顺序不完整（仅报出帝国指令、残疫、公理圆弧、暴食胫甲）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1E3sr6VE6w",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 123.5,
+      "durationSec": 124,
+      "evidenceQuotes": [
+        "[00:34] 一旦刷出了大法师 哪怕是中期才来 把AD装卖了转兜来得急",
+        "[00:40] 靠探视野端冷却一直空放去疯狂刷大招 再配缩小引擎蹭住弓叠急速 纯粹主义者把弓速转急速",
+        "[00:50] 确定有大法师 装备就按屏幕这套帝国指令 残异 弓李元狐和暴使静甲走 成形直接开启阎王典卯 在泉水无限射火箭就完事了"
+      ],
+      "timeRange": "00:34-01:05",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "帝国指令",
+        "残疫",
+        "公理圆弧",
+        "暴食胫甲"
+      ],
+      "creator": "海克斯教练",
+      "creators": [
+        "海克斯教练"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🧙 大法师体系"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1E3sr6VE6w"
+      ]
+    }
+  },
+  {
+    "championId": "22",
+    "hero": "艾希",
+    "author": "恒少爷加里奥",
+    "fans": 3280,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 3280 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV16wUvzBETi",
+      "name": "【牙仙子】AP大招刷牙流",
+      "platform": "B站实证",
+      "hotTag": "📺 恒少爷加里奥",
+      "summary": "[全片口播+四源核验] 恒少爷加里奥(8.2万播)：AP大招刷牙流",
+      "coreAugments": [
+        "牙仙子",
+        "无限循环往复"
+      ],
+      "optionalAugments": [
+        "科学狂人",
+        "大法师",
+        "作弊：我能回城！"
+      ],
+      "coreItemIds": [
+        "6696",
+        "3118",
+        "4005",
+        "3089"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 出门守护者之刃加长剑过渡，前期靠攻击装打爆发叠牙；后续成装顺序为公理圆弧、残疫、帝国指令、灭世者的死亡之帽，最后预留虚空之杖位置",
+      "situationalItemIds": [
+        "3135"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3135",
+          "name": "虚空之杖",
+          "condition": "灭世者的死亡之帽之后预留的后期法穿补装位置",
+          "triggerType": "stage",
+          "quote": "[02:08] 回去买出帽子 作为戒还预来了法存杖的位置"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "前期先攒Q被动打AWQA爆发挤牙，拿到CD与穿透后靠大招命中叠牙并参与击杀刷新大招",
+      "whenToUse": "抽到【牙仙子 / 无限循环往复】· 顺序不完整（前两件无口播依据） · 出门守护者之刃加长剑过渡，前期靠攻击装打爆发叠牙；后续成装顺序为公理圆弧、残疫、帝国指令、灭世者的死亡之帽，最后预留虚空之杖位置",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV16wUvzBETi",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 151.8,
+      "durationSec": 152,
+      "evidenceQuotes": [
+        "[00:14] 刷到牙仙子 那这把就有机会来上一把 | [00:16] 定没有四个碎皮 比较好叠 只在守护者质任加场戒出门 | [00:45] 等回去第二个海克斯 刷出无限循环网幅",
+        "[02:04] 结直戒拿下武杀 合着我就是个打工的 回去买出帽子 作为戒还预来了法存杖的位置",
+        "[02:09] 最后一箭还预留了法穿杖的位置",
+        "[01:46] 只能退而求其次拿下科学狂人",
+        "[00:00] 即使没有大法师 唯一就能耍完AP海滨"
+      ],
+      "timeRange": "00:00-02:30",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "公理圆弧",
+        "残疫",
+        "帝国指令",
+        "灭世者的死亡之帽"
+      ],
+      "creator": "恒少爷加里奥",
+      "creators": [
+        "恒少爷加里奥"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "🦷 牙仙子"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV16wUvzBETi"
+      ]
+    }
+  },
+  {
+    "championId": "236",
+    "hero": "卢锡安",
+    "author": "海克斯大乱斗-唐三",
+    "fans": 859,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 859 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV17Axu6pEtD",
+      "name": "大腕圣枪洗礼流",
+      "platform": "B站实证",
+      "hotTag": "📺 海克斯大乱斗-唐三",
+      "summary": "[全片口播+四源核验] 海克斯大乱斗-唐三(5000播)：大腕圣枪洗礼流",
+      "coreAugments": [
+        "大腕"
+      ],
+      "optionalAugments": [
+        "珠光护手",
+        "终极刷新",
+        "终极唤醒",
+        "巨人杀手",
+        "无限循环往复",
+        "珠光手镯",
+        "易损",
+        "升级：无尽之刃",
+        "灵魂虹吸",
+        "牙仙子",
+        "屹立不倒",
+        "升级：收集者",
+        "终极循环往复",
+        "灵巧",
+        "狂热者",
+        "渴血"
+      ],
+      "coreItemIds": [
+        "6676",
+        "6696",
+        "3031",
+        "3036",
+        "2512",
+        "3008"
+      ],
+      "coreStageNote": "",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "堆攻速将攻速转化为暴击伤害，再由暴击伤害提升圣枪洗礼子弹数量，配合珠光手镯与珠光护手叠加爆伤打出高额大招伤害。",
+      "whenToUse": "抽到【大腕】参考本视频实证路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV17Axu6pEtD",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 73.5,
+      "durationSec": 74,
+      "evidenceQuotes": [
+        "[00:01] 这得益于4.0版本更新后的一个海克斯大腕 | [00:12] 而大腕的效果是获得35%暴击伤害和25%额外攻击力 | [00:17] 并将75%的攻击速度转化成暴击伤害",
+        "[00:35] 装备推荐收集者公里圆弧无尽大穿甲",
+        "[00:37] 猎魔人弩箭吸血鞋 大胶珠光护手 终极刷新",
+        "[00:00] 这得益于4.0版本更新后 大胶珠光护手 终极刷新",
+        "[00:05] 在常规百爆的情况下 大膜珠光护手 终极刷新"
+      ],
+      "timeRange": "00:00-01:08",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "收集者",
+        "公理圆弧",
+        "无尽之刃",
+        "多米尼克领主的致意",
+        "猎魔人弩箭",
+        "暴食胫甲"
+      ],
+      "creator": "海克斯大乱斗-唐三",
+      "creators": [
+        "海克斯大乱斗-唐三"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV17Axu6pEtD"
+      ]
+    }
+  },
+  {
+    "championId": "25",
+    "hero": "莫甘娜",
+    "author": "剧透霸王",
+    "fans": 13538,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 13538 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1YoiBBsED1",
+      "name": "炼狱导管W技能流",
+      "platform": "B站实证",
+      "hotTag": "📺 剧透霸王",
+      "summary": "[全片口播+四源核验] 剧透霸王(1.8万播)：炼狱导管W技能流",
+      "coreAugments": [
+        "炼狱导管"
+      ],
+      "optionalAugments": [
+        "家园卫士",
+        "回归基本功",
+        "魔法飞弹"
+      ],
+      "coreItemIds": [
+        "3116",
+        "6653",
+        "8010",
+        "2503",
+        "3089",
+        "3157"
+      ],
+      "coreStageNote": "拿到家园卫士后不需要出鞋",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "瑞莱的冰晶节杖配合被动减W技能CD，利用炼狱导管扩大W范围并频繁刷新释放",
+      "whenToUse": "抽到【炼狱导管】· 拿到家园卫士后不需要出鞋",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1YoiBBsED1",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 65.1,
+      "durationSec": 65,
+      "evidenceQuotes": [
+        "[00:03] 一旦拿到炼玉导管这个海克斯,前期就必定是爽局。 | [00:19] 这次的海克斯分别是炼玉导管,加加远卫士加回归基本中加,魔法非大。 | [00:31] 而莫加娜因为W技能能烧到对手就可以剪CD 配合上炼域导管 莫加娜W技能基本可以覆盖半个屏幕",
+        "[00:45] 第一件一定是冰杖 面具 放水者主灼 按到火炬 帽子精分",
+        "帽子，金身",
+        "[00:19] 连狱异管+家园卫士+园归基本功+魔法飞弹",
+        "[00:51] 当拿到家园卫士后其实鞋子已经不需要"
+      ],
+      "timeRange": "00:00-01:04",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "瑞莱的冰晶节杖",
+        "兰德里的折磨",
+        "放血者的诅咒",
+        "黯炎火炬",
+        "灭世者的死亡之帽",
+        "中娅沙漏"
+      ],
+      "creator": "剧透霸王",
+      "creators": [
+        "剧透霸王"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1YoiBBsED1"
+      ]
+    }
+  },
+  {
+    "championId": "25",
+    "hero": "莫甘娜",
+    "author": "声沙Hoarse",
+    "fans": 273,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 273 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV11pHW6cENz",
+      "name": "【炽燃利息】炽然利息莫甘娜，烧血还给钱，快乐解压伤害高",
+      "platform": "B站实证",
+      "hotTag": "📺 声沙Hoarse",
+      "summary": "[全片口播+四源核验] 声沙Hoarse(2662播)：炽然利息莫甘娜，烧血还给钱，快乐解压伤害高",
+      "coreAugments": [
+        "炽燃利息"
+      ],
+      "optionalAugments": [
+        "咒语裂变",
+        "超负荷",
+        "珠光护手",
+        "无限循环往复",
+        "回归基本功"
+      ],
+      "coreItemIds": [
+        "6653",
+        "3008"
+      ],
+      "coreStageNote": "出门先做遗失的章节小件（口播“小的命令回尽”）与蓝水晶防缺蓝；鞋子可在暴食胫甲（口播“吸血鞋”）与法师之靴（口播“法穿鞋”）间选择",
+      "situationalItemIds": [
+        "4645",
+        "3135",
+        "3116",
+        "3157",
+        "3165"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "4645",
+          "name": "影焰",
+          "condition": "后续补充法穿类输出装",
+          "triggerType": "stage",
+          "quote": "[00:47] 后续的话你可以做一些法船类的装备 比如说像影艳 法砖棒啊这种东西"
+        },
+        {
+          "itemId": "3135",
+          "name": "虚空之杖",
+          "condition": "敌方魔抗较多或针对法穿需求补充",
+          "triggerType": "enemy",
+          "quote": "[07:17] 下一件的话 影焰和法穿棒我感觉都可以啊 因为对面出了很多魔抗的缘故啊 你也可以考虑先做法穿棒"
+        },
+        {
+          "itemId": "3116",
+          "name": "瑞莱的冰晶节杖",
+          "condition": "选择功能类装备补充控制/拉扯时",
+          "triggerType": "stage",
+          "quote": "[00:54] 当然你也可以选择一些功能类的装备 比如说像冰杖 或者是金身 还有小的烟灭宝珠"
+        },
+        {
+          "itemId": "3157",
+          "name": "中娅沙漏",
+          "condition": "选择功能类保命装备时",
+          "triggerType": "stage",
+          "quote": "[00:54] 当然你也可以选择一些功能类的装备 比如说像冰杖 或者是金身 还有小的烟灭宝珠"
+        },
+        {
+          "itemId": "3165",
+          "name": "莫雷洛秘典",
+          "condition": "敌方有回复能力或振奋盔甲较多需要重伤时（可先留湮灭宝珠小件）",
+          "triggerType": "enemy",
+          "quote": "[01:02] 当然了 你也可以选择合成鬼书 不过我一般还是会选择一个小的烟灭宝珠就直接断体 这样的话有概率会断出法穿来"
+        }
+      ],
+      "skillOrder": "主W或主Q（打伤害配炽然利息主W；打控制延长禁锢主Q）",
+      "skillTip": "利用W和炽然利息持续烫人偷钱与回血，进场开大配合黑盾保核心输出",
+      "whenToUse": "抽到【炽燃利息】· 出门先做遗失的章节小件（口播“小的命令回尽”）与蓝水晶防缺蓝；鞋子可在暴食胫甲（口播“吸血鞋”）与法师之靴（口播“法穿鞋”）间选择",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV11pHW6cENz",
+      "transcriptSource": "asr+subtitle+llm",
+      "transcribedDurationSec": 511.4,
+      "durationSec": 512,
+      "evidenceQuotes": [
+        "[00:06] 咱们第一个抚文直接拿下赤然利息 相信大家应该也都玩过赤然利息这个抚文了 非常的爽 | [00:41] 这个装备出起来非常的简单 直接双烧 | [06:21] 回家赶快更新出面具来 鞋子咱们就吸血鞋吧 做法砖鞋也可以 做法砖鞋伤害更高一点",
+        "[05:51] 当然玩莫根娜呀 你主Q或者主W都可以 不过具体要看情况 如果打控制为主你就主Q",
+        "[01:02] 当然了 你也可以选择合成鬼书 不过我一般还是会选择一个小的烟灭宝珠就直接断体 这样的话有概率会断出法穿来",
+        "[03:29] 反正10个巨魔里面9个都是出帝国指令那一套的",
+        "[02:42] 就算是有些时候新之纲坦克引擎的层数特别高了以后"
+      ],
+      "timeRange": "00:00-08:26",
+      "riskFlags": [],
+      "coreSlotChoices": [
+        {
+          "slotIndex": 1,
+          "primaryItemId": "3008",
+          "primaryName": "暴食胫甲",
+          "altItemId": "3020",
+          "altName": "法师之靴",
+          "note": "鞋子二选一，博主习惯暴食胫甲，法师之靴伤害更高且贴合被动吸血"
+        }
+      ],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "兰德里的折磨",
+        "暴食胫甲"
+      ],
+      "creator": "声沙Hoarse",
+      "creators": [
+        "声沙Hoarse"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV11pHW6cENz"
+      ]
+    }
+  },
+  {
+    "championId": "25",
+    "hero": "莫甘娜",
+    "author": "y君丶",
+    "fans": 1347,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 1347 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV17meJ6rEJG",
+      "name": "炽燃利息灼烧流",
+      "platform": "B站实证",
+      "hotTag": "📺 y君丶",
+      "summary": "[全片口播+四源核验] y君丶(1035播)：炽燃利息灼烧流",
+      "coreAugments": [
+        "炽燃利息"
+      ],
+      "optionalAugments": [
+        "循环往复"
+      ],
+      "coreItemIds": [
+        "6653",
+        "3157"
+      ],
+      "coreStageNote": "仅明确提及先出面具再出金身（中娅沙漏），前两件顺序未说明，顺序不完整",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "对面多前排用W叠利息与灼烧快速攒钱，扛不住时补金身保命",
+      "whenToUse": "抽到【炽燃利息】· 仅明确提及先出面具再出金身（中娅沙漏），前两件顺序未说明，顺序不完整",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV17meJ6rEJG",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 128.4,
+      "durationSec": 129,
+      "evidenceQuotes": [
+        "[00:21] 只有一下就立解,才把钱应该跌得非常快。 | [00:39] 我面具了 然后我要精神了 老师们 | [01:35] 然后就给循环了 我付了老师",
+        "[00:32] 我大不了我出金身呗",
+        "[00:00] 自前排自已 自已这种 自已这种,自已这种 自已这种 自已这种,自已这种 自已这种,自已这种 自已这种 自已这种 自已这种 自已这种 自已这种 自已这种 自已这种 自已这种 自已这种 自已这种 自已这种 自",
+        "[01:40] 那我就点循环往复"
+      ],
+      "timeRange": "00:00-02:03",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "兰德里的折磨",
+        "中娅沙漏"
+      ],
+      "creator": "y君丶",
+      "creators": [
+        "y君丶"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV17meJ6rEJG"
+      ]
+    }
+  },
+  {
+    "championId": "4",
+    "hero": "崔斯特",
+    "author": "逗逗辅助",
+    "fans": 3553,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 3553 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV15hyrzuEQ7",
+      "name": "回响施放即时战力AP流",
+      "platform": "B站实证",
+      "hotTag": "📺 逗逗辅助",
+      "summary": "[全片口播+四源核验] 逗逗辅助(8444播)：回响施放即时战力AP流",
+      "coreAugments": [
+        "回响施放"
+      ],
+      "optionalAugments": [
+        "反冲",
+        "拯救",
+        "家园卫士",
+        "回归基本功",
+        "沃格勒特的巫师帽",
+        "科学狂人",
+        "男爵之手",
+        "小蜜蜂！！！",
+        "超强大脑"
+      ],
+      "coreItemIds": [
+        "6655",
+        "4645",
+        "3089"
+      ],
+      "coreStageNote": "出门装遗失的章节，不建议守护者出门；鞋子选暴食胫甲（16.1版本打英雄全能吸血改为全额计算）",
+      "situationalItemIds": [
+        "3100",
+        "3008"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3100",
+          "name": "巫妖之祸",
+          "condition": "拿到小蜜蜂！！！（口播/简介称小蜜蜂）或未拿回响施放走常规顺序时(换影焰)",
+          "triggerType": "augment",
+          "replaceItem": "影焰",
+          "quote": "[02:14] 第二 装备 首先是核心装 推荐的是 鲁灯帽子影焰 或 鲁灯乌妖帽子 如果拿的是回响释放 可以卢灯影焰帽子 走及时占力的思路"
+        },
+        {
+          "itemId": "3008",
+          "name": "暴食胫甲",
+          "condition": "鞋子选择暴食胫甲，海斗叠层快且16.1版本打英雄全能吸血全额计算",
+          "triggerType": "stage",
+          "quote": "[02:33] 鞋子直接出吸血鞋 胜率最高 一方面海斗里这鞋叠层太快了 另一方面 16.1版本把打英雄的全能吸血改成了全额计算"
+        }
+      ],
+      "skillOrder": "主Q副W",
+      "skillTip": "推荐闪现疾跑，带清晰术时不用刻意W切蓝牌回蓝，高移速配合黄牌控人",
+      "whenToUse": "抽到【回响施放】· 出门装遗失的章节，不建议守护者出门；鞋子选暴食胫甲（16.1版本打英雄全能吸血改为全额计算）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV15hyrzuEQ7",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 211.9,
+      "durationSec": 212,
+      "evidenceQuotes": [
+        "[00:49] 回想师放避拿 胜率64.6% 登场率15.4% | [01:02] 更重要的是 有炉灯的情况下 一个Q可以触发两次炉灯 | [02:14] 第二 装备 首先是核心装 推荐的是 鲁灯帽子影焰 或 鲁灯乌妖帽子 如果拿的是回响释放 可以卢灯影焰帽子 走及时占力的思路",
+        "技能加点注意主Q副W",
+        "金：反冲(狄仁杰1技能)、拯救(龙王R+蜕生被动的复合)、小蜜蜂(Q直接触发巫妖和E技能伤害)、超强大脑(3.0AP加成护盾，70秒或重生时重置，怕破盾技能)",
+        "[02:14] 第二 装备 首先是核心装 推荐的是 鲁灯帽子影焰 或 鲁灯乌妖帽子 如果拿的是回想释放",
+        "独一档：回响施放(彩)"
+      ],
+      "timeRange": "00:00-03:28",
+      "riskFlags": [],
+      "coreSlotChoices": [
+        {
+          "slotIndex": 1,
+          "primaryItemId": "4645",
+          "primaryName": "影焰",
+          "altItemId": "3089",
+          "altName": "灭世者的死亡之帽",
+          "note": "拿回响施放时先影焰后帽子；常规或拿小蜜蜂时可走卢登、巫妖之祸、灭世者的死亡之帽"
+        }
+      ],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "卢登的回声",
+        "影焰",
+        "灭世者的死亡之帽"
+      ],
+      "creator": "逗逗辅助",
+      "creators": [
+        "逗逗辅助"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV15hyrzuEQ7"
+      ]
+    }
+  },
+  {
+    "championId": "41",
+    "hero": "普朗克",
+    "author": "无敌北勺",
+    "fans": 1377,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 1377 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1fPykz1Etx",
+      "name": "【大腕】居家办公核爆大招暴伤流",
+      "platform": "B站实证",
+      "hotTag": "📺 无敌北勺",
+      "summary": "[全片口播+四源核验] 无敌北勺(6549播)：居家办公核爆大招暴伤流",
+      "coreAugments": [
+        "大腕",
+        "珠光护手",
+        "易损",
+        "珠光手镯"
+      ],
+      "optionalAugments": [
+        "作弊：我能回城！"
+      ],
+      "coreItemIds": [
+        "6696",
+        "2512",
+        "3031",
+        "3118",
+        "3073",
+        "4628"
+      ],
+      "coreStageNote": "口播明确提及前面三件为AD输出且没成后面走正常路线；口播报出6件装备：公理圆弧、猎魔人弩箭、无尽之刃、残疫、海克斯注力刚壁、视界专注",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "双珠光与易损让大招及持续伤害暴击，叠加攻速转暴伤实现一秒融化敌方",
+      "whenToUse": "抽到【大腕 / 珠光护手 / 易损】· 口播明确提及前面三件为AD输出且没成后面走正常路线；口播报出6件装备：公理圆弧、猎魔人弩箭、无尽之刃、残疫、海克斯注力刚壁、视界专注",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1fPykz1Etx",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 93.0,
+      "durationSec": 93,
+      "evidenceQuotes": [
+        "[00:02] 居家办公大招秒人流 | [00:10] 大腕 珠光护手 珠光手镯 异损 | [00:43] 装备选择 攻力圆弧 猎魔人弩剑",
+        "[00:43] 装备选择 攻力圆弧 猎魔人弩剑",
+        "[00:42] 秒人装备选择公理圆弧",
+        "对局底部HUD实穿识别：灭世者的死亡之帽 + 残疫",
+        "[00:00] 这是海斗中每个船长玩家的终极梦想：居家办公大招秒人流"
+      ],
+      "timeRange": "00:00-01:31",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "公理圆弧",
+        "猎魔人弩箭",
+        "无尽之刃",
+        "残疫",
+        "海克斯注力刚壁",
+        "视界专注"
+      ],
+      "creator": "无敌北勺",
+      "creators": [
+        "无敌北勺"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用",
+        "💎 珠光法爆"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1fPykz1Etx"
+      ]
+    }
+  },
+  {
+    "championId": "5",
+    "hero": "赵信",
+    "author": "可乐乱斗",
+    "fans": 3452,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 3452 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1PVWR6xEfc",
+      "name": "嗡嗡怪兽AP攻速回血流",
+      "platform": "B站实证",
+      "hotTag": "📺 可乐乱斗",
+      "summary": "[全片口播+四源核验] 可乐乱斗(33.8万播)：嗡嗡怪兽AP攻速回血流",
+      "coreAugments": [
+        "嗡嗡怪兽",
+        "小蜜蜂！！！",
+        "双刀流"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "2510",
+        "3087",
+        "3124",
+        "6333",
+        "3065",
+        "6665"
+      ],
+      "coreStageNote": "",
+      "situationalItemIds": [
+        "3153"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3153",
+          "name": "破败王者之刃",
+          "condition": "对面坦克偏多的情况下",
+          "triggerType": "enemy",
+          "quote": "[00:55] 如果对面坦克偏多的险亡下救出破败"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "AP赵信靠攻速与法强配合E技能攻速叠加，即使被提莫致盲打出的普攻也算层数并触发被动回血。",
+      "whenToUse": "抽到【嗡嗡怪兽 / 小蜜蜂！！！ / 双刀流】参考本视频实证路线",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1PVWR6xEfc",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 169.6,
+      "durationSec": 170,
+      "evidenceQuotes": [
+        "[00:18] 因此翁翁怪兽完美适配AP照信 | [00:20] 这把第一个海克斯小密封 | [00:26] 第二个海克斯翁翁怪兽",
+        "[00:51] 黄昏黎明 电刀 羊刀 死亡 振奋 假修",
+        "[00:52] 电刀羊刀死舞",
+        "✅「溺水之赠礼」出装教学 BV1XDWb6PEa",
+        "[00:17] 这把第一个海克斯小蜜蜂"
+      ],
+      "timeRange": "00:00-01:42",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "黄昏与黎明",
+        "斯塔缇克电刃",
+        "鬼索的狂暴之刃",
+        "死亡之舞",
+        "振奋盔甲",
+        "千变者贾修"
+      ],
+      "creator": "可乐乱斗",
+      "creators": [
+        "可乐乱斗"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1PVWR6xEfc"
+      ]
+    }
+  },
+  {
+    "championId": "63",
+    "hero": "布兰德",
+    "author": "恒少爷加里奥",
+    "fans": 3280,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 3280 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1S5o8BCE8d",
+      "name": "【通用】被动灼烧AOE流",
+      "platform": "B站实证",
+      "hotTag": "📺 恒少爷加里奥",
+      "summary": "[全片口播+四源核验] 恒少爷加里奥(7.9万播)：被动灼烧AOE流",
+      "coreAugments": [],
+      "optionalAugments": [
+        "负重爆气",
+        "冰寒",
+        "巫师式思考",
+        "超凡邪恶",
+        "祖母的辣椒油",
+        "魔法飞弹",
+        "炼狱导管",
+        "虚空裂隙",
+        "尤里卡",
+        "帽上加帽"
+      ],
+      "coreItemIds": [
+        "2503",
+        "3116",
+        "6653"
+      ],
+      "coreStageNote": "核心三件套固定为黯炎火炬、瑞莱的冰晶节杖、兰德里的折磨；若拿到炼狱导管或祖母的辣椒油，瑞莱的冰晶节杖可往后放至第三件再出",
+      "situationalItemIds": [
+        "4645",
+        "3089",
+        "3165",
+        "3157"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "4645",
+          "name": "影焰",
+          "condition": "核心三件套后补伤害",
+          "triggerType": "stage",
+          "quote": "[01:20] 后面补影业报纸拉满伤害"
+        },
+        {
+          "itemId": "3089",
+          "name": "灭世者的死亡之帽",
+          "condition": "核心三件套后补伤害",
+          "triggerType": "stage",
+          "quote": "[01:20] 后面补影业报纸拉满伤害"
+        },
+        {
+          "itemId": "3165",
+          "name": "莫雷洛秘典",
+          "condition": "需要重伤时将影焰或帽子换成鬼书",
+          "triggerType": "enemy",
+          "replaceItem": "影焰",
+          "quote": "[01:22] 需要重伤就把影焰或帽子换成鬼书"
+        },
+        {
+          "itemId": "3157",
+          "name": "中娅沙漏",
+          "condition": "觉得容易死/生存压力大时补充",
+          "triggerType": "enemy",
+          "quote": "[01:24] 觉得容易使节补个沙啰"
+        }
+      ],
+      "skillOrder": "主E副Q副W",
+      "skillTip": "依靠被动百分比灼烧与技能扩散打群伤，先挂被动再用E扩散，敌人处于E边缘直接QE秒晕，最远距离可用Q闪E先手。",
+      "whenToUse": "【通用/保底路线】不挑海克斯 · 核心三件套固定为黯炎火炬、瑞莱的冰晶节杖、兰德里的折磨；若拿到炼狱导管或祖母的辣椒油，瑞莱的冰晶节杖可往后放至第三件再出",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1S5o8BCE8d",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 143.4,
+      "durationSec": 144,
+      "evidenceQuotes": [
+        "[00:10] 在人均高血量的环境下 火男被动拥有高过了百分比灼烧伤害 | [00:38] 白银海克斯推荐开大必拿 首选负重爆气 其次选冰寒巫师 四思考没刷到也可以选择以上海克斯 | [00:45] 黄金海克斯推荐首选超凡邪恶 看到直接拿火男技能命中就能触发被动 而被动也算一次技能伤害等于命中一下直接叠两层 其次可选祖",
+        "[01:29] 火男加载就记住一句优先主E副Q副W都行",
+        "[01:19] 需要重伤就把影焰或帽子换成鬼书",
+        "[01:13] 核心三件套就是火炬冰杖大面具",
+        "[00:40] 手血附冲暴气 骑士血冰寒 巫师士思考 每刷到也可以血则以上海克斯"
+      ],
+      "timeRange": "00:00-02:22",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": true,
+      "coreItems": [
+        "黯炎火炬",
+        "瑞莱的冰晶节杖",
+        "兰德里的折磨"
+      ],
+      "creator": "恒少爷加里奥",
+      "creators": [
+        "恒少爷加里奥"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "🌐 通用",
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1S5o8BCE8d"
+      ]
+    }
+  },
+  {
+    "championId": "63",
+    "hero": "布兰德",
+    "author": "曼波大王-桃悠",
+    "fans": 12010,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 12010 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1JJZxBUEgC",
+      "name": "【炼狱导管】海克斯乱斗1分钟教学---火男",
+      "platform": "B站实证",
+      "hotTag": "📺 曼波大王-桃悠",
+      "summary": "[全片口播+四源核验] 曼波大王-桃悠(1.8万播)：海克斯乱斗1分钟教学---火男",
+      "coreAugments": [
+        "炼狱导管",
+        "尤里卡",
+        "缩小引擎",
+        "无限循环往复"
+      ],
+      "optionalAugments": [
+        "易损",
+        "巨人杀手",
+        "科学狂人",
+        "回归基本功",
+        "循环往复",
+        "魔法飞弹",
+        "有始有终",
+        "海洋龙魂"
+      ],
+      "coreItemIds": [
+        "2503",
+        "6653",
+        "4645"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 口播按推荐顺序报出核心装备（火炬、面具、影焰），无明确第一至第六件出装顺序编号；时间轴HUD辅证另有残疫、毁坏仪式、瑞莱的冰晶节杖",
+      "situationalItemIds": [
+        "3116",
+        "3089",
+        "3165",
+        "3135",
+        "4629"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3116",
+          "name": "瑞莱的冰晶节杖",
+          "condition": "口播列为次选装备补充",
+          "triggerType": "stage",
+          "quote": "[00:26] 影烟 刺选装备 冰杖 帽子 时光杖 众伤书"
+        },
+        {
+          "itemId": "3089",
+          "name": "灭世者的死亡之帽",
+          "condition": "口播列为次选装备补充",
+          "triggerType": "stage",
+          "quote": "[00:26] 影烟 刺选装备 冰杖 帽子 时光杖 众伤书"
+        },
+        {
+          "itemId": "3165",
+          "name": "莫雷洛秘典",
+          "condition": "口播列为次选装备补充重伤装",
+          "triggerType": "stage",
+          "quote": "[00:26] 影烟 刺选装备 冰杖 帽子 时光杖 众伤书"
+        },
+        {
+          "itemId": "3135",
+          "name": "虚空之杖",
+          "condition": "口播列为次选装备补充法穿",
+          "triggerType": "stage",
+          "quote": "[00:31] 法穿棒 星界驱驰 放学者的诅咒"
+        },
+        {
+          "itemId": "4629",
+          "name": "星界驱驰",
+          "condition": "口播列为次选装备补充",
+          "triggerType": "stage",
+          "quote": "[00:31] 法穿棒 星界驱驰 放学者的诅咒"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "先用Q或W给目标挂燃烧被动，再用E扩散燃烧并触发三层爆炸，团战务必对已挂燃烧的目标放E。",
+      "whenToUse": "抽到【炼狱导管 / 尤里卡 / 缩小引擎】· 顺序不完整（前两件无口播依据） · 口播按推荐顺序报出核心装备（火炬、面具、影焰），无明确第一至第六件出装顺序编号；时间轴HUD辅证另有残疫、毁坏仪式、瑞莱的冰晶节杖",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1JJZxBUEgC",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 114.9,
+      "durationSec": 115,
+      "evidenceQuotes": [
+        "[00:24] 核心装备 火炬 面具 影烟 刺选装备 冰杖 帽子 时光杖 众伤书 | [00:31] 法穿棒 星界驱驰 放学者的诅咒 | [00:34] 海克斯推荐 天狐海克斯 炼玉导馆 尤利卡 缩小引擎",
+        "[00:24] 核心装备 火炬 面具 影烟 刺选装备 冰杖 帽子 时光杖 众伤书",
+        "[00:26] 影焰次选装备",
+        "[00:33] 天胡海克斯·炼狱导管",
+        "[00:41] 上等马海克斯： 巨人杀手"
+      ],
+      "timeRange": "00:00-01:42",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "黯炎火炬",
+        "兰德里的折磨",
+        "影焰"
+      ],
+      "creator": "曼波大王-桃悠",
+      "creators": [
+        "曼波大王-桃悠"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1JJZxBUEgC"
+      ]
+    }
+  },
+  {
+    "championId": "67",
+    "hero": "薇恩",
+    "author": "山巅守望",
+    "fans": 21,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 21 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1s3URzPEF6",
+      "name": "命运之武器绿叉拉扯流",
+      "platform": "B站实证",
+      "hotTag": "📺 山巅守望",
+      "summary": "[全片口播+四源核验] 山巅守望(2.4万播)：命运之武器绿叉拉扯流",
+      "coreAugments": [
+        "命运之武器"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3046",
+        "6672"
+      ],
+      "coreStageNote": "顺序不完整（视频为命运之武器叠至20层绑定对比与替换分析，未给出完整6神固定出装顺序）；绿叉与海妖同买时可通过换绑定切换",
+      "situationalItemIds": [
+        "3153",
+        "3302"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3153",
+          "name": "破败王者之刃",
+          "condition": "团还没开血条就剩一半、需要靠普攻回血/约33.3%生命偷取时(换幻影之舞)",
+          "triggerType": "stage",
+          "replaceItem": "幻影之舞",
+          "quote": "[00:37] 可要是团还没开 血条就剩一半了 [00:40] 这时候我还选破败 攻击和攻速 跟绑海妖家的一样 [00:44] 少了那份移速 换来三成多的吸血"
+        },
+        {
+          "itemId": "3302",
+          "name": "界弓",
+          "condition": "队友保得住、能一直站桩普攻叠层时（20层提供60攻击力与80%攻速，双穿需靠普攻叠）(换",
+          "triggerType": "stage",
+          "replaceItem": "幻影之舞",
+          "quote": "[00:47] 要是队友保得住你 能一直点 那就看借攻 [00:50] 20层 4000块分给两条属性 60攻击 80%攻速 [00:54] 双川呢 还得靠谱攻叠"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "W三环真伤不随暴击和生命偷取加成，前期暴击率较低时需结合自身攻击力与拉扯空间决定绑定装备。",
+      "whenToUse": "抽到【命运之武器】· 顺序不完整（视频为命运之武器叠至20层绑定对比与替换分析，未给出完整6神固定出装顺序）；绿叉与海妖同买时可通过换绑定切换",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1s3URzPEF6",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 73.7,
+      "durationSec": 74,
+      "evidenceQuotes": [
+        "[00:06] 可光图命运家的遗宿﹑绑海妖也行啊﹑假设绿叉﹑海妖都买了咱们只换绑定﹑跌到二十层﹑两边都多百分之二十的遗宿﹑连家的攻速都一模一样﹑区别在这儿﹑海妖多四十点攻击力﹑绿叉多三成三的暴击率 | [00:33] 分界线就在150 三环的真伤 可不会跟着暴击 | [00:40] 这时候我还选破败 攻击和攻速 跟绑海",
+        "[00:05] 后侧为命运叠层示例，绑定收集者 你的第一件传说级装备成为命运之武器",
+        "[00:30] 海妖多打10点 换成180 反过来 绿叉多打10点",
+        "过去3秒内受到过你伤需的英链阵亡时 可光图命运之武器加的移速"
+      ],
+      "timeRange": "00:00-01:09",
+      "riskFlags": [],
+      "coreSlotChoices": [
+        {
+          "slotIndex": 0,
+          "primaryItemId": "3046",
+          "primaryName": "幻影之舞",
+          "altItemId": "6672",
+          "altName": "海妖杀手",
+          "note": "均叠到20层额外加20%移速且攻速相同：想拉扯、吃暴击看幻影之舞；缺攻击力看海妖"
+        }
+      ],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "幻影之舞",
+        "海妖杀手"
+      ],
+      "creator": "山巅守望",
+      "creators": [
+        "山巅守望"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1s3URzPEF6"
+      ]
+    }
+  },
+  {
+    "championId": "777",
+    "hero": "永恩",
+    "author": "海斗教主张无忌",
+    "fans": 988,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 988 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1gBNW6AEDD",
+      "name": "【秘术冲拳】盘点新版海斗强势英雄玩法-永恩亚索",
+      "platform": "B站实证",
+      "hotTag": "📺 海斗教主张无忌",
+      "summary": "[全片口播+四源核验] 海斗教主张无忌(4.3万播)：盘点新版海斗强势英雄玩法-永恩亚索",
+      "coreAugments": [
+        "秘术冲拳"
+      ],
+      "optionalAugments": [
+        "升级：无尽之刃",
+        "最终形态",
+        "回归基本功",
+        "双刀流",
+        "全凭身法",
+        "狂徒豪气",
+        "灵魂虹吸",
+        "会心治疗",
+        "会心防御",
+        "渴血",
+        "大力",
+        "魔法转物理",
+        "快中求稳"
+      ],
+      "coreItemIds": [
+        "3032",
+        "123430",
+        "6333"
+      ],
+      "coreStageNote": "首件攻速暴击装二选一；对面肉多可破败起手；拿到秘术冲拳不缺伤害时可稳健补防装",
+      "situationalItemIds": [
+        "3153",
+        "3036",
+        "3031",
+        "3072",
+        "3143"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3153",
+          "name": "破败王者之刃",
+          "condition": "对面是几个肉盾阵容时可破败起手(换育恩塔尔荒野箭)",
+          "triggerType": "enemy",
+          "replaceItem": "育恩塔尔荒野箭",
+          "quote": "[03:23] 如果对面是几个烂肉的情况下 也可以是破败起手"
+        },
+        {
+          "itemId": "3036",
+          "name": "多米尼克领主的致意",
+          "condition": "第三件死亡之舞后视情况补出后续输出装",
+          "triggerType": "stage",
+          "quote": "[04:20] 后续再来看情况 补出穿甲无尽 破坏银血之类的装备"
+        },
+        {
+          "itemId": "3031",
+          "name": "无尽之刃",
+          "condition": "第三件死亡之舞后视情况补出后续输出装",
+          "triggerType": "stage",
+          "quote": "[04:20] 后续再来看情况 补出穿甲无尽 破坏银血之类的装备"
+        },
+        {
+          "itemId": "3072",
+          "name": "饮血剑",
+          "condition": "第三件死亡之舞后视情况补出后续输出装",
+          "triggerType": "stage",
+          "quote": "[04:20] 后续再来看情况 补出穿甲无尽 破坏银血之类的装备"
+        },
+        {
+          "itemId": "3143",
+          "name": "兰顿之兆",
+          "condition": "拿到秘术冲拳不缺伤害，且怕被控制爆发秒杀时稳健补坦",
+          "triggerType": "enemy",
+          "quote": "[04:32] 因此 出装也可以选择稳健一点 直接根据对面阵容坐上 兰顿之兆 败魔等装备"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "攻速压低Q技能冷却并触发秘术冲拳高频放技能，配合暴击触发毁坏仪式无CD刷盾抵消死亡之舞流血减伤。",
+      "whenToUse": "抽到【秘术冲拳】· 首件攻速暴击装二选一；对面肉多可破败起手；拿到秘术冲拳不缺伤害时可稳健补防装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1gBNW6AEDD",
+      "transcriptSource": "asr+subtitle+ocr+icon+llm",
+      "transcribedDurationSec": 290.2,
+      "durationSec": 291,
+      "evidenceQuotes": [
+        "[01:55] 秘术冲拳的效果很简单 普攻可以减少自己所有技能1.25秒的冷却时间 而亚索跟永恩的Q技能 打到人就能出罚秘术冲拳 | [03:09] 所以基建装备比较推荐有攻速跟暴击的装备 比如荒野箭或者是绿叉 | [03:28] 第二件补上破坏仪式",
+        "[01:15] 像过去版本的惠心治疗拿到之后就可以配合盾书 死亡",
+        "[04:00] 第三件可以做出死亡之舞",
+        "[01:35] 而现在这个版本 虽然会心治疗被删除了",
+        "[01:47] 不然就几乎必定能给你掏出秘术冲拳来"
+      ],
+      "timeRange": "00:00-04:48",
+      "riskFlags": [
+        "soft_title_risk"
+      ],
+      "coreSlotChoices": [
+        {
+          "slotIndex": 0,
+          "primaryItemId": "3032",
+          "primaryName": "育恩塔尔荒野箭",
+          "altItemId": "3046",
+          "altName": "幻影之舞",
+          "note": "首件二选一：荒野箭面板更高，绿叉更便宜更快成型"
+        }
+      ],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "育恩塔尔荒野箭",
+        "毁坏仪式",
+        "死亡之舞"
+      ],
+      "creator": "海斗教主张无忌",
+      "creators": [
+        "海斗教主张无忌"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1gBNW6AEDD"
+      ]
+    }
+  },
+  {
+    "championId": "875",
+    "hero": "瑟提",
+    "author": "乱斗大D",
+    "fans": 19409,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 19409 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1YhfaBtEQ7",
+      "name": "【钢化你心】血量真伤W秒人流",
+      "platform": "B站实证",
+      "hotTag": "📺 乱斗大D",
+      "summary": "[全片口播+四源核验] 乱斗大D(35.7万播)：血量真伤W秒人流",
+      "coreAugments": [
+        "钢化你心",
+        "星界躯体",
+        "歌利亚巨人",
+        "无限循环往复"
+      ],
+      "optionalAugments": [
+        "重量级打击手",
+        "灵巧"
+      ],
+      "coreItemIds": [
+        "3084",
+        "2501",
+        "3748"
+      ],
+      "coreStageNote": "前期血量优于攻击力，12分钟后三件套成型迎来伤害指数增长",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "抱人开团接W打出高额真伤秒杀后排，前期稳住发育",
+      "whenToUse": "抽到【钢化你心 / 星界躯体 / 歌利亚巨人】· 前期血量优于攻击力，12分钟后三件套成型迎来伤害指数增长",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1YhfaBtEQ7",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 97.4,
+      "durationSec": 98,
+      "evidenceQuotes": [
+        "[00:32] 前期肯定是血量优于攻击力，第一件出装不用想就出行这刚 | [00:55] 如果是黄金阶 钢化你心 直接拿，新界区体也直接拿 | [01:03] 龙彩街 哥利亚巨人 无限循环网服这两个看上就直接拿",
+        "[00:34] 第一件出装不用想就出心之钢",
+        "视频里怕太啰嗦我就没讲，在这里讲一下，∵腕豪W技能是和血量与攻击力有关系，而霸王血铠会提供给你百分比生命值有关的攻击力",
+        "[00:37] 对面全是丢字 没有钢化你心 岂不是玩了",
+        "[00:55] 如果是黄金阶 钢化你心 直接拿"
+      ],
+      "timeRange": "00:00-01:34",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "心之钢",
+        "霸王血铠",
+        "巨型九头蛇"
+      ],
+      "creator": "乱斗大D",
+      "creators": [
+        "乱斗大D"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1YhfaBtEQ7"
+      ]
+    }
+  },
+  {
+    "championId": "875",
+    "hero": "瑟提",
+    "author": "XU在海斗",
+    "fans": 10402,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 10402 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1FSKZ62E3N",
+      "name": "【星界躯体】挺进战士保下限流",
+      "platform": "B站实证",
+      "hotTag": "📺 XU在海斗",
+      "summary": "[全片口播+四源核验] XU在海斗(7.9万播)：挺进战士保下限流",
+      "coreAugments": [
+        "星界躯体"
+      ],
+      "optionalAugments": [
+        "大力",
+        "魔法转物理",
+        "歌利亚巨人"
+      ],
+      "coreItemIds": [
+        "2501"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 保下限稳健路线(对面多长手或近战环境不适合纯心之钢/穿甲时走此路线)，第1件无明确口播，第2件为霸王血铠，后续补血量和攻击装",
+      "situationalItemIds": [
+        "3083"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3083",
+          "name": "狂徒铠甲",
+          "condition": "挺进战士流后续补血量装阶段出现(博主明确指出本局出的狂徒参考意义不大)",
+          "triggerType": "stage",
+          "quote": "[03:53] 挺进战士留后续装备出血量和攻击装就行了 这里出的狂徒参考意义不大"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "堆生命值和面板撑强度，抗伤害并用W红拳打团，拿到魔法转物理或歌利亚巨人上限更高",
+      "whenToUse": "抽到【星界躯体】· 顺序不完整（前两件无口播依据） · 保下限稳健路线(对面多长手或近战环境不适合纯心之钢/穿甲时走此路线)，第1件无明确口播，第2件为霸王血铠，后续补血量和攻击装",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1FSKZ62E3N",
+      "transcriptSource": "asr+subtitle+ocr+llm",
+      "transcribedDurationSec": 377.8,
+      "durationSec": 378,
+      "evidenceQuotes": [
+        "[02:18] 这把就需要走挺进战士流 挺进战士流的海克斯一定要拿加面板的 比如魔转物 大力新界区体 戈利亚巨人这种更是顶级 | [03:33] 这里来到第三个金色海克斯 拿下加面板的新界区体 挺进战士流第二件基本鞋铠 | [03:53] 挺进战士留后续装备出血量和攻击装就行了 这里出的狂徒参考意义不大",
+        "[00:19] 穿甲腕豪出装一般第一件最舒服的是收集者",
+        "[01:14] 穿甲暴力流万毫 第三件装备刚须大穿甲",
+        "[02:07] 前面白色海克斯简单拿个大力 计分板可以看到",
+        "[02:22] 一定要拿夹面板的 比如魔转物 大力新界区体"
+      ],
+      "timeRange": "02:01-06:16",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "霸王血铠"
+      ],
+      "creator": "XU在海斗",
+      "creators": [
+        "XU在海斗"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1FSKZ62E3N"
+      ]
+    }
+  },
+  {
+    "championId": "875",
+    "hero": "瑟提",
+    "author": "LOL阿阳哥搞笑王子",
+    "fans": 2176,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 2176 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV1yt64BJEBW",
+      "name": "钢化你心+歌利亚一拳超人",
+      "platform": "B站实证",
+      "hotTag": "📺 LOL阿阳哥搞笑王子",
+      "summary": "[全片口播+四源核验] LOL阿阳哥搞笑王子(1.3万播)：钢化你心+歌利亚一拳超人",
+      "coreAugments": [
+        "钢化你心",
+        "歌利亚巨人"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3084",
+        "3083",
+        "2501",
+        "3161",
+        "3053"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 口播报出六神装顺序，无明确首件起手说明",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "W技能具有真实伤害，配合高血量与攻击力打出爆发",
+      "whenToUse": "抽到【钢化你心 / 歌利亚巨人】· 顺序不完整（前两件无口播依据） · 口播报出六神装顺序，无明确首件起手说明",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1yt64BJEBW",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 91.2,
+      "durationSec": 92,
+      "evidenceQuotes": [
+        "[00:10] 我列个斗蒙多火难万豪同时来啊,那肯定玩一拳抄人啊。 | [00:39] 刚画你新加哥利亚巨人 我就问问还有谁 | [01:01] 万豪W6具有高贵的真实伤害 一会出完六神庄 直接无敌 心之钢狂徒 霸王血凯 青龙刀 血手 出完一两千攻击力",
+        "[01:01] 万豪W6具有高贵的真实伤害 一会出完六神庄 直接无敌 心之钢狂徒 霸王血凯 青龙刀 血手 出完一两千攻击力",
+        "[00:00] 当我们拿到钢化你心万豪",
+        "[00:01] 当我们拿到钢化"
+      ],
+      "timeRange": "00:00-01:20",
+      "riskFlags": [
+        "soft_author_risk"
+      ],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "心之钢",
+        "狂徒铠甲",
+        "霸王血铠",
+        "朔极之矛",
+        "斯特拉克的挑战护手"
+      ],
+      "creator": "LOL阿阳哥搞笑王子",
+      "creators": [
+        "LOL阿阳哥搞笑王子"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1yt64BJEBW"
+      ]
+    }
+  },
+  {
+    "championId": "901",
+    "hero": "斯莫德",
+    "author": "绘君心丶",
+    "fans": 433,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 433 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV15LvaBKE46",
+      "name": "【通用】常规暴击CD流",
+      "platform": "B站实证",
+      "hotTag": "📺 绘君心丶",
+      "summary": "[全片口播+四源核验] 绘君心丶(24.7万播)：常规暴击CD流",
+      "coreAugments": [],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3508",
+        "3036",
+        "3031"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 第一件需带CD与暴击，随后补齐大穿与无尽",
+      "situationalItemIds": [
+        "3161",
+        "3094",
+        "3143",
+        "2504"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3161",
+          "name": "朔极之矛",
+          "condition": "暴击体系搭建好后的后期可选装备，不建议第一件出",
+          "triggerType": "stage",
+          "quote": "[01:48] 1 青龙刀 我的建议是不要第一件...只能作为后期的可选择装备"
+        },
+        {
+          "itemId": "3094",
+          "name": "疾射火炮",
+          "condition": "暴击体系搭建好后的可选择装备",
+          "triggerType": "stage",
+          "quote": "[03:08] 暴击体系搭建好了后就开始做像青龙刀火炮这样的可选择装备"
+        },
+        {
+          "itemId": "3143",
+          "name": "兰顿之兆",
+          "condition": "暴击体系搭建好后的对策装备",
+          "triggerType": "enemy",
+          "quote": "[03:13] 或者蓝灯败魔这样的对策装备"
+        },
+        {
+          "itemId": "2504",
+          "name": "败魔",
+          "condition": "暴击体系搭建好后的对策装备",
+          "triggerType": "enemy",
+          "quote": "[03:13] 或者蓝灯败魔这样的对策装备"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "当前版本走暴击路线，装备需求大于层数，中期即可发力。",
+      "whenToUse": "【通用/保底路线】不挑海克斯 · 顺序不完整（前两件无口播依据） · 第一件需带CD与暴击，随后补齐大穿与无尽",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV15LvaBKE46",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 245.8,
+      "durationSec": 246,
+      "evidenceQuotes": [
+        "[00:00] 这期来一个小伙龙的出装思路﹑首先先明白当前版本的小伙龙无脑走暴击就行了 | [00:46] 既然是暴击那大串无尽肯定是要出的 关键在于第一件装备的选择 | [00:59] 再加上网报机相靠 西兰刀无疑是很好的",
+        "[01:02] 出吸蓝刀是因为它的属性很契合效果也能用上",
+        "[01:14] 主播喜欢第一件公理圆弧"
+      ],
+      "timeRange": "00:00-01:12",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": true,
+      "coreItems": [
+        "夺萃之镰",
+        "多米尼克领主的致意",
+        "无尽之刃"
+      ],
+      "creator": "绘君心丶",
+      "creators": [
+        "绘君心丶"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "🌐 通用",
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV15LvaBKE46"
+      ]
+    }
+  },
+  {
+    "championId": "901",
+    "hero": "斯莫德",
+    "author": "小龙不追人",
+    "fans": 4080,
+    "status": "low_fans",
+    "retryable": false,
+    "reason": "池外博主粉丝数 4080 低于门槛 30000",
+    "card": {
+      "id": "bili_ext_BV14Y7T61EkY",
+      "name": "【通用】暴击CD叠层平A流",
+      "platform": "B站实证",
+      "hotTag": "📺 小龙不追人",
+      "summary": "[全片口播+四源核验] 小龙不追人(28.4万播)：暴击CD叠层平A流",
+      "coreAugments": [],
+      "optionalAugments": [
+        "升级：收集者"
+      ],
+      "coreItemIds": [
+        "3508",
+        "3161"
+      ],
+      "coreStageNote": "出门守护者之刃；前三件固定公式为夺萃之镰、朔极之矛",
+      "situationalItemIds": [
+        "6676"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "6676",
+          "name": "收集者",
+          "condition": "仅作为第一个海克斯拿到升级：收集者时可考虑/适应",
+          "triggerType": "augment",
+          "quote": "[02:26] 海克斯必累 升级收集者 除非你是第一个海克斯 否则都别选"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "不要只当丢丢怪，每次技能后都要衔接普攻打输出",
+      "whenToUse": "【通用/保底路线】不挑海克斯 · 出门守护者之刃；前三件固定公式为夺萃之镰、朔极之矛",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV14Y7T61EkY",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 323.4,
+      "durationSec": 324,
+      "evidenceQuotes": [
+        "[01:14] 现在的小伙龙不能玩穿假当丢子 只能铁层 同时刚去暴击属性 因此出装围绕暴击 C.D. 农错来出击 | [01:23] 这里我推荐前三件无脑攻势出装 守护者之刃 西兰刀 青龙刀 | [02:08] 然后再来说 海克斯 尽量围绕 暴击 CD 移速 攻击距 这四个属性来拿海克斯",
+        "[01:25] 守护者之刃 西兰刀 青龙刀",
+        "[01:25] 守护者之刃吸蓝刀",
+        "对局底部HUD实穿识别：疾射火炮 + 轻灵之靴",
+        "[01:18] 同时刚去暴击属性"
+      ],
+      "timeRange": "01:12-03:35",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": true,
+      "coreItems": [
+        "夺萃之镰",
+        "朔极之矛"
+      ],
+      "creator": "小龙不追人",
+      "creators": [
+        "小龙不追人"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "🌐 通用",
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV14Y7T61EkY"
+      ]
+    }
+  }
+]

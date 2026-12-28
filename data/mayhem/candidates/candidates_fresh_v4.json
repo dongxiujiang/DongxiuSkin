@@ -1,0 +1,141 @@
+[
+  {
+    "cid": "81",
+    "hero": "伊泽瑞尔",
+    "video_id": "BV1QJUYzEEgJ",
+    "author": "夜陨zz",
+    "publishDate": "2026-12-18",
+    "card": {
+      "id": "bili_ext_BV1QJUYzEEgJ",
+      "name": "珠光法暴爆发流",
+      "platform": "B站实证",
+      "hotTag": "📺 夜陨zz",
+      "summary": "[全片口播+四源核验] 夜陨zz(15.8万播)：珠光法暴爆发流",
+      "coreAugments": [
+        "珠光护手",
+        "珠光手镯"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "123430",
+        "3031",
+        "4628",
+        "3135",
+        "3089",
+        "3100"
+      ],
+      "coreStageNote": "无格子出眼泪；舍弃打前排能力换取对后排的极致爆发，格子紧张做不了暴食胫甲",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "频繁Q小兵刷大招CD，大招瞄准敌方后排释放，没大招时不要贪Q送掉自己。",
+      "whenToUse": "抽到【珠光护手 / 珠光手镯】· 无格子出眼泪；舍弃打前排能力换取对后排的极致爆发，格子紧张做不了暴食胫甲",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1QJUYzEEgJ",
+      "transcriptSource": "asr+ocr+llm",
+      "transcribedDurationSec": 270.6,
+      "durationSec": 271,
+      "evidenceQuotes": [
+        "[02:10] 然后我们来讲开局拿到珠光护手或者珠光手桌下的出装 | [02:59] 所以我建议是 AP-EZ 直接出盾书无尽 两件装备95暴击率 成型更快的同时 也避免了后期卖西兰刀换巫妖的亏损 | [03:09] 那后续依然是世纪人主 法穿棒 大帽 巫妖",
+        "[00:27] 有良心点的 会先出巫妖摩切再转一批",
+        "[00:34] 实际上 不管是残影还是影验还是巫妖都不是APEZ需要的核心装备",
+        "[01:15] 那我们现在来讲 在没有珠光护手的情况下",
+        "[02:10] 然后我们来讲开局拿到珠光护手或者珠光手桌下的出装 那海斗相反的那双 选对海克斯就是最重要的"
+      ],
+      "timeRange": "02:10-04:23",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "conditionalBuildOrders": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "routeCondition": "开局拿到珠光护手或珠光手镯时",
+      "publishDate": "2026-12-18",
+      "coreItems": [
+        "毁坏仪式",
+        "无尽之刃",
+        "视界专注",
+        "虚空之杖",
+        "灭世者的死亡之帽",
+        "巫妖之祸"
+      ],
+      "creator": "夜陨zz",
+      "creators": [
+        "夜陨zz"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "🎯 开局拿到珠光护手或珠光手镯时",
+        "✓ 无纯粹主义可用",
+        "💎 珠光法爆"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1QJUYzEEgJ"
+      ]
+    }
+  },
+  {
+    "cid": "901",
+    "hero": "斯莫德",
+    "video_id": "BV1r8xt62E8h",
+    "author": "安逸天晴",
+    "publishDate": "2026-11-02",
+    "card": {
+      "id": "bili_ext_BV1r8xt62E8h",
+      "name": "易损暴击Q原理",
+      "platform": "B站实证",
+      "hotTag": "📺 安逸天晴",
+      "summary": "[全片口播+四源核验] 安逸天晴(15.3万播)：易损暴击Q原理",
+      "coreAugments": [
+        "易损"
+      ],
+      "optionalAugments": [
+        "珠光护手"
+      ],
+      "coreItemIds": [
+        "3508"
+      ],
+      "coreStageNote": "顺序不完整（仅口播提及夺萃之镰，未说明完整出装顺序）",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "",
+      "skillTip": "斯莫德拿易损搭配夺萃之镰叠满暴击率，触发夺萃之镰装备伤害暴击并配合攻速转暴击伤害打出高额爆发。",
+      "whenToUse": "抽到【易损】· 顺序不完整（仅口播提及夺萃之镰，未说明完整出装顺序）",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1r8xt62E8h",
+      "transcriptSource": "asr+ocr+hud+llm",
+      "transcribedDurationSec": 138.0,
+      "durationSec": 139,
+      "evidenceQuotes": [
+        "[00:00] 众所周知,小火龙拿了一损后,使用秋技能是无法暴击的。 | [00:24] 小火龙只需秋技能加异损 加夺翠之连加满暴击率 | [00:35] 加一件攻击特效装备加满暴 等于盟采接珠光护手",
+        "[00:49] 只是夺萃之镰的",
+        "对局底部HUD实穿识别：疾射火炮 + 朔极之矛 + 无尽之刃",
+        "[00:00] 小火龙拿了【易损】后",
+        "[00:35] +满爆=棱彩阶珠光护手"
+      ],
+      "timeRange": "00:00-01:18",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "conditionalBuildOrders": [],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "routeCondition": "",
+      "publishDate": "2026-11-02",
+      "coreItems": [
+        "夺萃之镰"
+      ],
+      "creator": "安逸天晴",
+      "creators": [
+        "安逸天晴"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1r8xt62E8h"
+      ]
+    }
+  }
+]

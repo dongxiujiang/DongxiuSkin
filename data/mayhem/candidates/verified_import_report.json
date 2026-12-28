@@ -1,0 +1,139 @@
+{
+  "backup": "data\\mayhem\\candidates\\trending_playstyles_live_backup_20261222_223410.json",
+  "sha_before": "3cb26fa086f18660",
+  "sha_after": "f3e71444c433f982",
+  "total_before": 297,
+  "total_after": 303,
+  "verified_count": 7,
+  "items": [
+    {
+      "action": "IMPORTED_NEW",
+      "batch": "rand5",
+      "bvid": "BV1bbygzuEyR",
+      "cid": "21",
+      "champion": "厄运小姐",
+      "id": "bili_verified_BV1bbygzuEyR",
+      "name": "常规AD暴击穿甲出装路线",
+      "coreItems": [
+        "收集者",
+        "公理圆弧",
+        "多米尼克领主的致意",
+        "暴食胫甲",
+        "无尽之刃",
+        "无穷饥渴"
+      ],
+      "coreAugments": []
+    },
+    {
+      "action": "UPDATED_FLAG_ONLY",
+      "batch": "rand10",
+      "bvid": "BV1XCak6REWU",
+      "cid": "222",
+      "champion": "金克丝",
+      "id": "bili_ext_BV1XCak6REWU",
+      "name": "【老练狙神】金克丝一直减速80%??堪比不连招破坏的硬控",
+      "coreItems": [
+        "狂妄",
+        "魔宗",
+        "公理圆弧",
+        "巨蛇之牙"
+      ],
+      "coreAugments": [
+        "老练狙神"
+      ]
+    },
+    {
+      "action": "IMPORTED_NEW",
+      "batch": "rand10",
+      "bvid": "BV1CbTv6dEoq",
+      "cid": "63",
+      "champion": "布兰德",
+      "id": "bili_verified_BV1CbTv6dEoq",
+      "name": "双烧冰杖火男",
+      "coreItems": [
+        "黯炎火炬",
+        "兰德里的折磨",
+        "瑞莱的冰晶节杖",
+        "暴食胫甲",
+        "放血者的诅咒"
+      ],
+      "coreAugments": []
+    },
+    {
+      "action": "IMPORTED_NEW",
+      "batch": "rand10",
+      "bvid": "BV1pqY16nEJ6",
+      "cid": "222",
+      "champion": "金克丝",
+      "id": "bili_verified_BV1pqY16nEJ6_r1",
+      "name": "无升级无尽公式流",
+      "coreItems": [
+        "育恩塔尔荒野箭",
+        "多米尼克领主的致意",
+        "暴食胫甲",
+        "卢安娜的飓风",
+        "海克斯镜片 C44",
+        "无尽之刃"
+      ],
+      "coreAugments": []
+    },
+    {
+      "action": "IMPORTED_NEW",
+      "batch": "rand10",
+      "bvid": "BV1pqY16nEJ6",
+      "cid": "222",
+      "champion": "金克丝",
+      "id": "bili_verified_BV1pqY16nEJ6_r2",
+      "name": "有升级无尽先无尽流",
+      "coreItems": [
+        "育恩塔尔荒野箭",
+        "多米尼克领主的致意",
+        "暴食胫甲",
+        "无尽之刃",
+        "卢安娜的飓风",
+        "海克斯镜片 C44"
+      ],
+      "coreAugments": [
+        "升级：无尽之刃"
+      ]
+    },
+    {
+      "action": "IMPORTED_NEW",
+      "batch": "rand10",
+      "bvid": "BV1nbgb6GEbd",
+      "cid": "30",
+      "champion": "卡尔萨斯",
+      "id": "bili_verified_BV1nbgb6GEbd",
+      "name": "无鞋双烧公式死歌",
+      "coreItems": [
+        "黯炎火炬",
+        "兰德里的折磨",
+        "虚空之杖",
+        "影焰",
+        "灭世者的死亡之帽",
+        "中娅沙漏"
+      ],
+      "coreAugments": []
+    },
+    {
+      "action": "IMPORTED_NEW",
+      "batch": "rand10",
+      "bvid": "BV1gUnf6TE3Q",
+      "cid": "875",
+      "champion": "瑟提",
+      "id": "bili_verified_BV1gUnf6TE3Q",
+      "name": "针插垫爆穿腕豪",
+      "coreItems": [
+        "狂妄",
+        "收集者",
+        "多米尼克领主的致意",
+        "无尽之刃",
+        "电震涡流剑",
+        "破败王者之刃"
+      ],
+      "coreAugments": [
+        "针插垫"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>海克斯大乱斗六阶段抽检核对页（冻结版本 c7427b1）</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background:#f5f7fa; color:#1f2937; margin:0; padding:24px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .top { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:18px 22px; margin-bottom:20px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .top h1 { margin:0 0 8px; font-size:20px; }
+  .stats { font-size:13px; color:#4b5563; line-height:1.8; }
+  .toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; padding-top:12px; border-top:1px solid #eef0f3; }
+  .copy-btn { background:#2563eb; color:#fff; border:none; border-radius:8px; padding:9px 16px; font-size:14px; font-weight:600; cursor:pointer; }
+  .copy-btn:hover { background:#1d4ed8; }
+  .card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:16px 20px; margin-bottom:16px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card-nonpass { border-left:4px solid #f59e0b; }
+  .card-pass { border-left:4px solid #10b981; }
+  .card-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+  .seq { font-weight:700; color:#374151; margin-right:6px; font-size:13px; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:600; margin-right:6px; }
+  .badge-pass { background:#d1fae5; color:#065f46; }
+  .badge-warn { background:#fef3c7; color:#92400e; }
+  .badge-iso { background:#ffedd5; color:#9a3412; }
+  .badge-rej { background:#fee2e2; color:#991b1b; }
+  .meta-pill { display:inline-block; background:#f3f4f6; color:#374151; padding:2px 8px; border-radius:6px; font-size:12px; margin-right:5px; }
+  .vid-link { color:#2563eb; text-decoration:none; font-size:13px; font-weight:600; }
+  .vid-link:hover { text-decoration:underline; }
+  .card-title { margin:4px 0 10px; font-size:16px; }
+  .sub-t { font-weight:400; color:#6b7280; font-size:13px; }
+  .kv { font-size:14px; line-height:1.65; margin:4px 0; }
+  .warn-box { background:#fffbeb; border:1px solid #fde68a; border-radius:6px; padding:6px 10px; color:#92400e; }
+  .quotes { margin:4px 0 4px 18px; padding:0; font-size:13px; color:#4b5563; }
+  .grade-bar { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:12px; padding-top:10px; border-top:1px dashed #e5e7eb; }
+  .grade-label { font-size:13px; font-weight:600; color:#374151; }
+  .gbtn { border:1px solid #d1d5db; background:#fff; border-radius:6px; padding:5px 14px; font-size:13px; cursor:pointer; }
+  .gbtn.active-对 { background:#10b981; color:#fff; border-color:#10b981; }
+  .gbtn.active-错 { background:#ef4444; color:#fff; border-color:#ef4444; }
+  .gbtn.active-不确定 { background:#f59e0b; color:#fff; border-color:#f59e0b; }
+  .note-input { flex:1; min-width:220px; border:1px solid #d1d5db; border-radius:6px; padding:6px 10px; font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>海克斯大乱斗六阶段提取 · 达标博主随机 10 条未调视频核对页</h1>
+    <div class="stats">
+      冻结代码版本：<code>c7427b1</code> ｜ 抽样种子：<code>2026122210</code> ｜ 主库 SHA-256（未改动）：<code>4c41bcfa3d11af92</code><br/>
+      抽中 5 条（全部列出、零重抽）：<code>BV1dkpn6CEwX, BV1XCak6REWU, BV1Sgnb6DEQr, BV1sLRnBNE3r, BV1CbTv6dEoq, BV1pqY16nEJ6, BV1uiPKzoE7y, BV1nbgb6GEbd, BV15VLo6REV8, BV1gUnf6TE3Q</code><br/>
+      视频级汇总：通过 <b>5</b> 条 / 隔离 <b>0</b> 条 / 拒收 <b>5</b> 条 ｜ 核对项总数：<b>11</b>
+    </div>
+    <div class="toolbar">
+      <div id="progress">已标：0 / 11（对 0 / 错 0 / 不确定 0 / 未标 11）</div>
+      <button class="copy-btn" id="copyBtn" type="button">复制核对结果</button>
+    </div>
+  </div>
+  
+<div class="card card-nonpass" data-idx="1">
+  <div class="card-head">
+    <div>
+      <span class="seq">抽样 #1 · 核对项 #1</span>
+      <span class="badge badge-rej">Stage 2 拒收 · single_match_commentary</span>
+      <span class="meta-pill">烬</span>
+      <span class="meta-pill">博主：许小年Aink</span>
+      <span class="meta-pill">发布：2026-10-11</span>
+      <span class="meta-pill">模型：无(规则拦截)</span>
+    </div>
+    <a class="vid-link" href="https://www.bilibili.com/video/BV1dkpn6CEwX" target="_blank">打开原视频 (BV1dkpn6CEwX) ↗</a>
+  </div>
+  <h3 class="card-title">当烬拿到新海克斯鼓声暴起+三个移速海克斯！上千移速瞬息百里！😎</h3>
+  <div class="kv"><b>拦截/隔离原因：</b>规则拦截：单局实况解说（命中多处单局第一人称复盘词：宝宝 我们今天来玩,开局拿下）</div>
+  
+  <div class="grade-bar" data-idx="1">
+    <span class="grade-label">判定该拦截/隔离是否合理：</span>
+    <button type="button" class="gbtn" data-val="对">对</button>
+    <button type="button" class="gbtn" data-val="错">错</button>
+    <button type="button" class="gbtn" data-val="不确定">不确定</button>
+    <input type="text" class="note-input" placeholder="核对备注（选填）..." />
+  </div>
+</div>
+<div class="card card-pass" data-idx="2">
+  <div class="card-head">
+    <div>
+      <span class="seq">抽样 #2 · 路线 #1 · 核对项 #2</span>
+      <span class="badge badge-pass">通过</span>
+      <span class="meta-pill">金克丝</span>
+      <span class="meta-pill">博主：安逸天晴</span>
+      <span class="meta-pill">发布：2026-10-02</span>
+      <span class="meta-pill" style="background:#fef3c7;color:#92400e;">模型：gemini-client-neon（与默认 gemini-3.8-flash 不同）</span>
+    </div>
+    <a class="vid-link" href="https://www.bilibili.com/video/BV1XCak6REWU" target="_blank">跳转视频 00:00 ↗</a>
+  </div>
+  <h3 class="card-title">金克丝 · 老练狙神无限W流 <span class="sub-t">(海斗「无限W」金克丝一直减速80%??堪比不连招破坏的硬控??)</span></h3>
+  
+  <div class="kv"><b>必需符文 / 前提：</b>老练狙神</div>
+  <div class="kv"><b>装备顺序：</b>狂妄[00:00] → 魔宗[00:00] → 公理圆弧[00:00] → 巨蛇之牙[00:00] → 赛瑞尔达的怨恨[00:00] → 狂战士胫甲[00:00]</div>
+  <div class="kv"><b>同格二选一：</b>无</div>
+  
+  <div class="kv"><b>换装选项：</b>巨蛇之牙(换补：对面有泰坦等高额白盾英雄时提前出)</div>
+  <div class="kv"><b>主升技能：</b>（未提及）</div>
+  <div class="kv"><b>出门/过渡说明：</b>锻体优先攻击力/穿甲/攻速；不建议拿玻璃大炮。</div>
+  <div class="kv"><b>原文依据：</b><ul class="quotes"><li>[00:00] 装备构住 狂妄 摩切 公里圆弧 蛇牙 穿甲 攻速孩</li><li>[00:00] 摩切</li><li>[00:00] 公里圆弧</li><li>[00:00] 蛇牙</li><li>[00:00] 穿甲</li><li>[00:00] 攻速孩</li></ul></div>
+  <div class="grade-bar" data-idx="2">
+    <span class="grade-label">核对结果：</span>
+    <button type="button" class="gbtn" data-val="对">对</button>
+    <button type="button" class="gbtn" data-val="错">错</button>
+    <button type="button" class="gbtn" data-val="不确定">不确定</button>
+    <input type="text" class="note-input" placeholder="核对备注（选填）..." />
+  </div>
+</div>
+<div class="card card-nonpass" data-idx="3">
+  <div class="card-head">
+    <div>
+      <span class="seq">抽样 #3 · 核对项 #3</span>
+      <span class="badge badge-rej">Stage 2 拒收 · no_verbal_items</span>
+      <span class="meta-pill">永恩</span>
+      <span class="meta-pill">博主：许小年Aink</span>
+      <span class="meta-pill">发布：2026-10-23</span>
+      <span class="meta-pill">模型：无(规则拦截)</span>
+    </div>
+    <a class="vid-link" href="https://www.bilibili.com/video/BV1Sgnb6DEQr" target="_blank">打开原视频 (BV1Sgnb6DEQr) ↗</a>
+  </div>
+  <h3 class="card-title">当你永恩拿到秘术冲拳+装甲冲击！这海克斯没有内置cd就离谱！😅</h3>
+  <div class="kv"><b>拦截/隔离原因：</b>全片口播/简介/硬字幕未提及具体成装</div>
+  
+  <div class="grade-bar" data-idx="3">
+    <span class="grade-label">判定该拦截/隔离是否合理：</span>
+    <button type="button" class="gbtn" data-val="对">对</button>
+    <button type="button" class="gbtn" data-val="错">错</button>
+    <button type="button" class="gbtn" data-val="不确定">不确定</button>
+    <input type="text" class="note-input" placeholder="核对备注（选填）..." />
+  </div>
+</div>
+<div class="card card-nonpass" data-idx="4">
+  <div class="card-head">
+    <div>
+      <span class="seq">抽样 #4 · 核对项 #4</span>
+      <span class="badge badge-rej">Stage 2 拒收 · expired</span>
+      <span class="meta-pill">墨菲特</span>
+      <span class="meta-pill">博主：安逸天晴</span>
+      <span class="meta-pill">发布：2026-05-06</span>
+      <span class="meta-pill">模型：无(规则拦截)</span>
+    </div>
+    <a class="vid-link" href="https://www.bilibili.com/video/BV1sLRnBNE3r" target="_blank">打开原视频 (BV1sLRnBNE3r) ↗</a>
+  </div>
+  <h3 class="card-title">逆天大招流「石头人」5件大招流装备!谢谢你设计师!</h3>
+  <div class="kv"><b>拦截/隔离原因：</b>发布日期 2026-05-06 不晚于门槛 2026-06-22（移入过期隔离文件）</div>
+  
+  <div class="grade-bar" data-idx="4">
+    <span class="grade-label">判定该拦截/隔离是否合理：</span>
+    <button type="button" class="gbtn" data-val="对">对</button>
+    <button type="button" class="gbtn" data-val="错">错</button>
+    <button type="button" class="gbtn" data-val="不确定">不确定</button>
+    <input type="text" class="note-input" placeholder="核对备注（选填）..." />
+  </div>
+</div>
+<div class="card card-pass" data-idx="5">
+  <div class="card-head">
+    <div>
+      <span class="seq">抽样 #5 · 路线 #1 · 核对项 #5</span>
+      <span class="badge badge-pass">通过</span>
+      <span class="meta-pill">布兰德</span>
+      <span class="meta-pill">博主：乱斗一番</span>
+      <span class="meta-pill">发布：2026-07-01</span>
+      <span class="meta-pill" style="background:#fef3c7;color:#92400e;">模型：gemini-client-neon（与默认 gemini-3.8-flash 不同）</span>
+    </div>
+    <a class="vid-link" href="https://www.bilibili.com/video/BV1CbTv6dEoq?t=109" target="_blank">跳转视频 01:49 ↗</a>
+  </div>
+  <h3 class="card-title">布兰德 · 双烧冰杖火男 <span class="sub-t">(选到火男打不满三环丢不到人，一分钟让你成为海斗火神)</span></h3>
+  
+  <div class="kv"><b>必需符文 / 前提：</b>无（通用路线）</div>
+  <div class="kv"><b>装备顺序：</b>黯炎火炬[01:49] → 兰德里的折磨[01:49] → 瑞莱的冰晶节杖[01:50] → 暴食胫甲[01:50] → 放血者的诅咒[01:51]</div>
+  <div class="kv"><b>同格二选一：</b>无</div>
+  
+  <div class="kv"><b>换装选项：</b>莫雷洛秘典(换补：对面回血治疗多时挂减治疗)</div>
+  <div class="kv"><b>主升技能：</b>（未提及）</div>
+  <div class="kv"><b>出门/过渡说明：</b>有炽燃利息时火炬后可不出面具多叠CD偷米；海克斯很胡时两三件输出装后可转全肉。</div>
+  <div class="kv"><b>原文依据：</b><ul class="quotes"><li>[01:49] 装备方面 火炬面具冰杖吸血鞋放血者</li><li>[01:49] 面具</li><li>[01:50] 冰杖</li><li>[01:50] 吸血鞋</li><li>[01:51] 放血者</li></ul></div>
+  <div class="grade-bar" data-idx="5">
+    <span class="grade-label">核对结果：</span>
+    <button type="button" class="gbtn" data-val="对">对</button>
+    <button type="button" class="gbtn" data-val="错">错</button>
+    <button type="button" class="gbtn" data-val="不确定">不确定</button>
+    <input type="text" class="note-input" placeholder="核对备注（选填）..." />
+  </div>
+</div>
+<div class="card card-pass" data-idx="6">
+  <div class="card-head">
+    <div>
+      <span class="seq">抽样 #6 · 路线 #1 · 核对项 #6</span>
+      <span class="badge badge-pass">通过</span>
+      <span class="meta-pill">金克丝</span>
+      <span class="meta-pill">博主：以小冬</span>
+      <span class="meta-pill">发布：2026-09-14</span>
+      <span class="meta-pill" style="background:#fef3c7;color:#92400e;">模型：gemini-client-neon（与默认 gemini-3.8-flash 不同）</span>
+    </div>
+    <a class="vid-link" href="https://www.bilibili.com/video/BV1pqY16nEJ6?t=34" target="_blank">跳转视频 00:34 ↗</a>
+  </div>
+  <h3 class="card-title">金克丝 · 无升级无尽公式流 <span class="sub-t">(海斗2分钟第41期:金克丝 避免前期坐牢期 早点开爽)</span></h3>
+  
+  <div class="kv"><b>必需符文 / 前提：</b>无必需符文（前提：11级未拿到升级：无尽之刃时）</div>
+  <div class="kv"><b>装备顺序：</b>育恩塔尔荒野箭[00:34] → 多米尼克领主的致意[00:47] → 暴食胫甲[00:55] → 卢安娜的飓风[01:09] → 海克斯镜片 C44[01:09] → 无尽之刃[01:23]</div>
+  <div class="kv"><b>同格二选一：</b>格1:育恩塔尔荒野箭/收集者(第一波回家无人头无补刀发育极差时)；格1:育恩塔尔荒野箭/海克斯镜片 C44(开局发灵巧或能克服低攻速手感时)；格2:多米尼克领主的致意/凡性的提醒(对面需要重伤时选绿大穿)；格6:无尽之刃/破败王者之刃(末件按对局需要替换)；格6:无尽之刃/兰顿之兆(末件补防暴击肉装)；格6:无尽之刃/败魔(末件补魔抗装)；格6:无尽之刃/水银弯刀(末件补解控)</div>
+  
+  <div class="kv"><b>换装选项：</b>无</div>
+  <div class="kv"><b>主升技能：</b>（未提及）</div>
+  <div class="kv"><b>出门/过渡说明：</b>出门装选守护者战锤+长剑；有踢踏舞也不建议第二件出飓风。</div>
+  <div class="kv"><b>原文依据：</b><ul class="quotes"><li>[01:06] 如果没拿到 就建议各位先优化掉无尽</li><li>[00:34] 荒野箭则是最常规的选择</li><li>[00:47] 第二件建议各位公式大穿 至于红绿看对局情况</li><li>[00:55] 之后买出吸血鞋</li><li>[01:09] 三四件根据个人习惯先后做出飓风和镜片</li><li>[01:09] 飓风和镜片</li><li>[01:23] 最后一件根据对局情况在无尽破败兰顿败魔水银里按需选择</li><li>[00:26] 第一波回家又没人头又没补刀发育实在太差的时候考虑收集者</li></ul></div>
+  <div class="grade-bar" data-idx="6">
+    <span class="grade-label">核对结果：</span>
+    <button type="button" class="gbtn" data-val="对">对</button>
+    <button type="button" class="gbtn" data-val="错">错</button>
+    <button type="button" class="gbtn" data-val="不确定">不确定</button>
+    <input type="text" class="note-input" placeholder="核对备注（选填）..." />
+  </div>
+</div>
+<div class="card card-pass" data-idx="7">
+  <div class="card-head">
+    <div>
+      <span class="seq">抽样 #6 · 路线 #2 · 核对项 #7</span>
+      <span class="badge badge-pass">通过</span>
+      <span class="meta-pill">金克丝</span>
+      <span class="meta-pill">博主：以小冬</span>
+      <span class="meta-pill">发布：2026-09-14</span>
+      <span class="meta-pill" style="background:#fef3c7;color:#92400e;">模型：gemini-client-neon（与默认 gemini-3.8-flash 不同）</span>
+    </div>
+    <a class="vid-link" href="https://www.bilibili.com/video/BV1pqY16nEJ6?t=34" target="_blank">跳转视频 00:34 ↗</a>
+  </div>
+  <h3 class="card-title">金克丝 · 有升级无尽先无尽流 <span class="sub-t">(海斗2分钟第41期:金克丝 避免前期坐牢期 早点开爽)</span></h3>
+  
+  <div class="kv"><b>必需符文 / 前提：</b>升级：无尽之刃</div>
+  <div class="kv"><b>装备顺序：</b>育恩塔尔荒野箭[00:34] → 多米尼克领主的致意[00:47] → 暴食胫甲[00:55] → 无尽之刃[01:03] → 卢安娜的飓风[01:03] → 海克斯镜片 C44[01:09]</div>
+  <div class="kv"><b>同格二选一：</b>格2:多米尼克领主的致意/凡性的提醒(对面需要重伤时选绿大穿)</div>
+  
+  <div class="kv"><b>换装选项：</b>无</div>
+  <div class="kv"><b>主升技能：</b>（未提及）</div>
+  <div class="kv"><b>出门/过渡说明：</b>出门装守护者战锤+长剑；11级两件套+鞋拿到升级：无尽之刃后先无尽再飓风。</div>
+  <div class="kv"><b>原文依据：</b><ul class="quotes"><li>[00:34] 荒野箭则是最常规的选择</li><li>[00:47] 第二件公式大穿</li><li>[00:55] 之后买出吸血鞋</li><li>[01:03] 如果能拿到就先无尽再飓风</li><li>[01:03] 先无尽再飓风</li><li>[01:09] 镜片</li><li>[00:47] 红绿看对局情况</li></ul></div>
+  <div class="grade-bar" data-idx="7">
+    <span class="grade-label">核对结果：</span>
+    <button type="button" class="gbtn" data-val="对">对</button>
+    <button type="button" class="gbtn" data-val="错">错</button>
+    <button type="button" class="gbtn" data-val="不确定">不确定</button>
+    <input type="text" class="note-input" placeholder="核对备注（选填）..." />
+  </div>
+</div>
+<div class="card card-nonpass" data-idx="8">
+  <div class="card-head">
+    <div>
+      <span class="seq">抽样 #7 · 核对项 #8</span>
+      <span class="badge badge-rej">Stage 2 拒收 · expired</span>
+      <span class="meta-pill">厄运小姐</span>
+      <span class="meta-pill">博主：Mr狂赵</span>
+      <span class="meta-pill">发布：2026-03-04</span>
+      <span class="meta-pill">模型：无(规则拦截)</span>
+    </div>
+    <a class="vid-link" href="https://www.bilibili.com/video/BV1uiPKzoE7y" target="_blank">打开原视频 (BV1uiPKzoE7y) ↗</a>
+  </div>
+  <h3 class="card-title">符文大乱斗五飞剑女枪！顶级剑修出山！甚至还是不死流！</h3>
+  <div class="kv"><b>拦截/隔离原因：</b>发布日期 2026-03-04 不晚于门槛 2026-06-22（移入过期隔离文件）</div>
+  
+  <div class="grade-bar" data-idx="8">
+    <span class="grade-label">判定该拦截/隔离是否合理：</span>
+    <button type="button" class="gbtn" data-val="对">对</button>
+    <button type="button" class="gbtn" data-val="错">错</button>
+    <button type="button" class="gbtn" data-val="不确定">不确定</button>
+    <input type="text" class="note-input" placeholder="核对备注（选填）..." />
+  </div>
+</div>
+<div class="card card-pass" data-idx="9">
+  <div class="card-head">
+    <div>
+      <span class="seq">抽样 #8 · 路线 #1 · 核对项 #9</span>
+      <span class="badge badge-pass">通过</span>
+      <span class="meta-pill">卡尔萨斯</span>
+      <span class="meta-pill">博主：以小冬</span>
+      <span class="meta-pill">发布：2026-07-24</span>
+      <span class="meta-pill" style="background:#fef3c7;color:#92400e;">模型：gemini-client-neon（与默认 gemini-3.8-flash 不同）</span>
+    </div>
+    <a class="vid-link" href="https://www.bilibili.com/video/BV1nbgb6GEbd?t=2" target="_blank">跳转视频 00:02 ↗</a>
+  </div>
+  <h3 class="card-title">卡尔萨斯 · 无鞋双烧公式死歌 <span class="sub-t">(海斗2分钟第31期:死歌 别再踩残疫陷阱)</span></h3>
+  
+  <div class="kv"><b>必需符文 / 前提：</b>无（通用路线）</div>
+  <div class="kv"><b>装备顺序：</b>黯炎火炬[00:02] → 兰德里的折磨[00:22] → 虚空之杖[00:27] → 影焰[00:27] → 灭世者的死亡之帽[00:37] → 中娅沙漏[00:37]</div>
+  <div class="kv"><b>同格二选一：</b>格6:中娅沙漏/莫雷洛秘典(需要挂重伤的局顶掉沙漏)</div>
+  <div class="kv"><b>条件分支完整顺序：</b><ul class="quotes"><li><b>对面没有魔抗装时</b>：黯炎火炬 → 兰德里的折磨 → 影焰 → 虚空之杖 → 灭世者的死亡之帽 → 中娅沙漏</li></ul></div>
+  <div class="kv"><b>换装选项：</b>莫雷洛秘典(换中娅沙漏：需要挂重伤的局顶掉沙漏)</div>
+  <div class="kv"><b>主升技能：</b>三级Q后主E（或直接主E）</div>
+  <div class="kv"><b>出门/过渡说明：</b>永远不考虑残疫，不需要鞋子。</div>
+  <div class="kv"><b>原文依据：</b><ul class="quotes"><li>[00:02] 不管什么海克斯都是第一件裸出火炬</li><li>[00:22] 第二件做出面具</li><li>[00:27] 公式第三件法穿</li><li>[00:27] 第四件影焰</li><li>[00:37] 第五六件就是帽子沙漏了</li><li>[00:42] 需要挂重伤的局一般顶掉沙漏的位置</li></ul></div>
+  <div class="grade-bar" data-idx="9">
+    <span class="grade-label">核对结果：</span>
+    <button type="button" class="gbtn" data-val="对">对</button>
+    <button type="button" class="gbtn" data-val="错">错</button>
+    <button type="button" class="gbtn" data-val="不确定">不确定</button>
+    <input type="text" class="note-input" placeholder="核对备注（选填）..." />
+  </div>
+</div>
+<div class="card card-nonpass" data-idx="10">
+  <div class="card-head">
+    <div>
+      <span class="seq">抽样 #9 · 核对项 #10</span>
+      <span class="badge badge-rej">Stage 2 拒收 · expired</span>
+      <span class="meta-pill">斯莫德</span>
+      <span class="meta-pill">博主：安逸天晴</span>
+      <span class="meta-pill">发布：2026-06-18</span>
+      <span class="meta-pill">模型：无(规则拦截)</span>
+    </div>
+    <a class="vid-link" href="https://www.bilibili.com/video/BV15VLo6REV8" target="_blank">打开原视频 (BV15VLo6REV8) ↗</a>
+  </div>
+  <h3 class="card-title">海斗「小火龙」选择吸蓝刀还是魔切??</h3>
+  <div class="kv"><b>拦截/隔离原因：</b>发布日期 2026-06-18 不晚于门槛 2026-06-22（移入过期隔离文件）</div>
+  
+  <div class="grade-bar" data-idx="10">
+    <span class="grade-label">判定该拦截/隔离是否合理：</span>
+    <button type="button" class="gbtn" data-val="对">对</button>
+    <button type="button" class="gbtn" data-val="错">错</button>
+    <button type="button" class="gbtn" data-val="不确定">不确定</button>
+    <input type="text" class="note-input" placeholder="核对备注（选填）..." />
+  </div>
+</div>
+<div class="card card-pass" data-idx="11">
+  <div class="card-head">
+    <div>
+      <span class="seq">抽样 #10 · 路线 #1 · 核对项 #11</span>
+      <span class="badge badge-pass">通过</span>
+      <span class="meta-pill">瑟提</span>
+      <span class="meta-pill">博主：太农712</span>
+      <span class="meta-pill">发布：2026-10-27</span>
+      <span class="meta-pill" style="background:#fef3c7;color:#92400e;">模型：gemini-client-neon（与默认 gemini-3.8-flash 不同）</span>
+    </div>
+    <a class="vid-link" href="https://www.bilibili.com/video/BV1gUnf6TE3Q?t=51" target="_blank">跳转视频 00:51 ↗</a>
+  </div>
+  <h3 class="card-title">瑟提 · 针插垫爆穿腕豪 <span class="sub-t">(针插垫就是爆穿腕豪的答案！)</span></h3>
+  
+  <div class="kv"><b>必需符文 / 前提：</b>针插垫</div>
+  <div class="kv"><b>装备顺序：</b>狂妄[00:51] → 收集者[00:51] → 多米尼克领主的致意[00:53] → 无尽之刃[00:53] → 电震涡流剑[00:53] → 破败王者之刃[00:55]</div>
+  <div class="kv"><b>同格二选一：</b>无</div>
+  
+  <div class="kv"><b>换装选项：</b>无</div>
+  <div class="kv"><b>主升技能：</b>（未提及）</div>
+  <div class="kv"><b>出门/过渡说明：</b>舍弃血量装备全往穿甲暴击伤害方向出，靠Q两拳叠加针插垫钉子引爆。</div>
+  <div class="kv"><b>原文依据：</b><ul class="quotes"><li>[00:51] 推荐狂风[狂妄]收集者</li><li>[00:51] 收集者</li><li>[00:53] 大穿</li><li>[00:53] 无尽</li><li>[00:53] 火六剑/物流剑[电震涡流剑]</li><li>[00:55] 穿甲足够后期可以再补一件破败</li></ul></div>
+  <div class="grade-bar" data-idx="11">
+    <span class="grade-label">核对结果：</span>
+    <button type="button" class="gbtn" data-val="对">对</button>
+    <button type="button" class="gbtn" data-val="错">错</button>
+    <button type="button" class="gbtn" data-val="不确定">不确定</button>
+    <input type="text" class="note-input" placeholder="核对备注（选填）..." />
+  </div>
+</div>
+</div>
+<script>
+const ITEMS = [{"idx": 1, "bvid": "BV1dkpn6CEwX", "champion": "烬", "title": "[Stage 2 拒收(single_match_commentary)] 当烬拿到新海克斯鼓声暴起+三个移速海克斯！上千移速瞬息百里！😎", "status": "Stage 2 拒收(single_match_commentary)", "url": "https://www.bilibili.com/video/BV1dkpn6CEwX", "aug": "—", "core": "—", "choices": "—", "reason": "规则拦截：单局实况解说（命中多处单局第一人称复盘词：宝宝 我们今天来玩,开局拿下）"}, {"idx": 2, "bvid": "BV1XCak6REWU", "champion": "金克丝", "title": "金克丝 - 老练狙神无限W流 (BV1XCak6REWU)", "status": "通过", "url": "https://www.bilibili.com/video/BV1XCak6REWU", "aug": "老练狙神", "core": "狂妄[00:00] → 魔宗[00:00] → 公理圆弧[00:00] → 巨蛇之牙[00:00] → 赛瑞尔达的怨恨[00:00] → 狂战士胫甲[00:00]", "choices": "同格二选一：无 | 换装：巨蛇之牙(换补：对面有泰坦等高额白盾英雄时提前出)", "reason": ""}, {"idx": 3, "bvid": "BV1Sgnb6DEQr", "champion": "永恩", "title": "[Stage 2 拒收(no_verbal_items)] 当你永恩拿到秘术冲拳+装甲冲击！这海克斯没有内置cd就离谱！😅", "status": "Stage 2 拒收(no_verbal_items)", "url": "https://www.bilibili.com/video/BV1Sgnb6DEQr", "aug": "—", "core": "—", "choices": "—", "reason": "全片口播/简介/硬字幕未提及具体成装"}, {"idx": 4, "bvid": "BV1sLRnBNE3r", "champion": "墨菲特", "title": "[Stage 2 拒收(expired)] 逆天大招流「石头人」5件大招流装备!谢谢你设计师!", "status": "Stage 2 拒收(expired)", "url": "https://www.bilibili.com/video/BV1sLRnBNE3r", "aug": "—", "core": "—", "choices": "—", "reason": "发布日期 2026-05-06 不晚于门槛 2026-06-22（移入过期隔离文件）"}, {"idx": 5, "bvid": "BV1CbTv6dEoq", "champion": "布兰德", "title": "布兰德 - 双烧冰杖火男 (BV1CbTv6dEoq)", "status": "通过", "url": "https://www.bilibili.com/video/BV1CbTv6dEoq?t=109", "aug": "无（通用路线）", "core": "黯炎火炬[01:49] → 兰德里的折磨[01:49] → 瑞莱的冰晶节杖[01:50] → 暴食胫甲[01:50] → 放血者的诅咒[01:51]", "choices": "同格二选一：无 | 换装：莫雷洛秘典(换补：对面回血治疗多时挂减治疗)", "reason": ""}, {"idx": 6, "bvid": "BV1pqY16nEJ6", "champion": "金克丝", "title": "金克丝 - 无升级无尽公式流 (BV1pqY16nEJ6)", "status": "通过", "url": "https://www.bilibili.com/video/BV1pqY16nEJ6?t=34", "aug": "无必需符文（前提：11级未拿到升级：无尽之刃时）", "core": "育恩塔尔荒野箭[00:34] → 多米尼克领主的致意[00:47] → 暴食胫甲[00:55] → 卢安娜的飓风[01:09] → 海克斯镜片 C44[01:09] → 无尽之刃[01:23]", "choices": "同格二选一：格1:育恩塔尔荒野箭/收集者(第一波回家无人头无补刀发育极差时)；格1:育恩塔尔荒野箭/海克斯镜片 C44(开局发灵巧或能克服低攻速手感时)；格2:多米尼克领主的致意/凡性的提醒(对面需要重伤时选绿大穿)；格6:无尽之刃/破败王者之刃(末件按对局需要替换)；格6:无尽之刃/兰顿之兆(末件补防暴击肉装)；格6:无尽之刃/败魔(末件补魔抗装)；格6:无尽之刃/水银弯刀(末件补解控) | 换装：无", "reason": ""}, {"idx": 7, "bvid": "BV1pqY16nEJ6", "champion": "金克丝", "title": "金克丝 - 有升级无尽先无尽流 (BV1pqY16nEJ6)", "status": "通过", "url": "https://www.bilibili.com/video/BV1pqY16nEJ6?t=34", "aug": "升级：无尽之刃", "core": "育恩塔尔荒野箭[00:34] → 多米尼克领主的致意[00:47] → 暴食胫甲[00:55] → 无尽之刃[01:03] → 卢安娜的飓风[01:03] → 海克斯镜片 C44[01:09]", "choices": "同格二选一：格2:多米尼克领主的致意/凡性的提醒(对面需要重伤时选绿大穿) | 换装：无", "reason": ""}, {"idx": 8, "bvid": "BV1uiPKzoE7y", "champion": "厄运小姐", "title": "[Stage 2 拒收(expired)] 符文大乱斗五飞剑女枪！顶级剑修出山！甚至还是不死流！", "status": "Stage 2 拒收(expired)", "url": "https://www.bilibili.com/video/BV1uiPKzoE7y", "aug": "—", "core": "—", "choices": "—", "reason": "发布日期 2026-03-04 不晚于门槛 2026-06-22（移入过期隔离文件）"}, {"idx": 9, "bvid": "BV1nbgb6GEbd", "champion": "卡尔萨斯", "title": "卡尔萨斯 - 无鞋双烧公式死歌 (BV1nbgb6GEbd)", "status": "通过", "url": "https://www.bilibili.com/video/BV1nbgb6GEbd?t=2", "aug": "无（通用路线）", "core": "黯炎火炬[00:02] → 兰德里的折磨[00:22] → 虚空之杖[00:27] → 影焰[00:27] → 灭世者的死亡之帽[00:37] → 中娅沙漏[00:37]", "choices": "同格二选一：格6:中娅沙漏/莫雷洛秘典(需要挂重伤的局顶掉沙漏) | 换装：莫雷洛秘典(换中娅沙漏：需要挂重伤的局顶掉沙漏)", "reason": ""}, {"idx": 10, "bvid": "BV15VLo6REV8", "champion": "斯莫德", "title": "[Stage 2 拒收(expired)] 海斗「小火龙」选择吸蓝刀还是魔切??", "status": "Stage 2 拒收(expired)", "url": "https://www.bilibili.com/video/BV15VLo6REV8", "aug": "—", "core": "—", "choices": "—", "reason": "发布日期 2026-06-18 不晚于门槛 2026-06-22（移入过期隔离文件）"}, {"idx": 11, "bvid": "BV1gUnf6TE3Q", "champion": "瑟提", "title": "瑟提 - 针插垫爆穿腕豪 (BV1gUnf6TE3Q)", "status": "通过", "url": "https://www.bilibili.com/video/BV1gUnf6TE3Q?t=51", "aug": "针插垫", "core": "狂妄[00:51] → 收集者[00:51] → 多米尼克领主的致意[00:53] → 无尽之刃[00:53] → 电震涡流剑[00:53] → 破败王者之刃[00:55]", "choices": "同格二选一：无 | 换装：无", "reason": ""}];
+const grades = {};
+const notes = {};
+function refreshStats() {
+  let ok=0, bad=0, unc=0;
+  ITEMS.forEach(it => {
+    const g = grades[it.idx];
+    if (g==='对') ok++; else if (g==='错') bad++; else if (g==='不确定') unc++;
+  });
+  const un = ITEMS.length - ok - bad - unc;
+  document.getElementById('progress').textContent = `已标：${ok+bad+unc} / ${ITEMS.length}（对 ${ok} / 错 ${bad} / 不确定 ${unc} / 未标 ${un}）`;
+}
+document.querySelectorAll('.grade-bar').forEach(bar => {
+  const idx = Number(bar.dataset.idx);
+  bar.querySelectorAll('.gbtn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const v = btn.dataset.val;
+      if (grades[idx] === v) {
+        delete grades[idx];
+        btn.className = 'gbtn';
+      } else {
+        grades[idx] = v;
+        bar.querySelectorAll('.gbtn').forEach(b => b.className = 'gbtn');
+        btn.className = 'gbtn active-' + v;
+      }
+      refreshStats();
+    });
+  });
+  bar.querySelector('.note-input').addEventListener('input', e => {
+    notes[idx] = e.target.value;
+  });
+});
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  let ok=0, bad=0, unc=0;
+  ITEMS.forEach(it => {
+    const g = grades[it.idx];
+    if (g==='对') ok++; else if (g==='错') bad++; else if (g==='不确定') unc++;
+  });
+  const un = ITEMS.length - ok - bad - unc;
+  const lines = [`# 六阶段达标博主随机 10 条抽检核对结果（冻结版本 c7427b1，共 ${ITEMS.length} 项：对 ${ok} / 错 ${bad} / 不确定 ${unc} / 未标 ${un}）`, ''];
+  ITEMS.forEach(it => {
+    const g = grades[it.idx] || '未标';
+    lines.push(`${it.idx}. [${g}] [${it.status}] ${it.title}`);
+    lines.push(`  - 必需符文/前提：${it.aug}`);
+    lines.push(`  - 装备顺序：${it.core}`);
+    lines.push(`  - 二选一/换装：${it.choices}`);
+    if (it.reason) lines.push(`  - 系统说明：${it.reason}`);
+    lines.push(`  - 视频链接：${it.url}`);
+    lines.push(`  - 核对备注：${(notes[it.idx] || '').trim() || '无'}`);
+  });
+  const text = lines.join('\n');
+  try {
+    await navigator.clipboard.writeText(text);
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = '已复制到剪贴板 ✓';
+    setTimeout(() => btn.textContent = '复制核对结果', 1800);
+  } catch (e) {
+    prompt('请手动复制以下核对结果：', text);
+  }
+});
+</script>
+</body>
+</html>

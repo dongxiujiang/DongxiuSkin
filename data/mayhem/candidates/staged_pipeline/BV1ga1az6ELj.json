@@ -1,0 +1,933 @@
+{
+  "video_id": "BV1ga1az6ELj",
+  "title": "AP卡莎最完美的出装公式！【海克斯大乱斗】小蓝狐邪修派学院",
+  "author": "Hylon",
+  "publish_date": "2026-12-01",
+  "champion_name": "卡莎",
+  "elapsed_sec": 122.16,
+  "stage1_transcript": {
+    "spoken_line_count": 45,
+    "ocr_line_count": 0,
+    "duration_sec": 76,
+    "pasted_item_names": [],
+    "hud_item_names": [],
+    "spoken_transcript": "[00:00] AP卡莎最完美的冲锋是属性\n[00:02] 出生中选择女神泪加守护者卡丘\n[00:04] 然后依次出爆裂魔杖\n[00:06] 得剑和迎尘\n[00:07] 如果七级之前有虚影蜜蜂\n[00:08] 可以直接做轰轰远地名没拿到\n[00:10] 就先出纳什之牙过渡\n[00:12] 此时法球加DE成装已经可以升级W技能了\n[00:15] 第二件做电刀\n[00:16] 除了需要武器强力风都能触发电刀之外\n[00:18] 卡尔本身也需要一个轻进装\n[00:20] 配合Q技能快速处理兵线\n[00:21] 只有视野压制住对面W才更容易命中\n[00:24] 第三件根据海克斯来选择装备\n[00:26] 如果是前期拿到虚幻小蜜蜂D件\n[00:28] 做黄昏与黎明的情况下\n[00:30] 就直接放弃鞋子\n[00:31] 省现用装备来做那十只呀\n[00:33] 如果前期没有虚幻小蜜蜂\n[00:34] 第一件选择纳什之牙的情况下\n[00:36] 最先出攻速鞋\n[00:37] 等到有希望成命根的时候再卖掉鞋子\n[00:39] 换成黄昏\n[00:40] 这样的话无论我们怎么选\n[00:41] 都可以在三件装备时升级W和E两个技能\n[00:44] 接下来的两件装备选择常规的法穿加帽子\n[00:46] 那在法穿的选择上\n[00:47] 手腕好\n[00:48] 命中一高的话\n[00:49] 推荐虚空之杖\n[00:50] 想要提高容错率\n[00:51] 也可以换成放血者的诅咒\n[00:52] 但是不推荐退烧\n[00:54] 因为AP卡莎的击杀距离\n[00:55] 很可能会大于退城的飞轮范围\n[00:57] 最后一件装备\n[00:58] 如果有无转法\n[00:59] 或者想升级全部三个技能可以选择魔宗\n[01:01] 其余情况下正常出大天使就好了\n[01:03] 这样配合R技能\n[01:04] 我们就有两个保命的护盾是蛮好用的\n[01:06] 欧啦呢\n[01:07] 本期教程就到这里了\n[01:08] 记得关注小狼回家的海盗学院\n[01:10] 我们下期再见吧",
+    "burned_in_ocr": ""
+  },
+  "stage2_admission": {
+    "admitted": true,
+    "category": "build_guide",
+    "reason": "围绕单英雄AP卡莎，结合海克斯搭配给出了从出门、前期过渡到三件套及后续成装的完整出装顺序教学。",
+    "evidence_quotes": [
+      "[00:02] 出生中选择女神泪加守护者卡丘",
+      "[00:10] 就先出纳什之牙过渡",
+      "[00:15] 第二件做电刀",
+      "[00:40] 这样的话无论我们怎么选 都可以在三件装备时升级W和E两个技能"
+    ],
+    "gates": {
+      "freshness": {
+        "admitted": true,
+        "status": "fresh",
+        "retryable": false,
+        "publishDate": "2026-12-01",
+        "reason": "发布日期 2026-12-01 晚于门槛 2026-06-22"
+      },
+      "mechanism_or_trivia_rule": {
+        "triggered": false,
+        "reason": ""
+      },
+      "single_match_rule": {
+        "triggered": false,
+        "reason": ""
+      },
+      "verbal_item_count": 6
+    },
+    "llm_judgment": {
+      "admitted": true,
+      "category": "build_guide",
+      "reason": "围绕单英雄AP卡莎，结合海克斯搭配给出了从出门、前期过渡到三件套及后续成装的完整出装顺序教学。",
+      "evidence_quotes": [
+        "[00:02] 出生中选择女神泪加守护者卡丘",
+        "[00:10] 就先出纳什之牙过渡",
+        "[00:15] 第二件做电刀",
+        "[00:40] 这样的话无论我们怎么选 都可以在三件装备时升级W和E两个技能"
+      ]
+    }
+  },
+  "stage3_timeline_nodes": {
+    "node_count": 12,
+    "nodes": [
+      {
+        "node_id": 1,
+        "start_ts": "00:02",
+        "end_ts": "00:06",
+        "start_sec": 2,
+        "end_sec": 6,
+        "node_type": "出装",
+        "target_route_hint": "AP路线",
+        "summary": "出门装女神泪与守护者法球",
+        "raw_quote": "[00:02] 出生中选择女神泪加守护者卡丘 [00:04] 然后依次出爆裂魔杖 [00:06] 得剑和迎尘"
+      },
+      {
+        "node_id": 2,
+        "start_ts": "00:07",
+        "end_ts": "00:08",
+        "start_sec": 7,
+        "end_sec": 8,
+        "node_type": "条件",
+        "target_route_hint": "AP路线",
+        "summary": "7级前拿到虚影蜜蜂海克斯",
+        "raw_quote": "[00:07] 如果七级之前有虚影蜜蜂 [00:08] 可以直接做轰轰远地名没拿到"
+      },
+      {
+        "node_id": 3,
+        "start_ts": "00:10",
+        "end_ts": "00:12",
+        "start_sec": 10,
+        "end_sec": 12,
+        "node_type": "节奏/过渡",
+        "target_route_hint": "AP路线",
+        "summary": "未拿海克斯先出纳什之牙过渡",
+        "raw_quote": "[00:10] 就先出纳什之牙过渡 [00:12] 此时法球加DE成装已经可以升级W技能了"
+      },
+      {
+        "node_id": 4,
+        "start_ts": "00:15",
+        "end_ts": "00:21",
+        "start_sec": 15,
+        "end_sec": 21,
+        "node_type": "出装",
+        "target_route_hint": "AP路线",
+        "summary": "第二件电刀推线控视野命中W",
+        "raw_quote": "[00:15] 第二件做电刀 [00:16] 除了需要武器强力风都能触发电刀之外 [00:18] 卡尔本身也需要一个轻进装 [00:20] 配合Q技能快速处理兵线 [00:21] 只有视野压制住对面W才更容易命中"
+      },
+      {
+        "node_id": 5,
+        "start_ts": "00:24",
+        "end_ts": "00:31",
+        "start_sec": 24,
+        "end_sec": 31,
+        "node_type": "出装",
+        "target_route_hint": "AP路线",
+        "summary": "有虚幻小蜜蜂出黄昏与黎明弃鞋",
+        "raw_quote": "[00:24] 第三件根据海克斯来选择装备 [00:26] 如果是前期拿到虚幻小蜜蜂D件 [00:28] 做黄昏与黎明的情况下 [00:30] 就直接放弃鞋子 [00:31] 省现用装备来做那十只呀"
+      },
+      {
+        "node_id": 6,
+        "start_ts": "00:33",
+        "end_ts": "00:39",
+        "start_sec": 33,
+        "end_sec": 39,
+        "node_type": "换装",
+        "target_route_hint": "AP路线",
+        "summary": "无虚幻小蜜蜂先攻速鞋后换黄昏",
+        "raw_quote": "[00:33] 如果前期没有虚幻小蜜蜂 [00:34] 第一件选择纳什之牙的情况下 [00:36] 最先出攻速鞋 [00:37] 等到有希望成命根的时候再卖掉鞋子 [00:39] 换成黄昏"
+      },
+      {
+        "node_id": 7,
+        "start_ts": "00:40",
+        "end_ts": "00:41",
+        "start_sec": 40,
+        "end_sec": 41,
+        "node_type": "加点",
+        "target_route_hint": "AP路线",
+        "summary": "三件套达成W和E技能升级",
+        "raw_quote": "[00:40] 这样的话无论我们怎么选 [00:41] 都可以在三件装备时升级W和E两个技能"
+      },
+      {
+        "node_id": 8,
+        "start_ts": "00:44",
+        "end_ts": "00:49",
+        "start_sec": 44,
+        "end_sec": 49,
+        "node_type": "出装",
+        "target_route_hint": "AP路线",
+        "summary": "高命中选虚空之杖配合帽子",
+        "raw_quote": "[00:44] 接下来的两件装备选择常规的法穿加帽子 [00:46] 那在法穿的选择上 [00:47] 手腕好 [00:48] 命中一高的话 [00:49] 推荐虚空之杖"
+      },
+      {
+        "node_id": 9,
+        "start_ts": "00:50",
+        "end_ts": "00:51",
+        "start_sec": 50,
+        "end_sec": 51,
+        "node_type": "出装",
+        "target_route_hint": "AP路线",
+        "summary": "求容错可换放血者的诅咒",
+        "raw_quote": "[00:50] 想要提高容错率 [00:51] 也可以换成放血者的诅咒"
+      },
+      {
+        "node_id": 10,
+        "start_ts": "00:52",
+        "end_ts": "00:55",
+        "start_sec": 52,
+        "end_sec": 55,
+        "node_type": "反例/避坑",
+        "target_route_hint": "AP路线",
+        "summary": "不推荐出退烧飞轮射程不足",
+        "raw_quote": "[00:52] 但是不推荐退烧 [00:54] 因为AP卡莎的击杀距离 [00:55] 很可能会大于退城的飞轮范围"
+      },
+      {
+        "node_id": 11,
+        "start_ts": "00:57",
+        "end_ts": "01:00",
+        "start_sec": 57,
+        "end_sec": 60,
+        "node_type": "出装",
+        "target_route_hint": "AP路线",
+        "summary": "有物转法或升三技可出魔宗",
+        "raw_quote": "[00:57] 最后一件装备 [00:58] 如果有无转法 [00:59] 或者想升级全部三个技能可以选择魔宗"
+      },
+      {
+        "node_id": 12,
+        "start_ts": "01:01",
+        "end_ts": "01:04",
+        "start_sec": 61,
+        "end_sec": 64,
+        "node_type": "出装",
+        "target_route_hint": "AP路线",
+        "summary": "常规出大天使配R获双护盾",
+        "raw_quote": "[01:01] 其余情况下正常出大天使就好了 [01:03] 这样配合R技能 [01:04] 我们就有两个保命的护盾是蛮好用的"
+      }
+    ]
+  },
+  "stage4_route_catalog": {
+    "route_count": 2,
+    "routes": [
+      {
+        "route_id": 1,
+        "title": "AP卡莎常规过渡出装路线（无虚幻小蜜蜂/先出纳什之牙）",
+        "condition_summary": "AP路线；前期未拿到虚幻小蜜蜂海克斯，先出纳什之牙过渡，后续视情况出攻速鞋并换黄昏，中后期法穿/帽子/容错及尾件魔宗或大天使",
+        "has_conditional_order": true,
+        "time_ranges": [
+          "00:02-00:06",
+          "00:07-00:08",
+          "00:10-00:12",
+          "00:15-00:21",
+          "00:33-00:39",
+          "00:40-00:41",
+          "00:44-00:49",
+          "00:50-00:51",
+          "00:57-01:00",
+          "01:01-01:04"
+        ],
+        "node_ids": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12
+        ]
+      },
+      {
+        "route_id": 2,
+        "title": "AP卡莎虚幻小蜜蜂黄昏弃鞋路线",
+        "condition_summary": "AP路线；前期拿到虚幻小蜜蜂海克斯，做黄昏与黎明并直接放弃鞋子，后续衔接常规法穿/帽子/容错及尾件魔宗或大天使",
+        "has_conditional_order": true,
+        "time_ranges": [
+          "00:02-00:06",
+          "00:07-00:08",
+          "00:15-00:21",
+          "00:24-00:31",
+          "00:40-00:41",
+          "00:44-00:49",
+          "00:50-00:51",
+          "00:57-01:00",
+          "01:01-01:04"
+        ],
+        "node_ids": [
+          1,
+          2,
+          4,
+          5,
+          7,
+          8,
+          9,
+          11,
+          12
+        ]
+      }
+    ]
+  },
+  "stage5_route_extractions_initial": {
+    "total_catalog_routes": 2,
+    "passed_count": 2,
+    "incomplete_passed_count": 0,
+    "isolated_count": 0,
+    "rejected_count": 0,
+    "routes": [
+      {
+        "route_id": 1,
+        "catalog_title": "AP卡莎常规过渡出装路线（无虚幻小蜜蜂/先出纳什之牙）",
+        "style_title": "AP卡莎无蜜蜂纳什常规路线",
+        "time_range": "00:02-00:06, 00:07-00:08, 00:10-00:12, 00:15-00:21, 00:33-00:39, 00:40-00:41, 00:44-00:49, 00:50-00:51, 00:57-01:00, 01:01-01:04",
+        "status": "passed",
+        "reason": "",
+        "build_incomplete": false,
+        "build_incomplete_note": "",
+        "required_augment_groups": [],
+        "required_augment_groups_names": [],
+        "augment_condition_text": "",
+        "route_condition": {
+          "text": "AP路线；前期未拿到虚幻小蜜蜂海克斯，先出纳什之牙过渡",
+          "ts": "00:33",
+          "quote": "[00:33] 如果前期没有虚幻小蜜蜂 [00:34] 第一件选择纳什之牙的情况下"
+        },
+        "is_universal_route": false,
+        "core_items": [
+          {
+            "slot": 1,
+            "itemId": "3115",
+            "name": "纳什之牙",
+            "raw_name": "纳什之牙",
+            "resolve_status": "exact",
+            "ts": "00:10",
+            "quote": "[00:10] 就先出纳什之牙过渡"
+          },
+          {
+            "slot": 2,
+            "itemId": "3087",
+            "name": "斯塔缇克电刃",
+            "raw_name": "斯塔缇克电刃",
+            "resolve_status": "exact",
+            "ts": "00:15",
+            "quote": "[00:15] 第二件做电刀"
+          },
+          {
+            "slot": 3,
+            "itemId": "3135",
+            "name": "虚空之杖",
+            "raw_name": "虚空之杖",
+            "resolve_status": "exact",
+            "ts": "00:44",
+            "quote": "[00:44] 接下来的两件装备选择常规的法穿加帽子 [00:49] 推荐虚空之杖"
+          },
+          {
+            "slot": 4,
+            "itemId": "3089",
+            "name": "灭世者的死亡之帽",
+            "raw_name": "灭世者的死亡之帽",
+            "resolve_status": "exact",
+            "ts": "00:44",
+            "quote": "[00:44] 接下来的两件装备选择常规的法穿加帽子"
+          },
+          {
+            "slot": 5,
+            "itemId": "3003",
+            "name": "大天使之杖",
+            "raw_name": "大天使之杖",
+            "resolve_status": "exact",
+            "ts": "00:57",
+            "quote": "[00:57] 最后一件装备 ... [01:01] 其余情况下正常出大天使就好了"
+          }
+        ],
+        "core_slot_choices": [
+          {
+            "slotIndex": 2,
+            "slot": 3,
+            "primaryItemId": "3135",
+            "primaryName": "虚空之杖",
+            "altItemId": "8010",
+            "altName": "放血者的诅咒",
+            "condition": "手腕好、命中率高推荐虚空之杖；想要提高容错率也可以换成放血者的诅咒",
+            "ts": "00:49",
+            "quote": "[00:47] 手腕好 [00:48] 命中一高的话 [00:49] 推荐虚空之杖 [00:50] 想要提高容错率 [00:51] 也可以换成放血者的诅咒"
+          },
+          {
+            "slotIndex": 4,
+            "slot": 5,
+            "primaryItemId": "3003",
+            "primaryName": "大天使之杖",
+            "altItemId": "3004",
+            "altName": "魔宗",
+            "condition": "如果无转法或者想升级全部三个技能可以选择魔宗，其余情况下正常出大天使",
+            "ts": "00:58",
+            "quote": "[00:58] 如果有无转法 [00:59] 或者想升级全部三个技能可以选择魔宗 [01:01] 其余情况下正常出大天使就好了"
+          }
+        ],
+        "conditional_build_orders": [],
+        "situational_options": [
+          {
+            "itemId": "3006",
+            "name": "狂战士胫甲",
+            "replaceItem": "",
+            "triggerType": "stage",
+            "condition": "前期没有虚幻小蜜蜂且第一件选纳什之牙时最先出攻速鞋",
+            "ts": "00:36",
+            "quote": "[00:36] 最先出攻速鞋"
+          },
+          {
+            "itemId": "2510",
+            "name": "黄昏与黎明",
+            "replaceItem": "狂战士胫甲",
+            "triggerType": "augment",
+            "condition": "等到有希望成命根（黄昏与黎明）的时候再卖掉鞋子换成黄昏",
+            "ts": "00:37",
+            "quote": "[00:37] 等到有希望成命根的时候再卖掉鞋子 [00:39] 换成黄昏"
+          },
+          {
+            "itemId": "8010",
+            "name": "放血者的诅咒",
+            "replaceItem": "虚空之杖",
+            "triggerType": "stage",
+            "condition": "想要提高容错率时替换法穿装备",
+            "ts": "00:50",
+            "quote": "[00:50] 想要提高容错率 [00:51] 也可以换成放血者的诅咒"
+          },
+          {
+            "itemId": "3004",
+            "name": "魔宗",
+            "replaceItem": "大天使之杖",
+            "triggerType": "augment",
+            "condition": "如果无转法或者想升级全部三个技能可以选择魔宗",
+            "ts": "00:58",
+            "quote": "[00:58] 如果有无转法 [00:59] 或者想升级全部三个技能可以选择魔宗"
+          }
+        ],
+        "skill_order": {
+          "order": "",
+          "ts": "",
+          "quote": ""
+        },
+        "core_stage_note": {
+          "note": "出门选择女神泪加守护者卡丘；依次出爆裂魔杖、得剑和迎尘（散件）；无蜜蜂未拿到时先出纳什之牙过渡，此时法球加DE成装可升级W技能；第二件电刀配合Q技能清线；前期先出攻速鞋，后卖鞋换黄昏与黎明，三件装时可升级W和E技能；最后一件选魔宗或大天使之杖，配合R技能有两个保命护盾。",
+          "ts": "00:02",
+          "quote": "[00:02] 出生中选择女神泪加守护者卡丘 [00:04] 然后依次出爆裂魔杖 [00:06] 得剑和迎尘 [00:10] 就先出纳什之牙过渡 [00:12] 此时法球加DE成装已经可以升级W技能了 [00:36] 最先出攻速鞋 [00:37] 等到有希望成命根的时候再卖掉鞋子 [00:39] 换成黄昏 [00:40"
+        }
+      },
+      {
+        "route_id": 2,
+        "catalog_title": "AP卡莎虚幻小蜜蜂黄昏弃鞋路线",
+        "style_title": "AP卡莎虚幻小蜜蜂黄昏弃鞋",
+        "time_range": "00:02-00:06, 00:07-00:08, 00:15-00:21, 00:24-00:31, 00:40-00:41, 00:44-00:49, 00:50-00:51, 00:57-01:00, 01:01-01:04",
+        "status": "passed",
+        "reason": "",
+        "build_incomplete": false,
+        "build_incomplete_note": "",
+        "required_augment_groups": [
+          [
+            {
+              "name": "虚幻武器",
+              "ts": "00:26",
+              "quote": "[00:26] 如果是前期拿到虚幻小蜜蜂D件"
+            },
+            {
+              "name": "小蜜蜂！！！",
+              "ts": "00:26",
+              "quote": "[00:26] 如果是前期拿到虚幻小蜜蜂D件"
+            }
+          ]
+        ],
+        "required_augment_groups_names": [
+          [
+            "虚幻武器",
+            "小蜜蜂！！！"
+          ]
+        ],
+        "augment_condition_text": "虚幻武器 或 小蜜蜂！！！",
+        "route_condition": {
+          "text": "AP路线；前期拿到虚幻小蜜蜂相关海克斯并做黄昏与黎明，直接放弃鞋子",
+          "ts": "00:26",
+          "quote": "[00:26] 如果是前期拿到虚幻小蜜蜂D件 [00:28] 做黄昏与黎明的情况下 [00:30] 就直接放弃鞋子"
+        },
+        "is_universal_route": false,
+        "core_items": [
+          {
+            "slot": 1,
+            "itemId": "2510",
+            "name": "黄昏与黎明",
+            "raw_name": "黄昏与黎明",
+            "resolve_status": "exact",
+            "ts": "00:08",
+            "quote": "[00:07] 如果七级之前有虚影蜜蜂 [00:08] 可以直接做轰轰远地名没拿到"
+          },
+          {
+            "slot": 2,
+            "itemId": "3087",
+            "name": "斯塔缇克电刃",
+            "raw_name": "斯塔缇克电刃",
+            "resolve_status": "exact",
+            "ts": "00:15",
+            "quote": "[00:15] 第二件做电刀"
+          },
+          {
+            "slot": 3,
+            "itemId": "3135",
+            "name": "虚空之杖",
+            "raw_name": "虚空之杖",
+            "resolve_status": "exact",
+            "ts": "00:49",
+            "quote": "[00:44] 接下来的两件装备选择常规的法穿加帽子 [00:46] 那在法穿的选择上 [00:47] 手腕好 [00:48] 命中一高的话 [00:49] 推荐虚空之杖"
+          },
+          {
+            "slot": 4,
+            "itemId": "3089",
+            "name": "灭世者的死亡之帽",
+            "raw_name": "灭世者的死亡之帽",
+            "resolve_status": "exact",
+            "ts": "00:44",
+            "quote": "[00:44] 接下来的两件装备选择常规的法穿加帽子"
+          },
+          {
+            "slot": 5,
+            "itemId": "3004",
+            "name": "魔宗",
+            "raw_name": "魔宗",
+            "resolve_status": "exact",
+            "ts": "00:59",
+            "quote": "[00:57] 最后一件装备 [00:58] 如果有无转法 [00:59] 或者想升级全部三个技能可以选择魔宗 [01:01] 其余情况下正常出大天使就好了"
+          }
+        ],
+        "core_slot_choices": [
+          {
+            "slotIndex": 2,
+            "slot": 3,
+            "primaryItemId": "3135",
+            "primaryName": "虚空之杖",
+            "altItemId": "8010",
+            "altName": "放血者的诅咒",
+            "condition": "手腕好、命中率高推荐虚空之杖；想要提高容错率也可以换成放血者的诅咒",
+            "ts": "00:49",
+            "quote": "[00:47] 手腕好 [00:48] 命中一高的话 [00:49] 推荐虚空之杖 [00:50] 想要提高容错率 [00:51] 也可以换成放血者的诅咒"
+          },
+          {
+            "slotIndex": 4,
+            "slot": 5,
+            "primaryItemId": "3004",
+            "primaryName": "魔宗",
+            "altItemId": "3003",
+            "altName": "大天使之杖",
+            "condition": "有物理转魔法或想升级全部三个技能选魔宗，其余情况出大天使之杖",
+            "ts": "00:59",
+            "quote": "[00:58] 如果有无转法 [00:59] 或者想升级全部三个技能可以选择魔宗 [01:01] 其余情况下正常出大天使就好了"
+          }
+        ],
+        "conditional_build_orders": [
+          {
+            "condition": "前期拿到虚幻小蜜蜂做黄昏与黎明并直接放弃鞋子，后续接电刀、虚空之杖、灭世者的死亡之帽，尾件魔宗",
+            "items": [
+              {
+                "itemId": "2510",
+                "name": "黄昏与黎明",
+                "ts": "00:28"
+              },
+              {
+                "itemId": "3087",
+                "name": "斯塔缇克电刃",
+                "ts": "00:15"
+              },
+              {
+                "itemId": "3135",
+                "name": "虚空之杖",
+                "ts": "00:49"
+              },
+              {
+                "itemId": "3089",
+                "name": "灭世者的死亡之帽",
+                "ts": "00:44"
+              },
+              {
+                "itemId": "3004",
+                "name": "魔宗",
+                "ts": "00:59"
+              }
+            ],
+            "quote": "[00:26] 如果是前期拿到虚幻小蜜蜂D件 [00:28] 做黄昏与黎明的情况下 [00:30] 就直接放弃鞋子 [00:15] 第二件做电刀 [00:44] 接下来的两件装备选择常规的法穿加帽子 [00:49] 推荐虚空之杖 [00:59] 或者想升级全部三个技能可以选择魔宗"
+          }
+        ],
+        "situational_options": [
+          {
+            "itemId": "8010",
+            "name": "放血者的诅咒",
+            "replaceItem": "虚空之杖",
+            "triggerType": "stage",
+            "condition": "想要提高容错率时，法穿位可换成放血者的诅咒",
+            "ts": "00:50",
+            "quote": "[00:50] 想要提高容错率 [00:51] 也可以换成放血者的诅咒"
+          },
+          {
+            "itemId": "3003",
+            "name": "大天使之杖",
+            "replaceItem": "魔宗",
+            "triggerType": "stage",
+            "condition": "没有物理转魔法且不想仅靠魔宗升级三技能时，最后一件正常出大天使之杖",
+            "ts": "01:01",
+            "quote": "[01:01] 其余情况下正常出大天使就好了"
+          }
+        ],
+        "skill_order": {
+          "order": "",
+          "ts": "",
+          "quote": ""
+        },
+        "core_stage_note": {
+          "note": "出门选女神泪加守护者装备，之后出爆裂魔杖；拿到相关海克斯做黄昏与黎明时直接放弃鞋子，省钱做后续装备，三件装备时可升级W和E两个技能，尾件大天使配合R技能可提供两个保命护盾",
+          "ts": "00:02",
+          "quote": "[00:02] 出生中选择女神泪加守护者卡丘 [00:04] 然后依次出爆裂魔杖 [00:30] 就直接放弃鞋子 [00:31] 省现用装备来做那十只呀 [00:40] 这样的话无论我们怎么选 [00:41] 都可以在三件装备时升级W和E两个技能 [01:03] 这样配合R技能 [01:04] 我们就有两个保命的护盾是"
+        }
+      }
+    ]
+  },
+  "stage6_omission_audit_initial": {
+    "count_discrepancies": [],
+    "missing_timestamps": [],
+    "programmatic_duplicate_routes": [],
+    "duplicate_route_ids": [],
+    "llm_audit": {
+      "audit_pass": true,
+      "flagged_route_ids": [],
+      "missing_routes": [],
+      "item_order_issues": [],
+      "augment_condition_issues": [],
+      "branch_swap_skill_issues": [],
+      "duplicate_route_issues": [],
+      "summary": "两条AP卡莎出装路线均已完整提取，成装顺序、海克斯前提与同格二选一均符合口播原意且无重复卡，审计通过。"
+    }
+  },
+  "stage6_repair_round": {
+    "triggered": false,
+    "max_rounds": 1,
+    "repaired_route_ids": [],
+    "isolated_after_repair_route_ids": []
+  },
+  "stage5_route_extractions_final": {
+    "total_catalog_routes": 2,
+    "passed_count": 2,
+    "incomplete_passed_count": 0,
+    "isolated_count": 0,
+    "rejected_count": 0,
+    "routes": [
+      {
+        "route_id": 1,
+        "catalog_title": "AP卡莎常规过渡出装路线（无虚幻小蜜蜂/先出纳什之牙）",
+        "style_title": "AP卡莎无蜜蜂纳什常规路线",
+        "time_range": "00:02-00:06, 00:07-00:08, 00:10-00:12, 00:15-00:21, 00:33-00:39, 00:40-00:41, 00:44-00:49, 00:50-00:51, 00:57-01:00, 01:01-01:04",
+        "status": "passed",
+        "reason": "",
+        "build_incomplete": false,
+        "build_incomplete_note": "",
+        "required_augment_groups": [],
+        "required_augment_groups_names": [],
+        "augment_condition_text": "",
+        "route_condition": {
+          "text": "AP路线；前期未拿到虚幻小蜜蜂海克斯，先出纳什之牙过渡",
+          "ts": "00:33",
+          "quote": "[00:33] 如果前期没有虚幻小蜜蜂 [00:34] 第一件选择纳什之牙的情况下"
+        },
+        "is_universal_route": false,
+        "core_items": [
+          {
+            "slot": 1,
+            "itemId": "3115",
+            "name": "纳什之牙",
+            "raw_name": "纳什之牙",
+            "resolve_status": "exact",
+            "ts": "00:10",
+            "quote": "[00:10] 就先出纳什之牙过渡"
+          },
+          {
+            "slot": 2,
+            "itemId": "3087",
+            "name": "斯塔缇克电刃",
+            "raw_name": "斯塔缇克电刃",
+            "resolve_status": "exact",
+            "ts": "00:15",
+            "quote": "[00:15] 第二件做电刀"
+          },
+          {
+            "slot": 3,
+            "itemId": "3135",
+            "name": "虚空之杖",
+            "raw_name": "虚空之杖",
+            "resolve_status": "exact",
+            "ts": "00:44",
+            "quote": "[00:44] 接下来的两件装备选择常规的法穿加帽子 [00:49] 推荐虚空之杖"
+          },
+          {
+            "slot": 4,
+            "itemId": "3089",
+            "name": "灭世者的死亡之帽",
+            "raw_name": "灭世者的死亡之帽",
+            "resolve_status": "exact",
+            "ts": "00:44",
+            "quote": "[00:44] 接下来的两件装备选择常规的法穿加帽子"
+          },
+          {
+            "slot": 5,
+            "itemId": "3003",
+            "name": "大天使之杖",
+            "raw_name": "大天使之杖",
+            "resolve_status": "exact",
+            "ts": "00:57",
+            "quote": "[00:57] 最后一件装备 ... [01:01] 其余情况下正常出大天使就好了"
+          }
+        ],
+        "core_slot_choices": [
+          {
+            "slotIndex": 2,
+            "slot": 3,
+            "primaryItemId": "3135",
+            "primaryName": "虚空之杖",
+            "altItemId": "8010",
+            "altName": "放血者的诅咒",
+            "condition": "手腕好、命中率高推荐虚空之杖；想要提高容错率也可以换成放血者的诅咒",
+            "ts": "00:49",
+            "quote": "[00:47] 手腕好 [00:48] 命中一高的话 [00:49] 推荐虚空之杖 [00:50] 想要提高容错率 [00:51] 也可以换成放血者的诅咒"
+          },
+          {
+            "slotIndex": 4,
+            "slot": 5,
+            "primaryItemId": "3003",
+            "primaryName": "大天使之杖",
+            "altItemId": "3004",
+            "altName": "魔宗",
+            "condition": "如果无转法或者想升级全部三个技能可以选择魔宗，其余情况下正常出大天使",
+            "ts": "00:58",
+            "quote": "[00:58] 如果有无转法 [00:59] 或者想升级全部三个技能可以选择魔宗 [01:01] 其余情况下正常出大天使就好了"
+          }
+        ],
+        "conditional_build_orders": [],
+        "situational_options": [
+          {
+            "itemId": "3006",
+            "name": "狂战士胫甲",
+            "replaceItem": "",
+            "triggerType": "stage",
+            "condition": "前期没有虚幻小蜜蜂且第一件选纳什之牙时最先出攻速鞋",
+            "ts": "00:36",
+            "quote": "[00:36] 最先出攻速鞋"
+          },
+          {
+            "itemId": "2510",
+            "name": "黄昏与黎明",
+            "replaceItem": "狂战士胫甲",
+            "triggerType": "augment",
+            "condition": "等到有希望成命根（黄昏与黎明）的时候再卖掉鞋子换成黄昏",
+            "ts": "00:37",
+            "quote": "[00:37] 等到有希望成命根的时候再卖掉鞋子 [00:39] 换成黄昏"
+          },
+          {
+            "itemId": "8010",
+            "name": "放血者的诅咒",
+            "replaceItem": "虚空之杖",
+            "triggerType": "stage",
+            "condition": "想要提高容错率时替换法穿装备",
+            "ts": "00:50",
+            "quote": "[00:50] 想要提高容错率 [00:51] 也可以换成放血者的诅咒"
+          },
+          {
+            "itemId": "3004",
+            "name": "魔宗",
+            "replaceItem": "大天使之杖",
+            "triggerType": "augment",
+            "condition": "如果无转法或者想升级全部三个技能可以选择魔宗",
+            "ts": "00:58",
+            "quote": "[00:58] 如果有无转法 [00:59] 或者想升级全部三个技能可以选择魔宗"
+          }
+        ],
+        "skill_order": {
+          "order": "",
+          "ts": "",
+          "quote": ""
+        },
+        "core_stage_note": {
+          "note": "出门选择女神泪加守护者卡丘；依次出爆裂魔杖、得剑和迎尘（散件）；无蜜蜂未拿到时先出纳什之牙过渡，此时法球加DE成装可升级W技能；第二件电刀配合Q技能清线；前期先出攻速鞋，后卖鞋换黄昏与黎明，三件装时可升级W和E技能；最后一件选魔宗或大天使之杖，配合R技能有两个保命护盾。",
+          "ts": "00:02",
+          "quote": "[00:02] 出生中选择女神泪加守护者卡丘 [00:04] 然后依次出爆裂魔杖 [00:06] 得剑和迎尘 [00:10] 就先出纳什之牙过渡 [00:12] 此时法球加DE成装已经可以升级W技能了 [00:36] 最先出攻速鞋 [00:37] 等到有希望成命根的时候再卖掉鞋子 [00:39] 换成黄昏 [00:40"
+        }
+      },
+      {
+        "route_id": 2,
+        "catalog_title": "AP卡莎虚幻小蜜蜂黄昏弃鞋路线",
+        "style_title": "AP卡莎虚幻小蜜蜂黄昏弃鞋",
+        "time_range": "00:02-00:06, 00:07-00:08, 00:15-00:21, 00:24-00:31, 00:40-00:41, 00:44-00:49, 00:50-00:51, 00:57-01:00, 01:01-01:04",
+        "status": "passed",
+        "reason": "",
+        "build_incomplete": false,
+        "build_incomplete_note": "",
+        "required_augment_groups": [
+          [
+            {
+              "name": "虚幻武器",
+              "ts": "00:26",
+              "quote": "[00:26] 如果是前期拿到虚幻小蜜蜂D件"
+            },
+            {
+              "name": "小蜜蜂！！！",
+              "ts": "00:26",
+              "quote": "[00:26] 如果是前期拿到虚幻小蜜蜂D件"
+            }
+          ]
+        ],
+        "required_augment_groups_names": [
+          [
+            "虚幻武器",
+            "小蜜蜂！！！"
+          ]
+        ],
+        "augment_condition_text": "虚幻武器 或 小蜜蜂！！！",
+        "route_condition": {
+          "text": "AP路线；前期拿到虚幻小蜜蜂相关海克斯并做黄昏与黎明，直接放弃鞋子",
+          "ts": "00:26",
+          "quote": "[00:26] 如果是前期拿到虚幻小蜜蜂D件 [00:28] 做黄昏与黎明的情况下 [00:30] 就直接放弃鞋子"
+        },
+        "is_universal_route": false,
+        "core_items": [
+          {
+            "slot": 1,
+            "itemId": "2510",
+            "name": "黄昏与黎明",
+            "raw_name": "黄昏与黎明",
+            "resolve_status": "exact",
+            "ts": "00:08",
+            "quote": "[00:07] 如果七级之前有虚影蜜蜂 [00:08] 可以直接做轰轰远地名没拿到"
+          },
+          {
+            "slot": 2,
+            "itemId": "3087",
+            "name": "斯塔缇克电刃",
+            "raw_name": "斯塔缇克电刃",
+            "resolve_status": "exact",
+            "ts": "00:15",
+            "quote": "[00:15] 第二件做电刀"
+          },
+          {
+            "slot": 3,
+            "itemId": "3135",
+            "name": "虚空之杖",
+            "raw_name": "虚空之杖",
+            "resolve_status": "exact",
+            "ts": "00:49",
+            "quote": "[00:44] 接下来的两件装备选择常规的法穿加帽子 [00:46] 那在法穿的选择上 [00:47] 手腕好 [00:48] 命中一高的话 [00:49] 推荐虚空之杖"
+          },
+          {
+            "slot": 4,
+            "itemId": "3089",
+            "name": "灭世者的死亡之帽",
+            "raw_name": "灭世者的死亡之帽",
+            "resolve_status": "exact",
+            "ts": "00:44",
+            "quote": "[00:44] 接下来的两件装备选择常规的法穿加帽子"
+          },
+          {
+            "slot": 5,
+            "itemId": "3004",
+            "name": "魔宗",
+            "raw_name": "魔宗",
+            "resolve_status": "exact",
+            "ts": "00:59",
+            "quote": "[00:57] 最后一件装备 [00:58] 如果有无转法 [00:59] 或者想升级全部三个技能可以选择魔宗 [01:01] 其余情况下正常出大天使就好了"
+          }
+        ],
+        "core_slot_choices": [
+          {
+            "slotIndex": 2,
+            "slot": 3,
+            "primaryItemId": "3135",
+            "primaryName": "虚空之杖",
+            "altItemId": "8010",
+            "altName": "放血者的诅咒",
+            "condition": "手腕好、命中率高推荐虚空之杖；想要提高容错率也可以换成放血者的诅咒",
+            "ts": "00:49",
+            "quote": "[00:47] 手腕好 [00:48] 命中一高的话 [00:49] 推荐虚空之杖 [00:50] 想要提高容错率 [00:51] 也可以换成放血者的诅咒"
+          },
+          {
+            "slotIndex": 4,
+            "slot": 5,
+            "primaryItemId": "3004",
+            "primaryName": "魔宗",
+            "altItemId": "3003",
+            "altName": "大天使之杖",
+            "condition": "有物理转魔法或想升级全部三个技能选魔宗，其余情况出大天使之杖",
+            "ts": "00:59",
+            "quote": "[00:58] 如果有无转法 [00:59] 或者想升级全部三个技能可以选择魔宗 [01:01] 其余情况下正常出大天使就好了"
+          }
+        ],
+        "conditional_build_orders": [
+          {
+            "condition": "前期拿到虚幻小蜜蜂做黄昏与黎明并直接放弃鞋子，后续接电刀、虚空之杖、灭世者的死亡之帽，尾件魔宗",
+            "items": [
+              {
+                "itemId": "2510",
+                "name": "黄昏与黎明",
+                "ts": "00:28"
+              },
+              {
+                "itemId": "3087",
+                "name": "斯塔缇克电刃",
+                "ts": "00:15"
+              },
+              {
+                "itemId": "3135",
+                "name": "虚空之杖",
+                "ts": "00:49"
+              },
+              {
+                "itemId": "3089",
+                "name": "灭世者的死亡之帽",
+                "ts": "00:44"
+              },
+              {
+                "itemId": "3004",
+                "name": "魔宗",
+                "ts": "00:59"
+              }
+            ],
+            "quote": "[00:26] 如果是前期拿到虚幻小蜜蜂D件 [00:28] 做黄昏与黎明的情况下 [00:30] 就直接放弃鞋子 [00:15] 第二件做电刀 [00:44] 接下来的两件装备选择常规的法穿加帽子 [00:49] 推荐虚空之杖 [00:59] 或者想升级全部三个技能可以选择魔宗"
+          }
+        ],
+        "situational_options": [
+          {
+            "itemId": "8010",
+            "name": "放血者的诅咒",
+            "replaceItem": "虚空之杖",
+            "triggerType": "stage",
+            "condition": "想要提高容错率时，法穿位可换成放血者的诅咒",
+            "ts": "00:50",
+            "quote": "[00:50] 想要提高容错率 [00:51] 也可以换成放血者的诅咒"
+          },
+          {
+            "itemId": "3003",
+            "name": "大天使之杖",
+            "replaceItem": "魔宗",
+            "triggerType": "stage",
+            "condition": "没有物理转魔法且不想仅靠魔宗升级三技能时，最后一件正常出大天使之杖",
+            "ts": "01:01",
+            "quote": "[01:01] 其余情况下正常出大天使就好了"
+          }
+        ],
+        "skill_order": {
+          "order": "",
+          "ts": "",
+          "quote": ""
+        },
+        "core_stage_note": {
+          "note": "出门选女神泪加守护者装备，之后出爆裂魔杖；拿到相关海克斯做黄昏与黎明时直接放弃鞋子，省钱做后续装备，三件装备时可升级W和E两个技能，尾件大天使配合R技能可提供两个保命护盾",
+          "ts": "00:02",
+          "quote": "[00:02] 出生中选择女神泪加守护者卡丘 [00:04] 然后依次出爆裂魔杖 [00:30] 就直接放弃鞋子 [00:31] 省现用装备来做那十只呀 [00:40] 这样的话无论我们怎么选 [00:41] 都可以在三件装备时升级W和E两个技能 [01:03] 这样配合R技能 [01:04] 我们就有两个保命的护盾是"
+        }
+      }
+    ]
+  },
+  "stage6_omission_audit_final": {
+    "count_discrepancies": [],
+    "missing_timestamps": [],
+    "programmatic_duplicate_routes": [],
+    "duplicate_route_ids": [],
+    "llm_audit": {
+      "audit_pass": true,
+      "flagged_route_ids": [],
+      "missing_routes": [],
+      "item_order_issues": [],
+      "augment_condition_issues": [],
+      "branch_swap_skill_issues": [],
+      "duplicate_route_issues": [],
+      "summary": "两条AP卡莎出装路线均已完整提取，成装顺序、海克斯前提与同格二选一均符合口播原意且无重复卡，审计通过。"
+    }
+  }
+}

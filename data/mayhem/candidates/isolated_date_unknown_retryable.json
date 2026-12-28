@@ -1,0 +1,155 @@
+[
+  {
+    "cid": "157",
+    "hero": "亚索",
+    "video_id": "https://www.douyin.com/video/7714559831487494267",
+    "publishDate": null,
+    "retryable": true,
+    "reason": "未查到有效发布日期（记为未知，隔离待重试）",
+    "card": {
+      "id": "dy_ext_7714559831487494267",
+      "name": "【秘术冲拳】秘冲亚索的正确玩法出装",
+      "platform": "抖音实证",
+      "hotTag": "🎵 联盟张三",
+      "summary": "[全片口播+四源核验] 联盟张三(1.6万播)：秘冲亚索的正确玩法出装",
+      "coreAugments": [
+        "秘术冲拳"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3046",
+        "123430"
+      ],
+      "coreStageNote": "绿叉起手配合秘术冲拳尽快凑足攻速打出无限Q；若6级前买了幻影之舞，可补一个短剑后续合成破败王者之刃",
+      "situationalItemIds": [
+        "3153"
+      ],
+      "situationalOptions": [
+        {
+          "itemId": "3153",
+          "name": "破败王者之刃",
+          "condition": "6级前买了幻影之舞，可补一个短剑后续合成破败王者之刃",
+          "triggerType": "stage",
+          "quote": "[00:33] 如果6级之前买了缘叉 可补一个短剑后续合破败"
+        }
+      ],
+      "skillOrder": "",
+      "skillTip": "秘术冲拳亚索需攻速达标才能高频刷Q，优先幻影之舞起手接毁坏仪式叠盾，以无限Q转化为持续护盾。",
+      "whenToUse": "抽到【秘术冲拳】· 绿叉起手配合秘术冲拳尽快凑足攻速打出无限Q；若6级前买了幻影之舞，可补一个短剑后续合成破败王者之刃",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7714559831487494267",
+      "transcriptSource": "asr+ocr+icon+llm",
+      "transcribedDurationSec": 38.3,
+      "durationSec": 38,
+      "evidenceQuotes": [
+        "[00:28] 诶 时间绿叉起手 七级就能打出无限q | [00:31] 玩是第二件直接出毁坏仪式 对于秘书牙素来说 | [00:34] 无限q就等于无限盾",
+        "[00:33] 如果6级之前买了缘叉 可补一个短剑后续合破败",
+        "[00:31] 玩是第二件直接出毁坏仪式 对于秘书牙素来说",
+        "秘冲亚索的正确玩法出装 #海克斯大乱斗#英雄联盟音乐赛季#秘术冲拳 #海斗音乐季#LOL创作学院",
+        "[00:00] 秘术冲拳 攻击特效使你的各个技能的冷却时问给减 疾风剑豪"
+      ],
+      "timeRange": "00:00-00:35",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "幻影之舞",
+        "毁坏仪式"
+      ],
+      "creator": "联盟张三",
+      "creators": [
+        "联盟张三"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7714559831487494267"
+      ]
+    }
+  },
+  {
+    "cid": "30",
+    "hero": "卡尔萨斯",
+    "video_id": "https://www.douyin.com/video/7573910795587751178",
+    "publishDate": null,
+    "retryable": true,
+    "reason": "未查到有效发布日期（记为未知，隔离待重试）",
+    "card": {
+      "id": "dy_ext_7573910795587751178",
+      "name": "【通用】灵体开E烫后排流",
+      "platform": "抖音实证",
+      "hotTag": "🎵 乱斗老江(LOL海克斯大乱斗攻略)",
+      "summary": "[全片口播+四源核验] 乱斗老江(LOL海克斯大乱斗攻略)(5170播)：灵体开E烫后排流",
+      "coreAugments": [],
+      "optionalAugments": [
+        "俯冲轰炸",
+        "小丑学院",
+        "不祥契约",
+        "逃跑计划",
+        "终极刷新",
+        "玻璃大炮",
+        "巨人杀手",
+        "夺金",
+        "炼狱导管",
+        "巫师式思考",
+        "有始有终",
+        "冰寒",
+        "魔法飞弹"
+      ],
+      "coreItemIds": [
+        "2503",
+        "4645",
+        "3116",
+        "6653",
+        "3135"
+      ],
+      "coreStageNote": "不出鞋子（依靠闪现和雪球进场）；第三件视阵容决定先补800重伤小件再做瑞莱的冰晶节杖",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "主E副Q",
+      "skillTip": "雪球带兵线往后排扔，死后灵体开E往人堆走烫人，活着少开Q和R以免影响走位或浪费时间",
+      "whenToUse": "【通用/保底路线】不挑海克斯 · 不出鞋子（依靠闪现和雪球进场）；第三件视阵容决定先补800重伤小件再做瑞莱的冰晶节杖",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.douyin.com/video/7573910795587751178",
+      "transcriptSource": "asr+ocr+icon+llm",
+      "transcribedDurationSec": 277.6,
+      "durationSec": 276,
+      "evidenceQuotes": [
+        "[00:00] 现版本最强英雄 百分百胜率 亮剑南枪导管火男 在他面前都是弟弟：不吃海克斯 不吃操作的上分机器：他就是曾被誉为独留的死哥：卡尔薩斯 | [01:56] 因此我们的加点推荐主义复权打法上也要围绕异技能展开出装和海克斯我放后面了 | [02:36] 出装思路第一件做暗炎火炬",
+        "[01:50] 因此我们的加点推荐主E副Q",
+        "出装思路第一件做黯炎火炬",
+        "[02:53] 第二件做影验 增加大量法墙法穿 同时辅充轰炸 魔法飞弹等真伤海克斯 也可以吃到影验的加成",
+        "[03:55] 终极刷新可以选但不是最优选"
+      ],
+      "timeRange": "00:00-04:25",
+      "riskFlags": [],
+      "coreSlotChoices": [],
+      "orderIncomplete": false,
+      "isUniversalRoute": true,
+      "coreItems": [
+        "黯炎火炬",
+        "影焰",
+        "瑞莱的冰晶节杖",
+        "兰德里的折磨",
+        "虚空之杖"
+      ],
+      "creator": "乱斗老江(LOL海克斯大乱斗攻略)",
+      "creators": [
+        "乱斗老江(LOL海克斯大乱斗攻略)"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "🌐 通用",
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.douyin.com/video/7573910795587751178"
+      ]
+    }
+  }
+]

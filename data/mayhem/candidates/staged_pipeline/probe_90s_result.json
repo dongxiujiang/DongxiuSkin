@@ -1,0 +1,31 @@
+{
+  "execution_source": "脚本调用",
+  "api_url": "http://127.0.0.1:8081",
+  "default_model": "gemini-3.8-flash",
+  "timeout_sec": 90,
+  "max_attempts": 3,
+  "results": [
+    {
+      "model": "gemini-3.8-flash",
+      "passed": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "elapsed_sec": 10.17,
+          "ok": false,
+          "http_status": 502,
+          "error": "HTTPError 502: Bad Gateway | {\"error\": {\"message\": \"upstream error: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\"}}",
+          "snippet": ""
+        },
+        {
+          "attempt": 2,
+          "elapsed_sec": 25.84,
+          "ok": true,
+          "http_status": 200,
+          "error": "",
+          "snippet": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"{\\\"ok\\\": true}\"}], \"role\": \"model\"}, \"finishReason\": \"STOP\", \"index\": 0"
+        }
+      ]
+    }
+  ]
+}

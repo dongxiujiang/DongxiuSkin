@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "cid": "157",
+  "cards": [
+    {
+      "id": "bili_ext_BV1A8ty6zEtm",
+      "name": "【秘术冲拳】秘冲绿叉速三件套流",
+      "platform": "B站实证",
+      "hotTag": "📺 榴莲龟龟敲可爱",
+      "summary": "[全片口播+四源核验] 榴莲龟龟敲可爱(15.7万播)：秘冲绿叉速三件套流",
+      "coreAugments": [
+        "秘术冲拳"
+      ],
+      "optionalAugments": [],
+      "coreItemIds": [
+        "3046",
+        "6333"
+      ],
+      "coreStageNote": "顺序不完整（前两件无口播依据） · 拿秘术冲拳后优先出幻影之舞压Q冷却（1.33秒），便宜且可不出鞋，更快出第三件死亡之舞；未拿到秘术冲拳时则需将幻影之舞替换为育恩塔尔荒野箭",
+      "situationalItemIds": [],
+      "situationalOptions": [],
+      "skillOrder": "主E副Q · 有R点R",
+      "skillTip": "拿到秘术冲拳后攻速达标即可发挥，未拿到秘术冲拳则仅靠攻速达标远远不够",
+      "whenToUse": "抽到【秘术冲拳】· 顺序不完整（前两件无口播依据） · 拿秘术冲拳后优先出幻影之舞压Q冷却（1.33秒），便宜且可不出鞋，更快出第三件死亡之舞；未拿到秘术冲拳时则需将幻影之舞替换为育恩塔尔荒野箭",
+      "whenNotToUse": "",
+      "sourceUrl": "https://www.bilibili.com/video/BV1A8ty6zEtm",
+      "transcriptSource": "asr+subtitle+ocr+hud+llm",
+      "transcribedDurationSec": 155.9,
+      "durationSec": 156,
+      "evidenceQuotes": [
+        "[00:10] 首先出绿叉是为了快速成形：拿了秘冲后我们的重要任务就是把Q压到1.33秒：而绿叉不仅便宜还不用出鞋子：能更快地做出第三件死亡 | [00:22] 而当没拿到秘术冲拳时：就算快速三件套了也会面临数值不够的问题：所以这时就得把绿叉换成数值更高的荒野箭 | [00:33] 拿到秘术冲拳后攻速达标直接冲 没拿到",
+        "[00:53] 出毁坏仪式主E副Q不出则主Q副E",
+        "[00:08] 首先出绿叉是为了快速成型",
+        "[01:57] 但我看路人亚索第一件直接荒野箭再盾书也挺不错",
+        "[00:31] 拿到秘冲后攻速达标直接爽"
+      ],
+      "timeRange": "00:00-00:36",
+      "riskFlags": [
+        "soft_title_risk"
+      ],
+      "coreSlotChoices": [
+        {
+          "slotIndex": 0,
+          "primaryItemId": "3046",
+          "primaryName": "幻影之舞",
+          "altItemId": "3032",
+          "altName": "育恩塔尔荒野箭",
+          "note": "拿到秘术冲拳选幻影之舞以更快压Q冷却并加快出第三件死亡之舞；没拿到秘术冲拳则需换成数值更高的育恩塔尔荒野箭",
+          "quote": "[00:00] 直接说重点：到底选荒野箭还是绿叉其实都是有原因的：没有绝对的对错：只有不同的海克斯不同的选择：这个视频将一次说清：首先出绿叉是为了快速成形：拿了秘冲后我们的重要任务就是把Q压到1.33秒：而绿叉不仅便宜还不用出鞋子：能更快地做出第三件死亡：而当没拿到秘冲时：就算快速三件套了也会面临数级不够的问题：所以这"
+        }
+      ],
+      "orderIncomplete": true,
+      "isUniversalRoute": false,
+      "coreItems": [
+        "幻影之舞",
+        "死亡之舞"
+      ],
+      "creator": "榴莲龟龟敲可爱",
+      "creators": [
+        "榴莲龟龟敲可爱"
+      ],
+      "creatorCount": 1,
+      "creatorFans": 0,
+      "prerequisiteTags": [
+        "✓ 无纯粹主义可用"
+      ],
+      "sourceUrls": [
+        "https://www.bilibili.com/video/BV1A8ty6zEtm"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "started_at": "2026-12-22 20:12:23",
+  "llm_model": "gemini-3.8-flash",
+  "live_sha_before": "4c41bcfa3d11af92",
+  "results": {
+    "BV1QJUYzEEgJ": {
+      "saved_path": "data\\mayhem\\candidates\\staged_pipeline\\BV1QJUYzEEgJ.json",
+      "elapsed_sec": 240.13,
+      "publish_date": "2026-12-18",
+      "admitted": true,
+      "category": "build_guide",
+      "node_count": 17,
+      "catalog_route_count": 3,
+      "passed_count": 3,
+      "incomplete_passed_count": 1,
+      "isolated_count": 0,
+      "rejected_count": 0,
+      "repair_triggered": true,
+      "final_audit_pass": true
+    },
+    "BV1ga1az6ELj": {
+      "saved_path": "data\\mayhem\\candidates\\staged_pipeline\\BV1ga1az6ELj.json",
+      "elapsed_sec": 122.16,
+      "publish_date": "2026-12-01",
+      "admitted": true,
+      "category": "build_guide",
+      "node_count": 12,
+      "catalog_route_count": 2,
+      "passed_count": 2,
+      "incomplete_passed_count": 0,
+      "isolated_count": 0,
+      "rejected_count": 0,
+      "repair_triggered": false,
+      "final_audit_pass": true
+    },
+    "BV1r8xt62E8h": {
+      "saved_path": "data\\mayhem\\candidates\\staged_pipeline\\BV1r8xt62E8h.json",
+      "elapsed_sec": 8.07,
+      "publish_date": "2026-11-02",
+      "admitted": false,
+      "category": "mechanism_or_trivia",
+      "node_count": 0,
+      "catalog_route_count": 0,
+      "passed_count": 0,
+      "incomplete_passed_count": 0,
+      "isolated_count": 0,
+      "rejected_count": 0,
+      "repair_triggered": false,
+      "final_audit_pass": null
+    }
+  },
+  "live_sha_after": "4c41bcfa3d11af92",
+  "finished_at": "2026-12-22 20:18:34"
+}
