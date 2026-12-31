@@ -57,7 +57,7 @@ def score_build_confidence(build: dict[str, Any]) -> BuildConfidenceReport:
     surl = str(build.get("source_url") or build.get("sourceUrl") or "").strip()
     if surl and ("bilibili.com" not in surl and "douyin.com" not in surl):
         score -= 10
-        reasons.append("来源链接非B站/抖音")
+        reasons.append("来源链接非B站（抖音仅保留历史兼容）")
 
     role_val = str(build.get("role") or "").strip().lower()
     if role_val:
@@ -149,3 +149,45 @@ def dispatch_compilation_builds(
         routed.setdefault(target, []).append(entry)
 
     return routed
+
+
+def sort_and_tag_playstyles(playstyles: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """为单英雄套路列表写入置信度标签，并将高置信度（A/B）排在低置信度（C/D）之前。
+
+    不删除任何条目，仅做稳定重排与标记（lowConfidence=True），保证完整实锤套路优先展示。
+    """
+    enriched: list[tuple[int, int, int, dict[str, Any]]] = []
+    for idx, raw in enumerate(playstyles):
+        if not isinstance(raw, dict):
+            continue
+        rep = score_build_confidence(raw)
+        entry = dict(raw)
+        entry["confidence"] = rep.score
+        entry["confidenceGrade"] = rep.grade
+        entry["confidenceReasons"] = list(rep.reasons)
+        entry["lowConfidence"] = rep.grade in ("C", "D")
+        # 0 = A/B 优先展示，1 = C/D 仅作参考沉底；同档内按分数降序、原顺序稳定排列
+        bucket = 0 if rep.grade in ("A", "B") else 1
+        enriched.append((bucket, -rep.score, idx, entry))
+    enriched.sort(key=lambda x: (x[0], x[1], x[2]))
+    return [x[3] for x in enriched]
+
+
+def summarize_playstyle_grades(tp_map: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
+    """统计全量套路池的 A/B/C/D 置信度分布，用于质检与自检日志。"""
+    counts = {"A": 0, "B": 0, "C": 0, "D": 0}
+    total = 0
+    for plist in (tp_map or {}).values():
+        if not isinstance(plist, list):
+            continue
+        for p in plist:
+            if not isinstance(p, dict):
+                continue
+            grade = score_build_confidence(p).grade
+            counts[grade] = counts.get(grade, 0) + 1
+            total += 1
+    return {
+        "total": total,
+        "grades": counts,
+        "low_confidence_count": counts["C"] + counts["D"],
+    }

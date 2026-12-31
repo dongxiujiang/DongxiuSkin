@@ -9,6 +9,8 @@ from dongxiuskin.core.mayhem_build_audit import (
     audit_synergy_rules_integrity,
     dispatch_compilation_builds,
     score_build_confidence,
+    sort_and_tag_playstyles,
+    summarize_playstyle_grades,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,6 +85,47 @@ class TestMayhemBuildAudit(unittest.TestCase):
         self.assertEqual(len(routed["62"]), 1)
         self.assertTrue(routed["role:enchanter"][0]["is_universal_route"])
         self.assertEqual(routed["role:enchanter"][0]["confidence"], 90)
+
+    def test_sort_and_tag_playstyles_surfaces_ab_before_cd(self) -> None:
+        raw = [
+            {
+                "id": "weak_c",
+                "name": "残缺套路",
+                "coreItemIds": ["3118", "4629"],
+                "coreAugments": ["大法师"],
+                "evidenceQuotes": ["原文"],
+                "sourceUrl": "https://www.bilibili.com/video/BV1weak",
+            },
+            {
+                "id": "full_a",
+                "name": "完整实锤套路",
+                "coreItemIds": ["3118", "4629", "4645", "3089", "3135"],
+                "coreAugments": ["珠光护手"],
+                "evidenceQuotes": ["先出残疫再出影焰"],
+                "sourceUrl": "https://www.bilibili.com/video/BV1full",
+            },
+            {
+                "id": "mid_b",
+                "name": "基本完整套路",
+                "coreItemIds": ["3118", "4629", "4645"],
+                "coreAugments": ["大法师"],
+                "evidenceQuotes": ["三件核心"],
+                "sourceUrl": "https://www.bilibili.com/video/BV1mid",
+            },
+        ]
+        sorted_list = sort_and_tag_playstyles(raw)
+        self.assertEqual([x["id"] for x in sorted_list], ["full_a", "mid_b", "weak_c"])
+        self.assertFalse(sorted_list[0]["lowConfidence"])
+        self.assertEqual(sorted_list[0]["confidenceGrade"], "A")
+        self.assertFalse(sorted_list[1]["lowConfidence"])
+        self.assertEqual(sorted_list[1]["confidenceGrade"], "A")
+        self.assertTrue(sorted_list[2]["lowConfidence"])
+        self.assertEqual(sorted_list[2]["confidenceGrade"], "C")
+
+        stats = summarize_playstyle_grades({"157": sorted_list})
+        self.assertEqual(stats["total"], 3)
+        self.assertEqual(stats["low_confidence_count"], 1)
+        self.assertEqual(stats["grades"]["C"], 1)
 
 
 if __name__ == "__main__":
