@@ -134,7 +134,7 @@ class TestDongxiuSkinOptimizations(unittest.TestCase):
             cfg = DongxiuSkinConfig(skin_library=str(root / "skins"), game_dir=str(root), log_path=str(root / "run.log"))
             app = DongxiuSkinApp(config=cfg)
             items = collect_diagnostics(app, (True, True, "ok"))
-            self.assertEqual(len(items), 6)
+            self.assertEqual(len(items), 7)
             txt = format_diagnostics_text([i.as_tuple() for i in items])
             self.assertIn("管理员权限", txt)
 

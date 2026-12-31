@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from .system_health import evaluate_project_health
+
 
 @dataclass(frozen=True)
 class DiagnosticItem:
@@ -23,6 +25,7 @@ def collect_diagnostics(app: Any, ifeo_state: tuple[bool, bool, str]) -> list[Di
     ifeo_set, ifeo_current, _ = ifeo_state
     bin_ok = (app.config.bin_dir / "mod-tools.exe").exists() and (app.config.bin_dir / "ltk_compat.exe").exists()
     game_ok = (app.config.game_path / "Game" / "DATA").exists() or app.config.game_path.exists()
+    health = evaluate_project_health(app.config.app_dir if hasattr(app.config, "app_dir") else Path(__file__).resolve().parents[2])
     ifeo_level = "ok" if (ifeo_set and ifeo_current) else "warn"
     ifeo_desc = (
         "已开启（指向当前内置插件）"
@@ -55,6 +58,11 @@ def collect_diagnostics(app: Any, ifeo_state: tuple[bool, bool, str]) -> list[Di
             "本地皮肤库资料 (skins/)",
             "ok" if app.library.skins else "err",
             f"共 {len(app.library.skins):,} 款可用",
+        ),
+        DiagnosticItem(
+            "项目健康快照",
+            "ok" if health.status == "healthy" else ("warn" if health.status == "degraded" else "err"),
+            f"评分 {health.score}/100（{health.status}，告警 {len(health.issues)} 项）",
         ),
     ]
 

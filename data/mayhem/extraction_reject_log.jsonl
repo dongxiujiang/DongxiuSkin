@@ -439,3 +439,179 @@
 {"video_id": "BV1w9U8zbEL3", "style_title": "海斗16.24套路总结：夺萃重棍猴，AD塞拉斯，电刀AP熊，基克帝国开团坦克，法转物APEZ", "reject_code": "route_count_mismatch", "detail": "全片规划路线 2 套，实际通过门禁 1 套（固定装备少于3件单独隔离 0 套，其他门禁拒收 1 套）；[拒收] empty_core_items", "ts": 1798271057}
 {"video_id": "BV13EUyzUEFW", "style_title": "无尽暴击流路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅1件：无尽之刃），单独隔离", "ts": 1798271795}
 {"video_id": "BV13EUyzUEFW", "style_title": "海斗「涤魂圣手」全自动抽魂?!超高奶量?!队友你就放心冲吧!!", "reject_code": "route_count_mismatch", "detail": "全片规划路线 2 套，实际通过门禁 1 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 无尽暴击流路线: 固定装备少于3件（仅1件：无尽之刃），单独隔离", "ts": 1798271795}
+{"video_id": "BV1UTBADAU01", "style_title": "虚假符文测试", "reject_code": "invalid_required_augment", "detail": "必需符文未在 augments.json 中找到: 不存在的假海克斯", "ts": 1798705673}
+{"video_id": "BV1UTORD002", "style_title": "误入替换装测试", "reject_code": "swap_item_in_core", "detail": "剔除换装冲突件后核心装不足3件: 幻影之舞,育恩塔尔荒野箭", "ts": 1798705673}
+{"video_id": "BV1UTQ3BNEG00", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798705673}
+{"video_id": "BV1UTQ3BNEG01", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798705673}
+{"video_id": "BV1UTQ3BNEG02", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798705673}
+{"video_id": "BV1UTQ3BNEG03", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798705673}
+{"video_id": "BV1UTV50001", "style_title": "珠光AD暴击流", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798705674}
+{"video_id": "BV1UTV50001", "style_title": "海斗2分钟：伊泽瑞尔出装教学", "reject_code": "route_count_mismatch", "detail": "全片规划路线 3 套，实际通过门禁 2 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 珠光AD暴击流: 固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798705674}
+{"video_id": "BV1UTBADAU01", "style_title": "虚假符文测试", "reject_code": "invalid_required_augment", "detail": "必需符文未在 augments.json 中找到: 不存在的假海克斯", "ts": 1798705710}
+{"video_id": "BV1UTORD002", "style_title": "误入替换装测试", "reject_code": "swap_item_in_core", "detail": "剔除换装冲突件后核心装不足3件: 幻影之舞,育恩塔尔荒野箭", "ts": 1798705710}
+{"video_id": "BV1UTQ3BNEG00", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798705710}
+{"video_id": "BV1UTQ3BNEG01", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798705710}
+{"video_id": "BV1UTQ3BNEG02", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798705710}
+{"video_id": "BV1UTQ3BNEG03", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798705710}
+{"video_id": "BV1UTV50001", "style_title": "珠光AD暴击流", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798705710}
+{"video_id": "BV1UTV50001", "style_title": "海斗2分钟：伊泽瑞尔出装教学", "reject_code": "route_count_mismatch", "detail": "全片规划路线 3 套，实际通过门禁 2 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 珠光AD暴击流: 固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798705710}
+{"video_id": "BV1UTBADAU01", "style_title": "虚假符文测试", "reject_code": "invalid_required_augment", "detail": "必需符文未在 augments.json 中找到: 不存在的假海克斯", "ts": 1798705764}
+{"video_id": "BV1UTORD002", "style_title": "误入替换装测试", "reject_code": "swap_item_in_core", "detail": "剔除换装冲突件后核心装不足3件: 幻影之舞,育恩塔尔荒野箭", "ts": 1798705764}
+{"video_id": "BV1UTQ3BNEG00", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798705764}
+{"video_id": "BV1UTQ3BNEG01", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798705764}
+{"video_id": "BV1UTQ3BNEG02", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798705764}
+{"video_id": "BV1UTQ3BNEG03", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798705764}
+{"video_id": "BV1UTV50001", "style_title": "珠光AD暴击流", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798705764}
+{"video_id": "BV1UTV50001", "style_title": "海斗2分钟：伊泽瑞尔出装教学", "reject_code": "route_count_mismatch", "detail": "全片规划路线 3 套，实际通过门禁 2 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 珠光AD暴击流: 固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798705764}
+{"video_id": "BV1UTBADAU01", "style_title": "虚假符文测试", "reject_code": "invalid_required_augment", "detail": "必需符文未在 augments.json 中找到: 不存在的假海克斯", "ts": 1798706041}
+{"video_id": "BV1UTORD002", "style_title": "误入替换装测试", "reject_code": "swap_item_in_core", "detail": "换装冲突件被写入core_items: 幻影之舞,育恩塔尔荒野箭", "ts": 1798706041}
+{"video_id": "BV1UTQ3BNEG00", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798706041}
+{"video_id": "BV1UTQ3BNEG01", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798706041}
+{"video_id": "BV1UTQ3BNEG02", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798706041}
+{"video_id": "BV1UTQ3BNEG03", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798706041}
+{"video_id": "BV1UTV50001", "style_title": "珠光AD暴击流", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798706041}
+{"video_id": "BV1UTV50001", "style_title": "海斗2分钟：伊泽瑞尔出装教学", "reject_code": "route_count_mismatch", "detail": "全片规划路线 3 套，实际通过门禁 2 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 珠光AD暴击流: 固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798706041}
+{"video_id": "BV1UTBADAU01", "style_title": "虚假符文测试", "reject_code": "invalid_required_augment", "detail": "必需符文未在 augments.json 中找到: 不存在的假海克斯", "ts": 1798706079}
+{"video_id": "BV1UTORD002", "style_title": "误入替换装测试", "reject_code": "swap_item_in_core", "detail": "换装冲突件被写入core_items: 幻影之舞,育恩塔尔荒野箭", "ts": 1798706079}
+{"video_id": "BV1UTQ3BNEG00", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798706079}
+{"video_id": "BV1UTQ3BNEG01", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798706079}
+{"video_id": "BV1UTQ3BNEG02", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798706079}
+{"video_id": "BV1UTQ3BNEG03", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798706079}
+{"video_id": "BV1UTV50001", "style_title": "珠光AD暴击流", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798706079}
+{"video_id": "BV1UTV50001", "style_title": "海斗2分钟：伊泽瑞尔出装教学", "reject_code": "route_count_mismatch", "detail": "全片规划路线 3 套，实际通过门禁 2 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 珠光AD暴击流: 固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798706079}
+{"video_id": "BV1UTBADAU01", "style_title": "虚假符文测试", "reject_code": "invalid_required_augment", "detail": "必需符文未在 augments.json 中找到: 不存在的假海克斯", "ts": 1798706193}
+{"video_id": "BV1UTORD002", "style_title": "误入替换装测试", "reject_code": "swap_item_in_core", "detail": "换装冲突件被写入core_items: 幻影之舞,育恩塔尔荒野箭", "ts": 1798706193}
+{"video_id": "BV1UTQ3BNEG00", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798706193}
+{"video_id": "BV1UTQ3BNEG01", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798706193}
+{"video_id": "BV1UTQ3BNEG02", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798706193}
+{"video_id": "BV1UTQ3BNEG03", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798706193}
+{"video_id": "BV1UTV50001", "style_title": "珠光AD暴击流", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798706194}
+{"video_id": "BV1UTV50001", "style_title": "海斗2分钟：伊泽瑞尔出装教学", "reject_code": "route_count_mismatch", "detail": "全片规划路线 3 套，实际通过门禁 2 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 珠光AD暴击流: 固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798706194}
+{"video_id": "BV1UTBADAU01", "style_title": "虚假符文测试", "reject_code": "invalid_required_augment", "detail": "必需符文未在 augments.json 中找到: 不存在的假海克斯", "ts": 1798712977}
+{"video_id": "BV1UTORD002", "style_title": "误入替换装测试", "reject_code": "swap_item_in_core", "detail": "换装冲突件被写入core_items: 幻影之舞,育恩塔尔荒野箭", "ts": 1798712977}
+{"video_id": "BV1UTQ3BNEG00", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798712977}
+{"video_id": "BV1UTQ3BNEG01", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798712977}
+{"video_id": "BV1UTQ3BNEG02", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798712977}
+{"video_id": "BV1UTQ3BNEG03", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798712977}
+{"video_id": "BV1UTV50001", "style_title": "珠光AD暴击流", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798712977}
+{"video_id": "BV1UTV50001", "style_title": "海斗2分钟：伊泽瑞尔出装教学", "reject_code": "route_count_mismatch", "detail": "全片规划路线 3 套，实际通过门禁 2 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 珠光AD暴击流: 固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798712977}
+{"video_id": "BV1UTBADAU01", "style_title": "虚假符文测试", "reject_code": "invalid_required_augment", "detail": "必需符文未在 augments.json 中找到: 不存在的假海克斯", "ts": 1798713082}
+{"video_id": "BV1UTORD002", "style_title": "误入替换装测试", "reject_code": "swap_item_in_core", "detail": "换装冲突件被写入core_items: 幻影之舞,育恩塔尔荒野箭", "ts": 1798713082}
+{"video_id": "BV1UTQ3BNEG00", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713082}
+{"video_id": "BV1UTQ3BNEG01", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713082}
+{"video_id": "BV1UTQ3BNEG02", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713082}
+{"video_id": "BV1UTQ3BNEG03", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713082}
+{"video_id": "BV1UTV50001", "style_title": "珠光AD暴击流", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798713082}
+{"video_id": "BV1UTV50001", "style_title": "海斗2分钟：伊泽瑞尔出装教学", "reject_code": "route_count_mismatch", "detail": "全片规划路线 3 套，实际通过门禁 2 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 珠光AD暴击流: 固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798713082}
+{"video_id": "BV1UTBADAU01", "style_title": "虚假符文测试", "reject_code": "invalid_required_augment", "detail": "必需符文未在 augments.json 中找到: 不存在的假海克斯", "ts": 1798713258}
+{"video_id": "BV1UTORD002", "style_title": "误入替换装测试", "reject_code": "swap_item_in_core", "detail": "换装冲突件被写入core_items: 幻影之舞,育恩塔尔荒野箭", "ts": 1798713258}
+{"video_id": "BV1UTQ3BNEG00", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713258}
+{"video_id": "BV1UTQ3BNEG01", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713258}
+{"video_id": "BV1UTQ3BNEG02", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713258}
+{"video_id": "BV1UTQ3BNEG03", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713258}
+{"video_id": "BV1UTV50001", "style_title": "珠光AD暴击流", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798713258}
+{"video_id": "BV1UTV50001", "style_title": "海斗2分钟：伊泽瑞尔出装教学", "reject_code": "route_count_mismatch", "detail": "全片规划路线 3 套，实际通过门禁 2 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 珠光AD暴击流: 固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798713258}
+{"video_id": "BV1UTBADAU01", "style_title": "虚假符文测试", "reject_code": "invalid_required_augment", "detail": "必需符文未在 augments.json 中找到: 不存在的假海克斯", "ts": 1798713295}
+{"video_id": "BV1UTORD002", "style_title": "误入替换装测试", "reject_code": "swap_item_in_core", "detail": "换装冲突件被写入core_items: 幻影之舞,育恩塔尔荒野箭", "ts": 1798713295}
+{"video_id": "BV1UTQ3BNEG00", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713295}
+{"video_id": "BV1UTQ3BNEG01", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713295}
+{"video_id": "BV1UTQ3BNEG02", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713295}
+{"video_id": "BV1UTQ3BNEG03", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713295}
+{"video_id": "BV1UTV50001", "style_title": "珠光AD暴击流", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798713295}
+{"video_id": "BV1UTV50001", "style_title": "海斗2分钟：伊泽瑞尔出装教学", "reject_code": "route_count_mismatch", "detail": "全片规划路线 3 套，实际通过门禁 2 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 珠光AD暴击流: 固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798713295}
+{"video_id": "BV1UTBADAU01", "style_title": "虚假符文测试", "reject_code": "invalid_required_augment", "detail": "必需符文未在 augments.json 中找到: 不存在的假海克斯", "ts": 1798713392}
+{"video_id": "BV1UTORD002", "style_title": "误入替换装测试", "reject_code": "swap_item_in_core", "detail": "换装冲突件被写入core_items: 幻影之舞,育恩塔尔荒野箭", "ts": 1798713392}
+{"video_id": "BV1UTQ3BNEG00", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713392}
+{"video_id": "BV1UTQ3BNEG01", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713392}
+{"video_id": "BV1UTQ3BNEG02", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713392}
+{"video_id": "BV1UTQ3BNEG03", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713392}
+{"video_id": "BV1UTV50001", "style_title": "珠光AD暴击流", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798713392}
+{"video_id": "BV1UTV50001", "style_title": "海斗2分钟：伊泽瑞尔出装教学", "reject_code": "route_count_mismatch", "detail": "全片规划路线 3 套，实际通过门禁 2 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 珠光AD暴击流: 固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798713392}
+{"video_id": "BV1UTBADAU01", "style_title": "虚假符文测试", "reject_code": "invalid_required_augment", "detail": "必需符文未在 augments.json 中找到: 不存在的假海克斯", "ts": 1798713506}
+{"video_id": "BV1UTORD002", "style_title": "误入替换装测试", "reject_code": "swap_item_in_core", "detail": "换装冲突件被写入core_items: 幻影之舞,育恩塔尔荒野箭", "ts": 1798713506}
+{"video_id": "BV1UTQ3BNEG00", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713506}
+{"video_id": "BV1UTQ3BNEG01", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713506}
+{"video_id": "BV1UTQ3BNEG02", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713506}
+{"video_id": "BV1UTQ3BNEG03", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713506}
+{"video_id": "BV1UTV50001", "style_title": "珠光AD暴击流", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798713506}
+{"video_id": "BV1UTV50001", "style_title": "海斗2分钟：伊泽瑞尔出装教学", "reject_code": "route_count_mismatch", "detail": "全片规划路线 3 套，实际通过门禁 2 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 珠光AD暴击流: 固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798713506}
+{"video_id": "BV1UTBADAU01", "style_title": "虚假符文测试", "reject_code": "invalid_required_augment", "detail": "必需符文未在 augments.json 中找到: 不存在的假海克斯", "ts": 1798713995}
+{"video_id": "BV1UTORD002", "style_title": "误入替换装测试", "reject_code": "swap_item_in_core", "detail": "换装冲突件被写入core_items: 幻影之舞,育恩塔尔荒野箭", "ts": 1798713996}
+{"video_id": "BV1UTQ3BNEG00", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713996}
+{"video_id": "BV1UTQ3BNEG01", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713996}
+{"video_id": "BV1UTQ3BNEG02", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713996}
+{"video_id": "BV1UTQ3BNEG03", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798713996}
+{"video_id": "BV1UTV50001", "style_title": "珠光AD暴击流", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798713996}
+{"video_id": "BV1UTV50001", "style_title": "海斗2分钟：伊泽瑞尔出装教学", "reject_code": "route_count_mismatch", "detail": "全片规划路线 3 套，实际通过门禁 2 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 珠光AD暴击流: 固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798713996}
+{"video_id": "BV1UTBADAU01", "style_title": "虚假符文测试", "reject_code": "invalid_required_augment", "detail": "必需符文未在 augments.json 中找到: 不存在的假海克斯", "ts": 1798714268}
+{"video_id": "BV1UTORD002", "style_title": "误入替换装测试", "reject_code": "swap_item_in_core", "detail": "换装冲突件被写入core_items: 幻影之舞,育恩塔尔荒野箭", "ts": 1798714268}
+{"video_id": "BV1UTQ3BNEG00", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798714269}
+{"video_id": "BV1UTQ3BNEG01", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798714269}
+{"video_id": "BV1UTQ3BNEG02", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798714269}
+{"video_id": "BV1UTQ3BNEG03", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798714269}
+{"video_id": "BV1UTV50001", "style_title": "珠光AD暴击流", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798714269}
+{"video_id": "BV1UTV50001", "style_title": "海斗2分钟：伊泽瑞尔出装教学", "reject_code": "route_count_mismatch", "detail": "全片规划路线 3 套，实际通过门禁 2 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 珠光AD暴击流: 固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798714269}
+{"video_id": "BV1UTBADAU01", "style_title": "虚假符文测试", "reject_code": "invalid_required_augment", "detail": "必需符文未在 augments.json 中找到: 不存在的假海克斯", "ts": 1798715188}
+{"video_id": "BV1UTORD002", "style_title": "误入替换装测试", "reject_code": "swap_item_in_core", "detail": "换装冲突件被写入core_items: 幻影之舞,育恩塔尔荒野箭", "ts": 1798715188}
+{"video_id": "BV1UTQ3BNEG00", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798715188}
+{"video_id": "BV1UTQ3BNEG01", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798715188}
+{"video_id": "BV1UTQ3BNEG02", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798715188}
+{"video_id": "BV1UTQ3BNEG03", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798715188}
+{"video_id": "BV1UTV50001", "style_title": "珠光AD暴击流", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798715188}
+{"video_id": "BV1UTV50001", "style_title": "海斗2分钟：伊泽瑞尔出装教学", "reject_code": "route_count_mismatch", "detail": "全片规划路线 3 套，实际通过门禁 2 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 珠光AD暴击流: 固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798715188}
+{"video_id": "BV1UTBADAU01", "style_title": "虚假符文测试", "reject_code": "invalid_required_augment", "detail": "必需符文未在 augments.json 中找到: 不存在的假海克斯", "ts": 1798715717}
+{"video_id": "BV1UTORD002", "style_title": "误入替换装测试", "reject_code": "swap_item_in_core", "detail": "换装冲突件被写入core_items: 幻影之舞,育恩塔尔荒野箭", "ts": 1798715717}
+{"video_id": "BV1UTQ3BNEG00", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798715717}
+{"video_id": "BV1UTQ3BNEG01", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798715717}
+{"video_id": "BV1UTQ3BNEG02", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798715717}
+{"video_id": "BV1UTQ3BNEG03", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798715717}
+{"video_id": "BV1UTV50001", "style_title": "珠光AD暴击流", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798715718}
+{"video_id": "BV1UTV50001", "style_title": "海斗2分钟：伊泽瑞尔出装教学", "reject_code": "route_count_mismatch", "detail": "全片规划路线 3 套，实际通过门禁 2 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 珠光AD暴击流: 固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798715718}
+{"video_id": "BV1UTBADAU01", "style_title": "虚假符文测试", "reject_code": "invalid_required_augment", "detail": "必需符文未在 augments.json 中找到: 不存在的假海克斯", "ts": 1798716096}
+{"video_id": "BV1UTORD002", "style_title": "误入替换装测试", "reject_code": "swap_item_in_core", "detail": "换装冲突件被写入core_items: 幻影之舞,育恩塔尔荒野箭", "ts": 1798716096}
+{"video_id": "BV1UTQ3BNEG00", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798716096}
+{"video_id": "BV1UTQ3BNEG01", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798716096}
+{"video_id": "BV1UTQ3BNEG02", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798716096}
+{"video_id": "BV1UTQ3BNEG03", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798716096}
+{"video_id": "BV1UTV50001", "style_title": "珠光AD暴击流", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798716096}
+{"video_id": "BV1UTV50001", "style_title": "海斗2分钟：伊泽瑞尔出装教学", "reject_code": "route_count_mismatch", "detail": "全片规划路线 3 套，实际通过门禁 2 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 珠光AD暴击流: 固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798716096}
+{"video_id": "BV1UTBADAU01", "style_title": "虚假符文测试", "reject_code": "invalid_required_augment", "detail": "必需符文未在 augments.json 中找到: 不存在的假海克斯", "ts": 1798716142}
+{"video_id": "BV1UTORD002", "style_title": "误入替换装测试", "reject_code": "swap_item_in_core", "detail": "换装冲突件被写入core_items: 幻影之舞,育恩塔尔荒野箭", "ts": 1798716142}
+{"video_id": "BV1UTQ3BNEG00", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798716142}
+{"video_id": "BV1UTQ3BNEG01", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798716142}
+{"video_id": "BV1UTQ3BNEG02", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798716142}
+{"video_id": "BV1UTQ3BNEG03", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798716142}
+{"video_id": "BV1UTV50001", "style_title": "珠光AD暴击流", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798716142}
+{"video_id": "BV1UTV50001", "style_title": "海斗2分钟：伊泽瑞尔出装教学", "reject_code": "route_count_mismatch", "detail": "全片规划路线 3 套，实际通过门禁 2 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 珠光AD暴击流: 固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798716142}
+{"video_id": "BV1UTBADAU01", "style_title": "虚假符文测试", "reject_code": "invalid_required_augment", "detail": "必需符文未在 augments.json 中找到: 不存在的假海克斯", "ts": 1798716429}
+{"video_id": "BV1UTORD002", "style_title": "误入替换装测试", "reject_code": "swap_item_in_core", "detail": "换装冲突件被写入core_items: 幻影之舞,育恩塔尔荒野箭", "ts": 1798716429}
+{"video_id": "BV1UTQ3BNEG00", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798716429}
+{"video_id": "BV1UTQ3BNEG01", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798716429}
+{"video_id": "BV1UTQ3BNEG02", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798716429}
+{"video_id": "BV1UTQ3BNEG03", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798716429}
+{"video_id": "BV1UTV50001", "style_title": "珠光AD暴击流", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798716430}
+{"video_id": "BV1UTV50001", "style_title": "海斗2分钟：伊泽瑞尔出装教学", "reject_code": "route_count_mismatch", "detail": "全片规划路线 3 套，实际通过门禁 2 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 珠光AD暴击流: 固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798716430}
+{"video_id": "BV1UTBADAU01", "style_title": "虚假符文测试", "reject_code": "invalid_required_augment", "detail": "必需符文未在 augments.json 中找到: 不存在的假海克斯", "ts": 1798716586}
+{"video_id": "BV1UTORD002", "style_title": "误入替换装测试", "reject_code": "swap_item_in_core", "detail": "换装冲突件被写入core_items: 幻影之舞,育恩塔尔荒野箭", "ts": 1798716586}
+{"video_id": "BV1UTQ3BNEG00", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798716586}
+{"video_id": "BV1UTQ3BNEG01", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798716586}
+{"video_id": "BV1UTQ3BNEG02", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798716586}
+{"video_id": "BV1UTQ3BNEG03", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798716586}
+{"video_id": "BV1UTV50001", "style_title": "珠光AD暴击流", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798716587}
+{"video_id": "BV1UTV50001", "style_title": "海斗2分钟：伊泽瑞尔出装教学", "reject_code": "route_count_mismatch", "detail": "全片规划路线 3 套，实际通过门禁 2 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 珠光AD暴击流: 固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798716587}
+{"video_id": "BV1UTBADAU01", "style_title": "虚假符文测试", "reject_code": "invalid_required_augment", "detail": "必需符文未在 augments.json 中找到: 不存在的假海克斯", "ts": 1798716844}
+{"video_id": "BV1UTORD002", "style_title": "误入替换装测试", "reject_code": "swap_item_in_core", "detail": "换装冲突件被写入core_items: 幻影之舞,育恩塔尔荒野箭", "ts": 1798716844}
+{"video_id": "BV1UTQ3BNEG00", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798716844}
+{"video_id": "BV1UTQ3BNEG01", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798716844}
+{"video_id": "BV1UTQ3BNEG02", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798716844}
+{"video_id": "BV1UTQ3BNEG03", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798716844}
+{"video_id": "BV1UTV50001", "style_title": "珠光AD暴击流", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798716844}
+{"video_id": "BV1UTV50001", "style_title": "海斗2分钟：伊泽瑞尔出装教学", "reject_code": "route_count_mismatch", "detail": "全片规划路线 3 套，实际通过门禁 2 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 珠光AD暴击流: 固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798716844}
+{"video_id": "BV1UTBADAU01", "style_title": "虚假符文测试", "reject_code": "invalid_required_augment", "detail": "必需符文未在 augments.json 中找到: 不存在的假海克斯", "ts": 1798717079}
+{"video_id": "BV1UTORD002", "style_title": "误入替换装测试", "reject_code": "swap_item_in_core", "detail": "换装冲突件被写入core_items: 幻影之舞,育恩塔尔荒野箭", "ts": 1798717079}
+{"video_id": "BV1UTQ3BNEG00", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798717079}
+{"video_id": "BV1UTQ3BNEG01", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798717079}
+{"video_id": "BV1UTQ3BNEG02", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798717079}
+{"video_id": "BV1UTQ3BNEG03", "style_title": "破败无尽路线", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：破败王者之刃 → 无尽之刃），单独隔离", "ts": 1798717079}
+{"video_id": "BV1UTV50001", "style_title": "珠光AD暴击流", "reject_code": "short_core_items", "detail": "固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798717080}
+{"video_id": "BV1UTV50001", "style_title": "海斗2分钟：伊泽瑞尔出装教学", "reject_code": "route_count_mismatch", "detail": "全片规划路线 3 套，实际通过门禁 2 套（固定装备少于3件单独隔离 1 套，其他门禁拒收 0 套）；[隔离] 珠光AD暴击流: 固定装备少于3件（仅2件：夺萃之镰 → 无尽之刃），单独隔离", "ts": 1798717080}

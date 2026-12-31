@@ -61,9 +61,15 @@ def dongxiuskin_main() -> int:
     cfg = DongxiuSkinConfig.load(args.config or None)
 
     if args.cli:
+        from dongxiuskin.core.system_health import evaluate_project_health
+
         app = DongxiuSkinApp(cfg)
         app.dongxiuskin_start(start_bridge=False)
-        print(f"DongxiuSkin v{app.state.version} | 皮肤库: {app.state.skin_count} 款 | LCU: {app.state.lcu_connected}")
+        health = evaluate_project_health(ROOT)
+        print(
+            f"DongxiuSkin v{app.state.version} | 皮肤库: {app.state.skin_count} 款 | "
+            f"LCU: {app.state.lcu_connected} | 健康: {health.score}/100 ({health.status})"
+        )
         app.dongxiuskin_stop()
         return 0
 
