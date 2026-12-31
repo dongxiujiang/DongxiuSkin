@@ -18,6 +18,9 @@ from .config import DONGXIUSKIN_APP_DIR
 from .fsutil import atomic_write_json, backup_corrupt_file
 from .skinpack import DongxiuSkinPack
 
+# 大体积皮肤提醒阈值（默认 50 MB，载入耗时明显较长）
+LARGE_SKIN_THRESHOLD_BYTES = 50 * 1024 * 1024
+
 
 class DongxiuSkinLibrary:
     def __init__(self, root: str | Path, index_path: str | Path | None = None) -> None:
@@ -116,6 +119,67 @@ class DongxiuSkinLibrary:
             loaded.append(rec)
         self.skins = loaded
         return self.skins
+
+    def audit_availability(self, large_threshold_bytes: int = LARGE_SKIN_THRESHOLD_BYTES) -> dict:
+        """启动期快速检查本地皮肤包可用性（仅 stat 零解压），并识别需要长时间载入的大体积皮肤。"""
+        threshold = max(1, int(large_threshold_bytes))
+        available_ids: list[int] = []
+        large_ids: list[int] = []
+        large_skins: list[dict] = []
+        unavailable_count = 0
+
+        for rec in self.skins:
+            sid = int(rec.get("skin_id") or 0)
+            p_str = str(rec.get("path") or "").strip()
+            size = 0
+            reason = ""
+            if not p_str or not os.path.isfile(p_str):
+                reason = "file_missing"
+            else:
+                try:
+                    size = int(os.path.getsize(p_str))
+                except OSError:
+                    size = 0
+                    reason = "stat_failed"
+                else:
+                    if size <= 0:
+                        reason = "empty_file"
+
+            is_ok = reason == ""
+            is_large = is_ok and size >= threshold
+            rec["available"] = is_ok
+            rec["size_bytes"] = size
+            rec["large_skin"] = is_large
+            rec["unavailable_reason"] = reason
+
+            if is_ok:
+                if sid > 0:
+                    available_ids.append(sid)
+                if is_large:
+                    if sid > 0:
+                        large_ids.append(sid)
+                    large_skins.append({
+                        "skin_id": sid,
+                        "name": str(rec.get("name") or f"皮肤#{sid}"),
+                        "size_mb": round(size / (1024 * 1024), 1),
+                    })
+            else:
+                unavailable_count += 1
+
+        large_skins.sort(key=lambda x: x["size_mb"], reverse=True)
+        return {
+            "total": len(self.skins),
+            "available_count": len(available_ids),
+            "available_skin_ids": available_ids,
+            "unavailable_count": unavailable_count,
+            "large_skin_count": len(large_skins),
+            "large_skin_ids": large_ids,
+            "large_skins": large_skins,
+        }
+
+    def usable_skins(self) -> list[dict]:
+        """仅返回通过本地可用性检查的皮肤列表。"""
+        return [s for s in self.skins if s.get("available", False)]
 
     @staticmethod
     def normalize_champion(name: str) -> str:

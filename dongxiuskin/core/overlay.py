@@ -153,7 +153,14 @@ class DongxiuSkinOverlay:
             shutil.rmtree(target)
         target.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(pack.path) as zf:
-            zf.extractall(target)
+            target_root = target.resolve()
+            for info in zf.infolist():
+                dst = (target / info.filename).resolve()
+                try:
+                    dst.relative_to(target_root)
+                except ValueError:
+                    continue
+                zf.extract(info, target)
         meta = {
             "Name": pack.meta.name,
             "Author": pack.meta.author,
@@ -503,6 +510,10 @@ class DongxiuSkinOverlay:
         """
         if not self.overlay_dir.exists():
             return DongxiuSkinOverlayResult(False, "inject", "overlay 未构建")
+        if not any(self.overlay_dir.rglob("*.wad.client")):
+            return DongxiuSkinOverlayResult(False, "inject", "overlay 目录为空（缺少 .wad.client），已阻止空注入")
+        # 关键防冲突：启动新注入器前先停掉旧注入器并释放日志文件句柄，防止双注入器抢 hook 导致进不去游戏
+        self.dongxiuskin_stop_injector()
         if elevate is None:
             elevate = self.elevate
         # 已提权时再传 --elevate 会触发二次 UAC 与双进程，这里省掉
@@ -542,6 +553,12 @@ class DongxiuSkinOverlay:
                 stderr=subprocess.STDOUT,
             )
         except OSError as exc:
+            if self._inject_log is not None:
+                try:
+                    self._inject_log.close()
+                except OSError:
+                    pass
+                self._inject_log = None
             return DongxiuSkinOverlayResult(False, "inject", f"注入器启动失败: {exc}")
 
         # helper 进程已启动是启动事实，不代表 hook 生效
@@ -630,6 +647,7 @@ class DongxiuSkinOverlay:
             return ""
 
     def dongxiuskin_stop_injector(self) -> None:
+        self.dongxiuskin_cancel_prewarm()
         if self._injector and self._injector.poll() is None:
             self._injector.terminate()
             try:

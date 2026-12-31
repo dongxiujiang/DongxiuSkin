@@ -152,6 +152,13 @@ class DongxiuSkinNativeWindow(QMainWindow):
         self._poll_timer.start()
 
         self._append_log("ok", f"dongxiuskin 已就绪 · 已加载 {len(self.app.library.skins):,} 款皮肤")
+        if getattr(self.app.state, "unavailable_skin_count", 0) > 0:
+            self._append_log(
+                "warn",
+                f"可用性检查：可用 {self.app.state.available_skin_count:,} 款 · 已屏蔽不可用 {self.app.state.unavailable_skin_count:,} 款（仅可用皮肤显示在游戏客户端）",
+            )
+        if getattr(self.app.state, "large_skin_warning", ""):
+            self._append_log("warn", self.app.state.large_skin_warning)
         self._refresh_dashboard()
         self._run_diagnostics()
         self._clean_scanned = False

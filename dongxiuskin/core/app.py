@@ -33,6 +33,11 @@ class DongxiuSkinAppState:
     plugin_ready: bool = False
     lcu_verified: bool = False
     skin_count: int = 0
+    available_skin_count: int = 0
+    unavailable_skin_count: int = 0
+    available_skin_ids: list[int] = field(default_factory=list)
+    large_skin_ids: list[int] = field(default_factory=list)
+    large_skin_warning: str = ""
     skin_map: list[dict] = field(default_factory=list)
     selected_skin_id: int = 0
 
@@ -101,6 +106,10 @@ class DongxiuSkinApp:
             "plugin_ready": self.state.plugin_ready,
             "lcu_verified": self.state.lcu_verified,
             "phase": phase,
+            "available_skin_count": self.state.available_skin_count,
+            "available_skin_ids": list(self.state.available_skin_ids),
+            "large_skin_ids": list(self.state.large_skin_ids),
+            "large_skin_warning": self.state.large_skin_warning,
         }
 
     def _dongxiuskin_on_bridge_event(self, kind: str, payload) -> None:
@@ -161,6 +170,18 @@ class DongxiuSkinApp:
         if skin_id == self._skin_pick_done and self.overlay._injector and self.overlay._injector.poll() is None:
             return
         skin = items[0]
+        if skin.get("available") is False:
+            reason = str(skin.get("unavailable_reason") or "file_missing")
+            self.state.overlay_status = "failed"
+            self.state.overlay_message = f"该皮肤当前不可用（{reason}），已拦截载入"
+            self.logger.error(f"skin-picked unavailable: {skin_id} ({reason})", code=60)
+            self.dongxiuskin_notify()
+            return
+        large_hint = ""
+        if skin.get("large_skin"):
+            mb = round(int(skin.get("size_bytes") or skin.get("size") or 0) / (1024 * 1024), 1)
+            large_hint = f"（提示：大体积皮肤 {mb} MB，载入时间可能较长）"
+            self.logger.info(f"large skin selected: {skin_id} {skin.get('name', '')} {mb}MB")
         self.logger.info(f"skin-picked from client: {skin_id} {skin.get('name', '')}")
         try:
             pack_path = dongxiuskin_ensure_skin_pack(skin, self.library.root, self.logger)
@@ -186,8 +207,8 @@ class DongxiuSkinApp:
                     return
             inj = self.overlay.dongxiuskin_inject(use_ltk=False, wait_timeout=1.0)
             self.state.overlay_status = "ok" if inj.ok else "failed"
-            self.state.overlay_message = inj.message
-            self._skin_pick_done = skin_id
+            self.state.overlay_message = inj.message + large_hint
+            self._skin_pick_done = skin_id if inj.ok else 0
             self.logger.emit("skin_picked_applied", skin_id=skin_id, ok=int(inj.ok), pid=inj.process_pid)
             self.dongxiuskin_notify()
         except Exception as exc:  # noqa: BLE001
@@ -196,12 +217,39 @@ class DongxiuSkinApp:
             self.logger.error(f"skin-picked apply failed: {exc}", code=70)
             self.dongxiuskin_notify()
 
+    def dongxiuskin_audit_skins(self) -> dict:
+        """检查本地皮肤包可用性并识别大体积皮肤，仅把可用皮肤同步给游戏客户端。"""
+        rep = self.library.audit_availability()
+        st = self.state
+        st.available_skin_count = int(rep["available_count"])
+        st.unavailable_skin_count = int(rep["unavailable_count"])
+        st.available_skin_ids = list(rep["available_skin_ids"])
+        st.large_skin_ids = list(rep["large_skin_ids"])
+        large_list = rep.get("large_skins") or []
+        if large_list:
+            top = large_list[0]
+            st.large_skin_warning = (
+                f"检测到 {len(large_list)} 款大体积皮肤（最大：{top['name']} {top['size_mb']} MB），载入时间可能较长"
+            )
+            self.logger.info(st.large_skin_warning)
+        else:
+            st.large_skin_warning = ""
+        self.logger.emit(
+            "skin_availability_audited",
+            total=rep["total"],
+            available=rep["available_count"],
+            unavailable=rep["unavailable_count"],
+            large=rep["large_skin_count"],
+        )
+        return rep
+
     def dongxiuskin_start(self, load_index: bool = True, start_bridge: bool = True) -> None:
         self.logger.emit("app_start", version=self.state.version)
         loaded = self.library.load_index() if (load_index and self.library.index_path.exists()) else []
         if not loaded:
             self.library.scan()
             self.library.save_index()
+        self.dongxiuskin_audit_skins()
         self.lcu = DongxiuSkinLcuClient.dongxiuskin_from_running_client(
             pem_path=self.config.pem_path, game_dir=self.config.game_path
         )
