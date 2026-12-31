@@ -664,8 +664,9 @@ class MayhemAuthManagerDialog(QDialog):
         btn_import.clicked.connect(self._import_cookie_file)
 
         btn_row.addWidget(btn_bili, 1)
-        btn_row.addWidget(btn_dy, 1)
-        btn_row.addWidget(btn_dy_unlock)
+        # 已按指令移除抖音提取，授权弹窗仅保留 B站登录入口
+        btn_dy.hide()
+        btn_dy_unlock.hide()
         btn_row.addWidget(btn_check)
         btn_row.addWidget(btn_import)
         root.addLayout(btn_row)
@@ -760,14 +761,7 @@ class MayhemAuthManagerDialog(QDialog):
         self._refresh_status(verify_online=True)
 
     def _unlock_douyin_slider_once(self) -> None:
-        from ..core.mayhem_douyin_helper import unlock_douyin_verify_interactive
-
-        self.lbl_status.setText("⏳ 正在打开抖音安全滑块解锁窗口（复用已有扫码登录态，滑动通过后自动保存并关闭）…")
-        threading.Thread(
-            target=lambda: (unlock_douyin_verify_interactive(self.data_dir), self._sig_online_checked.emit(verify_auth_online(self.data_dir))),
-            daemon=True,
-            name="DySliderUnlock",
-        ).start()
+        self.lbl_status.setText("已移除抖音提取，仅支持 B站登录与提取。")
 
     def _import_cookie_file(self) -> None:
         path, _ = QFileDialog.getOpenFileName(self, "选择 Netscape cookies.txt 文件", "", "Cookie 文件 (*.txt);;所有文件 (*.*)")

@@ -559,17 +559,17 @@ class TestMayhemV2GoldenBenchmark(unittest.TestCase):
         self.assertIn(s_zj["source_url"], kept_5_urls)
         self.assertIn(s_jy["source_url"], kept_5_urls)
 
-        # 6) 抖音 media_url_hint 直链优先下载回归（不落入 yt-dlp）
+        # 6) 已按指令移除抖音提取，仅支持 B站视频提取（确保不会再调用抖音下载通道）
         with tempfile.TemporaryDirectory() as td, patch(
             "dongxiuskin.core.mayhem_douyin_helper.download_douyin_media", return_value=True
         ) as mock_dl:
-            _m, _sub, ap = self.extractor._download_audio_or_subtitle(
-                "https://www.douyin.com/video/7696894177419031530",
-                Path(td),
-                media_url_hint="https://example.com/fake_play.mp4",
-            )
-            mock_dl.assert_called_once()
-            self.assertIsNotNone(ap)
+            with self.assertRaisesRegex(RuntimeError, "已移除抖音提取"):
+                self.extractor._download_audio_or_subtitle(
+                    "https://www.douyin.com/video/7696894177419031530",
+                    Path(td),
+                    media_url_hint="https://example.com/fake_play.mp4",
+                )
+            mock_dl.assert_not_called()
 
         # 7 & 8) 海克斯精确匹配（“虹吸”绝不误命中“灵魂虹吸”）+ 覆盖率分别报告仅必需与含可选
         siphon_id = next((aid for aid, info in self.store.augments.items() if str(info.get("name") or "").strip() == "虹吸"), "")

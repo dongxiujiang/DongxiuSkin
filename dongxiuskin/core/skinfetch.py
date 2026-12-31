@@ -221,10 +221,13 @@ class DongxiuSkinBulkSync:
                     if zip_path.exists() and zip_path.stat().st_size > 10_000_000:
                         downloaded = True
                         break
-                except Exception:
+                except Exception as exc:
+                    self.last_error = f"zip_download:{exc}"
                     continue
 
             if not downloaded:
+                if not getattr(self, "last_error", ""):
+                    self.last_error = "zip_download_failed"
                 return False
 
             self._emit(76, "下载完成，正在逐个比对 CRC32（相同的自动跳过）...")
@@ -244,6 +247,10 @@ class DongxiuSkinBulkSync:
                     if not (rel.startswith("skins/") or rel.startswith("classic/")):
                         continue
                     dst = self.skins_root / rel
+                    try:
+                        dst.resolve().relative_to(self.skins_root.resolve())
+                    except ValueError:
+                        continue
                     existed = dst.exists()
                     need_write = True
                     if existed:
@@ -279,7 +286,8 @@ class DongxiuSkinBulkSync:
                             f"正在比对更新：{processed:,}/{total_m:,}（新增 {self.stats['added']} · 更新 {self.stats['updated']} · 跳过 {self.stats['skipped']}）",
                         )
             return True
-        except Exception:
+        except Exception as exc:
+            self.last_error = f"zip_extract:{exc}"
             return False
         finally:
             shutil.rmtree(tmp_dir, ignore_errors=True)

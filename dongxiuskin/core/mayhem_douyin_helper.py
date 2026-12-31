@@ -612,13 +612,18 @@ def _run_webengine_batch_probe(
     for user_url in user_urls:
         sec_uid = _extract_sec_uid_from_url(user_url)
         box: list[Any] = [None]
-        scroll_state = {"done_scrolls": 0, "last_cnt": 0, "stale": 0, "verify_notified": False, "api_fired": False}
+        scroll_state = {"done_scrolls": 0, "last_cnt": 0, "stale": 0, "verify_notified": False, "api_fired": False, "timed_out": False, "url_verify_blocked": False}
         loop = QEventLoop()
         poll_timer = QTimer()
         poll_timer.setInterval(850)
         deadline_timer = QTimer()
         deadline_timer.setSingleShot(True)
-        deadline_timer.timeout.connect(lambda pt=poll_timer, lp=loop: (pt.stop(), lp.quit() if lp.isRunning() else None))
+        def _on_deadline(pt=poll_timer, lp=loop, st=scroll_state) -> None:
+            st["timed_out"] = True
+            pt.stop()
+            if lp.isRunning():
+                lp.quit()
+        deadline_timer.timeout.connect(_on_deadline)
 
         def _check_dom(b=box, pt=poll_timer, lp=loop, st=scroll_state, dt=deadline_timer, suid=sec_uid) -> None:
             nonlocal any_verify_blocked, latest_ls
@@ -664,6 +669,7 @@ def _run_webengine_batch_probe(
                     latest_ls.update({str(k): str(v) for k, v in parsed["ls"].items() if k and v is not None})
                 if parsed.get("is_verify"):
                     any_verify_blocked = True
+                    st["url_verify_blocked"] = True
                     if interactive_verify and not st["verify_notified"]:
                         st["verify_notified"] = True
                         _set_visible_for_user(True)
@@ -722,6 +728,7 @@ def _run_webengine_batch_probe(
             pass
 
         out: list[dict[str, Any]] = []
+        parse_error = ""
         if box[0]:
             try:
                 for item in box[0][:limit]:
@@ -745,10 +752,23 @@ def _run_webengine_batch_probe(
                             "view_count": _parse_cn_count(raw_txt),
                             "duration": 0,
                         })
-            except Exception:
-                pass
+            except Exception as exc:
+                parse_error = str(exc)
+        if out:
+            reason = "ok"
+        elif parse_error:
+            reason = "parse_error"
+        elif scroll_state["url_verify_blocked"]:
+            reason = "verify_required"
+        elif scroll_state["timed_out"]:
+            reason = "timeout"
+        else:
+            reason = "empty_page"
         results[user_url] = out
-        print("DX_DY_ITEM:" + json.dumps({"url": user_url, "videos": out}, ensure_ascii=False), flush=True)
+        payload: dict[str, Any] = {"url": user_url, "videos": out, "reason": reason}
+        if parse_error:
+            payload["detail"] = parse_error
+        print("DX_DY_ITEM:" + json.dumps(payload, ensure_ascii=False), flush=True)
 
     try:
         if captured_cookies:

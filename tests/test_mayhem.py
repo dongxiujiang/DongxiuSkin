@@ -253,8 +253,13 @@ class TestMayhemEngine(unittest.TestCase):
 
         valid_aug_names = {str(v.get("name") or "") for v in self.store.augments.values()}
         total_builds = 0
+        from dongxiuskin.core.mayhem_build_audit import VALID_ROLE_KEYS
+
         for cid, builds in trending.items():
-            self.assertIn(cid, self.store.champions, f"无效英雄 ID: {cid}")
+            if str(cid).startswith("role:"):
+                self.assertIn(cid, VALID_ROLE_KEYS, f"无效通用定位键: {cid}")
+            else:
+                self.assertIn(cid, self.store.champions, f"无效英雄 ID: {cid}")
             for b in builds:
                 total_builds += 1
                 bid = str(b.get("id") or "")
@@ -277,13 +282,13 @@ class TestMayhemEngine(unittest.TestCase):
     def test_all_238_augments_and_unlimited_recommendations(self) -> None:
         import json
 
-        # 1) 验证多平台头部主播池：B站 10 位 + 抖音 10 位均启用且带真实主页链接
+        # 1) 验证博主池已切换为仅 B站启用（抖音提取已按指令移除）
         pool = json.loads((Path(self.store.data_dir) / "creator_pool.json").read_text(encoding="utf-8"))
         enabled = [c for c in (pool.get("creators") or []) if c.get("enabled") and c.get("channel_url")]
         bili_cnt = sum(1 for c in enabled if "bilibili.com" in str(c.get("channel_url") or ""))
         dy_cnt = sum(1 for c in enabled if "douyin.com" in str(c.get("channel_url") or ""))
         self.assertGreaterEqual(bili_cnt, 10, f"B站启用博主应 >= 10，实际 {bili_cnt}")
-        self.assertGreaterEqual(dy_cnt, 10, f"抖音启用博主应 >= 10，实际 {dy_cnt}")
+        self.assertEqual(dy_cnt, 0, f"抖音提取已移除，启用数应为 0，实际 {dy_cnt}")
 
         # 2) 验证推荐引擎不再为每个单符文刷屏生成 dynamic_aug_ 路线
         jewel = self.engine.match_augment_text("珠光护手")

@@ -1,4 +1,21 @@
 {
+  "conflict_rules": [
+    {
+      "augment": "回归基本功",
+      "exclude_augments": [
+        "终极刷新",
+        "终极唤醒",
+        "终极循环往复",
+        "终极不可阻挡",
+        "奥术公理"
+      ],
+      "exclude_items": [
+        "3118",
+        "6696"
+      ],
+      "reason": "回归基本功会禁用大招，避开大招专属符文与残疫/公理圆弧"
+    }
+  ],
   "rules": [
     {
       "augment_keywords": [

@@ -142,7 +142,8 @@
       "channel_url": "https://www.douyin.com/user/MS4wLjABAAAArPPbFiVGd6afobNoh_NtFh_9CQ30YvRJsut1T93KLrg",
       "role": "抖音专职海斗正确出装玩法教学（单条13万~21万赞）",
       "priority": 10,
-      "enabled": true
+      "enabled": false,
+      "disabled_reason": "removed_by_user_bili_only"
     },
     {
       "id": "dy_luandoujiaoshou",
@@ -152,7 +153,8 @@
       "channel_url": "https://www.douyin.com/user/MS4wLjABAAAAZ1RU_1ClI-0t6aU4w62htU70q7F2RWYwTt5W-wWvapo",
       "role": "抖音大乱斗/海斗垂直头部出装教学",
       "priority": 10,
-      "enabled": true
+      "enabled": false,
+      "disabled_reason": "removed_by_user_bili_only"
     },
     {
       "id": "dy_awei",
@@ -162,7 +164,8 @@
       "channel_url": "https://www.douyin.com/user/MS4wLjABAAAAT5-UTOj9hzLOKDmEH6VdGnzxhHOWLJvi_mE0R3wq5ek",
       "role": "抖音海克斯大乱斗高分技术流出装教学",
       "priority": 10,
-      "enabled": true
+      "enabled": false,
+      "disabled_reason": "removed_by_user_bili_only"
     },
     {
       "id": "dy_xiaolingdang",
@@ -172,7 +175,8 @@
       "channel_url": "https://www.douyin.com/user/MS4wLjABAAAAx4L0OuOYbPbXXsINcDPcwAYC3raL9VZmVqDPoKkA_3Q",
       "role": "抖音海斗专职正确出装联动教学",
       "priority": 10,
-      "enabled": true
+      "enabled": false,
+      "disabled_reason": "removed_by_user_bili_only"
     },
     {
       "id": "dy_along",
@@ -182,7 +186,8 @@
       "channel_url": "https://www.douyin.com/user/MS4wLjABAAAAsc3B7mfGkmV5KMPxznaibf-UCynERg3_oaOcwTG3_mU",
       "role": "抖音海克斯大乱斗专项出装玩法解析",
       "priority": 10,
-      "enabled": true
+      "enabled": false,
+      "disabled_reason": "removed_by_user_bili_only"
     },
     {
       "id": "dy_tuoluowang",
@@ -192,7 +197,8 @@
       "channel_url": "https://www.douyin.com/user/MS4wLjABAAAAX1Y7yH0Rfw1POgVtXNoRJD0csVOV02s9u_lapnx1h_Q-4TbiPmNqf9c5HynSdfg8",
       "role": "抖音海斗黑科技出装实测（单条2.8万赞）",
       "priority": 9,
-      "enabled": true
+      "enabled": false,
+      "disabled_reason": "removed_by_user_bili_only"
     },
     {
       "id": "dy_yifan",
@@ -202,7 +208,8 @@
       "channel_url": "https://www.douyin.com/user/MS4wLjABAAAAozSpOYgM2L2yI_1UjwxVlF7DZFA_DYZ7y88zhPnCAFxGqYhuLqkCNy4leTSTTE-x",
       "role": "抖音71连胜高分海斗正确出装与拿牌教学",
       "priority": 9,
-      "enabled": true
+      "enabled": false,
+      "disabled_reason": "removed_by_user_bili_only"
     },
     {
       "id": "dy_laojiang",
@@ -212,7 +219,8 @@
       "channel_url": "https://www.douyin.com/user/MS4wLjABAAAAXsd7Iz5xW281baz3RIIQT-HnFMYtFkY2djUMlP2E6RWVCIQCZW2mdw6q5IarK-ee",
       "role": "抖音专职LOL海克斯大乱斗出装攻略",
       "priority": 9,
-      "enabled": true
+      "enabled": false,
+      "disabled_reason": "removed_by_user_bili_only"
     },
     {
       "id": "dy_canhuaruxue",
@@ -222,7 +230,8 @@
       "channel_url": "https://www.douyin.com/user/MS4wLjABAAAAGIBc97OYgYAapFdQ__57pVYNQupU7wywt-tkx-BT3GaYdhikKSBWUWr5ZvS4gt1y",
       "role": "抖音海克斯乱斗焚诀系列出装攻略",
       "priority": 9,
-      "enabled": true
+      "enabled": false,
+      "disabled_reason": "removed_by_user_bili_only"
     },
     {
       "id": "dy_zhangsan",
@@ -232,7 +241,8 @@
       "channel_url": "https://www.douyin.com/user/MS4wLjABAAAApT5jC-eH3KdaQtwljQG1E08YorJTGSCmjQ2B9hUydPl6719jHwRPiZqFEHsHNoUG",
       "role": "抖音海斗单英雄邪修出装玩法教学",
       "priority": 8,
-      "enabled": true
+      "enabled": false,
+      "disabled_reason": "removed_by_user_bili_only"
     }
   ]
 }

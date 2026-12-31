@@ -1320,52 +1320,9 @@ class DongxiuSkinMayhemVideoExtractor:
                 except Exception:
                     pass
 
-        # 0) 抖音直连快速路径：优先使用搜索 XHR 透传的 media_url_hint，再退回 iesdouyin 移动端分享页直拿 MP4 流
+        # 0) 抖音提取已按用户指令移除，仅支持 B站视频提取
         if is_douyin:
-            try:
-                from .mayhem_douyin_helper import download_douyin_media, fetch_douyin_video_info
-
-                if media_url_hint:
-                    mp4_path = work_dir / "media.mp4"
-                    if on_progress:
-                        on_progress("正在通过抖音直链下载音频流用于本地转写...")
-                    if download_douyin_media(media_url_hint, mp4_path, timeout=35.0):
-                        return (
-                            {"title": "", "description": "", "uploader": "", "view_count": 0, "duration": 0, "id": ""},
-                            "",
-                            mp4_path,
-                        )
-                if on_progress:
-                    on_progress("正在解析抖音视频直链...")
-                dy_info = fetch_douyin_video_info(url, timeout=14.0)
-                if dy_info:
-                    dy_au = str(dy_info.get("uploader") or "")
-                    dy_ti = str(dy_info.get("title") or "")
-                    if dy_au and (dy_au in _BANNED_NON_TEACH_AUTHORS or _ENTERTAINMENT_AUTHOR_BAN_RE.search(dy_au)):
-                        raise ValueError(f"已前置拦截非专职出装抖音账号：{dy_au}")
-                    if dy_ti and (_MULTI_OVERVIEW_BAN_RE.search(dy_ti) or _PRO_CLIP_TITLE_BAN_RE.search(dy_ti)):
-                        raise ValueError(f"已前置拦截非单英雄出装抖音视频：{dy_ti[:40]}")
-                if dy_info and dy_info.get("media_url"):
-                    mp4_path = work_dir / "media.mp4"
-                    if on_progress:
-                        on_progress("正在下载抖音音频流用于本地转写...")
-                    if download_douyin_media(dy_info["media_url"], mp4_path, timeout=35.0):
-                        return (
-                            {
-                                "title": dy_info.get("title", ""),
-                                "description": dy_info.get("description", ""),
-                                "uploader": dy_info.get("uploader", ""),
-                                "view_count": int(dy_info.get("view_count") or 0),
-                                "duration": int(dy_info.get("duration") or 0),
-                                "id": dy_info.get("id", ""),
-                            },
-                            "",
-                            mp4_path,
-                        )
-            except ValueError:
-                raise
-            except Exception:
-                pass
+            raise RuntimeError("已移除抖音提取，仅支持 B站视频提取")
 
         # 1) 若尚未拿到字幕则顺带探测现成字幕（不提前 return，继续拉取完整音轨跑全片热词口播提取）
         if (not sub_text) and ((not is_bili) or bili_authed):
@@ -2514,15 +2471,18 @@ class DongxiuSkinMayhemVideoExtractor:
                         nm for nm in b_inames
                         if self._item_only_in_swap_clauses(nm, raw_ev_text, pasted_names)
                     }
+                    _had_swap_conflict = False
                     if _conflict_names:
+                        _detail_cf = f"换装冲突件被写入core_items: {','.join(sorted(_conflict_names))}"
+                        self._log_build_rejection(video_id, b_title, "swap_item_in_core", _detail_cf)
                         _kept = [(i, n) for i, n in zip(b_iids, b_inames) if n not in _conflict_names]
                         if len(_kept) >= MIN_FIXED_CORE_ITEMS:
                             b_iids = [x[0] for x in _kept]
                             b_inames = [x[1] for x in _kept]
+                            _had_swap_conflict = True
                             risk_flags.append("swap_conflict_removed:" + ",".join(sorted(_conflict_names)))
                         else:
                             detail = f"剔除换装冲突件后核心装不足{MIN_FIXED_CORE_ITEMS}件: {','.join(sorted(_conflict_names))}"
-                            self._log_build_rejection(video_id, b_title, "swap_item_in_core", detail)
                             return None, detail
                     raw_sits = self._parse_situational_options_from_llm(
                         filtered_sits_input,
@@ -2626,6 +2586,7 @@ class DongxiuSkinMayhemVideoExtractor:
                     return {
                         "role": str(b_obj.get("role") or "").strip(),
                         "champion_name": str(b_obj.get("champion_name") or "").strip(),
+                        "swap_conflict_trimmed": _had_swap_conflict,
                         "style_name": b_title,
                         "time_range": str(b_obj.get("time_range") or "").strip()[:40],
                         "core_augments": b_req,
@@ -2752,12 +2713,32 @@ class DongxiuSkinMayhemVideoExtractor:
                         error=f"单套路证据自检拒收：{rej_msg}",
                     )
 
+                # 优先选择无换装冲突剔除的干净完整套路作为主套路，并去重被干净完整版完全覆盖的剔除残缺副卡
+                verified_builds.sort(key=lambda _vb: (1 if _vb.get("swap_conflict_trimmed") else 0))
+                _clean_sets = [
+                    (tuple(sorted(_vb.get("core_augments") or [])), set(_vb.get("core_item_ids") or []))
+                    for _vb in verified_builds
+                    if not _vb.get("swap_conflict_trimmed")
+                ]
+                if _clean_sets:
+                    verified_builds = [
+                        _vb for _vb in verified_builds
+                        if not (
+                            _vb.get("swap_conflict_trimmed")
+                            and any(
+                                _ca == tuple(sorted(_vb.get("core_augments") or []))
+                                and set(_vb.get("core_item_ids") or []).issubset(_ci)
+                                for _ca, _ci in _clean_sets
+                            )
+                        )
+                    ]
                 vb0 = verified_builds[0]
                 augs = vb0["core_augments"]
                 required_aug_groups = list(vb0.get("required_augment_groups") or [])
                 augment_cond_text = str(vb0.get("augment_condition_text") or "")
                 optional_augs = vb0["optional_augments"]
-                is_universal_route = bool(vb0.get("is_universal_route"))
+                _vb0_role = str(vb0.get("role") or "").strip()
+                is_universal_route = bool(vb0.get("is_universal_route")) or bool(_vb0_role)
                 route_condition = str(vb0.get("route_condition") or "")
                 item_ids = vb0["core_item_ids"]
                 item_names = vb0["core_item_names"]
@@ -4293,11 +4274,8 @@ class DongxiuSkinMayhemVideoExtractor:
         if prefetched_raw_entries is not None:
             raw_entries = list(prefetched_raw_entries)
         elif "douyin.com" in ch_url.lower():
-            from .mayhem_douyin_helper import fetch_douyin_user_videos_subprocess
-
-            raw_entries = fetch_douyin_user_videos_subprocess(
-                ch_url, self.store.data_dir, max_videos=max_videos
-            )
+            # 已移除抖音提取，仅支持 B站视频提取
+            return []
         else:
             opts: dict[str, Any] = {
                 "quiet": True,
@@ -4862,18 +4840,9 @@ def sync_creators_video_incremental(
     by_hero: dict[str, list[dict[str, Any]]] = defaultdict(list)
     ok_creators = 0
 
-    dy_creators = [c for c in creators if "douyin.com" in str(c.get("channel_url") or "").lower()]
+    # 已移除抖音提取，仅扫描 B站博主
     dy_batch_map: dict[str, list[dict[str, Any]]] = {}
-    if dy_creators:
-        if on_progress:
-            on_progress(f"批量扫描抖音 {len(dy_creators)} 位专职出装博主...")
-        from .mayhem_douyin_helper import fetch_douyin_creators_batch_subprocess
-
-        dy_batch_map = fetch_douyin_creators_batch_subprocess(
-            [str(c.get("channel_url") or "") for c in dy_creators],
-            store.data_dir,
-            max_videos=per_creator,
-        )
+    creators = [c for c in creators if "douyin.com" not in str(c.get("channel_url") or "").lower()]
 
     bili_idx = 0
     for c in creators:

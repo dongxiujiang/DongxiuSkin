@@ -350,12 +350,17 @@ class DongxiuSkinLcuClient:
         """
         body = {"selectedSkinId": skin_id}
         result = self.dongxiuskin_patch("/lol-champ-select/v1/session/my-selection", body)
+        readback_error = ""
         try:
             current = self.dongxiuskin_selected_skin_id()
-        except RuntimeError:
+        except RuntimeError as exc:
             current = 0
-        return {"requested": skin_id, "applied": current, "confirmed": current == skin_id,
-                "response": result}
+            readback_error = str(exc)
+        out = {"requested": skin_id, "applied": current, "confirmed": current == skin_id,
+               "response": result}
+        if readback_error:
+            out["readback_error"] = readback_error
+        return out
 
     def dongxiuskin_force_base_skin(self, champion_id: int) -> dict:
         """强制把 LCU 选择设为基础皮肤（champ*1000）——未拥有皮肤换肤的正确前置。
@@ -366,7 +371,8 @@ class DongxiuSkinLcuClient:
         兜底 my-selection。
         """
         base_id = int(champion_id) * 1000
-        result = {"base_id": base_id, "method": "", "confirmed": False}
+        errors: list[str] = []
+        result: dict[str, Any] = {"base_id": base_id, "method": "", "confirmed": False}
         session = self.dongxiuskin_get("/lol-champ-select/v1/session")
         my_cell = (session or {}).get("localPlayerCellId")
         # 路径1：action-based（首选，pick action 未完成时有效）
@@ -382,8 +388,8 @@ class DongxiuSkinLcuClient:
                             {"selectedSkinId": base_id})
                         result["method"] = "action"
                         break
-                    except RuntimeError:
-                        pass
+                    except RuntimeError as exc:
+                        errors.append(f"action:{exc}")
             if result["method"]:
                 break
         # 路径2：my-selection 兜底
@@ -392,14 +398,16 @@ class DongxiuSkinLcuClient:
                 self.dongxiuskin_patch("/lol-champ-select/v1/session/my-selection",
                                    {"selectedSkinId": base_id})
                 result["method"] = "my-selection"
-            except RuntimeError:
-                pass
+            except RuntimeError as exc:
+                errors.append(f"my-selection:{exc}")
         try:
             current = self.dongxiuskin_selected_skin_id()
             result["confirmed"] = current == base_id
             result["current"] = current
-        except RuntimeError:
-            pass
+        except RuntimeError as exc:
+            errors.append(f"readback:{exc}")
+        if errors:
+            result["errors"] = errors
         return result
 
     def dongxiuskin_patch(self, path: str, body: dict) -> Any:
